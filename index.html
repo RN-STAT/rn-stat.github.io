@@ -157,7 +157,7 @@ textarea{width:100%;min-height:260px;font:inherit;font-size:16px;border:1px soli
 .lockbox{display:flex;gap:10px;align-items:flex-start;background:var(--blue2);border:1px solid var(--blue);border-radius:6px;padding:10px 12px;margin:0 0 12px;font-size:14px;cursor:pointer}.lockbox input{width:18px;height:18px;margin-top:2px}
 .dlg.wide{max-width:640px}.logo{display:flex;align-items:center;gap:12px;margin:0 0 12px}.logo .drop{width:44px;height:44px}.lname{font-size:26px;font-weight:800;letter-spacing:.2px}.tag{color:var(--muted,#667);font-size:14px;font-style:italic}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.modes label{display:flex;gap:10px;align-items:flex-start;border:1px solid #c9d3de;border-radius:8px;padding:10px;cursor:pointer;font-size:14px}.modes label:has(input:checked){border-color:var(--blue);background:var(--blue2)}.modes label.off{opacity:.5;cursor:default}.modes small{display:block;color:#667;font-size:12px;margin-top:2px}.modes input{margin-top:3px}
-.brand .drop{flex:none}@media(max-width:560px){.modes{grid-template-columns:1fr}}
+.brand .drop{flex:none}.bw{display:flex;flex-direction:column;justify-content:center;line-height:1.05}.brand .bw .tl{display:block!important;font-size:10.5px!important;margin:3px 0 0!important;color:#c3ccd6;font-style:italic;font-weight:400;letter-spacing:.03em}@media(max-width:560px){.modes{grid-template-columns:1fr}}
 </style></head><body>
 <div class="app" id="app"></div>
 <script>
@@ -209,7 +209,7 @@ function startScreen(){
   app.style.display="block";const nm=getMissed().length;
   const cnt=m=>m==="final"?75:m==="nb"?50:m==="prev"?25:m==="quick"?20:m==="missed"?Math.min(nm,75):m==="hers"?BANK.filter(q=>q.her).length:BANK.filter(q=>q.set==={s1:"Set 1",s2:"Set 2",s3:"Set 3",s4:"Set 4"}[m]).length;
   const today=new Date().toLocaleDateString();
-  app.innerHTML=`<div class="dash"><header class="top"><div class="brand">${LOGO}<span class="wm">RN-STAT</span><sup>™</sup> <small>Study Till Absolutely Tired</small></div><div class="sp"></div><button class="tb">HELP</button><button class="tb tk">SETTINGS ⋮</button></header>
+  app.innerHTML=`<div class="dash"><header class="top"><div class="brand">${LOGO}<span class="bw"><span class="wm">RN-STAT</span><small class="tl">Study Till Absolutely Tired</small></span></div><div class="sp"></div><button class="tb">HELP</button><button class="tb tk">SETTINGS ⋮</button></header>
   <div class="dbody"><div class="dl"><div class="dh">EXAMS</div>${MODES.map(([v,t,d],k)=>{const off=v==="missed"&&!nm;return `<label class="ex${off?" off":""}"><input type="radio" name="md" value="${v}"${k===0?" checked":""}${off?" disabled":""}><span class="exi"><b>${t}</b><small>${off?"No missed questions yet":`${cnt(v)} questions · ${fmt(Math.round(cnt(v)*96))}`}</small></span><span class="st${off?" no":""}">${off?"Not available":"Ready to Start"}</span></label>`}).join("")}</div>
   <div class="dr"><div class="dh">EXAM DETAILS</div><div class="dcard"><h2 id="dt"></h2><table class="dtab"><tr><td>Course</td><td>NSG 351 Maternal-Newborn</td></tr><tr><td>Exam type</td><td>Secure · closed book</td></tr><tr><td>Questions</td><td id="dq"></td></tr><tr><td>Time limit</td><td id="dtl"></td></tr><tr><td>Downloaded</td><td>${today}</td></tr><tr><td>Backward navigation</td><td id="dbn"></td></tr><tr><td>Tools</td><td>Highlighter · Calculator · Notes · Alarms</td></tr></table>
   <p class="pm" id="dd"></p><input type="checkbox" id="lk0" checked hidden><input type="checkbox" id="st0" hidden>
