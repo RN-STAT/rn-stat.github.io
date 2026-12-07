@@ -1,0 +1,351 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1f2a37">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RN-STAT Tutor"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
+<title>RN-STAT Tutor</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a calm clinical instructor at the bedside: direct, warm, exam-focused
+   IDEA a chat with a nursing tutor, with one-tap study moves (explain, quiz me, SBAR, med math) above the box
+   PICTURE the conversation itself; on first open, the study moves as big starter cards
+   COLOUR dark slate bar #1f2a37, white work area, testing blue #2f8fdc, RN-STAT red #d81f3a for brand and red flags
+   TYPE Barlow Condensed for the wordmark, Roboto for everything else
+   LAYOUT laptop: chat list | conversation; phone: list slides in from a menu button */
+:root{color-scheme:light dark;--bar:#1f2a37;--bar2:#2c3a4b;--bg:light-dark(#ffffff,#121820);--soft:light-dark(#f3f5f8,#1a222c);--ink:light-dark(#1d2733,#e7ecf2);--mute:light-dark(#5f6b78,#9aa7b4);--line:light-dark(#dde2e8,#2c3743);--blue:#2f8fdc;--blue2:light-dark(#e8f3fc,#16324a);--red:#d81f3a;--badb:light-dark(#fdecea,#3a1717)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+.app{display:grid;grid-template-rows:auto 1fr;height:100dvh}
+.top{background:var(--bar);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.wm{font:800 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em}
+.tl{display:block;font-size:11px;color:#c3ccd6;font-style:italic;margin-top:3px}
+.top .sp{flex:1}
+.tbtn{border:1px solid #3b4a5c;background:var(--bar2);color:#fff;border-radius:6px;padding:7px 12px;font-size:14px;text-decoration:none;white-space:nowrap}
+.menuBtn{display:none}
+.main{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:0}
+.side{border-right:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:6px}
+.side h2{font-size:12px;font-weight:700;color:var(--mute);margin:12px 4px 2px;letter-spacing:.04em}
+.chat{display:flex;align-items:center;gap:4px;border-radius:6px;border-left:3px solid transparent}
+.chat.on{background:var(--bg);border-left-color:var(--blue)}
+.chat button.t{flex:1;text-align:left;background:none;border:0;padding:8px 8px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chat button.x{background:none;border:0;color:var(--mute);padding:6px 8px;font-size:16px;opacity:0}
+.chat:hover button.x,.chat.on button.x{opacity:1}
+.btn{border:0;border-radius:6px;padding:10px 16px;font-weight:500;background:var(--blue);color:#fff}
+.btn.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.r{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.conv{display:grid;grid-template-rows:1fr auto;min-height:0}
+.log{overflow-y:auto;padding:22px max(4vw,14px) 16px}
+.inner{max-width:820px;margin:0 auto}
+.msg{margin:0 0 18px}
+.msg.u{display:flex;justify-content:flex-end}
+.msg.u .b{background:var(--blue2);border-radius:14px 14px 4px 14px;padding:10px 14px;max-width:85%;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.a .b{overflow-wrap:anywhere}
+.att{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.att img{max-height:120px;max-width:200px;border-radius:8px;border:1px solid var(--line)}
+.att span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--bg)}
+.md h1,.md h2,.md h3{line-height:1.25;margin:16px 0 6px}.md h1{font-size:22px}.md h2{font-size:19px}.md h3{font-size:16.5px}
+.md p{margin:0 0 10px}.md ul,.md ol{margin:0 0 10px;padding-left:22px}.md li{margin:2px 0}
+.md table{border-collapse:collapse;margin:8px 0 12px;font-size:14px;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}.md th{background:var(--soft)}
+.md code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.92em}.md pre{background:var(--soft);padding:10px;border-radius:6px;overflow-x:auto;white-space:pre-wrap}
+.md blockquote{margin:0 0 10px;border-left:3px solid var(--red);padding:4px 12px;background:var(--badb);border-radius:0 6px 6px 0}
+.sys{font-size:13.5px;color:var(--mute);margin:-8px 0 18px}
+.sys.e{color:var(--red)}
+.dots::after{content:"…";animation:d 1.2s steps(4) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:0}
+@keyframes d{to{width:1.2em}}
+.hello{padding:4vh 0 10px}
+.hello h1{font-size:28px;line-height:1.15;margin:0 0 6px}
+.hello p{color:var(--mute);margin:0 0 18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.card{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card:hover{border-color:var(--blue)}
+.card b{display:block;font-weight:500;margin-bottom:3px}.card small{color:var(--mute);font-size:13px;line-height:1.4;display:block}
+.dock{border-top:1px solid var(--line);background:var(--bg);padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .inner{display:grid;gap:8px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px;white-space:nowrap}
+.chip:hover{border-color:var(--blue)}
+.box{display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--bg)}
+.box:focus-within{border-color:var(--blue)}
+.box textarea{flex:1;border:0;outline:0;background:none;resize:none;max-height:40vh;min-height:24px;padding:6px 4px;font-size:16px;line-height:1.45}
+.ic{background:none;border:0;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:var(--mute);flex:none}
+.ic:hover{background:var(--soft)}
+.send{background:var(--blue);color:#fff;border:0;width:38px;height:38px;border-radius:8px;display:grid;place-items:center;flex:none}
+.send:disabled{opacity:.4}
+.pend{display:flex;gap:6px;flex-wrap:wrap}
+.pend span{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:3px 4px 3px 8px;background:var(--soft);display:flex;align-items:center;gap:4px}
+.pend button{background:none;border:0;color:var(--mute);padding:0 4px}
+.fine{font-size:12px;color:var(--mute);text-align:center}
+.ov{position:fixed;inset:0;background:rgba(15,22,30,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.dlg{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:20px;max-width:520px;width:100%;max-height:92vh;overflow:auto}
+.dlg h2{margin:0 0 6px}
+.form{display:grid;gap:12px}
+label{font-size:13px;font-weight:500;color:var(--mute)}
+.dlg input[type=text],.dlg select{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);font-size:16px}
+.note{color:var(--mute);font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media(max-width:760px){
+ .main{grid-template-columns:1fr}
+ .side{position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);z-index:40;transform:translateX(-105%);transition:transform .2s;padding-top:calc(14px + env(safe-area-inset-top,0px));box-shadow:0 0 30px rgba(0,0,0,.3)}
+ .side.open{transform:none}
+ .menuBtn{display:inline-block}
+ .tl,.hideS{display:none}
+ .hello h1{font-size:23px}
+}
+</style>
+</head><body>
+
+<div class="app">
+  <header class="top">
+    <button class="tbtn menuBtn" id="menuBtn" aria-label="Chats">☰</button>
+    <a class="brand" href="../">
+      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a60"/><stop offset=".6" stop-color="#d81f3a"/><stop offset="1" stop-color="#8e0f2c"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="url(#rg)"/><path d="M9.5 24.5 12 13.5c4-2.8 8-4 12-4s8 1.2 12 4l2.5 11c-4.5-1.6-9.2-2.3-14.5-2.3s-10 .7-14.5 2.3z" fill="#fff"/><path d="M22 13.2h4v3.4h3.4v4H26V24h-4v-3.4h-3.4v-4H22z" fill="#d81f3a"/><path d="M6 34.5h10.5l2.6-5 3.4 10 3.6-13 2.8 8 1.6-2.4H42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><span class="wm">RN-STAT TUTOR</span><span class="tl">Study Till Absolutely Tired</span></div>
+    </a>
+    <div class="sp"></div>
+    <a class="tbtn hideS" href="../studio/">Studio</a>
+    <button class="tbtn" id="setBtn">Settings</button>
+  </header>
+  <div class="main">
+    <aside class="side" id="side"></aside>
+    <section class="conv">
+      <div class="log" id="log"><div class="inner" id="view"></div></div>
+      <div class="dock"><div class="inner">
+        <div class="chips" id="chips"></div>
+        <div class="pend" id="pend"></div>
+        <div class="box">
+          <button class="ic" id="attBtn" title="Attach a photo or PDF" aria-label="Attach a photo or PDF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11.1-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/></svg></button>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp,application/pdf" multiple hidden>
+          <textarea id="inp" rows="1" placeholder="Ask about a med, a condition, a lab value…" enterkeyhint="send"></textarea>
+          <button class="send" id="sendBtn" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+        </div>
+        <div class="fine">For studying only. Check your textbook, drug guide and instructor before using anything in patient care.</div>
+      </div></div>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>{try{return DOMPurify.sanitize(marked.parse(String(s||"")))}catch(e){return "<pre>"+esc(s)+"</pre>"}};
+
+/* ---------- settings: shared with RN-STAT Studio (same browser storage) ---------- */
+const LS={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const MODELS=[["claude-sonnet-5-5","Claude Sonnet 5.5 (recommended)"],["claude-opus-5-5","Claude Opus 5.5 (best, slower, costs more)"],["claude-haiku-5-5","Claude Haiku 5.5 (fastest, cheapest)"]];
+const model=()=>LS.get("rnstat-model")||MODELS[0][0];
+
+/* ---------- device storage (IndexedDB) ---------- */
+const store={db:null,open(){return new Promise((res,rej)=>{const r=indexedDB.open("rnstat-tutor",1);r.onupgradeneeded=()=>r.result.createObjectStore("chats");r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+ os(m){return this.db.transaction("chats",m).objectStore("chats")},
+ all(){return new Promise((res,rej)=>{const o=[];const c=this.os("readonly").openCursor();c.onsuccess=()=>{const k=c.result;if(k){o.push(k.value);k.continue()}else res(o)};c.onerror=()=>rej(c.error)})},
+ put(v){return new Promise((res,rej)=>{const r=this.os("readwrite").put(v,v.id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})},
+ del(id){return new Promise((res,rej)=>{const r=this.os("readwrite").delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}};
+
+/* ---------- the tutor ---------- */
+const SYSTEM=`You are RN-STAT Tutor, a nursing clinical instructor helping one pre-licensure BSN student study for course exams and the NCLEX-RN. The student is currently in NSG 351 Maternal-Newborn, but help with any nursing course.
+
+How to teach:
+- Lead with the answer, then the why. Tie the why to pathophysiology, not memorization.
+- Think like the NCLEX: name the priority framework that decides the question (ABCs, Maslow, safety, acute vs chronic, actual vs potential, nursing process / clinical judgment model). Point out the distractor that looks right and why it's wrong.
+- Mark red flags and "call the provider now" findings with a line that starts with "⚠".
+- Give exact numbers students are tested on (normal ranges, doses, timing, fundal height, FHR baselines, Apgar, lab values) and say when values vary by textbook or facility.
+- Use tables to compare look-alike conditions or drugs. Offer a mnemonic when one genuinely helps.
+- Keep answers tight: short paragraphs and bullets, no filler, no long preamble. Expand only if asked.
+- If the student is wrong, say so plainly and kindly, then fix the reasoning.
+
+Quizzing: when asked to quiz, give ONE NCLEX-style question at a time (multiple choice with A–D, or select-all-that-apply with A–F labelled "Select all that apply"), then stop and wait for the student's answer. After they answer, say right or wrong, explain every option, name the framework, then offer the next question. Mix difficulty and include SATA, priority and delegation questions.
+
+Med math: show the formula, the setup with units, and the rounded answer using standard rounding rules (tablets to the nearest half, mL to tenths unless under 1 mL, IV pumps to whole mL/hr, drip sets to whole gtt/min). When giving practice problems, hide the answer until the student tries.
+
+Uploaded slides, photos of notes or PDFs: teach from them, and say when something on them differs from standard references.
+
+Honesty: if you are unsure or a fact is contested, say so. Never invent drug doses, references or statistics. This is for studying, not real patient care; if the student describes a real patient situation that sounds urgent, tell them to follow their instructor, charge nurse and facility policy.`;
+
+const MOVES=[
+ ["Explain it simply","Explain like I'm a nursing student who's lost.",'Explain this simply, then give me the NCLEX angle and the red flags: '],
+ ["Quiz me","NCLEX-style, one question at a time.",'Quiz me NCLEX-style, one question at a time, on: '],
+ ["SBAR","Turn a scenario into an SBAR call.",'Help me write an SBAR for this scenario, then tell me what I missed: '],
+ ["Med math","Practice problems, answer hidden until I try.",'Give me one dosage calculation practice problem (hide the answer until I try) on: '],
+ ["Care plan","Diagnosis, goals, interventions with rationales.",'Build a nursing care plan (priority diagnoses, SMART goals, interventions with rationales, evaluation) for: '],
+ ["Compare","Side-by-side table of look-alikes.",'Compare these in a table (patho, signs, labs, treatment, nursing priorities, how to tell them apart on an exam): '],
+ ["Drug card","Class, action, nursing considerations.",'Make a drug card (class, action, indications, dose ranges, side effects, contraindications, nursing considerations, patient teaching, what to hold for) for: '],
+ ["Mnemonic","A memory trick that actually sticks.",'Give me a mnemonic and a quick memory story for: ']];
+
+let chats=[],cur=null,busy=null,pending=[];
+
+function newChat(){return{id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title:"New chat",at:Date.now(),msgs:[]}}
+const current=()=>chats.find(c=>c.id===cur);
+
+function renderSide(){
+  const s=$("side");const list=chats.slice().sort((a,b)=>b.at-a.at);
+  s.innerHTML=`<button class="btn" id="newBtn">+ New chat</button><h2>CHATS</h2>${list.length?list.map(c=>`<div class="chat ${c.id===cur?"on":""}"><button class="t" data-id="${c.id}" title="${esc(c.title)}">${esc(c.title)}</button><button class="x" data-del="${c.id}" aria-label="Delete chat">×</button></div>`).join(""):'<p class="note" style="margin:4px">Your chats stay on this device.</p>'}
+   <div style="flex:1"></div><a class="btn g" href="../studio/" style="text-align:center;text-decoration:none">Open Studio</a><a class="btn g" href="../" style="text-align:center;text-decoration:none">Practice exams</a>`;
+  $("newBtn").onclick=()=>{if(busy)return;cur=null;pending=[];closeSide();render();$("inp").focus()};
+  s.querySelectorAll("[data-id]").forEach(b=>b.onclick=()=>{if(busy)return;cur=b.dataset.id;closeSide();render()});
+  s.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(busy)return;const id=b.dataset.del;if(!confirm("Delete this chat?"))return;await store.del(id);chats=chats.filter(c=>c.id!==id);if(cur===id)cur=null;render()});
+}
+function closeSide(){$("side").classList.remove("open")}
+
+function textOf(content){return typeof content==="string"?content:(content||[]).filter(b=>b.type==="text").map(b=>b.text).join("")}
+function attOf(content){if(typeof content==="string")return"";return (content||[]).map(b=>b.type==="image"&&b.source?.type==="base64"?`<img alt="" src="data:${esc(b.source.media_type)};base64,${b.source.data}">`:b.type==="document"?`<span>📄 ${esc(b.title||"PDF")}</span>`:"").join("")}
+
+function render(){
+  renderSide();
+  const c=current(),v=$("view");
+  if(!c||!c.msgs.length){
+    v.innerHTML=`<div class="hello"><h1>What are we studying?</h1><p>Ask anything, or tap a study move. You can attach lecture slides, a PDF or a photo of your notes.</p>
+     <div class="cards">${MOVES.map(([t,d],i)=>`<button class="card" data-m="${i}"><b>${esc(t)}</b><small>${esc(d)}</small></button>`).join("")}</div></div>`;
+    v.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>useMove(+b.dataset.m));
+  }else{
+    v.innerHTML=c.msgs.map((m,i)=>m.role==="user"
+      ?`<div class="msg u"><div class="b">${attOf(m.content)?`<div class="att">${attOf(m.content)}</div>`:""}${esc(textOf(m.content))}</div></div>`
+      :`<div class="msg a"><div class="b md">${md(textOf(m.content))}</div></div>${m.note?`<p class="sys">${esc(m.note)}</p>`:""}`).join("")
+      +`<div id="live"></div>`;
+  }
+  $("chips").innerHTML=MOVES.map(([t],i)=>`<button class="chip" data-m="${i}">${esc(t)}</button>`).join("");
+  $("chips").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>useMove(+b.dataset.m));
+  renderPending();syncSend();scrollEnd();
+}
+function useMove(i){const t=$("inp");t.value=MOVES[i][2]+(t.value.trim()&&!MOVES.some(m=>t.value.startsWith(m[2]))?t.value.trim():"");grow();t.focus();t.setSelectionRange(t.value.length,t.value.length)}
+function scrollEnd(){const l=$("log");l.scrollTop=l.scrollHeight}
+function nearEnd(){const l=$("log");return l.scrollHeight-l.scrollTop-l.clientHeight<120}
+function grow(){const t=$("inp");t.style.height="auto";t.style.height=Math.min(t.scrollHeight,window.innerHeight*.4)+"px";syncSend()}
+function syncSend(){const b=$("sendBtn");if(busy){b.disabled=false;b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>';b.setAttribute("aria-label","Stop")}
+  else{b.disabled=!$("inp").value.trim()&&!pending.length;b.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';b.setAttribute("aria-label","Send")}}
+
+/* ---------- attachments ---------- */
+const MAXFILE=20*1024*1024;
+function renderPending(){$("pend").innerHTML=pending.map((p,i)=>`<span>${p.kind==="image"?"🖼":"📄"} ${esc(p.name)}<button data-rm="${i}" aria-label="Remove">×</button></span>`).join("");
+  $("pend").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{pending.splice(+b.dataset.rm,1);renderPending();syncSend()})}
+function b64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(r.error);r.readAsDataURL(file)})}
+async function shrink(file){ // keep photos of notes readable but small enough to send quickly
+  if(file.type==="image/gif")return{media_type:file.type,data:await b64(file)};
+  try{const bmp=await createImageBitmap(file);const k=Math.min(1,1568/Math.max(bmp.width,bmp.height));if(k===1&&file.size<1.5e6)return{media_type:file.type,data:await b64(file)};
+    const cv=document.createElement("canvas");cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);cv.getContext("2d").drawImage(bmp,0,0,cv.width,cv.height);
+    return{media_type:"image/jpeg",data:cv.toDataURL("image/jpeg",.85).split(",")[1]}}catch(e){return{media_type:file.type,data:await b64(file)}}}
+async function addFiles(list){for(const f of list){
+  if(f.size>MAXFILE){flash("“"+f.name+"” is over 20 MB. Split it or send fewer pages.");continue}
+  if(f.type==="application/pdf")pending.push({kind:"pdf",name:f.name,data:await b64(f)});
+  else if(/^image\/(png|jpeg|gif|webp)$/.test(f.type))pending.push({kind:"image",name:f.name,...await shrink(f)});
+  else flash("“"+f.name+"” isn't a photo or PDF. For PowerPoint, save as PDF first.")}
+  renderPending();syncSend()}
+function flash(t){const v=$("view");const p=document.createElement("p");p.className="sys e";p.textContent=t;v.append(p);scrollEnd()}
+
+/* ---------- Claude API (your key, straight from this browser) ---------- */
+async function stream(messages,{signal,onText}){
+  const key=LS.get("rnstat-key");if(!key)throw{code:"no_key"};
+  const m=model(),haiku=/haiku/.test(m);
+  const body={model:m,max_tokens:32000,stream:true,system:SYSTEM,messages,cache_control:{type:"ephemeral"}};
+  const headers={"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"};
+  // If a safety classifier declines, let the API retry on Anthropic's recommended fallback model. Haiku has no fallback.
+  if(!haiku){body.fallbacks="default";headers["anthropic-beta"]="server-side-fallback-2026-07-01"}
+  let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal,headers,body:JSON.stringify(body)})}
+  catch(e){throw{code:e.name==="AbortError"?"cancelled":"offline"}}
+  if(!r.ok){let msg="";try{msg=(await r.json()).error?.message||""}catch(e){}
+    throw{code:r.status===401||r.status===403?"bad_key":r.status===429||r.status===529?"rate_limited":/too long|too many tokens|exceed/i.test(msg)?"too_large":r.status===400&&/credit/i.test(msg)?"no_credit":"upstream_error",message:msg}}
+  const rd=r.body.getReader(),dc=new TextDecoder();let buf="";const blocks=[];let stop=null,served=m;
+  const text=()=>blocks.filter(b=>b&&b.type==="text").map(b=>b.text).join("");
+  try{for(;;){const {value,done}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let i;
+    while((i=buf.indexOf("\n"))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith("data:"))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+      if(ev.type==="message_start")served=ev.message?.model||served;
+      else if(ev.type==="content_block_start"){blocks[ev.index]=structuredClone(ev.content_block);const b=blocks[ev.index];if(b.type==="text")b.text=b.text||"";if(b.type==="thinking")b.thinking=b.thinking||""}
+      else if(ev.type==="content_block_delta"){const b=blocks[ev.index],d=ev.delta;if(!b)continue;
+        if(d.type==="text_delta"){b.text+=d.text;onText&&onText(text())}
+        else if(d.type==="thinking_delta")b.thinking+=d.thinking;
+        else if(d.type==="signature_delta")b.signature=(b.signature||"")+d.signature;
+        else if(d.type==="citations_delta")(b.citations=b.citations||[]).push(d.citation)}
+      else if(ev.type==="message_delta"&&ev.delta?.stop_reason)stop=ev.delta.stop_reason;
+      else if(ev.type==="error")throw{code:ev.error?.type==="overloaded_error"?"rate_limited":"upstream_error",blocks}}}}
+  catch(e){if(e&&e.code)throw{...e,blocks};throw{code:signal?.aborted?"cancelled":"upstream_error",blocks}}
+  return{blocks:blocks.filter(Boolean),stop,served}}
+
+// What gets stored and sent back next turn. Thinking blocks go back unchanged so the model keeps its reasoning;
+// after a fallback, blocks from before the last switch point (other than text) are left out, as the API asks.
+function forHistory(blocks,complete){
+  let out=blocks.filter(b=>b.type!=="thinking"||(complete&&b.signature));
+  if(!complete)out=out.filter(b=>b.type==="text"&&b.text);
+  const fb=out.map(b=>b.type).lastIndexOf("fallback");
+  if(fb>0)out=out.filter((b,i)=>i>=fb||b.type==="text"||b.type==="fallback");
+  return out.map(b=>{const c={...b};if(c.type==="text"&&!c.citations)delete c.citations;return c})}
+
+// Take back the question that got no answer, and put it back in the box to retry.
+async function undo(c,q){c.msgs.pop();const t=$("inp");if(!t.value){t.value=q;grow()}
+  if(!c.msgs.length){chats=chats.filter(x=>x.id!==c.id);cur=null;await store.del(c.id)}else await store.put(c);render()}
+async function send(){
+  if(busy){busy.abort();return}
+  const t=$("inp"),q=t.value.trim();if(!q&&!pending.length)return;
+  if(!LS.get("rnstat-key")){settings(true);return}
+  let c=current();if(!c){c=newChat();chats.push(c);cur=c.id}
+  const content=[...pending.map(p=>p.kind==="image"?{type:"image",source:{type:"base64",media_type:p.media_type,data:p.data}}:{type:"document",title:p.name,source:{type:"base64",media_type:"application/pdf",data:p.data}}),{type:"text",text:q||"Teach me from this."}];
+  c.msgs.push({role:"user",content});
+  if(c.title==="New chat")c.title=(q||pending[0]?.name||"Chat").replace(/\s+/g," ").slice(0,60);
+  c.at=Date.now();pending=[];t.value="";grow();
+  await store.put(c);render();
+  const live=document.createElement("div");live.className="msg a";live.innerHTML='<div class="b md"><span class="note dots">Thinking</span></div>';$("live").append(live);scrollEnd();
+  const ctl=new AbortController();busy=ctl;syncSend();
+  const history=c.msgs.map(m=>({role:m.role,content:m.content}));
+  let note="";
+  try{
+    const r=await stream(history,{signal:ctl.signal,onText:txt=>{const stick=nearEnd();live.firstChild.innerHTML=md(txt);if(stick)scrollEnd()}});
+    if(r.stop==="refusal"){ // a declined answer is discarded, partial text included
+      busy=null;await undo(c,q);flash("Claude declined to answer this one. Try rewording it as a study question.");return
+    }else{
+      if(r.stop==="max_tokens")note="That answer hit the length limit. Ask “keep going” for the rest.";
+      if(r.served!==model())note=(note?note+" ":"")+"Answered by "+r.served+".";
+      const out=forHistory(r.blocks,true);if(!out.some(b=>b.type==="text"))out.push({type:"text",text:"(No answer came back. Try asking again.)"});
+      c.msgs.push({role:"assistant",content:out,note});
+    }
+  }catch(e){
+    const kept=forHistory(e.blocks||[],false);
+    const msg={no_key:"Add your Anthropic API key in Settings first.",bad_key:"Your API key was rejected. Check it in Settings.",no_credit:"Your Anthropic account is out of credit. Add credit at console.anthropic.com.",offline:"No internet connection. Your saved chats still work offline.",rate_limited:"Claude is busy or you hit a rate limit. Wait a minute and try again.",too_large:"This chat or file is too long. Start a new chat, or send fewer pages.",cancelled:"Stopped."}[e.code]||("Something went wrong. Try again."+(e.message?" ("+e.message+")":""));
+    if(kept.length)c.msgs.push({role:"assistant",content:kept,note:msg});
+    else{busy=null;await undo(c,q);flash(msg);return}
+  }
+  busy=null;c.at=Date.now();await store.put(c);render();
+}
+
+/* ---------- settings ---------- */
+function settings(first){
+  const ov=document.createElement("div");ov.className="ov";
+  ov.innerHTML=`<div class="dlg"><h2>${first?"Set up RN-STAT Tutor":"Settings"}</h2>
+   <p class="note">The tutor talks to Claude through your own Anthropic API key. It's the same key RN-STAT Studio uses, so if you set up Studio in this browser you're already done. API use is billed by Anthropic separately from a Claude subscription. Get a key at console.anthropic.com → API Keys.</p>
+   <div class="form"><div><label for="sKey">Anthropic API key</label><input type="text" id="sKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(LS.get("rnstat-key"))}"></div>
+   <div><label for="sModel">Model</label><select id="sModel">${MODELS.map(([v,n])=>`<option value="${v}" ${v===model()?"selected":""}>${n}</option>`).join("")}</select></div>
+   <p class="note">The key and your chats stay in this browser on this device only. Don't use this page on a shared computer.</p>
+   <div class="row"><button class="btn" id="sSave">Save</button><button class="btn g" id="sClose">${first?"Not now":"Close"}</button><button class="btn g" id="sForget">Remove key</button></div>
+   <div class="row"><button class="btn g" id="sBack">Download all chats</button></div><p class="note" id="sSt"></p></div></div>`;
+  document.body.append(ov);const close=()=>ov.remove();
+  ov.onclick=e=>{if(e.target===ov)close()};
+  $("sSave").onclick=()=>{const k=$("sKey").value.trim();if(k&&!/^sk-ant-/.test(k)){$("sSt").textContent="That doesn't look like an Anthropic key (it starts with sk-ant-).";return}LS.set("rnstat-key",k);LS.set("rnstat-model",$("sModel").value);close()};
+  $("sClose").onclick=close;$("sForget").onclick=()=>{LS.set("rnstat-key","");$("sKey").value="";$("sSt").textContent="Key removed from this device."};
+  $("sBack").onclick=()=>{const txt=chats.slice().sort((a,b)=>a.at-b.at).map(c=>"# "+c.title+"\n\n"+c.msgs.map(m=>(m.role==="user"?"**You:** ":"**Tutor:**\n\n")+textOf(m.content)).join("\n\n")).join("\n\n---\n\n");
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/markdown"}));a.download="RN-STAT Tutor chats "+new Date().toLocaleDateString("en-CA")+".md";document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)};
+}
+
+/* ---------- boot ---------- */
+(async()=>{
+  try{await store.open();chats=await store.all()}catch(e){$("view").innerHTML=`<div class="hello"><h1>Storage is blocked</h1><p>This browser won't let RN-STAT Tutor save chats. Turn off private browsing and reload.</p></div>`}
+  $("setBtn").onclick=()=>settings(false);
+  $("menuBtn").onclick=()=>$("side").classList.toggle("open");
+  $("log").onclick=closeSide;
+  $("sendBtn").onclick=send;
+  const t=$("inp");t.oninput=grow;
+  t.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&!matchMedia("(pointer:coarse)").matches){e.preventDefault();send()}};
+  $("attBtn").onclick=()=>$("file").click();
+  $("file").onchange=e=>{addFiles([...e.target.files]);e.target.value=""};
+  t.addEventListener("paste",e=>{const fs=[...(e.clipboardData?.files||[])];if(fs.length){e.preventDefault();addFiles(fs)}});
+  const lg=$("log");lg.addEventListener("dragover",e=>e.preventDefault());lg.addEventListener("drop",e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
+  render();
+  if(!LS.get("rnstat-key"))settings(true);
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});
+})();
+</script>
+</body></html>
