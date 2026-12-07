@@ -1,0 +1,362 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1f2a37">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RN-STAT Studio"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
+<title>RN-STAT Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for one nursing student, calm and dense like a clinical charting app
+   IDEA a lecture "chart": upload the source, then each tab is a finished study product Claude writes from it, ending in an exam that behaves like Examplify
+   PICTURE the live study product itself (notes, map, flip cards, the exam screen) filling the main pane
+   COLOUR dark slate bar #1f2a37, white work area, testing blue #2f8fdc, RN-STAT red #d81f3a for the brand and red flags
+   TYPE Barlow Condensed for the wordmark, Roboto for everything else
+   LAYOUT laptop: lecture list | lecture with tabs; phone: list collapses into a picker above the tabs */
+:root{color-scheme:light dark;--bar:#1f2a37;--bg:light-dark(#ffffff,#121820);--soft:light-dark(#f3f5f8,#1a222c);--ink:light-dark(#1d2733,#e7ecf2);--mute:light-dark(#5f6b78,#9aa7b4);--line:light-dark(#dde2e8,#2c3743);--blue:#2f8fdc;--blue2:light-dark(#e8f3fc,#16324a);--red:#d81f3a;--ok:#1e9e57;--okb:light-dark(#e9f7ef,#123222);--badb:light-dark(#fdecea,#3a1717);--warn:#c77700}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Roboto,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-rows:auto 1fr;height:100%}
+.top{background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:10px}
+.wm{font:800 22px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.06em}
+.tl{display:block;font-size:11px;color:#c3ccd6;font-style:italic;margin-top:3px}
+.top .sp{flex:1}
+.who{font-size:12.5px;color:#c3ccd6}
+.main{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:0}
+.side{border-right:1px solid var(--line);background:var(--soft);overflow-y:auto;padding:14px}
+.side h2{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px}
+.lec{display:block;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;padding:8px 10px;border-radius:4px}
+.lec b{display:block;font-weight:500;font-size:14px}.lec small{color:var(--mute);font-size:12px}
+.lec.on{background:var(--bg);border-left-color:var(--blue)}
+.btn{border:0;border-radius:6px;padding:10px 16px;font-weight:500;background:var(--blue);color:#fff}
+.btn.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.btn.r{background:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.full{width:100%}
+.pane{overflow-y:auto;padding:22px max(4vw,16px) 60px}
+.wrap{max-width:980px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.01em;margin:0 0 4px}
+.meta{color:var(--mute);font-size:14px;margin:0 0 16px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{border:0;background:none;padding:10px 14px;font-weight:500;color:var(--mute);border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--blue)}
+.tabs .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ok);margin-left:6px;vertical-align:middle}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px}
+.form{display:grid;gap:12px;max-width:720px}
+label{font-size:13px;font-weight:500;color:var(--mute)}
+input[type=text],textarea,select{width:100%;border:1px solid var(--line);border-radius:6px;padding:10px 12px;background:var(--bg);font-size:16px}
+textarea{min-height:120px;resize:vertical}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;color:var(--mute);background:var(--soft)}
+.drop.over{border-color:var(--blue);background:var(--blue2)}
+.files{font-size:13.5px;margin:6px 0 0;padding-left:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{color:var(--mute);font-size:13.5px}
+.err{color:var(--red);font-size:14px}
+.gen{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.status{font-size:13.5px;color:var(--mute)}
+.md{font-size:15.5px;line-height:1.6}
+.md h1{font-size:24px;margin:18px 0 8px}.md h2{font-size:19px;margin:22px 0 8px;padding:6px 10px;background:var(--bar);color:#fff;border-radius:4px}.md h3{font-size:16px;margin:16px 0 6px}
+.md table{border-collapse:collapse;font-size:14px;margin:10px 0;display:block;overflow-x:auto}.md th,.md td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}.md th{background:var(--soft)}
+.md blockquote{margin:10px 0;padding:8px 14px;border-left:4px solid var(--red);background:var(--badb)}
+.md code{background:var(--soft);padding:1px 4px;border-radius:3px}
+.md ul,.md ol{padding-left:22px}
+.map ul{list-style:none;padding-left:20px;border-left:2px solid var(--line);margin:4px 0}
+.map>.md>ul{border-left:0;padding-left:0}
+.map li{position:relative;margin:6px 0;padding-left:4px}
+.map li::before{content:"";position:absolute;left:-20px;top:.8em;width:16px;border-top:2px solid var(--line)}
+.map>.md>ul>li::before{display:none}
+.map>.md>ul>li>p:first-child,.map>.md>ul>li{font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.fc{border:1px solid var(--line);border-radius:10px;min-height:150px;padding:16px;background:var(--soft);text-align:left;display:flex;flex-direction:column;gap:8px}
+.fc .k{font-size:11.5px;font-weight:700;color:var(--blue)}
+.fc.flip{background:var(--blue2);border-color:var(--blue)}
+.fc .a{display:none}.fc.flip .a{display:block}.fc.flip .q{color:var(--mute);font-size:13px}
+/* exam screen: Examplify-like */
+.ex{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.exbar{background:var(--bar);color:#fff;display:flex;align-items:center;gap:12px;padding:10px 14px;font-size:13.5px}
+.exbar .sp{flex:1}.clock{font-variant-numeric:tabular-nums;font-weight:500}
+.exbody{display:grid;grid-template-columns:58px minmax(0,1fr)}
+.rail{background:var(--soft);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 0;max-height:520px;overflow-y:auto}
+.n{width:34px;height:34px;flex:0 0 34px;border-radius:50%;border:0;background:none;font-size:13px}
+.n.ans{background:var(--blue);color:#fff}.n.cur{box-shadow:0 0 0 2px var(--blue) inset}
+.q{padding:18px}
+.stem{font-size:16px;margin:0 0 12px}
+.pill{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--soft);border:1.5px solid transparent;border-radius:24px;margin:8px 0;padding:11px 18px}
+.pill.sel{background:var(--bg);border-color:var(--blue)}
+.pill.ok{background:var(--okb);border-color:var(--ok)}.pill.bad{background:var(--badb);border-color:var(--red)}
+.exnav{display:flex;justify-content:space-between;background:light-dark(#d8ebf8,#16324a);align-items:center;padding-left:14px;font-size:12.5px;font-weight:700}
+.exnav button{border:0;padding:13px 20px;color:#fff;min-width:110px}.prev{background:#26344a}.nx{background:var(--blue)}.exnav button:disabled{color:#9aa7b6}
+.why{margin-top:12px;border-left:4px solid var(--blue);background:var(--soft);padding:10px 14px;border-radius:4px;font-size:14.5px}
+.big{font-size:54px;font-weight:700;line-height:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}.stats div{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.stats b{display:block;font-size:22px}
+.miss{border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:12px 14px;margin:10px 0}
+.empty{max-width:620px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.steps div{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--soft);font-size:14px}.steps b{display:block;font-size:12px;color:var(--blue)}
+.picker{display:none}
+@media(max-width:760px){.main{grid-template-columns:1fr}.side{display:none}.picker{display:flex;gap:8px;margin-bottom:12px}.picker select{flex:1}h1{font-size:24px}.exbody{grid-template-columns:1fr}.rail{flex-direction:row;max-height:none;overflow-x:auto;padding:8px}.who{display:none}.tabs button{padding:9px 10px;font-size:14px}}
+</style>
+</head><body>
+
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5a60"/><stop offset=".6" stop-color="#d81f3a"/><stop offset="1" stop-color="#8e0f2c"/></linearGradient></defs><rect x="1" y="1" width="46" height="46" rx="12" fill="url(#rg)"/><path d="M9.5 24.5 12 13.5c4-2.8 8-4 12-4s8 1.2 12 4l2.5 11c-4.5-1.6-9.2-2.3-14.5-2.3s-10 .7-14.5 2.3z" fill="#fff"/><path d="M22 13.2h4v3.4h3.4v4H26V24h-4v-3.4h-3.4v-4H22z" fill="#d81f3a"/><path d="M6 34.5h10.5l2.6-5 3.4 10 3.6-13 2.8 8 1.6-2.4H42" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><span class="wm">RN-STAT STUDIO</span><span class="tl">Study Till Absolutely Tired</span></div>
+    </div>
+    <div class="sp"></div>
+    <div class="who" id="who">Saved on this device</div><button class="btn g" id="setBtn" style="padding:7px 12px;background:#2c3a4b;color:#fff;border-color:#3b4a5c">Settings</button>
+  </header>
+  <div class="main">
+    <aside class="side" id="side"></aside>
+    <section class="pane" id="pane"><div class="wrap" id="view"><p class="note">Loading your lectures…</p></div></section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md=s=>{try{return DOMPurify.sanitize(marked.parse(String(s||"")))}catch(e){return "<pre>"+esc(s)+"</pre>"}};
+const MAXTEXT=170000;
+const KINDS=[["notes","Notes"],["map","Concept map"],["recall","Recall cards"],["exam","Practice exam"],["plan","Review plan"]];
+let db=null,uid="me",sample=null,downloads=null;
+/* ---------- standalone shims: device storage (IndexedDB) + Claude API with your key ---------- */
+const store={db:null,open(){return new Promise((res,rej)=>{const r=indexedDB.open("rnstat-studio",1);r.onupgradeneeded=()=>r.result.createObjectStore("kv");r.onsuccess=()=>{this.db=r.result;res()};r.onerror=()=>rej(r.error)})},
+ tx(m){return this.db.transaction("kv",m).objectStore("kv")},
+ all(){return new Promise((res,rej)=>{const o=[];const c=this.tx("readonly").openCursor();c.onsuccess=()=>{const k=c.result;if(k){o.push({id:k.key,v:k.value});k.continue()}else res(o)};c.onerror=()=>rej(c.error)})},
+ put(id,v){return new Promise((res,rej)=>{const r=this.tx("readwrite").put(v,id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})},
+ get(id){return new Promise((res,rej)=>{const r=this.tx("readonly").get(id);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+ del(id){return new Promise((res,rej)=>{const r=this.tx("readwrite").delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error)})}};
+let listener=null;
+async function notify(){if(!listener)return;const rows=await store.all();listener({docs:rows.map(r=>({id:r.id,data:()=>r.v}))})}
+const localColl={onSnapshot(cb){listener=cb;notify();return()=>{listener=null}},
+ doc(id){return{id,async set(v){await store.put(id,JSON.parse(JSON.stringify(v)));notify()},async update(v){const o=await store.get(id);if(!o)throw{code:"invalid_argument"};await store.put(id,{...o,...v});notify()},async delete(){await store.del(id);notify()}}}};
+const LS={get(k){try{return localStorage.getItem(k)||""}catch(e){return""}},set(k,v){try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}}};
+const MODELS=[["claude-sonnet-5-5","Claude Sonnet 5.5 (recommended)"],["claude-opus-5-5","Claude Opus 5.5 (best, slower, costs more)"],["claude-haiku-5-5","Claude Haiku 5.5 (fastest, cheapest)"]];
+async function callClaude(prompt,{signal,onText}={}){
+  const key=LS.get("rnstat-key");if(!key)throw{code:"no_key"};
+  let r;try{r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal,headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({model:LS.get("rnstat-model")||MODELS[0][0],max_tokens:16000,stream:true,messages:[{role:"user",content:prompt}]})})}
+  catch(e){throw{code:e.name==="AbortError"?"cancelled":"offline"}}
+  if(!r.ok){let m="";try{m=(await r.json()).error?.message||""}catch(e){}
+    throw{code:r.status===401||r.status===403?"bad_key":r.status===429?"rate_limited":/too long|too many tokens/i.test(m)?"prompt_too_large":r.status===400&&/credit/i.test(m)?"no_credit":"upstream_error",message:m}}
+  const rd=r.body.getReader(),dc=new TextDecoder();let buf="",text="",truncated=false;
+  try{for(;;){const {value,done}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let i;
+    while((i=buf.indexOf("\n"))>=0){const line=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!line.startsWith("data:"))continue;let ev;try{ev=JSON.parse(line.slice(5))}catch(e){continue}
+      if(ev.type==="content_block_delta"&&ev.delta?.type==="text_delta"){text+=ev.delta.text;onText&&onText({text,delta:ev.delta.text})}
+      else if(ev.type==="message_delta"&&ev.delta?.stop_reason==="max_tokens")truncated=true;
+      else if(ev.type==="error")throw{code:ev.error?.type==="overloaded_error"?"rate_limited":"upstream_error",text}}}}
+  catch(e){if(e&&e.code)throw e;throw{code:signal?.aborted?"cancelled":"upstream_error",text}}
+  if(!text.trim())throw{code:"empty_completion"};return{text,truncated}}
+function parseJSON(t){try{return JSON.parse(t)}catch(e){}const f=t.match(/```(?:json)?\s*([\s\S]*?)```/);if(f){try{return JSON.parse(f[1])}catch(e){}}
+  const a=Math.min(...["{","["].map(c=>{const i=t.indexOf(c);return i<0?1e9:i})),b=Math.max(t.lastIndexOf("}"),t.lastIndexOf("]"));if(a<b){try{return JSON.parse(t.slice(a,b+1))}catch(e){}}throw{code:"invalid_json",text:t}}
+sample=callClaude;sample.json=async(p,o)=>{const r=await callClaude(p+"\n\nReply with the JSON only, no other text.",o);if(r.truncated)throw{code:"invalid_json"};return parseJSON(r.text)};
+downloads={async save({filename,data}){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/plain"}));a.download=filename;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);return{status:"saved"}}};
+function settings(first){
+  const ov=document.createElement("div");ov.style.cssText="position:fixed;inset:0;background:rgba(15,22,30,.55);display:grid;place-items:center;z-index:50;padding:16px";
+  ov.innerHTML=`<div class="card" style="max-width:520px;width:100%;max-height:92vh;overflow:auto"><h2 style="margin:0 0 6px">${first?"Set up RN-STAT Studio":"Settings"}</h2>
+   <p class="note">Studio writes your study materials with Claude through your own Anthropic API key. API use is billed by Anthropic separately from a Claude subscription. Get a key at console.anthropic.com → API Keys.</p>
+   <div class="form"><div><label for="sKey">Anthropic API key</label><input type="text" id="sKey" autocomplete="off" spellcheck="false" placeholder="sk-ant-…" value="${esc(LS.get("rnstat-key"))}"></div>
+   <div><label for="sModel">Model</label><select id="sModel">${MODELS.map(([v,n])=>`<option value="${v}" ${v===(LS.get("rnstat-model")||MODELS[0][0])?"selected":""}>${n}</option>`).join("")}</select></div>
+   <p class="note">The key stays in this browser on this device only. Don't use this page on a shared computer.</p>
+   <div class="row"><button class="btn" id="sSave">Save</button>${first?"":`<button class="btn g" id="sClose">Close</button>`}<button class="btn g" id="sForget">Remove key</button></div>
+   <h3 style="margin:14px 0 4px">Backup</h3><p class="note">Lectures live only in this browser. Back them up before clearing browser data, or move them to another device.</p>
+   <div class="row"><button class="btn g" id="sBack">Download backup</button><label class="btn g" style="color:var(--ink)">Restore backup<input type="file" id="sRest" accept=".json" hidden></label></div><p class="status" id="sSt"></p></div></div>`;
+  document.body.append(ov);const close=()=>ov.remove();
+  $("sSave").onclick=()=>{const k=$("sKey").value.trim();if(k&&!/^sk-ant-/.test(k)){$("sSt").textContent="That doesn't look like an Anthropic key (it starts with sk-ant-).";return}LS.set("rnstat-key",k);LS.set("rnstat-model",$("sModel").value);close();render()};
+  if($("sClose"))$("sClose").onclick=close;$("sForget").onclick=()=>{LS.set("rnstat-key","");$("sKey").value="";$("sSt").textContent="Key removed from this device."};
+  $("sBack").onclick=async()=>{const rows=await store.all();await downloads.save({filename:"RN-STAT Studio backup "+new Date().toLocaleDateString("en-CA")+".json",data:JSON.stringify({app:"rnstat-studio",v:1,rows})})};
+  $("sRest").onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(j.app!=="rnstat-studio")throw 0;for(const r of j.rows)await store.put(r.id,r.v);notify();$("sSt").textContent="Restored "+j.rows.length+" items."}catch(err){$("sSt").textContent="That file isn't a Studio backup."}};
+}
+
+let lectures=[],outs={},cur=null,tab="source",busy=null,examState=null,newDraft={files:[]};
+
+/* ---------- prompts: Khem's professor-only study rules ---------- */
+const RULES=`You are an expert nursing educator building study material for a nursing student from ONE lecture.
+Source rules (strict):
+- Use ONLY the lecture material below (slides, transcript, objectives). Do not add outside facts, values, doses or interventions.
+- Keep the professor's terminology, numbers and emphasis. If something is missing, write "NOT SPECIFIED IN PROVIDED MATERIALS".
+- If the slides and the transcript disagree, show both and label the conflict.
+- Mark material the professor explicitly emphasized (repeated, "this will be on the exam", "know this") with ★ PROFESSOR EMPHASIS. Do not use that label otherwise.
+- Cite slide numbers like (S12) when the source shows them.
+Style: clear, direct, second person, active voice, sentence-case headings. Use NCLEX reasoning (priority, safety, what the nurse does first, report vs monitor). Give generic drug names first with the brand in parentheses. Add mnemonics, memory hooks, test traps and commonly confused pairs, labeled "Mnemonic:", "Test trap:".`;
+function src(l){return `COURSE: ${l.course||""}\nLECTURE: ${l.title}\nPROFESSOR: ${l.prof||""}\nLEARNING OBJECTIVES:\n${l.objectives||"(none given)"}\n\nLECTURE MATERIAL:\n${l.text}`}
+const PROMPTS={
+ notes:l=>`${RULES}\n\nTASK: Write the MASTER NURSING NOTES for this lecture in Markdown.\nFor each major topic use the sections the source supports: definition, pathophysiology, risk factors, assessment findings (expected vs unexpected, with normal ranges), nursing interventions in priority order, complications and red flags that need escalation, medications, patient education, important values.\nUse ASSESSMENT → INTERPRETATION → ACTION → REASSESSMENT where it fits. Use tables for confused pairs. Put red flags in "> " blockquotes.\nEnd with: "## Objective coverage" (each objective: covered / partly / not in materials), "## Must-memorize values", "## High-yield review" (10 bullets), "## Gaps and conflicts".\n\n${src(l)}`,
+ map:l=>`${RULES}\n\nTASK: Build a CONCEPT MAP of this lecture as a nested Markdown bullet list only (no paragraphs, no headings).\nTop level = each major topic. Under each: cause → pathophysiology → manifestations → assessment → interventions, as nested bullets of 3 to 12 words. Include key numbers. Mark red flags with "⚠". 4 levels deep at most.\n\n${src(l)}`,
+ recall:l=>`${RULES}\n\nTASK: Make 24 active-recall cards from this lecture. Mix: definitions, important values, contrast cards (A vs B), cause-to-action chains ("Finding → interpretation → priority action"), and objective-based prompts.\nReply with ONLY a JSON array of objects: {"kind":"Value"|"Contrast"|"Chain"|"Definition"|"Objective","front":"question","back":"answer with the reason, under 60 words","src":"slide or transcript reference"}.\n\n${src(l)}`,
+ exam:l=>`${RULES}\n\nTASK: Write a 20-question NCLEX-style practice exam answerable ONLY from this lecture, written the way a nursing professor writes exam items: short clinical scenarios, "Which action does the nurse take first?", "Which findings does the nurse report? Select all that apply.", priority and safety questions, assessment interpretation, medication questions. About 6 select-all-that-apply. Distractors must be plausible and rejectable from the lecture alone. If the lecture includes the professor's own practice questions, include them (reworded) and set "prof":true.\nReply with ONLY a JSON object: {"questions":[{"type":"mc"|"sata","stem":"...","options":["...","...","...","..."],"answer":[indexes of correct options, 0-based],"why":"rationale from the lecture, and why the trap options are wrong","objective":"which objective","src":"slide/transcript reference","prof":false}]}. 4 options for mc, 5 or 6 for sata.\n\n${src(l)}`,
+ plan:l=>`${RULES}\n\nTASK: Write a short spaced-review plan in Markdown for this lecture: "## Baseline check" (8 quick questions with answers hidden under a "Answers" heading at the end), "## Review schedule" (today, next day, day 3, day 7, day 14, night before the exam: what to do each time, 2–3 bullets each), "## Mnemonics" (the best memory hooks from this lecture), "## Error types to watch" (knowledge gap, confused pairs, priority errors, select-all over-selection: one line each with a fix).\n\n${src(l)}`
+};
+
+/* ---------- data ---------- */
+const coll=()=>localColl;
+function subscribe(){
+  let timer=setTimeout(()=>{if(!lectures.length)$("view").innerHTML=`<p class="note">Your saved lectures can't be reached yet. You can still add a new one.</p>`+newForm();bindNew()},10000);
+  coll().onSnapshot(snap=>{clearTimeout(timer);lectures=[];outs={};
+    snap.docs.forEach(d=>{const v=d.data();if(!v)return;if(v.type==="lecture")lectures.push({id:d.id,...v});else if(v.type==="out")outs[d.id]=v});
+    lectures.sort((a,b)=>(b.created||0)-(a.created||0));
+    if(cur&&!lectures.find(l=>l.id===cur))cur=null;
+    renderSide();if(!busy&&!examState)render()},
+    e=>{clearTimeout(timer);$("view").innerHTML=`<p class="err">Saved lectures are unavailable right now.</p>`})
+}
+const out=(id,k)=>outs[id+"__"+k];
+async function saveOut(id,k,body){await coll().doc(id+"__"+k).set({type:"out",lec:id,kind:k,at:Date.now(),...body})}
+
+/* ---------- sidebar ---------- */
+function renderSide(){
+  const by={};lectures.forEach(l=>{(by[l.course||"My course"]??=[]).push(l)});
+  $("side").innerHTML=`<button class="btn full" id="addL">+ New lecture</button>`+
+   Object.entries(by).map(([c,ls])=>`<h2>${esc(c)}</h2>`+ls.map(l=>`<button class="lec ${l.id===cur?"on":""}" data-l="${esc(l.id)}"><b>${esc(l.title)}</b><small>${KINDS.filter(([k])=>out(l.id,k)).length} of 5 made${l.best!=null?" · best exam "+l.best+"%":""}</small></button>`).join("")).join("")+
+   (lectures.length?"":`<p class="note" style="margin-top:14px">No lectures yet.</p>`);
+  $("addL").onclick=()=>{cur=null;examState=null;render()};
+  document.querySelectorAll(".lec").forEach(b=>b.onclick=()=>{if(busy)return;cur=b.dataset.l;tab=out(cur,"notes")?"notes":"source";examState=null;renderSide();render()});
+}
+function picker(){if(!lectures.length)return"";return `<div class="picker"><select id="pk"><option value="">+ New lecture</option>${lectures.map(l=>`<option value="${esc(l.id)}" ${l.id===cur?"selected":""}>${esc((l.course?l.course+" · ":"")+l.title)}</option>`).join("")}</select></div>`}
+function bindPicker(){const p=$("pk");if(p)p.onchange=()=>{cur=p.value||null;tab=cur&&out(cur,"notes")?"notes":"source";examState=null;renderSide();render()}}
+
+/* ---------- new lecture ---------- */
+function newForm(){
+  return `<div class="empty"><h1>Add a lecture</h1><p class="meta">Upload the slides and transcript. Claude writes notes, a concept map, recall cards, a practice exam and a review plan from them, using only your professor's material.</p>
+  <div class="steps"><div><b>1</b>Upload PowerPoint, PDF, Word or transcript text</div><div><b>2</b>Paste the learning objectives</div><div><b>3</b>Generate each study product</div><div><b>4</b>Take the exam, review misses</div></div>
+  <form class="form" id="nf"><div><label for="nCourse">Course</label><input type="text" id="nCourse" placeholder="NSG 352" value="${esc(lectures[0]?.course||"")}"></div>
+  <div><label for="nTitle">Lecture title</label><input type="text" id="nTitle" placeholder="Pediatric respiratory disorders" required></div>
+  <div><label for="nProf">Professor</label><input type="text" id="nProf" value="${esc(lectures[0]?.prof||"")}"></div>
+  <div class="drop" id="dz">Drop .pptx, .pdf, .docx, .txt or transcript files here<br><input type="file" id="nFiles" multiple accept=".pptx,.pdf,.docx,.txt,.md,.vtt,.srt"><ul class="files" id="fl"></ul></div>
+  <div><label for="nPaste">Or paste the transcript or notes</label><textarea id="nPaste" placeholder="Paste lecture transcript text"></textarea></div>
+  <div><label for="nObj">Learning objectives (optional)</label><textarea id="nObj" style="min-height:80px"></textarea></div>
+  <div class="row"><button class="btn" id="nSave" type="submit">Save lecture</button><span class="status" id="nSt"></span></div></form></div>`
+}
+function bindNew(){
+  const f=$("nf");if(!f)return;const dz=$("dz"),inp=$("nFiles");
+  const add=fs=>{newDraft.files.push(...fs);$("fl").innerHTML=newDraft.files.map(x=>`<li>${esc(x.name)}</li>`).join("")};
+  inp.onchange=()=>add([...inp.files]);
+  dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");
+  dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");add([...e.dataTransfer.files])};
+  f.onsubmit=async e=>{e.preventDefault();const st=$("nSt"),btn=$("nSave");const title=$("nTitle").value.trim();if(!title){st.textContent="Add a title.";return}
+    btn.disabled=true;let parts=[];
+    for(const file of newDraft.files){st.textContent="Reading "+file.name+"…";try{parts.push(`===== ${file.name} =====\n`+await extract(file))}catch(err){parts.push(`===== ${file.name} (could not read) =====`)}}
+    const p=$("nPaste").value.trim();if(p)parts.push("===== Pasted transcript =====\n"+p);
+    let text=parts.join("\n\n").replace(/\n{3,}/g,"\n\n");
+    if(text.trim().length<200){st.textContent="Add more material: upload a file or paste the transcript.";btn.disabled=false;return}
+    const cut=text.length>MAXTEXT;if(cut)text=text.slice(0,MAXTEXT);
+    const ref=coll().doc("lec-"+Date.now().toString(36));
+    try{await ref.set({type:"lecture",course:$("nCourse").value.trim(),title,prof:$("nProf").value.trim(),objectives:$("nObj").value.trim(),text,chars:text.length,cut,files:newDraft.files.map(x=>x.name),created:Date.now()});
+      newDraft={files:[]};cur=ref.id;tab="source";render()}
+    catch(err){st.textContent=err.code==="quota_exceeded"?"Storage is full. Delete an old lecture first.":"Could not save. Try again.";btn.disabled=false}}
+}
+async function extract(file){
+  const n=file.name.toLowerCase();
+  if(n.endsWith(".pptx")){const z=await JSZip.loadAsync(file);const slides=Object.keys(z.files).filter(k=>/^ppt\/slides\/slide\d+\.xml$/.test(k)).sort((a,b)=>+a.match(/\d+/)[0]-+b.match(/\d+/)[0]);
+    let o=[];for(const k of slides){const x=await z.file(k).async("string");const num=k.match(/\d+/)[0];const t=[...x.matchAll(/<a:p(?:\s[^>]*)?>([\s\S]*?)<\/a:p>/g)].map(m=>[...m[1].matchAll(/<a:t(?:\s[^>]*)?>([^<]*)<\/a:t>/g)].map(r=>r[1]).join("")).filter(Boolean).join("\n");
+      const nf=z.file(`ppt/notesSlides/notesSlide${num}.xml`);let note="";if(nf){const nx=await nf.async("string");note=[...nx.matchAll(/<a:t(?:\s[^>]*)?>([^<]*)<\/a:t>/g)].map(r=>r[1]).join(" ").replace(/^\s*\d+\s*$/,"")}
+      o.push(`[Slide ${num}]\n${dec(t)}${note.trim()?"\nSpeaker notes: "+dec(note):""}`)}return o.join("\n\n")}
+  if(n.endsWith(".docx")){const z=await JSZip.loadAsync(file);const x=await z.file("word/document.xml").async("string");return dec(x.replace(/<\/w:p>/g,"\n").replace(/<[^>]+>/g,""))}
+  if(n.endsWith(".pdf")){if(!window.pdfjsLib)throw 0;pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;let o=[];for(let i=1;i<=pdf.numPages;i++){const c=await (await pdf.getPage(i)).getTextContent();o.push(`[Page ${i}]\n`+c.items.map(t=>t.str).join(" "))}return o.join("\n\n")}
+  return await file.text();
+}
+function dec(s){const t=document.createElement("textarea");t.innerHTML=s;return t.value}
+
+/* ---------- lecture view ---------- */
+function render(){
+  const v=$("view");const l=lectures.find(x=>x.id===cur);
+  if(!l){v.innerHTML=picker()+newForm();bindPicker();bindNew();return}
+  v.innerHTML=picker()+`<h1>${esc(l.title)}</h1><p class="meta">${esc([l.course,l.prof].filter(Boolean).join(" · "))} · ${Math.round(l.chars/1000)}k characters of source${l.cut?" (trimmed to fit)":""}</p>
+   <div class="tabs">${[["source","Source"],...KINDS].map(([k,n])=>`<button class="${tab===k?"on":""}" data-t="${k}">${n}${k!=="source"&&out(l.id,k)?'<span class="dot" aria-label="made"></span>':""}</button>`).join("")}</div><div id="tb"></div>`;
+  bindPicker();document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{if(busy)return;tab=b.dataset.t;examState=null;render()});
+  const tb=$("tb");
+  if(tab==="source"){tb.innerHTML=`<div class="row" style="margin-bottom:12px"><button class="btn" id="all">Generate all 5</button><button class="btn g" id="del">Delete lecture</button><span class="status" id="st"></span></div>
+    ${l.objectives?`<h3>Objectives</h3><p style="white-space:pre-wrap">${esc(l.objectives)}</p>`:""}<h3>Files</h3><p class="note">${esc((l.files||[]).join(", ")||"Pasted text")}</p><details><summary>Show extracted text</summary><pre style="white-space:pre-wrap;font-size:13px;max-height:420px;overflow:auto">${esc(l.text.slice(0,20000))}${l.text.length>20000?"\n…":""}</pre></details>`;
+    $("all").onclick=async()=>{for(const [k] of KINDS){if(out(l.id,k))continue;$("st").textContent="Writing "+k+"…";const ok=await generate(l,k,null);if(!ok)break}$("st").textContent="Done. Open each tab.";renderSide();render()};
+    $("del").onclick=()=>confirmDel(l);return}
+  const o=out(l.id,tab);
+  tb.innerHTML=`<div class="gen"><button class="btn ${o?"g":""}" id="go">${o?"Regenerate":"Generate "+KINDS.find(k=>k[0]===tab)[1].toLowerCase()}</button>${o&&(tab==="notes"||tab==="map"||tab==="plan")?`<button class="btn g" id="dl">Download</button>`:""}<button class="btn g" id="stop" hidden>Stop</button><span class="status" id="st">${o?"Made "+new Date(o.at).toLocaleDateString():"Uses your API key. Takes about a minute."}</span></div><div id="body"></div>`;
+  $("go").onclick=()=>generate(l,tab,$("body"));
+  if($("dl"))$("dl").onclick=()=>dl(l,tab,o);
+  show(l,tab,o,$("body"));
+}
+function show(l,k,o,el){
+  if(!o){el.innerHTML=`<p class="note">Not made yet.</p>`;return}
+  if(k==="notes"||k==="plan")el.innerHTML=`<div class="md">${md(o.text)}</div>`;
+  else if(k==="map")el.innerHTML=`<div class="map"><div class="md">${md(o.text)}</div></div>`;
+  else if(k==="recall")el.innerHTML=`<p class="note">Answer in your head, then tap to flip.</p><div class="cards">${(o.cards||[]).map((c,i)=>`<button class="fc" data-c="${i}"><span class="k">${esc(c.kind||"Card")}</span><span class="q">${esc(c.front)}</span><span class="a">${esc(c.back)}<br><small class="note">${esc(c.src||"")}</small></span></button>`).join("")}</div>`,el.querySelectorAll(".fc").forEach(b=>b.onclick=()=>b.classList.toggle("flip"));
+  else if(k==="exam")examIntro(l,o,el);
+}
+async function generate(l,k,el){
+  if(!LS.get("rnstat-key")){settings(true);return false}
+  const ctl=new AbortController();busy=k;const go=$("go"),stop=$("stop"),st=$("st");
+  if(go)go.disabled=true;if(stop){stop.hidden=false;stop.onclick=()=>ctl.abort()}
+  if(st)st.textContent="Thinking… (long lectures take a minute or two)";if(el)el.innerHTML="";
+  const live=el?document.createElement("div"):null;if(live){live.className="md";el.append(live)}
+  try{
+    if(k==="recall"||k==="exam"){
+      const data=await sample.json(PROMPTS[k](l),{signal:ctl.signal,modelTier:"default",cache:false,onText:({text})=>{if(st)st.textContent="Writing… "+Math.round(text.length/100)/10+"k characters"}});
+      if(k==="recall"){const cards=(Array.isArray(data)?data:data.cards||[]).filter(c=>c&&c.front&&c.back).slice(0,40).map(c=>({kind:String(c.kind||""),front:String(c.front),back:String(c.back),src:String(c.src||"")}));if(!cards.length)throw{code:"invalid_json"};await saveOut(l.id,k,{cards})}
+      else{const qs=(data.questions||data||[]).filter(q=>q&&q.stem&&Array.isArray(q.options)&&q.options.length>1&&Array.isArray(q.answer)&&q.answer.length).map(q=>({type:q.type==="sata"?"sata":"mc",stem:String(q.stem),options:q.options.map(String),answer:q.answer.map(Number).filter(n=>n>=0&&n<q.options.length),why:String(q.why||""),objective:String(q.objective||""),src:String(q.src||""),prof:!!q.prof})).filter(q=>q.answer.length);if(qs.length<5)throw{code:"invalid_json"};await saveOut(l.id,k,{questions:qs})}
+    }else{
+      const r=await sample(PROMPTS[k](l),{signal:ctl.signal,modelTier:"default",cache:false,onText:({text})=>{if(live)live.innerHTML=md(text)}});
+      await saveOut(l.id,k,{text:r.text,truncated:r.truncated});
+    }
+    busy=null;if(el){render()}return true
+  }catch(e){busy=null;
+    const msg={no_key:"Add your Anthropic API key in Settings first.",bad_key:"Your API key was rejected. Check it in Settings.",no_credit:"Your Anthropic account is out of credit. Add credit at console.anthropic.com.",offline:"No internet connection. Generating needs internet; your saved notes work offline.",rate_limited:"Claude is busy or you hit a rate limit. Wait a minute and try again.",invalid_json:"Claude's answer came back in the wrong shape. Try again.",prompt_too_large:"This lecture is too long. Split it into two lectures.",cancelled:"Stopped.",refused:"Claude declined this material.",sampling_disabled:"Claude isn't available for this account."}[e.code]||"Something went wrong. Try again.";
+    if(st)st.textContent=msg;if(go)go.disabled=false;if(stop)stop.hidden=true;return false}
+}
+async function dl(l,k,o){if(!downloads)return;const name=(l.title+" "+KINDS.find(x=>x[0]===k)[1]).replace(/[^A-Za-z0-9 _.-]/g,"").slice(0,80)+".md";
+  try{await downloads.save({filename:name,data:"# "+l.title+"\n\n"+o.text})}catch(e){const st=$("st");if(st&&e.code!=="declined")st.textContent="Download isn't available here."}}
+function confirmDel(l){const st=$("st");st.innerHTML=`Delete this lecture and everything made from it? <button class="btn r" id="yes">Delete</button> <button class="btn g" id="no">Keep</button>`;
+  $("no").onclick=()=>render();$("yes").onclick=async()=>{for(const [k] of KINDS)if(out(l.id,k))await coll().doc(l.id+"__"+k).delete();await coll().doc(l.id).delete();cur=null;render()}}
+
+/* ---------- exam (Examplify-style) ---------- */
+function examIntro(l,o,el){const n=o.questions.length;
+  el.innerHTML=`<div class="card"><h2 style="margin:0 0 6px">${n} questions · ${fmt(n*96)}</h2><p class="note">96 seconds a question, like the real exam. Backward navigation is locked once you move on. Select-all gets partial credit in the score.</p>
+  ${l.best!=null?`<p>Best so far: <b>${l.best}%</b></p>`:""}<label class="row" style="margin:10px 0"><input type="checkbox" id="lockb" checked> Lock backward navigation</label><button class="btn" id="start">Start exam</button></div>`;
+  $("start").onclick=()=>{const qs=o.questions.map(q=>({...q,perm:shuf(q.options.map((_,i)=>i))}));examState={l,qs:shuf(qs),i:0,max:0,ans:qs.map(()=>[]),t0:Date.now(),lock:$("lockb").checked,done:false};examDraw()}}
+function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmt(s){s=Math.max(0,Math.round(s));return [Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":")}
+function left(){const S=examState;return S.qs.length*96-(Date.now()-S.t0)/1000}
+function examDraw(){const S=examState,el=$("body");if(!S||!el)return;if(S.done)return examResults();
+  const q=S.qs[S.i],n=S.qs.length,a=S.ans[S.i];
+  el.innerHTML=`<div class="ex"><div class="exbar"><b>${esc(S.l.title)}</b><span class="sp"></span><span class="clock" id="ck">⏱ ${fmt(left())}</span><button class="btn r" id="sub" style="padding:6px 12px">Submit</button></div>
+   <div class="exbody"><nav class="rail">${S.qs.map((_,k)=>`<button class="n ${S.ans[k].length?"ans":""} ${k===S.i?"cur":""}" data-k="${k}" ${S.lock&&k<S.max?"disabled":""}>${k+1}</button>`).join("")}</nav>
+   <div class="q"><p class="note">Question ${S.i+1} of ${n}${q.type==="sata"?" · Select all that apply":""}${q.prof?" · her question":""}</p><p class="stem">${esc(q.stem)}</p>
+   ${q.perm.map((oi,k)=>`<button class="pill ${a.includes(oi)?"sel":""}" data-o="${oi}"><b>${"ABCDEF"[k]}</b><span>${esc(q.options[oi])}</span></button>`).join("")}</div></div>
+   <div class="exnav"><span>${S.i+1} OF ${n} QUESTIONS</span><div><button class="prev" id="pv" ${S.i===0||S.lock?"disabled":""}>Previous</button><button class="nx" id="nx" ${S.i===n-1?"disabled":""}>Next</button></div></div></div>`;
+  el.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const oi=+b.dataset.o;if(q.type==="sata"){const s=new Set(a);s.has(oi)?s.delete(oi):s.add(oi);S.ans[S.i]=[...s]}else S.ans[S.i]=[oi];examDraw()});
+  el.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{S.i=+b.dataset.k;S.max=Math.max(S.max,S.i);examDraw()});
+  $("nx").onclick=()=>{S.i++;S.max=Math.max(S.max,S.i);examDraw()};$("pv").onclick=()=>{S.i--;examDraw()};
+  $("sub").onclick=()=>{const un=S.ans.filter(x=>!x.length).length;$("sub").outerHTML=`<span>${un?un+" unanswered. ":""}Submit now?</span><button class="btn r" id="yes" style="padding:6px 12px">Yes</button>`;$("yes").onclick=finish}}
+setInterval(()=>{const S=examState;if(!S||S.done)return;const c=$("ck");if(c)c.textContent="⏱ "+fmt(left());if(left()<=0)finish()},1000);
+async function finish(){const S=examState;if(!S||S.done)return;S.done=true;S.used=(Date.now()-S.t0)/1000;
+  let got=0,part=0;S.qs.forEach((q,k)=>{const a=new Set(S.ans[k]),c=new Set(q.answer);const all=a.size===c.size&&[...c].every(x=>a.has(x));if(all)got++;
+    if(q.type==="sata"){const right=[...a].filter(x=>c.has(x)).length,wrong=a.size-right;part+=Math.max(0,(right-wrong)/c.size)}else part+=all?1:0;q.ok=all});
+  S.got=got;S.part=Math.round(part*10)/10;const pct=Math.round(got/S.qs.length*100);
+  if(S.l.best==null||pct>S.l.best){try{await coll().doc(S.l.id).update({best:pct})}catch(e){}}
+  examResults()}
+function examResults(){const S=examState,el=$("body"),n=S.qs.length;const miss=S.qs.map((q,k)=>({q,k})).filter(x=>!x.q.ok);
+  el.innerHTML=`<div class="card"><p class="note">Results</p><div class="big">${S.got} / ${n}</div><p>${Math.round(S.got/n*100)}% all-or-nothing · ${S.part} / ${n} with select-all partial credit · time used ${fmt(Math.min(S.used,n*96))}</p>
+   <div class="stats"><div>Missed<b>${miss.length}</b></div><div>Select-all missed<b>${miss.filter(x=>x.q.type==="sata").length}</b></div><div>Pass at 82%<b>${Math.ceil(n*.82)}</b></div></div>
+   <button class="btn" id="again">Take it again</button></div><h2>Review your misses</h2>${miss.length?miss.map(({q,k})=>`<div class="miss"><p class="note">Question ${k+1}${q.objective?" · "+esc(q.objective):""}</p><p class="stem">${esc(q.stem)}</p>
+   ${q.perm.map((oi,j)=>`<div class="pill ${q.answer.includes(oi)?"ok":S.ans[k].includes(oi)?"bad":""}"><b>${"ABCDEF"[j]}</b><span>${esc(q.options[oi])}</span></div>`).join("")}<div class="why">${esc(q.why)}${q.src?`<br><small class="note">${esc(q.src)}</small>`:""}</div></div>`).join(""):"<p>No misses. Nice work.</p>"}`;
+  $("again").onclick=()=>{examState=null;render()}}
+
+/* ---------- boot ---------- */
+(async()=>{
+  try{await store.open()}catch(e){$("view").innerHTML=`<h1>Storage is blocked</h1><p class="meta">This browser won't let RN-STAT Studio save lectures. Turn off private browsing and reload.</p>`;return}
+  $("setBtn").onclick=()=>settings(false);
+  renderSide();subscribe();
+  if(!LS.get("rnstat-key"))settings(true);
+})();
+}
+</script>
+
+</body></html>
