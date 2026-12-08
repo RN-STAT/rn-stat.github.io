@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1f2a37">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="RN-STAT Tutor"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="apple-touch-icon" href="../icon.png"><link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest">
 <title>RN-STAT Tutor</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -345,7 +345,7 @@ function settings(first){
   const lg=$("log");lg.addEventListener("dragover",e=>e.preventDefault());lg.addEventListener("drop",e=>{e.preventDefault();addFiles([...e.dataTransfer.files])});
   render();
   if(!LS.get("rnstat-key"))settings(true);
-  if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js").catch(()=>{});
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
 </body></html>
