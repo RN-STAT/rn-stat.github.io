@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NCLEX-style practice questions — RN-STAT</title>
+<meta name="description" content="Free NCLEX-style practice questions with rationales for nursing students.">
+<meta name="theme-color" content="#1f2a37">
+<link rel="icon" href="../tutor/icon-192.png">
+<link rel="apple-touch-icon" href="../tutor/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../tutor/icon-192.png" alt=""><span class="wm">RN-STAT</span></a>
+    <nav><a href="../practice/" aria-current="page">Practice questions</a><a href="../labs/">Lab values</a><a href="../med-math/">Med math</a><a href="../care-plan/">Care plans & SBAR</a><a class="btn sm" href="../tutor/">Open Tutor</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="hero small">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Home</a> › Practice questions</div>
+    <h1 class="cond">NCLEX-style practice questions</h1>
+    <p class="lead" style="margin:0">Answer each question, then read the rationale. Select-all-that-apply (SATA) questions are scored all or nothing, like on the exam.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap" style="max-width:780px">
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:22px">
+      <div style="flex:1;min-width:200px"><label for="cat">Category</label><select id="cat"></select></div>
+      <button class="btn line" id="shuffle">Shuffle</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:8px"><span id="pos"></span><span id="score"></span></div>
+    <div class="card" id="qc" style="padding:26px"></div>
+    <div style="display:flex;justify-content:space-between;margin-top:16px;gap:10px">
+      <button class="btn line" id="prev">← Previous</button>
+      <button class="btn blue" id="check">Check answer</button>
+      <button class="btn line" id="next">Next →</button>
+    </div>
+    <p class="note" style="margin-top:30px">These questions are original practice items for studying. They aren't official NCLEX questions. Want more? Ask the <a href="../tutor/">RN-STAT Tutor</a> to "quiz me" on any topic.</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span class="yr">2026</span> RN-STAT. Free for nursing students. For educational use only; not medical advice.</span>
+    <span>NCLEX® is a registered trademark of NCSBN. RN-STAT is not affiliated with NCSBN.</span>
+  </div>
+</footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>
+const Q=[{"c": "Prioritization", "q": "You receive report on four clients. Which client do you assess first?", "o": ["A client with COPD whose SpO2 is 90% on 2 L/min nasal cannula", "A client who had a thyroidectomy 4 hours ago and now has new noisy, high-pitched breathing", "A client who had abdominal surgery yesterday and rates pain 6 out of 10", "A client with type 2 diabetes whose fingerstick glucose is 180 mg/dL"], "a": [1], "r": "New stridor after thyroidectomy signals airway obstruction (laryngeal edema, hematoma, or laryngeal nerve injury) and is an emergency. Use the ABCs: airway comes first. An SpO2 of 88% to 92% is often the target for a client with COPD, and the pain and glucose issues are not immediately life-threatening."}, {"c": "Prioritization", "q": "A client 2 days after hip replacement suddenly reports chest pain and shortness of breath. HR is 118 and SpO2 is 86%. What is your first action?", "o": ["Notify the provider", "Raise the head of the bed and apply oxygen", "Obtain a 12-lead ECG", "Document the findings"], "a": [1], "r": "Suspect pulmonary embolism. Your first action is to support oxygenation: position upright and apply oxygen, then call the provider (rapid response) right away. Choose the action that directly helps the client before calling or documenting."}, {"c": "Delegation", "q": "Which task can you delegate to a nursing assistant (UAP)?", "o": ["Teach a client how to use an incentive spirometer", "Assess a client who reports new dizziness", "Take vital signs on a stable client after a routine procedure", "Ambulate a client for the first time after surgery"], "a": [2], "r": "UAPs can do routine, standard tasks on stable clients, such as vital signs. Teaching, assessment, and the first post-op ambulation (an unstable or unpredictable situation) stay with the RN. You remember this as: you can't delegate assessment, teaching, evaluation, or unstable clients."}, {"c": "Pharmacology", "q": "Before giving digoxin to an adult client, what do you do first?", "o": ["Check the blood pressure", "Count the apical pulse for 1 full minute", "Check the serum sodium level", "Ask the client to void"], "a": [1], "r": "Count the apical pulse for a full minute before giving digoxin. Hold the dose and notify the provider if the adult heart rate is below 60 beats/min (follow your facility's parameter). Also watch for toxicity: nausea, vomiting, vision changes (yellow-green halos), and dysrhythmias, especially with low potassium."}, {"c": "Pharmacology", "q": "A client receiving a continuous heparin infusion develops bleeding. Which medication should you have ready?", "o": ["Vitamin K (phytonadione)", "Protamine sulfate", "Naloxone", "Flumazenil"], "a": [1], "r": "Protamine sulfate reverses heparin. Vitamin K reverses warfarin. Naloxone reverses opioids, and flumazenil reverses benzodiazepines. Monitor aPTT for heparin and PT/INR for warfarin."}, {"c": "Pharmacology", "q": "Which type of insulin can you give intravenously?", "o": ["Insulin glargine", "Insulin NPH", "Regular insulin", "Insulin detemir"], "a": [2], "r": "Regular (short-acting) insulin is the only one of these given IV, for example in a DKA insulin drip. NPH is cloudy and only given subcutaneously. Glargine and detemir are long-acting basal insulins given subcutaneously and never mixed with other insulins."}, {"c": "Pharmacology", "q": "A client taking lithium has a serum lithium level of 2.0 mEq/L. What do you do?", "o": ["Give the next dose as scheduled", "Hold the dose and notify the provider", "Encourage the client to reduce fluid intake", "Give the dose with food to reduce nausea"], "a": [1], "r": "A common therapeutic range for maintenance is about 0.6 to 1.2 mEq/L, so 2.0 mEq/L suggests toxicity. Hold the dose and notify the provider. Teach clients to keep a steady sodium and fluid intake, because dehydration and low sodium raise lithium levels."}, {"c": "Fluids & electrolytes", "q": "A client's potassium is 6.2 mEq/L. Which ECG change do you expect?", "o": ["Tall, peaked T waves", "A prominent U wave", "ST depression with flat T waves", "A shortened QRS complex"], "a": [0], "r": "Hyperkalemia causes tall, peaked T waves and, as it worsens, a wide QRS and dangerous dysrhythmias. U waves and flat T waves go with hypokalemia. Normal potassium is about 3.5 to 5.0 mEq/L."}, {"c": "Fluids & electrolytes", "q": "Interpret this ABG: pH 7.30, PaCO2 50 mm Hg, HCO3 24 mEq/L.", "o": ["Uncompensated respiratory acidosis", "Uncompensated metabolic acidosis", "Compensated respiratory alkalosis", "Partially compensated metabolic acidosis"], "a": [0], "r": "The pH is low (acidosis). PaCO2 is high, which matches the acidosis, so it's respiratory. HCO3 is normal (22 to 26), so the kidneys haven't compensated yet: uncompensated respiratory acidosis. Think ROME: Respiratory Opposite, Metabolic Equal."}, {"c": "Endocrine", "q": "Which findings suggest hypoglycemia? Select all that apply.", "o": ["Shakiness", "Diaphoresis", "Fruity breath odor", "Tachycardia", "Confusion", "Polyuria"], "a": [0, 1, 3, 4], "sata": true, "r": "Hypoglycemia causes sympathetic signs (shakiness, sweating, tachycardia, anxiety) and neuroglycopenic signs (confusion, irritability, seizures). Fruity breath and polyuria point to hyperglycemia or DKA. Remember: \"cold and clammy, need some candy.\""}, {"c": "Infection control", "q": "A client is admitted with suspected pulmonary tuberculosis. Which precautions do you use? Select all that apply.", "o": ["Airborne precautions", "A negative-pressure isolation room", "A fit-tested N95 respirator for staff", "A surgical mask for staff instead of an N95", "A surgical mask on the client during transport"], "a": [0, 1, 2, 4], "sata": true, "r": "TB spreads by airborne droplet nuclei. Use airborne precautions, a negative-pressure room (airborne infection isolation room), and a fit-tested N95 or higher for staff. A surgical mask isn't enough for staff, but the client wears one when leaving the room. Airborne diseases: measles, varicella (chickenpox), and TB."}, {"c": "Infection control", "q": "You care for a client with Clostridioides difficile (C. diff). Which hand hygiene is correct after leaving the room?", "o": ["Alcohol-based hand rub", "Soap and water", "Either one works equally well", "Gloves only, no hand hygiene needed"], "a": [1], "r": "C. diff forms spores that alcohol doesn't kill. Wash with soap and water so the friction physically removes spores. Use contact precautions (gown and gloves) and clean surfaces with a bleach-based (sporicidal) product."}, {"c": "Maternal-newborn", "q": "A client 1 hour after vaginal birth has a boggy fundus above the umbilicus and heavy lochia. What is your first action?", "o": ["Massage the fundus", "Notify the provider", "Increase the IV fluid rate", "Weigh the perineal pads"], "a": [0], "r": "A boggy fundus means uterine atony, the most common cause of postpartum hemorrhage. Massage the fundus first until it's firm, then check the bladder (a full bladder displaces the uterus), and notify the provider if bleeding continues."}, {"c": "Pediatrics", "q": "Which finding in a 6-month-old infant suggests dehydration?", "o": ["Bulging anterior fontanel", "Sunken anterior fontanel", "Six wet diapers in 24 hours", "Moist mucous membranes"], "a": [1], "r": "A sunken anterior fontanel suggests dehydration. A bulging fontanel suggests increased intracranial pressure. Other dehydration signs: fewer wet diapers, dry mucous membranes, no tears, tachycardia, and delayed capillary refill. The anterior fontanel usually closes by 12 to 18 months."}, {"c": "Psychosocial", "q": "A client says, \"I'm really scared about my surgery tomorrow.\" Which response is most therapeutic?", "o": ["\"Don't worry. Your surgeon is excellent.\"", "\"Tell me more about what is worrying you.\"", "\"Everyone feels that way before surgery.\"", "\"Why are you scared?\""], "a": [1], "r": "An open-ended statement invites the client to share feelings. False reassurance (\"don't worry\"), minimizing (\"everyone feels that way\"), and \"why\" questions (which sound judgmental) block communication."}, {"c": "Med math", "q": "The order is amoxicillin 250 mg PO. The oral suspension available is 500 mg per 5 mL. How many mL do you give?", "o": ["0.5 mL", "2.5 mL", "5 mL", "10 mL"], "a": [1], "r": "Use Desired \u00f7 Have \u00d7 Quantity: 250 mg \u00f7 500 mg \u00d7 5 mL = 2.5 mL. Check that your answer makes sense: you need half the dose, so you give half the volume."}];
+const $=id=>document.getElementById(id);
+const cats=['All categories',...new Set(Q.map(x=>x.c))];
+$('cat').innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+let list=[],i=0,ans={};
+function setList(){const c=$('cat').value;list=Q.map((x,k)=>k).filter(k=>c==='All categories'||Q[k].c===c);i=0;render()}
+function render(){const k=list[i],x=Q[k],st=ans[k];
+ $('pos').textContent=`Question ${i+1} of ${list.length} · ${x.c}`;
+ const done=list.filter(k=>ans[k]&&ans[k].checked),right=done.filter(k=>ans[k].ok).length;
+ $('score').textContent=done.length?`Score: ${right}/${done.length}`:'';
+ const type=x.sata?'checkbox':'radio';
+ $('qc').innerHTML=`<p style="margin:0 0 6px;font-size:18px;font-weight:500;color:var(--ink)">${x.q}</p>${x.sata?'<p style="margin:0 0 14px;color:var(--mute);font-size:14px">Select all that apply.</p>':'<div style="height:10px"></div>'}`+
+  x.o.map((o,j)=>{let bg='',bd='var(--line)';if(st&&st.checked){if(x.a.includes(j)){bg='var(--ok2)';bd='var(--ok)'}else if(st.sel.includes(j)){bg='var(--red2)';bd='var(--red)'}}
+  return `<label style="display:flex;gap:12px;align-items:flex-start;border:1px solid ${bd};background:${bg};border-radius:10px;padding:12px 14px;margin-bottom:10px;font-weight:400;font-size:16px;cursor:pointer"><input type="${type}" name="o" value="${j}" style="width:auto;margin-top:5px" ${st&&st.sel.includes(j)?'checked':''} ${st&&st.checked?'disabled':''}><span>${o}</span></label>`}).join('')+
+  (st&&st.checked?`<div class="note ${st.ok?'':'red'}" style="margin-top:14px"><b>${st.ok?'Correct.':'Not quite.'}</b> ${st.ok?'':'Correct answer: '+x.a.map(j=>x.o[j]).join('; ')+'.'}<p style="margin:8px 0 0;color:var(--ink)"><b>Rationale:</b> ${x.r}</p></div>`:'');
+ $('check').style.visibility=st&&st.checked?'hidden':'visible';
+ $('prev').disabled=i===0;$('next').disabled=i===list.length-1;
+}
+$('check').onclick=()=>{const k=list[i],sel=[...document.querySelectorAll('#qc input:checked')].map(e=>+e.value);
+ if(!sel.length){alert('Choose an answer first.');return}
+ const a=Q[k].a,ok=sel.length===a.length&&a.every(j=>sel.includes(j));ans[k]={sel,checked:true,ok};render()};
+$('prev').onclick=()=>{if(i>0){i--;render();scrollTo(0,0)}};
+$('next').onclick=()=>{if(i<list.length-1){i++;render()}};
+$('shuffle').onclick=()=>{for(let a=list.length-1;a>0;a--){const b=Math.floor(Math.random()*(a+1));[list[a],list[b]]=[list[b],list[a]]}i=0;render()};
+$('cat').onchange=setList;
+const h=decodeURIComponent(location.hash.replace('#cat=',''));if(cats.includes(h))$('cat').value=h;
+setList();
+</script>
+</body>
+</html>

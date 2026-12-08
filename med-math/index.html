@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Med math calculators for nursing students — RN-STAT</title>
+<meta name="description" content="Free nursing dosage calculators: desired over have, weight-based dosing, IV pump rate, drip rate, and infusions.">
+<meta name="theme-color" content="#1f2a37">
+<link rel="icon" href="../tutor/icon-192.png">
+<link rel="apple-touch-icon" href="../tutor/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../tutor/icon-192.png" alt=""><span class="wm">RN-STAT</span></a>
+    <nav><a href="../practice/">Practice questions</a><a href="../labs/">Lab values</a><a href="../med-math/" aria-current="page">Med math</a><a href="../care-plan/">Care plans & SBAR</a><a class="btn sm" href="../tutor/">Open Tutor</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="hero small">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Home</a> › Med math</div>
+    <h1 class="cond">Med math calculators</h1>
+    <p class="lead" style="margin:0">Work the problem by hand first, then check your answer here. Each calculator shows its formula and setup.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap" style="max-width:820px">
+<div class="card" id="dose" style="scroll-margin-top:80px;margin-bottom:22px"><h3 style="margin-top:0">Oral or injectable dose</h3><p style="margin:0 0 14px"><code style="background:var(--soft);padding:3px 8px;border-radius:6px">Desired ÷ Have × Quantity = amount to give</code></p>
+<div class="fg" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="d1">Desired (ordered) dose</label><input id="d1" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="d1u">Unit</label><select id="d1u"><option>mg</option><option>mcg</option><option>g</option></select></div><div><label for="d2">Have (dose on hand)</label><input id="d2" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="d2u">Unit</label><select id="d2u"><option>mg</option><option>mcg</option><option>g</option></select></div><div><label for="d3">Quantity (per dose on hand)</label><input id="d3" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="d3u">Unit</label><select id="d3u"><option>mL</option><option>tablet(s)</option></select></div></div>
+<div class="out note" style="margin-top:16px">Enter values to see the answer.</div><p style="margin:12px 0 0;font-size:14px;color:var(--mute)"><b>Practice:</b> Order: 0.25 mg. On hand: 125 mcg per tablet. Answer: 2 tablets.</p></div><div class="card" id="weight" style="scroll-margin-top:80px;margin-bottom:22px"><h3 style="margin-top:0">Weight-based dose</h3><p style="margin:0 0 14px"><code style="background:var(--soft);padding:3px 8px;border-radius:6px">Weight (kg) × dose per kg = dose; ÷ number of doses if ordered per day</code></p>
+<div class="fg" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="w1">Weight</label><input id="w1" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="w1u">Unit</label><select id="w1u"><option>kg</option><option>lb</option></select></div><div><label for="w2">Ordered dose (mg/kg)</label><input id="w2" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="w2u">Unit</label><select id="w2u"><option>per dose</option><option>per day</option></select></div><div><label for="w3">Divided into how many doses?</label><input id="w3" type="number" step="any" min="0" inputmode="decimal" value="1"></div><div><label for="w4">Concentration (mg per mL), optional</label><input id="w4" type="number" step="any" min="0" inputmode="decimal" ></div></div>
+<div class="out note" style="margin-top:16px">Enter values to see the answer.</div><p style="margin:12px 0 0;font-size:14px;color:var(--mute)"><b>Practice:</b> Order: 40 mg/kg/day divided every 8 hours (3 doses) for a 22-lb child. Answer: 10 kg × 40 = 400 mg/day; 133.3 mg per dose.</p></div><div class="card" id="rate" style="scroll-margin-top:80px;margin-bottom:22px"><h3 style="margin-top:0">IV pump rate (mL/hr)</h3><p style="margin:0 0 14px"><code style="background:var(--soft);padding:3px 8px;border-radius:6px">Total volume (mL) ÷ time (hr) = mL/hr</code></p>
+<div class="fg" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="r1">Total volume (mL)</label><input id="r1" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="r2">Time</label><input id="r2" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="r2u">Unit</label><select id="r2u"><option>hours</option><option>minutes</option></select></div></div>
+<div class="out note" style="margin-top:16px">Enter values to see the answer.</div><p style="margin:12px 0 0;font-size:14px;color:var(--mute)"><b>Practice:</b> 1,000 mL over 8 hours. Answer: 125 mL/hr.</p></div><div class="card" id="drip" style="scroll-margin-top:80px;margin-bottom:22px"><h3 style="margin-top:0">IV gravity drip rate (gtt/min)</h3><p style="margin:0 0 14px"><code style="background:var(--soft);padding:3px 8px;border-radius:6px">Volume (mL) × drop factor (gtt/mL) ÷ time (min) = gtt/min</code></p>
+<div class="fg" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="g1">Volume (mL)</label><input id="g1" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="g2">Time</label><input id="g2" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="g2u">Unit</label><select id="g2u"><option>hours</option><option>minutes</option></select></div><div><label for="g3">Drop factor (gtt/mL)</label><select id="g3"><option>10</option><option selected>15</option><option>20</option><option>60</option></select></div></div>
+<div class="out note" style="margin-top:16px">Enter values to see the answer.</div><p style="margin:12px 0 0;font-size:14px;color:var(--mute)"><b>Practice:</b> 100 mL over 30 minutes with 15 gtt/mL tubing. Answer: 50 gtt/min.</p></div><div class="card" id="infusion" style="scroll-margin-top:80px;margin-bottom:22px"><h3 style="margin-top:0">Infusion: ordered dose to mL/hr</h3><p style="margin:0 0 14px"><code style="background:var(--soft);padding:3px 8px;border-radius:6px">Dose per hr ÷ concentration (amount per mL) = mL/hr</code></p>
+<div class="fg" style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div><label for="i0">Ordered dose type</label><select id="i0"><option value="hr">units/hr or mg/hr</option><option value="kgmin">mcg/kg/min</option></select></div><div><label for="i1">Ordered dose</label><input id="i1" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="i2">Weight (kg), for mcg/kg/min</label><input id="i2" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="i3">Drug in bag (units or mg)</label><input id="i3" type="number" step="any" min="0" inputmode="decimal" ></div><div><label for="i4">Bag volume (mL)</label><input id="i4" type="number" step="any" min="0" inputmode="decimal" ></div></div>
+<div class="out note" style="margin-top:16px">Enter values to see the answer.</div><p style="margin:12px 0 0;font-size:14px;color:var(--mute)"><b>Practice:</b> Heparin 1,000 units/hr. Bag: 25,000 units in 250 mL. Answer: 10 mL/hr.</p></div>
+    <h2 style="font-size:28px;margin-top:36px">Rounding and safety rules</h2>
+    <ul>
+      <li>Convert to the same units before you calculate: 1 g = 1,000 mg; 1 mg = 1,000 mcg; 1 kg = 2.2 lb.</li>
+      <li>Round volumes over 1 mL to the tenths place and volumes under 1 mL to the hundredths place, unless your program says otherwise.</li>
+      <li>Round gravity drip rates (gtt/min) to the nearest whole number. You can't count part of a drop.</li>
+      <li>Use a leading zero (0.5 mg) and never a trailing zero (5 mg, not 5.0 mg).</li>
+      <li>Ask whether the answer makes sense. A single oral dose of 10 or more tablets is almost always a math error.</li>
+      <li>For weight-based pediatric doses, check that the dose falls within the safe dose range in a drug reference.</li>
+    </ul>
+    <p class="note red">These calculators are for checking practice problems only. Don't use them to calculate doses for real patients. Follow your facility's policies and double-check procedures.</p>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span class="yr">2026</span> RN-STAT. Free for nursing students. For educational use only; not medical advice.</span>
+    <span>NCLEX® is a registered trademark of NCSBN. RN-STAT is not affiliated with NCSBN.</span>
+  </div>
+</footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>
+const v=id=>parseFloat(document.getElementById(id).value),s=id=>document.getElementById(id).value;
+const toMg={mg:1,mcg:0.001,g:1000};
+const r=(x,p)=>{const m=10**p;return (Math.round(x*m)/m).toLocaleString(undefined,{maximumFractionDigits:p})};
+const vol=x=>x<1?r(x,2):r(x,1);
+const C={
+ dose(){const D=v('d1'),H=v('d2'),Q=v('d3');if(!(D>0&&H>0&&Q>0))return;
+  const dm=D*toMg[s('d1u')],hm=H*toMg[s('d2u')],a=dm/hm*Q,unit=s('d3u');
+  const conv=s('d1u')!==s('d2u')?`Convert first: ${D} ${s('d1u')} = ${r(dm/toMg[s('d2u')],4)} ${s('d2u')}. `:'';
+  return `${conv}${r(dm/toMg[s('d2u')],4)} ÷ ${H} × ${Q} = <b>${unit==='mL'?vol(a):r(a,2)} ${unit}</b>`+(unit!=='mL'&&a>4?' <br>⚠ That\'s a lot of tablets. Recheck the units.':'')},
+ weight(){let W=v('w1'),k=v('w2'),n=v('w3')||1,c=v('w4');if(!(W>0&&k>0))return;
+  const kg=s('w1u')==='lb'?W/2.2:W;const tot=kg*k,per=s('w2u')==='per day'?tot/n:tot;
+  let o=(s('w1u')==='lb'?`${W} lb ÷ 2.2 = ${r(kg,2)} kg. `:'')+`${r(kg,2)} kg × ${k} mg/kg = ${r(tot,2)} mg ${s('w2u')==='per day'?'per day':'per dose'}.`;
+  if(s('w2u')==='per day')o+=` ${r(tot,2)} ÷ ${n} = <b>${r(per,2)} mg per dose</b>.`;else o=o.replace(/= ([\d.,]+) mg per dose\./,'= <b>$1 mg per dose</b>.');
+  if(c>0)o+=` ${r(per,2)} mg ÷ ${c} mg/mL = <b>${vol(per/c)} mL per dose</b>.`;return o},
+ rate(){const V=v('r1'),T=v('r2');if(!(V>0&&T>0))return;const h=s('r2u')==='minutes'?T/60:T;
+  return `${V} mL ÷ ${r(h,3)} hr = <b>${r(V/h,1)} mL/hr</b>`},
+ drip(){const V=v('g1'),T=v('g2'),df=+s('g3');if(!(V>0&&T>0))return;const m=s('g2u')==='hours'?T*60:T;
+  return `${V} mL × ${df} gtt/mL ÷ ${m} min = ${r(V*df/m,2)} → <b>${Math.round(V*df/m)} gtt/min</b>`},
+ infusion(){const t=s('i0'),d=v('i1'),kg=v('i2'),a=v('i3'),bv=v('i4');if(!(d>0&&a>0&&bv>0))return;const c=a/bv;
+  if(t==='hr')return `Concentration: ${a} ÷ ${bv} mL = ${r(c,3)} per mL. ${d} ÷ ${r(c,3)} = <b>${r(d/c,1)} mL/hr</b>`;
+  if(!(kg>0))return 'Enter the weight in kg.';const mcgHr=d*kg*60,cm=c*1000;
+  return `${d} mcg/kg/min × ${kg} kg × 60 min = ${r(mcgHr,1)} mcg/hr. Concentration: ${a} mg ÷ ${bv} mL = ${r(cm,2)} mcg/mL. ${r(mcgHr,1)} ÷ ${r(cm,2)} = <b>${r(mcgHr/cm,1)} mL/hr</b>`}
+};
+for(const id in C){const el=document.getElementById(id),o=el.querySelector('.out');
+ el.addEventListener('input',()=>{const x=C[id]();o.innerHTML=x||'Enter values to see the answer.'})}
+</script>
+</body>
+</html>

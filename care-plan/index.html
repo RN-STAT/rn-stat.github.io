@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nursing care plan and SBAR builder — RN-STAT</title>
+<meta name="description" content="Free printable nursing care plan (ADPIE) and SBAR handoff templates for nursing students.">
+<meta name="theme-color" content="#1f2a37">
+<link rel="icon" href="../tutor/icon-192.png">
+<link rel="apple-touch-icon" href="../tutor/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../tutor/icon-192.png" alt=""><span class="wm">RN-STAT</span></a>
+    <nav><a href="../practice/">Practice questions</a><a href="../labs/">Lab values</a><a href="../med-math/">Med math</a><a href="../care-plan/" aria-current="page">Care plans & SBAR</a><a class="btn sm" href="../tutor/">Open Tutor</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="hero small">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Home</a> › Care plans and SBAR</div>
+    <h1 class="cond">Care plan and SBAR builder</h1>
+    <p class="lead" style="margin:0">Fill in the template, then print it for clinical. Your work saves automatically in this browser only.</p>
+  </div>
+</div>
+<section>
+  <div class="wrap" style="max-width:820px">
+    <p class="note red noprint"><b>Protect patient privacy.</b> Don't enter names, birth dates, room numbers, or other identifiers. Use initials or "Client A" only, as your program allows.</p>
+    <div class="noprint" style="display:flex;gap:10px;flex-wrap:wrap;margin:20px 0">
+      <button class="btn blue" onclick="print()">Print or save as PDF</button>
+      <button class="btn line" id="clear">Clear all</button>
+    </div>
+    <h2 id="careplan" style="font-size:30px;scroll-margin-top:80px">Nursing care plan (ADPIE)</h2>
+    <div class="card" style="margin-bottom:30px">
+<div style="margin-bottom:14px"><label for="cp_a">Assessment</label><textarea id="cp_a" rows="4" placeholder="Subjective: what the client says (&quot;My incision hurts, 7/10&quot;).
+Objective: what you observe and measure (HR 108, guarding, grimacing)."></textarea></div><div style="margin-bottom:14px"><label for="cp_d">Nursing diagnosis (problem related to… as evidenced by…)</label><textarea id="cp_d" rows="2" placeholder="Acute pain related to surgical incision as evidenced by pain rating 7/10, guarding, and HR 108."></textarea></div><div style="margin-bottom:14px"><label for="cp_p">Planning: SMART goal</label><textarea id="cp_p" rows="2" placeholder="Client will report pain at or below 3/10 within 1 hour of intervention."></textarea></div><div style="margin-bottom:14px"><label for="cp_i">Interventions with rationales</label><textarea id="cp_i" rows="5" placeholder="1. Assess pain with a 0–10 scale every 4 hours and as needed. Rationale: establishes a baseline and shows response to treatment.
+2. Give prescribed analgesic and reassess in 30–60 minutes. Rationale: …"></textarea></div><div style="margin-bottom:14px"><label for="cp_e">Evaluation</label><textarea id="cp_e" rows="2" placeholder="Goal met / partially met / not met, with evidence (&quot;Client rated pain 3/10 at 1100&quot;)."></textarea></div>
+      <p style="margin:0;font-size:14px;color:var(--mute)"><b>Tip:</b> Your goal must be measurable and match your diagnosis. Your evaluation must answer the goal directly.</p>
+    </div>
+    <h2 id="sbar" style="font-size:30px;scroll-margin-top:80px">SBAR handoff</h2>
+    <div class="card">
+<div style="margin-bottom:14px"><label for="sb_s">S — Situation</label><textarea id="sb_s" rows="3" placeholder="Who you are, which client, and the concern in one sentence.
+&quot;This is [name], RN student on 4 West, calling about Client A. Their blood pressure dropped to 84/50.&quot;"></textarea></div><div style="margin-bottom:14px"><label for="sb_b">B — Background</label><textarea id="sb_b" rows="3" placeholder="Admitting diagnosis, relevant history, allergies, code status, recent changes, and meds that matter."></textarea></div><div style="margin-bottom:14px"><label for="sb_a">A — Assessment</label><textarea id="sb_a" rows="3" placeholder="Current vital signs, focused assessment findings, and what you think is happening."></textarea></div><div style="margin-bottom:14px"><label for="sb_r">R — Recommendation</label><textarea id="sb_r" rows="3" placeholder="What you need: &quot;I would like you to come see the client,&quot; &quot;Should I give a fluid bolus?&quot; Read back any orders."></textarea></div>
+    </div>
+    <h2 style="font-size:24px;margin-top:36px">References</h2>
+    <div class="refs">
+      <p>Herdman, T. H., Kamitsuru, S., &amp; Lopes, C. T. (Eds.). (2024). <i>NANDA International nursing diagnoses: Definitions and classification, 2024–2026</i> (13th ed.). Thieme.</p>
+      <p>Institute for Healthcare Improvement. (n.d.). <i>SBAR tool: Situation-background-assessment-recommendation</i>. https://www.ihi.org/resources/tools/sbar-tool-situation-background-assessment-recommendation</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span class="yr">2026</span> RN-STAT. Free for nursing students. For educational use only; not medical advice.</span>
+    <span>NCLEX® is a registered trademark of NCSBN. RN-STAT is not affiliated with NCSBN.</span>
+  </div>
+</footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>
+const K='rnstat-careplan';let d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const tas=[...document.querySelectorAll('textarea')];
+tas.forEach(t=>{if(d[t.id])t.value=d[t.id];t.addEventListener('input',()=>{d[t.id]=t.value;localStorage.setItem(K,JSON.stringify(d))})});
+document.getElementById('clear').onclick=()=>{if(confirm('Clear the care plan and SBAR?')){tas.forEach(t=>t.value='');d={};localStorage.removeItem(K)}};
+</script>
+</body>
+</html>
