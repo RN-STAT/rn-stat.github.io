@@ -1,0 +1,19 @@
+# One-click deploy on Render (https://render.com): New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: rn-stat
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_PASSWORD
+        sync: false   # Render asks you for this on first deploy
+    # The free plan has no persistent disk: edits reset to the starter content on each deploy.
+    # To keep edits, upgrade the plan, uncomment the disk, and add DATA_DIR=/var/data.
+    # disk:
+    #   name: data
+    #   mountPath: /var/data
+    #   sizeGB: 1

@@ -1,0 +1,12 @@
+{
+  "name": "rn-stat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RN-STAT: free study tools for nursing students",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "export": "node --disable-warning=ExperimentalWarning scripts/export.js"
+  }
+}

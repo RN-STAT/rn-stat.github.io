@@ -16,7 +16,7 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="./"><img src="tutor/icon-192.png" alt=""><span class="wm">RN-STAT</span></a>
-    <nav><a href="practice/">Practice questions</a><a href="labs/">Lab values</a><a href="med-math/">Med math</a><a href="care-plan/">Care plans & SBAR</a><a class="btn sm" href="tutor/">Open Tutor</a></nav>
+    <nav><a href="practice/">Practice questions</a><a href="drugs/">Drug guide</a><a href="care-plans/">Care plans</a><a href="labs/">Lab values</a><a href="med-math/">Med math</a><a class="btn sm" href="tutor/">Open Tutor</a></nav>
   </div>
 </header>
 <main>
@@ -25,9 +25,9 @@
   <div class="wrap">
     <h1 class="cond">RN-STAT</h1>
     <p class="tag">Study Till Absolutely Tired</p>
-    <p class="lead">Free study tools for nursing students: NCLEX-style practice questions, lab values, med math calculators, and care plan templates. No account needed.</p>
+    <p class="lead">Free study tools for nursing students: NCLEX-style practice questions, a drug guide, care plans, lab values, and med math calculators. No account needed.</p>
     <div style="position:relative;max-width:620px">
-      <input id="q" type="search" placeholder="Search topics: potassium, SBAR, drip rate…" aria-label="Search study topics" autocomplete="off" style="padding:14px 16px;font-size:17px;border:0">
+      <input id="q" type="search" placeholder="Search: heparin, acute pain, potassium, SBAR…" aria-label="Search study topics" autocomplete="off" style="padding:14px 16px;font-size:17px;border:0">
       <div id="res" class="card" style="color:var(--ink);position:absolute;left:0;right:0;top:calc(100% + 6px);padding:6px;display:none;z-index:4;max-height:360px;overflow:auto"></div>
     </div>
   </div>
@@ -39,9 +39,11 @@
     <p class="sub">Pick a tool. Everything is free and works on your phone.</p>
     <div class="grid">
       <a class="card" href="practice/"><div class="ico">Q</div><h3>Practice questions</h3><p>NCLEX-style questions, including select-all-that-apply, with a rationale for every answer.</p><span class="more">Start practicing →</span></a>
+      <a class="card" href="drugs/"><div class="ico">Rx</div><h3>Drug guide</h3><p>High-yield medications: how they work, nursing considerations, client teaching, and antidotes.</p><span class="more">Browse drugs →</span></a>
+      <a class="card" href="care-plans/"><div class="ico red">Dx</div><h3>Sample care plans</h3><p>Model care plans with SMART goals and interventions with rationales.</p><span class="more">Browse care plans →</span></a>
       <a class="card" href="labs/"><div class="ico red">Lab</div><h3>Lab values</h3><p>Normal adult ranges, what highs and lows mean, and what the nurse does about them.</p><span class="more">View lab values →</span></a>
       <a class="card" href="med-math/"><div class="ico">mg</div><h3>Med math calculators</h3><p>Check your dosage, weight-based, IV rate, and drip rate answers, with the formula shown.</p><span class="more">Open calculators →</span></a>
-      <a class="card" href="care-plan/"><div class="ico red">CP</div><h3>Care plans and SBAR</h3><p>Fill in an ADPIE care plan or an SBAR handoff, then print it for clinical.</p><span class="more">Build a care plan →</span></a>
+      <a class="card" href="care-plan/"><div class="ico red">CP</div><h3>Care plan and SBAR builder</h3><p>Fill in an ADPIE care plan or an SBAR handoff, then print it for clinical.</p><span class="more">Build a care plan →</span></a>
       <a class="card" href="tutor/"><div class="ico">AI</div><h3>RN-STAT Tutor</h3><p>Ask a question and get an explanation, a quiz, or step-by-step med math.</p><span class="more">Open the Tutor →</span></a>
     </div>
   </div>
@@ -88,6 +90,9 @@
 <script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
 <script>
 const T=[["practice/", "Practice questions", "NCLEX-style questions with rationales: priority, delegation, SATA", "practice"], ["practice/#cat=Prioritization", "Prioritization questions", "Airway, breathing, circulation; who to see first", "practice"], ["practice/#cat=Pharmacology", "Pharmacology questions", "Digoxin, heparin, insulin, lithium", "practice"], ["practice/#cat=Infection control", "Infection control questions", "Airborne, droplet, and contact precautions", "practice"], ["practice/#cat=Maternal-newborn", "Maternal-newborn questions", "Postpartum hemorrhage, fundal checks", "practice"], ["practice/#cat=Pediatrics", "Pediatrics questions", "Dehydration, fontanels, growth and development", "practice"], ["labs/", "Normal lab values", "Adult reference ranges with nursing implications", "labs"], ["labs/#electrolytes", "Electrolytes", "Sodium, potassium, calcium, magnesium", "labs"], ["labs/#cbc", "Complete blood count (CBC)", "WBC, hemoglobin, hematocrit, platelets", "labs"], ["labs/#coag", "Coagulation", "PT, INR, aPTT, warfarin and heparin goals", "labs"], ["labs/#abg", "Arterial blood gases (ABG)", "pH, PaCO2, HCO3, step-by-step interpretation", "labs"], ["labs/#drug", "Therapeutic drug levels", "Digoxin, lithium, and more", "labs"], ["med-math/", "Med math calculators", "Dosage, weight-based, IV rate, drip rate", "math"], ["med-math/#weight", "Weight-based dosing", "mg/kg doses, including pediatric divided doses", "math"], ["med-math/#drip", "IV drip rate (gtt/min)", "Gravity infusions with drop factor", "math"], ["care-plan/", "Nursing care plan builder", "ADPIE template you can fill in and print", "care"], ["care-plan/#sbar", "SBAR handoff template", "Situation, background, assessment, recommendation", "care"], ["tutor/", "RN-STAT Tutor", "Chat-style study help: explain, quiz me, SBAR, med math", "tutor"]];
+Promise.all(['drugs','care-plans'].map(t=>fetch('api/'+t+'.json').then(r=>r.ok?r.json():[]).catch(()=>[]))).then(([d,c])=>{
+ d.forEach(x=>T.push(['drugs/'+x.slug+'/',x.name+' (drug)',x.drug_class+(x.brand?' · '+x.brand:'')]));
+ c.forEach(x=>T.push(['care-plans/'+x.slug+'/',x.title+' care plan',x.category+' · '+x.related_to.slice(0,2).join(', ')]));});
 const q=document.getElementById('q'),r=document.getElementById('res');
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(!v){r.style.display='none';return}

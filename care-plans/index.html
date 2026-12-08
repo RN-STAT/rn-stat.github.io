@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nursing care plans — RN-STAT</title>
+<meta name="description" content="Free sample nursing care plans with goals, interventions, and rationales.">
+<meta name="theme-color" content="#1f2a37">
+<link rel="icon" href="../tutor/icon-192.png">
+<link rel="apple-touch-icon" href="../tutor/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../tutor/icon-192.png" alt=""><span class="wm">RN-STAT</span></a>
+    <nav><a href="../practice/">Practice questions</a><a href="../drugs/">Drug guide</a><a href="../care-plans/" aria-current="page">Care plans</a><a href="../labs/">Lab values</a><a href="../med-math/">Med math</a><a class="btn sm" href="../tutor/">Open Tutor</a></nav>
+  </div>
+</header>
+<main>
+
+<div class="hero small">
+  <div class="wrap">
+    <div class="crumb"><a href="../">Home</a> › Care plans</div>
+    <h1 class="cond">Nursing care plans</h1>
+    <p class="lead" style="margin:0">Sample care plans with related factors, defining characteristics, SMART goals, and interventions with rationales.</p>
+  </div>
+</div>
+<section><div class="wrap">
+<p class="note">Your care plan must fit your actual client. Use these as models, then write your own in the <a href="../care-plan/">care plan builder</a>.</p>
+<input id="f" type="search" placeholder="Search care plans: pain, infection, airway…" style="max-width:460px;margin:20px 0" aria-label="Search care plans">
+<div class="grid"><a class="card" href="acute-pain/" data-s="acute pain comfort an unpleasant sensory and emotional experience of recent onset, such as after surgery or injury, expected to last less than 3 months. surgical incision or tissue injury inflammation procedures, such as chest tube placement">
+<div class="ico red">CP</div><h3>Acute pain</h3><p>Comfort</p></a><a class="card" href="anxiety/" data-s="anxiety psychosocial a vague, uneasy feeling of worry or dread in response to a perceived threat, such as a new diagnosis or upcoming surgery. new diagnosis or hospitalization upcoming surgery or procedures change in role or health status unmet needs or lack of information">
+<div class="ico red">CP</div><h3>Anxiety</h3><p>Psychosocial</p></a><a class="card" href="deficient-fluid-volume/" data-s="deficient fluid volume fluids decreased intravascular, interstitial, or intracellular fluid: dehydration, often from fluid loss. active fluid loss: vomiting, diarrhea, bleeding, excessive sweating inadequate fluid intake">
+<div class="ico red">CP</div><h3>Deficient fluid volume</h3><p>Fluids</p></a><a class="card" href="hyperthermia/" data-s="hyperthermia comfort core body temperature above the normal range because thermoregulation has failed, as in heat illness. (fever from infection is often care planned this way in school, too.) infection or inflammation dehydration exposure to a hot environment increased metabolic rate">
+<div class="ico red">CP</div><h3>Hyperthermia</h3><p>Comfort</p></a><a class="card" href="impaired-gas-exchange/" data-s="impaired gas exchange respiratory too much or too little oxygen or carbon dioxide exchange at the alveolar-capillary membrane. alveolar-capillary membrane changes (pneumonia, ards, pulmonary edema) ventilation-perfusion imbalance (pulmonary embolism, copd)">
+<div class="ico red">CP</div><h3>Impaired gas exchange</h3><p>Respiratory</p></a><a class="card" href="ineffective-airway-clearance/" data-s="ineffective airway clearance respiratory the client cannot clear secretions or obstructions from the airway to keep it open. thick or excessive secretions weak or ineffective cough (after surgery, neuromuscular weakness) airway spasm (asthma)">
+<div class="ico red">CP</div><h3>Ineffective airway clearance</h3><p>Respiratory</p></a><a class="card" href="risk-for-falls/" data-s="risk for falls safety the client is at increased risk of a fall that could cause harm. (nanda-i 2024–2026 lists separate risk for adult falls and risk for child falls.) age over 65 or under 2 history of falls sedating medications, opioids, diuretics, antihypertensives weakness, gait problems, or orthostatic hypotension confusion or an unfamiliar environment">
+<div class="ico red">CP</div><h3>Risk for falls</h3><p>Safety</p></a><a class="card" href="risk-for-infection/" data-s="risk for infection safety the client is at increased risk of being invaded by pathogens. as a risk diagnosis, there are no signs yet, only risk factors. surgical incision or broken skin invasive lines: ivs, central lines, urinary catheters weakened immune system (chemotherapy, steroids, malnutrition) chronic illness such as diabetes">
+<div class="ico red">CP</div><h3>Risk for infection</h3><p>Safety</p></a></div>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© <span class="yr">2026</span> RN-STAT. Free for nursing students. For educational use only; not medical advice.</span>
+    <span>NCLEX® is a registered trademark of NCSBN. RN-STAT is not affiliated with NCSBN.</span>
+  </div>
+</footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear())</script>
+<script>
+const f=document.getElementById('f');
+f&&f.addEventListener('input',()=>{const v=f.value.toLowerCase().trim();
+document.querySelectorAll('[data-s]').forEach(c=>c.style.display=c.dataset.s.includes(v)?'':'none')});
+</script>
+</body>
+</html>

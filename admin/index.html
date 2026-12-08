@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin — RN-STAT</title>
+<link rel="icon" href="../tutor/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.layout{display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start}
+.items{display:flex;flex-direction:column;gap:4px;max-height:70vh;overflow:auto}
+.items button{text-align:left;background:none;border:1px solid transparent;border-radius:8px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
+.items button:hover{background:var(--soft)}.items button.on{border-color:var(--blue);background:var(--blue2)}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.field{margin-bottom:14px}.hint{font-weight:400;color:var(--mute);font-size:13px}
+#msg{min-height:24px;margin:10px 0}
+@media (max-width:760px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img src="../tutor/icon-192.png" alt=""><span class="wm">RN-STAT</span></a><nav><a href="../drugs/">Drug guide</a><a href="../care-plans/">Care plans</a><button class="btn sm" id="out" hidden>Sign out</button></nav></div></header>
+<main><section><div class="wrap">
+  <h2>Content admin</h2>
+  <div id="offline" class="note red" hidden>The admin page needs the RN-STAT server. On GitHub Pages the site is read-only. Run <code>npm start</code> locally or open your hosted server's /admin/ page.</div>
+  <form id="login" hidden style="max-width:380px">
+    <p class="sub" style="margin-bottom:14px">Sign in with the ADMIN_PASSWORD set on your server.</p>
+    <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn blue">Sign in</button>
+  </form>
+  <div id="app" hidden>
+    <div class="tabs"><button class="btn line sm on" data-t="drugs">Drug guide</button><button class="btn line sm" data-t="care-plans">Care plans</button></div>
+    <div class="layout">
+      <div class="card" style="padding:12px"><button class="btn blue sm" id="new" style="width:100%;margin-bottom:10px">+ New</button><input id="filter" type="search" placeholder="Filter…" style="margin-bottom:8px"><div class="items" id="items"></div></div>
+      <form class="card" id="form"></form>
+    </div>
+  </div>
+  <div id="msg" role="status"></div>
+</div></section></main>
+<script>
+const FIELDS={
+ 'drugs':[['name','text','Generic name','Required'],['slug','text','URL slug','Leave blank to make one from the name'],['brand','text','Brand names'],['drug_class','text','Drug class','Required'],['action','area','How it works'],['uses','list','Uses','One per line'],['side_effects','list','Common side effects','One per line'],['serious','list','Serious adverse effects','One per line'],['nursing','list','Nursing considerations','One per line'],['teaching','list','Client teaching','One per line'],['antidote','text','Antidote or reversal'],['black_box','area','Boxed warning','Leave blank if none']],
+ 'care-plans':[['title','text','Nursing diagnosis','Required'],['slug','text','URL slug','Leave blank to make one from the title'],['category','text','Category','For example: Safety, Respiratory'],['summary','area','Summary'],['related_to','list','Related to','One per line'],['aeb','list','As evidenced by','One per line'],['goals','list','Goals','One per line'],['interventions','pairs','Interventions and rationales','One per line: intervention | rationale'],['evaluation','area','Evaluation']]
+};
+const $=id=>document.getElementById(id);
+let pw=sessionStorage.getItem('rnstat-pw')||'',type='drugs',items=[],cur=null;
+const msg=(t,bad)=>{$('msg').innerHTML=t?`<div class="note ${bad?'red':''}">${t}</div>`:''};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function call(method,url,body){const r=await fetch(url,{method,headers:{'Content-Type':'application/json',Authorization:'Bearer '+pw},body:body?JSON.stringify(body):undefined});
+ let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||('Error '+r.status));return d}
+async function login(){try{await call('POST','../api/login');sessionStorage.setItem('rnstat-pw',pw);$('login').hidden=true;$('app').hidden=false;$('out').hidden=false;load()}
+ catch(e){if(/Failed to fetch|405|404/.test(e.message)){$('offline').hidden=false;$('login').hidden=true}else{$('login').hidden=false;if(pw)msg(e.message,true)}}}
+async function load(sel){items=await call('GET',`../api/${type}.json`);renderList();const it=items.find(x=>x.slug===sel);it?edit(it):edit(null)}
+function renderList(){const f=$('filter').value.toLowerCase(),key=type==='drugs'?'name':'title';
+ $('items').innerHTML=items.filter(x=>x[key].toLowerCase().includes(f)).map(x=>`<button data-s="${esc(x.slug)}" class="${cur&&cur.slug===x.slug?'on':''}">${esc(x[key])}</button>`).join('')}
+function edit(it){cur=it;const v=it||{};
+ $('form').innerHTML=`<h3 style="margin-top:0">${it?'Edit: '+esc(v.name||v.title):'New '+(type==='drugs'?'drug':'care plan')}</h3>`+FIELDS[type].map(([k,kind,label,hint])=>{
+  let val=v[k];if(kind==='list')val=(val||[]).join('\n');if(kind==='pairs')val=(val||[]).map(x=>x.i+' | '+x.r).join('\n');
+  const input=kind==='text'?`<input id="f_${k}" value="${esc(val)}">`:`<textarea id="f_${k}" rows="${kind==='area'?3:5}">${esc(val)}</textarea>`;
+  return `<div class="field"><label for="f_${k}">${label} ${hint?`<span class="hint">· ${hint}</span>`:''}</label>${input}</div>`}).join('')+
+  `<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn blue">Save</button>${it?`<a class="btn line" target="_blank" href="../${type}/${esc(v.slug)}/">View page</a><button type="button" class="btn line" id="del" style="color:var(--red)">Delete</button>`:''}</div>`;
+ renderList();if(it)$('del').onclick=del}
+async function saveIt(e){e.preventDefault();const body={};
+ for(const [k,kind] of FIELDS[type]){const raw=$('f_'+k).value;
+  body[k]=kind==='list'?raw.split('\n').map(s=>s.trim()).filter(Boolean):kind==='pairs'?raw.split('\n').filter(s=>s.trim()).map(l=>{const [i,...r]=l.split('|');return {i:i.trim(),r:r.join('|').trim()}}):raw}
+ try{const saved=cur?await call('PUT',`../api/${type}/${encodeURIComponent(cur.slug)}`,body):await call('POST',`../api/${type}`,body);
+  msg(`Saved <b>${esc(saved.name||saved.title)}</b>. It's live on this server now. To update GitHub Pages, run <code>npm run export</code> and push.`);load(saved.slug)}catch(err){msg(err.message,true)}}
+async function del(){if(!confirm('Delete this item? This cannot be undone.'))return;
+ try{await call('DELETE',`../api/${type}/${encodeURIComponent(cur.slug)}`);msg('Deleted.');load()}catch(e){msg(e.message,true)}}
+$('form').onsubmit=saveIt;
+$('items').onclick=e=>{const b=e.target.closest('button');if(b){msg('');edit(items.find(x=>x.slug===b.dataset.s))}};
+$('filter').oninput=renderList;
+$('new').onclick=()=>{msg('');edit(null)};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));type=b.dataset.t;$('filter').value='';msg('');load()});
+$('login').onsubmit=e=>{e.preventDefault();pw=$('pw').value;login()};
+$('out').onclick=()=>{sessionStorage.removeItem('rnstat-pw');location.reload()};
+login();
+</script>
+</body>
+</html>
