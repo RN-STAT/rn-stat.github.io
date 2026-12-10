@@ -41,14 +41,23 @@ DC.define('Cart', class Component extends DCLogic {
 });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const st = this.state || {};
+  const S = window.STATRN_SHOP;
+  v.paying = !!st.paying; v.payErr = !!st.payErr; v.payErrText = st.payErr || '';
+  const pay = (ids) => { if (!S || st.paying) return; this.setState({ paying: true, payErr: '' }); S.start(ids).then((msg) => this.setState({ paying: false, payErr: msg })); };
   const all = window.STATRN_CATALOG.concat(window.STATRN_BUNDLES);
   const lines = (st.cart || []).map((id) => all.find((x) => x.id === id)).filter(Boolean);
-  const ready = lines.length > 0 && lines.every((x) => x.checkoutUrl);
-  v.oneCheckout = ready && lines.length === 1; v.multiCheckout = ready && lines.length > 1; v.noCheckout = !ready;
-  v.checkoutUrl = v.oneCheckout ? lines[0].checkoutUrl : '';
-  v.checkoutLines = lines.map((x) => ({ url: x.checkoutUrl, label: 'Check out ' + x.name + ' · $' + x.price }));
-  v.checkoutNote = ready ? (lines.length > 1 ? 'Each item checks out on its own secure page, then you download it right away.' : 'You check out on a secure payment page, then download your PDFs right away.') : 'Checkout opens when the STAT-RN store launches. Join the waitlist and we will email you.';
-  v.wlProduct = lines.map((x) => x.name).join(', ');
+  const notReady = lines.filter((x) => !(S && S.isReady(x.id)));
+  const ready = lines.length > 0 && notReady.length === 0;
+  v.oneCheckout = ready; v.noCheckout = !ready;
+  v.payLabel = st.paying ? 'Opening secure checkout…' : 'Check out · ' + v.totalText;
+  v.checkoutAll = () => pay(lines.map((x) => x.id));
+  const someReady = S && S.ready && S.ready.length && notReady.length < lines.length;
+  v.checkoutNote = ready ? 'You pay once for everything on Stripe’s secure checkout page. Your download links appear as soon as you pay.'
+    : someReady ? 'Not on sale yet: ' + notReady.map((x) => x.name).join(', ') + '. Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest, or join the waitlist below.'
+    : 'Checkout opens when the STAT-RN store launches. Join the waitlist and we will email you.';
+  v.wlProduct = (notReady.length ? notReady : lines).map((x) => x.name).join(', ');
   v.wlOpen = !st.wlDone; v.wlDone = !!st.wlDone;
   v.joinWaitlist = () => this.setState({ wlDone: true });
   return v; }; })(DC.registry('Cart'));
+(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
+  if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('Cart'));

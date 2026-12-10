@@ -288,8 +288,8 @@
 <span style="font-weight: 700">Secure checkout</span>
 <span style="font-size: 14px; line-height: 1.5; color: #3D4757">{{checkoutNote}}</span>
 </div>
-<template data-sc="if" value="{{oneCheckout}}"><a href="{{checkoutUrl}}" rel="noopener" data-checkout style="display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: 12px; background: #C8102E; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none">Check out · {{totalText}}</a></template>
-<template data-sc="if" value="{{multiCheckout}}"><div style="display: flex; flex-direction: column; gap: 8px"><template data-sc="for" list="{{checkoutLines}}" as="c"><a href="{{c.url}}" rel="noopener" data-checkout style="display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 14px; border-radius: 12px; background: #C8102E; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none; text-align: center">{{c.label}}</a></template></div></template>
+<template data-sc="if" value="{{oneCheckout}}"><button type="button" onClick="{{checkoutAll}}" disabled="{{paying}}" data-checkout style="display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #C8102E; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{payLabel}}</button></template>
+<template data-sc="if" value="{{payErr}}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEE; border: 1px solid #F3B8C0; color: #8A1023; font-size: 15px">{{payErrText}}</p></template>
 <template data-sc="if" value="{{noCheckout}}"><button type="button" disabled style="min-height: 52px; border-radius: 12px; border: 0; background: #C5CCD6; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600">Checkout coming soon</button><template data-sc="if" value="{{wlOpen}}"><form name="shop-waitlist" method="POST" action="../thanks/" data-netlify="true" netlify-honeypot="bot-field" data-nf-form style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
 <input type="hidden" name="form-name" value="shop-waitlist"><input type="hidden" name="product" value="{{wlProduct}}"><p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="wl-cart" style="font-size: 14px; font-weight: 600; color: #0F1B2D">Email me when checkout opens</label>
@@ -319,6 +319,7 @@
 </template>
 <script src="../js/dc-runtime.js"></script>
 <script src="../js/catalog.js"></script>
+<script src="../js/checkout.js"></script>
 <script src="../js/pages/Header-1.js"></script>
 <script src="../js/pages/Cart-1.js"></script>
 <script src="../js/forms.js"></script>

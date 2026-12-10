@@ -1,0 +1,541 @@
+#!/usr/bin/env node
+/* Build the STAT-RN static site from the design-canvas export.
+ * Usage: node build.js <STAT-RN-site dir> <output dir>
+ */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const { JSDOM } = require('jsdom');
+
+const SRC = path.resolve(process.argv[2]);
+const OUT = path.resolve(process.argv[3]);
+const HERE = __dirname;
+const DESIGN = path.join(SRC, 'design');
+const SITE = 'https://statrneducation.com';
+const FN = process.argv[4] ? path.resolve(process.argv[4]) : null;
+const PAID = new Set();
+let FN_DATA = null;
+const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
+
+const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Pediatrics'];
+const COURSE_SLUG = {
+  'Anatomy & Physiology I': 'anatomy-physiology-1', 'Anatomy & Physiology II': 'anatomy-physiology-2',
+  'Pathophysiology': 'pathophysiology', 'Pharmacology': 'pharmacology', 'OB / Maternal-Newborn': 'ob-maternal-newborn',
+  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Pediatrics': 'pediatrics'
+};
+const CHAPTER_DESIGN = { 'Anatomy & Physiology I': 'Chapter', 'Anatomy & Physiology II': 'Chapter', 'Pathophysiology': 'PathoChapter', 'Pharmacology': 'PharmChapter', 'Pediatrics': 'PedsChapter' };
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
+const chapterSlug = (num) => {
+  const a = /^Atlas\s+(\w+)/i.exec(num); if (a) return 'atlas-' + a[1].toLowerCase();
+  const m = /(\d+)\s*$/.exec(num); return 'chapter-' + String(m[1]).padStart(2, '0');
+};
+const blobRe = /\/_blob\/[0-9a-f]{32}/g;
+const fixBlobs = (s, root) => s.replace(blobRe, (b) => {
+  if (!ASSETS[b]) throw new Error('unmapped ' + b);
+  return root + encPath(ASSETS[b]);
+});
+
+/* ------------------------------------------------------------ read designs */
+function readDesign(name) {
+  const s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
+  const x0 = s.indexOf('<x-dc>') + 6, x1 = s.indexOf('</x-dc>');
+  let body = s.slice(x0, x1);
+  const h0 = body.indexOf('<helmet>'), h1 = body.indexOf('</helmet>');
+  const helmet = h0 >= 0 ? body.slice(h0 + 8, h1) : '';
+  if (h0 >= 0) body = body.slice(0, h0) + body.slice(h1 + 9);
+  const sc = s.indexOf('<script type="text/x-dc"');
+  const code = s.slice(s.indexOf('>', sc) + 1, s.indexOf('</script>', sc)).trim();
+  if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
+  return { name, helmet, body, code };
+}
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter'];
+const D = {};
+for (const n of NAMES) D[n] = readDesign(n);
+
+/* ------------------------------------------------------------ template transforms */
+function toTemplate(body) {
+  return body
+    .replace(/<sc-if\b/g, '<template data-sc="if"').replace(/<\/sc-if>/g, '</template>')
+    .replace(/<sc-for\b/g, '<template data-sc="for"').replace(/<\/sc-for>/g, '</template>')
+    .replace(/<dc-import\b/g, '<template data-sc="import"').replace(/<\/dc-import>/g, '</template>')
+    .replace(/ hint-placeholder-(val|count)="[^"]*"/g, '').replace(/ hint-size="[^"]*"/g, '');
+}
+/* "downloads" capability -> plain download links */
+function plainDownloads(t) {
+  return t.replace(/<a ([^>]*?)onClick="\{\{[\w.]*[sS]ave\w*\}\}"([^>]*)>/g, (m, a, b) => {
+    const attrs = (a + b).replace(/ ?target="_blank"/, '').replace(/ ?rel="noopener"/, '');
+    return '<a ' + attrs.trim() + ' download>';
+  });
+}
+
+const WAITLIST_FIELDS = '<input type="hidden" name="form-name" value="waitlist"><p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>';
+function mainForms(t) {
+  let i = 0;
+  t = t.replace(/<form style="([^"]*)">/g, (m, style) => {
+    const which = ['hero', 'cta'][i++];
+    return `<form name="waitlist" method="POST" action="thanks/" data-netlify="true" netlify-honeypot="bot-field" data-nf-form style="${style}">${WAITLIST_FIELDS}<input type="hidden" name="source" value="${which}">`;
+  });
+  if (i !== 2) throw new Error('expected 2 waitlist forms, got ' + i);
+  t = t.replace(/<input id="(hero|cta)-email" type="email"/g, '<input id="$1-email" name="email" type="email" required autocomplete="email"');
+  t = t.replace(/<button type="button" onClick="\{\{(heroSubmit|ctaSubmit)\}\}"/g, '<button type="button" data-nf-submit onClick="{{$1}}"');
+  return t;
+}
+function aboutForm(t) {
+  t = t.replace('<form name="feedback" method="POST" data-netlify="true"', '<form name="feedback" method="POST" action="../thanks/" data-netlify="true" netlify-honeypot="bot-field" data-nf-form');
+  t = t.replace('<input type="hidden" name="form-name" value="feedback">', '<input type="hidden" name="form-name" value="feedback"><p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>');
+  t = t.replace('<button type="button" onClick="{{sendFb}}"', '<button type="button" data-nf-submit onClick="{{sendFb}}"');
+  return t;
+}
+/* Shop waitlist form, shown while a checkout link is empty */
+function shopWaitlist(id, dark) {
+  const label = dark ? '#FFFFFF' : '#0F1B2D';
+  return `<template data-sc="if" value="{{wlOpen}}"><form name="shop-waitlist" method="POST" action="../thanks/" data-netlify="true" netlify-honeypot="bot-field" data-nf-form style="display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end">
+<input type="hidden" name="form-name" value="shop-waitlist"><input type="hidden" name="product" value="{{wlProduct}}"><p hidden><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px"><label for="${id}" style="font-size: 14px; font-weight: 600; color: ${label}">Email me when checkout opens</label>
+<input id="${id}" name="email" type="email" required autocomplete="email" placeholder="you@school.edu" style="min-height: 48px; padding: 0 14px; border: 1px solid #C5CCD6; border-radius: 8px; font: inherit; font-size: 16px; background: #FFFFFF; color: #0F1B2D; box-sizing: border-box; width: 100%"></div>
+<button type="button" data-nf-submit onClick="{{joinWaitlist}}" style="min-height: 48px; padding: 0 20px; border: 0; border-radius: 8px; background: #C8102E; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">Join the waitlist</button>
+</form></template><template data-sc="if" value="{{wlDone}}"><p role="status" style="margin: 0; padding: 14px 16px; border-radius: 10px; background: #EAF6EF; border: 1px solid #B7DCC7; font-weight: 600; color: #1F7A4D">You're on the list! We'll email you when checkout opens.</p></template>`;
+}
+function productCheckout(t) {
+  const btn = '<button type="button" onClick="{{add}}" disabled="{{added}}" style="{{addStyle}}">{{addLabel}}</button>';
+  if (!t.includes(btn)) throw new Error('product add button not found');
+  return t.replace(btn, btn + `
+<template data-sc="if" value="{{hasCheckout}}"><button type="button" onClick="{{buyNow}}" disabled="{{paying}}" data-checkout style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #0F1B2D; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{buyLabel}}</button></template>
+<template data-sc="if" value="{{payErr}}"><p role="alert" style="flex: 1 1 100%; margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEE; border: 1px solid #F3B8C0; color: #8A1023; font-size: 15px">{{payErrText}}</p></template>
+<template data-sc="if" value="{{noCheckout}}"><div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1.5px dashed #C5CCD6; border-radius: 12px; background: #F7F8FA"><button type="button" disabled style="align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #C5CCD6; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600">Checkout coming soon</button>${shopWaitlist('wl-product', false)}</div></template>`);
+}
+function cartCheckout(t) {
+  const btn = '<button type="button" disabled style="min-height: 52px; border-radius: 12px; border: 0; background: #C5CCD6; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600">Checkout coming soon</button>';
+  if (!t.includes(btn)) throw new Error('cart checkout button not found');
+  t = t.replace('<span style="font-size: 14px; line-height: 1.5; color: #3D4757">Checkout opens when the STAT-RN store launches. You’ll pay right on this page and download your PDFs right away.</span>',
+    '<span style="font-size: 14px; line-height: 1.5; color: #3D4757">{{checkoutNote}}</span>');
+  return t.replace(btn, `<template data-sc="if" value="{{oneCheckout}}"><button type="button" onClick="{{checkoutAll}}" disabled="{{paying}}" data-checkout style="display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: #C8102E; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{payLabel}}</button></template>
+<template data-sc="if" value="{{payErr}}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEE; border: 1px solid #F3B8C0; color: #8A1023; font-size: 15px">{{payErrText}}</p></template>
+<template data-sc="if" value="{{noCheckout}}">${btn}${shopWaitlist('wl-cart', false)}</template>`);
+}
+function shopMerch(t) {
+  // merch "Get early access" link -> on-page waitlist form
+  const m = /<a href="\[YOUR SHOP WAITLIST FORM LINK\]"[^>]*>[^<]*<\/a>/.exec(t);
+  if (!m) throw new Error('merch link not found');
+  return t.replace(m[0], shopWaitlist('wl-merch', false).replace('Email me when checkout opens', 'Email me when merch drops'));
+}
+
+/* ------------------------------------------------------------ script transforms */
+function scriptFor(name, root) {
+  let c = D[name].code;
+  c = c.replace(/try \{ dl = window\.claude && window\.claude\.use \? await window\.claude\.use\('downloads'\) : null; \} catch \(err\) \{ dl = null; \}/g, 'dl = null;');
+  if (/window\.claude/.test(c)) throw new Error(name + ': window.claude left');
+  c = c.replace(/^    const CATALOG = \[.*$/m, '    const CATALOG = window.STATRN_CATALOG;').replace(/^    const BUNDLES = \[.*$/m, '    const BUNDLES = window.STATRN_BUNDLES;');
+  c = fixBlobs(c, root);
+  let out = `/* ${name} page logic, from design/${name}.dc.html */\nDC.define('${name}', ${c});\n`;
+  if (EXTRA[name]) out += EXTRA[name] + '\n';
+  return out;
+}
+/* Additions to the design logic, kept outside the design code. */
+const WL = `
+  v.wlOpen = !st.wlDone; v.wlDone = !!st.wlDone;
+  v.joinWaitlist = () => this.setState({ wlDone: true });`;
+const SHOP_LIVE = `
+  const S = window.STATRN_SHOP;
+  v.paying = !!st.paying; v.payErr = !!st.payErr; v.payErrText = st.payErr || '';
+  const pay = (ids) => { if (!S || st.paying) return; this.setState({ paying: true, payErr: '' }); S.start(ids).then((msg) => this.setState({ paying: false, payErr: msg })); };`;
+const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
+  if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
+const EXTRA = {
+  Product: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  const v = base.call(this); const st = this.state || {}; const p = v.p;${SHOP_LIVE}
+  const ok = !!(S && S.isReady(p.id));
+  v.hasCheckout = ok; v.noCheckout = !ok;
+  v.buyLabel = st.paying ? 'Opening secure checkout…' : 'Check out now · $' + p.price;
+  v.buyNow = () => pay([p.id]); v.wlProduct = p.name;${WL}
+  return v; }; })(DC.registry('Product'));
+` + LISTEN('Product'),
+  Cart: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  const v = base.call(this); const st = this.state || {};${SHOP_LIVE}
+  const all = window.STATRN_CATALOG.concat(window.STATRN_BUNDLES);
+  const lines = (st.cart || []).map((id) => all.find((x) => x.id === id)).filter(Boolean);
+  const notReady = lines.filter((x) => !(S && S.isReady(x.id)));
+  const ready = lines.length > 0 && notReady.length === 0;
+  v.oneCheckout = ready; v.noCheckout = !ready;
+  v.payLabel = st.paying ? 'Opening secure checkout…' : 'Check out · ' + v.totalText;
+  v.checkoutAll = () => pay(lines.map((x) => x.id));
+  const someReady = S && S.ready && S.ready.length && notReady.length < lines.length;
+  v.checkoutNote = ready ? 'You pay once for everything on Stripe’s secure checkout page. Your download links appear as soon as you pay.'
+    : someReady ? 'Not on sale yet: ' + notReady.map((x) => x.name).join(', ') + '. Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest, or join the waitlist below.'
+    : 'Checkout opens when the STAT-RN store launches. Join the waitlist and we will email you.';
+  v.wlProduct = (notReady.length ? notReady : lines).map((x) => x.name).join(', ');${WL}
+  return v; }; })(DC.registry('Cart'));
+` + LISTEN('Cart'),
+  Shop: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  const v = base.call(this); const st = this.state || {}; v.wlProduct = 'Merch';${WL}
+  return v; }; })(DC.registry('Shop'));`
+};
+
+/* ------------------------------------------------------------ catalog.js */
+function writeCatalog() {
+  const code = D.Shop.code;
+  const cat = eval('(' + /^    const CATALOG = (\[.*\]);$/m.exec(code)[1] + ')');
+  const bun = eval('(' + /^    const BUNDLES = (\[.*\]);$/m.exec(code)[1] + ')');
+  const strip = (o) => JSON.parse(fixBlobs(JSON.stringify(o), '@ROOT@'));
+  // The product PDF (field "file") is what buyers pay for: it goes to the private
+  // function bundle, never to the public site.
+  const fnProducts = {}, fnBundles = {};
+  const C = cat.map((o) => {
+    const rel = o.file ? decodeURIComponent(fixBlobs(o.file, '')) : '';
+    const has = !!rel && fs.existsSync(path.join(SRC, rel));
+    if (rel) PAID.add(rel);
+    fnProducts[o.id] = { name: o.name, file: has ? path.basename(rel) : null };
+    const r = strip(o); delete r.file; r.deliverable = has; return r;
+  });
+  const B = bun.map((o) => {
+    fnBundles[o.id] = { name: o.name, items: o.items };
+    const r = strip(o); r.deliverable = o.items.every((id) => fnProducts[id] && fnProducts[id].file); return r;
+  });
+  FN_DATA = { products: fnProducts, bundles: fnBundles };
+  const line = (o) => '  ' + JSON.stringify(o) + ',';
+  const key = (o) => ` *   ${o.id.padEnd(12)} ${o.name} ($${o.price})${o.deliverable ? '' : '  [no PDF yet: stays "coming soon"]'}`;
+  const js = `/*
+ * STAT-RN shop catalog: the single source for the Shop, product pages and Cart.
+ *
+ * ========================= HOW CHECKOUT TURNS ON =========================
+ * Payments run through Stripe Checkout, one payment for the whole cart.
+ * You don't paste anything here. In Stripe, give each product's price a
+ * "Lookup key" equal to its id below. A product goes on sale as soon as it has
+ * a price with that lookup key AND its PDF is in the site's private files.
+ * Until then the site shows "Checkout coming soon" and the waitlist form.
+ *
+ * Lookup keys (product and bundle ids):
+${C.map(key).join('\n')}
+${B.map(key).join('\n')}
+ * =========================================================================
+ */
+
+/* Product data (from design/Shop.dc.html). */
+(function () {
+  var ROOT = (window.DC_PAGE && window.DC_PAGE.root) || '';
+  var fix = function (o) { return JSON.parse(JSON.stringify(o).replace(/@ROOT@/g, ROOT)); };
+  var CATALOG = [
+${C.map(line).join('\n')}
+  ];
+  var BUNDLES = [
+${B.map(line).join('\n')}
+  ];
+  window.STATRN_CATALOG = CATALOG.map(fix);
+  window.STATRN_BUNDLES = BUNDLES.map(fix);
+})();
+`;
+  fs.mkdirSync(path.join(OUT, 'js'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'js', 'catalog.js'), js);
+  return { cat, bun };
+}
+
+/* ------------------------------------------------------------ head */
+function collectHead() {
+  let css = new Set(), fonts = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap';
+  for (const n of NAMES) {
+    const re = /<style>([\s\S]*?)<\/style>/g; let m;
+    while ((m = re.exec(D[n].helmet))) m[1].split('\n').map((l) => l.trim()).filter(Boolean).forEach((l) => css.add(l));
+  }
+  return { css: [...css].join('\n'), fonts };
+}
+const HEAD = collectHead();
+fs.mkdirSync(path.join(OUT, 'css'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'css', 'site.css'), '/* STAT-RN styles, collected from the design pages. */\n' + HEAD.css + '\n' + fs.readFileSync(path.join(HERE, 'static', 'extra.css'), 'utf8'));
+
+function headHtml(p) {
+  const url = SITE + '/' + p.path;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(p.title)}</title>
+<meta name="description" content="${esc(p.desc)}">
+${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAT-RN">
+<meta property="og:title" content="${esc(p.title)}">
+<meta property="og:description" content="${esc(p.desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/media/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${p.root}favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${p.root}apple-touch-icon.png">
+<link rel="manifest" href="${p.root}site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="${HEAD.fonts}" rel="stylesheet">
+<link rel="stylesheet" href="${p.root}css/site.css">
+<script>window.DC_PAGE=${JSON.stringify({ page: p.design, root: p.root, identity: p.identity || null })};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}</script>
+<script defer src="${p.root}js/analytics.js"></script>
+</head>
+<body>
+`;
+}
+
+/* ------------------------------------------------------------ pages */
+const pages = [];
+const depthRoot = (p) => '../'.repeat((p.match(/\//g) || []).length);
+const TEMPLATE_FIX = {
+  Main: (t) => mainForms(t),
+  About: (t) => aboutForm(t),
+  Product: (t) => productCheckout(t),
+  Cart: (t) => cartCheckout(t),
+  Shop: (t) => shopMerch(t)
+};
+function designTemplate(name, root) {
+  let t = toTemplate(plainDownloads(D[name].body));
+  if (TEMPLATE_FIX[name]) t = TEMPLATE_FIX[name](t);
+  t = t.replace(/action="(\.\.\/)?thanks\/"/g, `action="${root}thanks/"`);
+  return fixBlobs(t, root);
+}
+
+/* jsdom page environment for prerendering */
+const RUNTIME = fs.readFileSync(path.join(HERE, 'static', 'js', 'dc-runtime.js'), 'utf8')
+  .replace("global.DC = {", "global.DC = {\n    registry: function (n) { return registry[n]; },");
+fs.mkdirSync(path.join(OUT, 'js', 'pages'), { recursive: true });
+fs.writeFileSync(path.join(OUT, 'js', 'dc-runtime.js'), RUNTIME);
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'forms.js'), path.join(OUT, 'js', 'forms.js'));
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'checkout.js'), path.join(OUT, 'js', 'checkout.js'));
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'analytics.js'), path.join(OUT, 'js', 'analytics.js'));
+
+function makeEnv(p, templatesHtml) {
+  const dom = new JSDOM(`<!doctype html><html><head></head><body><div id="dc-root"></div>${templatesHtml}</body></html>`, {
+    url: SITE + '/' + p.path, runScripts: 'outside-only', pretendToBeVisual: true
+  });
+  const w = dom.window;
+  w.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+  w.scrollTo = () => {}; w.HTMLElement.prototype.scrollIntoView = function () {};
+  w.DC_PAGE = { page: p.design, root: p.root, identity: p.identity || null };
+  if (p.identity) for (const k in p.identity) w.localStorage.setItem(k, p.identity[k]);
+  w.eval(RUNTIME);
+  if (p.catalog) w.eval(fs.readFileSync(path.join(OUT, 'js', 'catalog.js'), 'utf8'));
+  w.eval(scriptFor('Header', p.root));
+  w.eval(scriptFor(p.design, p.root));
+  return dom;
+}
+
+const written = {};
+function writePage(p) {
+  const tplHeader = `<template data-dc-template="Header">${designTemplate('Header', p.root)}</template>`;
+  let tplPage = p.template || designTemplate(p.design, p.root);
+  const templatesHtml = tplHeader + `\n<template data-dc-template="${p.design}">${tplPage}</template>`;
+  const dom = makeEnv(p, templatesHtml);
+  const w = dom.window;
+  const root = w.DC.prerender(p.design, w.document.getElementById('dc-root'));
+  const vals = root.comp.renderVals();
+  if (p.after) p.after(vals);
+  const rendered = w.document.getElementById('dc-root').innerHTML;
+  // page script, once per design and depth
+  const jsName = `${p.design}${p.root ? '-' + (p.root.length / 3) : ''}.js`;
+  if (!written[jsName]) { fs.writeFileSync(path.join(OUT, 'js', 'pages', jsName), scriptFor(p.design, p.root)); written[jsName] = 1; }
+  const hdrName = `Header${p.root ? '-' + (p.root.length / 3) : ''}.js`;
+  if (!written[hdrName]) { fs.writeFileSync(path.join(OUT, 'js', 'pages', hdrName), scriptFor('Header', p.root)); written[hdrName] = 1; }
+  const html = headHtml(p) + `<div id="dc-root">${rendered}</div>
+${templatesHtml}
+${p.extraBody || ''}<script src="${p.root}js/dc-runtime.js"></script>
+${p.catalog ? `<script src="${p.root}js/catalog.js"></script>\n<script src="${p.root}js/checkout.js"></script>\n` : ''}<script src="${p.root}js/pages/${hdrName}"></script>
+<script src="${p.root}js/pages/${jsName}"></script>
+<script src="${p.root}js/forms.js"></script>
+<script>DC.start();</script>
+</body>
+</html>
+`;
+  if (/\{\{|<sc-|_blob|window\.claude/.test(rendered)) throw new Error('leftover markup in ' + p.path);
+  const file = p.file || path.join(OUT, p.path, 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  if (!p.noindex) pages.push(p.path);
+  w.close();
+  return vals;
+}
+
+function page(design, pth, title, desc, extra) {
+  return Object.assign({ design, path: pth, root: depthRoot(pth), title, desc }, extra || {});
+}
+
+/* Hidden copies of the forms so Netlify detects them at deploy time. */
+const NETLIFY_FORMS = `<div hidden aria-hidden="true">
+<form name="waitlist" data-netlify="true" netlify-honeypot="bot-field"><input name="email"><input name="source"><input name="bot-field"></form>
+<form name="feedback" data-netlify="true" netlify-honeypot="bot-field"><input name="name"><input name="email"><select name="type"><option>x</option></select><textarea name="message"></textarea><input name="bot-field"></form>
+<form name="shop-waitlist" data-netlify="true" netlify-honeypot="bot-field"><input name="email"><input name="product"><input name="bot-field"></form>
+</div>
+`;
+
+function main() {
+  const { cat } = writeCatalog();
+
+  writePage(page('Main', '', 'STAT-RN | Slides to answers, STAT. Free nursing study notes',
+    'Free nursing study notes for A&P, pathophysiology, pharmacology and pediatrics, with NCLEX-style quizzes, flashcards and a question of the day. Built by a nursing student.', { extraBody: NETLIFY_FORMS }));
+  writePage(page('About', 'about/', 'About STAT-RN | Built by a nursing student, for nursing students',
+    'Who makes STAT-RN, why it is free, and how to send feedback or report a mistake in the notes.'));
+  writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
+    'STAT-RN is always free for nursing students. A small one-time or monthly donation covers hosting and the statrneducation.com domain.'));
+  writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
+    'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
+  writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
+    'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.'));
+  writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
+    'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
+  writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
+  for (const p of cat) {
+    writePage(page('Product', `shop/${p.id}/`, `${p.name} | STAT-RN Shop`,
+      `${p.name}: ${p.what} ${p.format}, $${p.price}. From the STAT-RN shop for nursing students.`.slice(0, 300),
+      { catalog: true, identity: { 'statrn-product': p.id } }));
+  }
+
+  // courses and chapters
+  for (const course of COURSES) {
+    const slug = COURSE_SLUG[course];
+    const vals = writePage(page('Course', slug + '/', `${course} | Free nursing study notes | STAT-RN`,
+      `Free ${course} study notes for nursing students: notebook-style chapter notes, slides, downloads, flashcards and NCLEX-style quizzes with rationales.`,
+      { identity: { 'statrn-course': course } }));
+    const design = CHAPTER_DESIGN[course];
+    if (!design) continue;
+    // chapter list from the chapter design itself
+    const probe = makeEnv(page(design, slug + '/chapter-01/', '', '', { identity: { 'statrn-course': course, 'statrn-chapter': 'Chapter 1' } }), '');
+    const comp = new (probe.window.DC.registry(design))({});
+    const cv = comp.renderVals();
+    probe.window.close();
+    const flat = [];
+    cv.chapterParts.forEach((pt) => pt.chapters.forEach((c) => flat.push({ num: c.num, title: c.title, part: pt.title })));
+    // parse the full template once, then strip other chapters' notebooks per page
+    const full = designTemplate(design, '../../');
+    const tdom = new JSDOM(`<template id="t">${full}</template>`);
+    const tpl = tdom.window.document.getElementById('t');
+    for (const ch of flat) {
+      const pth = `${slug}/${chapterSlug(ch.num)}/`;
+      const identity = { 'statrn-course': course, 'statrn-chapter': ch.num };
+      const env = makeEnv(page(design, pth, '', '', { identity }), '');
+      const v = new (env.window.DC.registry(design))({}).renderVals();
+      env.window.close();
+      const frag = tpl.content.cloneNode(true);
+      frag.querySelectorAll('template[data-sc="if"]').forEach((t) => {
+        const m = /^\{\{(nb[A-Za-z]*\d*)\}\}$/.exec(t.getAttribute('value') || '');
+        if (m && !v[m[1]]) t.remove();
+      });
+      const box = tdom.window.document.createElement('div'); box.appendChild(frag);
+      const short = { 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II' }[course] || course;
+      const ready = !v.noNotes;
+      writePage(page(design, pth, `${ch.num}: ${ch.title} | ${course} | STAT-RN`,
+        ready ? `Free ${short} ${ch.num} notes on ${ch.title}: notebook-style notes by section, slides, downloads, flashcards and an NCLEX-style quiz with rationales.`
+          : `${short} ${ch.num}, ${ch.title}: free STAT-RN study notes and an NCLEX-style quiz are coming soon.`,
+        { identity, template: box.innerHTML }));
+    }
+    console.log(course, flat.length, 'chapters');
+  }
+
+  // thank-you page (no-JS form fallback)
+  writeThanks();
+  writeOrderPage();
+  writeMeta();
+  writeFunctions();
+  console.log('pages', pages.length);
+}
+
+function writeThanks() {
+  const p = { path: 'thanks/', root: '../', title: 'Thank you | STAT-RN', desc: 'Your message was sent.', noindex: true, design: '' };
+  const html = headHtml(p).replace(/<script>window.DC_PAGE[^\n]*\n/, '') + `<main style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">STAT-RN</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Thanks! It went through.</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">We got your message. If you joined a waitlist, we'll email you when it opens.</p>
+<a href="../" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none">Back to STAT-RN</a>
+</main>
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(OUT, 'thanks'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'thanks', 'index.html'), html);
+  const nf = html.replace(/\.\.\//g, '/').replace('Thanks! It went through.', 'This page called in sick.')
+    .replace("We got your message. If you joined a waitlist, we'll email you when it opens.", 'The link may be old, or the page moved. Try the home page or pick a course from the menu.')
+    .replace('Back to STAT-RN', 'Go to the home page').replace(/<title>[^<]*/, '<title>Page not found | STAT-RN').replace(/<link rel="canonical"[^\n]*\n/, '');
+  fs.writeFileSync(path.join(OUT, '404.html'), nf);
+}
+
+/* After Stripe: shows the buyer's download links (checked by the order function). */
+function writeOrderPage() {
+  const p = { path: 'order-complete/', root: '../', title: 'Your order | STAT-RN', desc: 'Download your STAT-RN study guides.', noindex: true, design: '' };
+  const btn = 'display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; font-weight: 600; text-decoration: none';
+  const html = headHtml(p).replace(/<script>window.DC_PAGE[^\n]*\n/, '') + `<main style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">STAT-RN order</p>
+<h1 id="o-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Getting your downloads…</h1>
+<p id="o-msg" role="status" style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">One moment while we confirm your payment.</p>
+<ul id="o-list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%"></ul>
+<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Bookmark this page. Your download links keep working for 30 days. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
+<a href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), sid = q.get('session_id') || '';
+  var T = document.getElementById('o-title'), M = document.getElementById('o-msg'), L = document.getElementById('o-list'), N = document.getElementById('o-note');
+  function fail(t, m) { T.textContent = t; M.textContent = m; }
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return fail('No order found', 'This page needs the link from your checkout. If you just paid, check your email for the Stripe receipt.');
+  var fn = '/.netlify/functions/order?session_id=' + encodeURIComponent(sid);
+  fetch(fn, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
+    if (x.s === 402) return fail('Payment still processing', 'Stripe hasn’t confirmed your payment yet. Refresh this page in a minute.');
+    if (x.s !== 200) return fail('We couldn’t load your order', (x.d && x.d.error) || 'Please try again, or contact us from the About page.');
+    T.textContent = 'Thanks! Your downloads are ready.';
+    M.textContent = x.d.email ? 'A receipt is on its way to ' + x.d.email + '.' : 'Your receipt is on its way.';
+    x.d.items.forEach(function (it) {
+      var li = document.createElement('li');
+      li.style.cssText = 'display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #DDE2E8; border-radius: 12px; background: #FFFFFF';
+      var n = document.createElement('span'); n.textContent = it.name; n.style.cssText = 'font-size: 17px; font-weight: 600';
+      var a = document.createElement('a'); a.href = fn + '&id=' + encodeURIComponent(it.id); a.setAttribute('download', '');
+      a.textContent = 'Download PDF'; a.setAttribute('aria-label', 'Download ' + it.name + ' (PDF)'); a.style.cssText = '${btn}; background: #0F1B2D; color: #FFFFFF';
+      li.appendChild(n); li.appendChild(a); L.appendChild(li);
+    });
+    N.hidden = false;
+    try {
+      var bought = x.d.paidIds || [], c = JSON.parse(localStorage.getItem('statrn-cart') || '[]');
+      localStorage.setItem('statrn-cart', JSON.stringify(c.filter(function (id) { return bought.indexOf(id) === -1; })));
+    } catch (e) {}
+  }).catch(function () { fail('We couldn’t load your order', 'Check your connection and refresh this page.'); });
+})();
+</script>
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(OUT, 'order-complete'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'order-complete', 'index.html'), html);
+}
+
+/* Netlify Functions (deployed separately from the drag-and-drop folder). */
+function writeFunctions() {
+  if (!FN) return;
+  fs.rmSync(FN, { recursive: true, force: true });
+  fs.mkdirSync(path.join(FN, 'private'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(HERE, 'functions'))) fs.copyFileSync(path.join(HERE, 'functions', f), path.join(FN, f));
+  fs.writeFileSync(path.join(FN, 'products.json'), JSON.stringify(FN_DATA, null, 2) + '\n');
+  let n = 0;
+  for (const rel of PAID) if (fs.existsSync(path.join(SRC, rel))) { fs.copyFileSync(path.join(SRC, rel), path.join(FN, 'private', path.basename(rel))); n++; }
+  console.log('functions written; private PDFs', n, 'of', PAID.size);
+}
+
+function writeMeta() {
+  const lines = ['# Notes, slides and worksheets save to the device instead of opening in the browser.'];
+  for (const dir of new Set(Object.values(ASSETS).map((v) => path.dirname(v)))) {
+    if (/\/(notes|slides|worksheets)$/.test(dir) || /^files\/(notes|slides)$/.test(dir)) lines.push('/' + encPath(dir) + '/*', '  Content-Disposition: attachment', '');
+  }
+  lines.push('/files/*', '  Cache-Control: public, max-age=604800', '', '/media/*', '  Cache-Control: public, max-age=604800', '',
+    '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
+  fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
+  fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+  for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
+  // media and files that are present
+  let copied = 0, missing = [];
+  for (const rel of new Set(Object.values(ASSETS))) {
+    const src = path.join(SRC, rel);
+    if (PAID.has(rel)) continue;
+    if (fs.existsSync(src)) { fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.copyFileSync(src, path.join(OUT, rel)); copied++; }
+    else missing.push(rel);
+  }
+  fs.writeFileSync(path.join(HERE, 'missing-files.txt'), missing.join('\n') + '\n');
+  console.log('assets copied', copied, 'missing', missing.length);
+}
+
+main();

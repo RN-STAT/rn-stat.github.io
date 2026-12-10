@@ -1,0 +1,73 @@
+/* Shared helpers for the STAT-RN shop functions. No npm packages: plain fetch to the Stripe API. */
+const data = require('./products.json');
+
+const API = 'https://api.stripe.com/v1';
+
+function flat(obj, prefix, out) {
+  out = out || [];
+  for (const k of Object.keys(obj)) {
+    const v = obj[k], key = prefix ? prefix + '[' + k + ']' : k;
+    if (v === undefined || v === null) continue;
+    if (typeof v === 'object') flat(v, key, out);
+    else out.push([key, String(v)]);
+  }
+  return out;
+}
+
+async function stripe(method, path, params) {
+  const body = new URLSearchParams(flat(params || {}));
+  const url = API + path + (method === 'GET' && params ? '?' + body : '');
+  const r = await fetch(url, {
+    method,
+    headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: method === 'GET' ? undefined : body
+  });
+  const d = await r.json();
+  if (!r.ok) { const e = new Error((d.error && d.error.message) || 'Stripe error ' + r.status); e.status = r.status; throw e; }
+  return d;
+}
+
+const configured = () => /^(sk|rk)_(test|live)_/.test(process.env.STRIPE_SECRET_KEY || '');
+
+/* A product is sellable when its PDF is deployed; a bundle when all its products' PDFs are. */
+function sellable(id) {
+  const p = data.products[id];
+  if (p) return !!p.file;
+  const b = data.bundles[id];
+  return !!b && b.items.every((i) => data.products[i] && data.products[i].file);
+}
+const allIds = () => Object.keys(data.products).concat(Object.keys(data.bundles));
+const nameOf = (id) => (data.products[id] || data.bundles[id] || {}).name || id;
+
+/* id -> active one-time Stripe price whose lookup key is that id */
+async function pricesFor(ids) {
+  const out = {};
+  for (let i = 0; i < ids.length; i += 10) {
+    const chunk = ids.slice(i, i + 10);
+    const q = { active: 'true', limit: '100', type: 'one_time' };
+    chunk.forEach((id, n) => { q['lookup_keys[' + n + ']'] = id; });
+    const d = await stripe('GET', '/prices', q);
+    for (const p of d.data) if (p.lookup_key && chunk.includes(p.lookup_key)) out[p.lookup_key] = p;
+  }
+  return out;
+}
+
+/* products a set of paid ids gives access to (bundles expanded) */
+function entitled(ids) {
+  const set = new Set();
+  for (const id of ids) {
+    if (data.products[id]) set.add(id);
+    else if (data.bundles[id]) data.bundles[id].items.forEach((i) => set.add(i));
+  }
+  return [...set].filter((id) => data.products[id] && data.products[id].file);
+}
+
+const json = (status, obj, headers) => ({
+  statusCode: status,
+  headers: Object.assign({ 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, headers || {}),
+  body: JSON.stringify(obj)
+});
+
+const siteUrl = () => (process.env.URL || 'https://statrneducation.com').replace(/\/$/, '');
+
+module.exports = { data, stripe, configured, sellable, allIds, nameOf, pricesFor, entitled, json, siteUrl };

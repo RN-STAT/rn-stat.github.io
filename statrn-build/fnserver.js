@@ -1,0 +1,55 @@
+// Local test server: static site + Netlify functions, with a fake Stripe API.
+const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
+const [SITE, FN, PORT] = [process.argv[2], process.argv[3], +process.argv[4]];
+process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+process.env.URL = 'http://localhost:' + PORT;
+
+// fake Stripe: prices exist for ap1, ap2, apcards, b-aplab, and also 'disease' (no PDF -> must stay off)
+const PRICES = { ap1: 1200, ap2: 1200, apcards: 1400, 'b-aplab': 3900, disease: 2200 };
+const sessions = {};
+const realFetch = global.fetch;
+global.fetch = async (u, o = {}) => {
+  if (!String(u).startsWith('https://api.stripe.com/')) return realFetch(u, o);
+  const p = new URL(u); const body = new URLSearchParams(o.body ? String(o.body) : '');
+  const res = (s, d) => new Response(JSON.stringify(d), { status: s });
+  if (p.pathname === '/v1/prices') {
+    const keys = [...p.searchParams].filter(([k]) => k.startsWith('lookup_keys')).map(([, v]) => v);
+    return res(200, { data: keys.filter((k) => PRICES[k]).map((k) => ({ id: 'price_' + k, lookup_key: k, unit_amount: PRICES[k] })) });
+  }
+  if (p.pathname === '/v1/checkout/sessions' && o.method === 'POST') {
+    const id = 'cs_test_' + Math.random().toString(36).slice(2);
+    const items = [...body].filter(([k]) => /line_items\[\d+\]\[price\]/.test(k)).map(([, v]) => v);
+    sessions[id] = { id, items, created: Math.floor(Date.now() / 1000), payment_status: 'paid', customer_details: { email: 'buyer@example.com' }, success_url: body.get('success_url') };
+    return res(200, { id, url: 'http://localhost:' + PORT + '/__fake_stripe/' + id });
+  }
+  let m;
+  if ((m = /^\/v1\/checkout\/sessions\/([^/]+)\/line_items$/.exec(p.pathname))) {
+    const s = sessions[m[1]]; if (!s) return res(404, { error: { message: 'No such session' } });
+    return res(200, { data: s.items.map((pid) => ({ price: { id: pid, lookup_key: pid.replace('price_', '') } })) });
+  }
+  if ((m = /^\/v1\/checkout\/sessions\/([^/]+)$/.exec(p.pathname))) {
+    const s = sessions[m[1]]; return s ? res(200, s) : res(404, { error: { message: 'No such session' } });
+  }
+  return res(404, { error: { message: 'unmocked ' + p.pathname } });
+};
+const fns = { checkout: require(path.join(FN, 'checkout.js')), order: require(path.join(FN, 'order.js')) };
+
+http.createServer(async (req, res) => {
+  const u = url.parse(req.url, true);
+  if (u.pathname.startsWith('/__fake_stripe/')) {           // "pay" then return like Stripe does
+    const id = u.pathname.split('/').pop();
+    res.writeHead(302, { Location: sessions[id].success_url.replace('{CHECKOUT_SESSION_ID}', id) }); return res.end();
+  }
+  const m = /^\/\.netlify\/functions\/(\w+)$/.exec(u.pathname);
+  if (m && fns[m[1]]) {
+    let body = ''; for await (const c of req) body += c;
+    const r = await fns[m[1]].handler({ httpMethod: req.method, body, queryStringParameters: u.query });
+    res.writeHead(r.statusCode, r.headers); return res.end(r.isBase64Encoded ? Buffer.from(r.body, 'base64') : r.body);
+  }
+  let f = path.join(SITE, decodeURIComponent(u.pathname));
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
+  if (!fs.existsSync(f)) { res.writeHead(404); return res.end('nf'); }
+  const ext = path.extname(f);
+  res.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png' }[ext] || 'application/octet-stream' });
+  fs.createReadStream(f).pipe(res);
+}).listen(PORT, () => console.log('up', PORT));

@@ -1,0 +1,122 @@
+{
+  "products": {
+    "disease": {
+      "name": "Disease Survival Guide",
+      "file": null
+    },
+    "pharmguide": {
+      "name": "Pharm Survival Guide",
+      "file": null
+    },
+    "ap1": {
+      "name": "A&P I Lab Booklet",
+      "file": "STAT-RN A&P I Lab Booklet.pdf"
+    },
+    "ap2": {
+      "name": "A&P II Lab Booklet",
+      "file": "STAT-RN A&P II Lab Booklet.pdf"
+    },
+    "apcards": {
+      "name": "A&P Lab Practical Cards",
+      "file": "STAT-RN A&P Lab Practical Cards.pdf"
+    },
+    "apwork": {
+      "name": "A&P Lab Workbook",
+      "file": "STAT-RN A&P Lab Workbook.pdf"
+    },
+    "ob": {
+      "name": "OB Survival Guide",
+      "file": null
+    },
+    "peds": {
+      "name": "Peds Survival Guide",
+      "file": null
+    },
+    "pocket": {
+      "name": "Clinical Pocket Guide",
+      "file": null
+    },
+    "templates": {
+      "name": "Clinical Templates",
+      "file": null
+    },
+    "pharmcards": {
+      "name": "Pharm Flashcards",
+      "file": null
+    },
+    "clincards": {
+      "name": "Clinical Flashcards",
+      "file": null
+    },
+    "obpedscards": {
+      "name": "OB and Peds Flashcards",
+      "file": null
+    },
+    "dose": {
+      "name": "Dosage Calculations Workbook",
+      "file": null
+    },
+    "ecg": {
+      "name": "ECG Rhythm Workbook",
+      "file": null
+    },
+    "priority": {
+      "name": "Priority Guide for the NCLEX-RN®",
+      "file": null
+    },
+    "textbook": {
+      "name": "Prep Textbook for the NCLEX-RN®",
+      "file": null
+    }
+  },
+  "bundles": {
+    "b-clinical": {
+      "name": "Clinical Year Bundle",
+      "items": [
+        "ob",
+        "peds",
+        "obpedscards",
+        "templates"
+      ]
+    },
+    "b-nclex": {
+      "name": "NCLEX® Bundle",
+      "items": [
+        "textbook",
+        "priority",
+        "pharmcards"
+      ]
+    },
+    "b-aplab": {
+      "name": "A&P Lab Bundle",
+      "items": [
+        "ap1",
+        "ap2",
+        "apcards",
+        "apwork"
+      ]
+    },
+    "b-all": {
+      "name": "The Complete STAT-RN Library",
+      "items": [
+        "disease",
+        "pharmguide",
+        "ap1",
+        "ap2",
+        "apcards",
+        "apwork",
+        "ob",
+        "peds",
+        "pocket",
+        "templates",
+        "pharmcards",
+        "clincards",
+        "obpedscards",
+        "dose",
+        "ecg",
+        "priority",
+        "textbook"
+      ]
+    }
+  }
+}

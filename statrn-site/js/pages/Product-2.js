@@ -50,8 +50,15 @@ DC.define('Product', class Component extends DCLogic {
 });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const st = this.state || {}; const p = v.p;
-  v.checkoutUrl = p.checkoutUrl || ''; v.hasCheckout = !!p.checkoutUrl; v.noCheckout = !p.checkoutUrl;
-  v.buyLabel = 'Check out now · $' + p.price; v.wlProduct = p.name;
+  const S = window.STATRN_SHOP;
+  v.paying = !!st.paying; v.payErr = !!st.payErr; v.payErrText = st.payErr || '';
+  const pay = (ids) => { if (!S || st.paying) return; this.setState({ paying: true, payErr: '' }); S.start(ids).then((msg) => this.setState({ paying: false, payErr: msg })); };
+  const ok = !!(S && S.isReady(p.id));
+  v.hasCheckout = ok; v.noCheckout = !ok;
+  v.buyLabel = st.paying ? 'Opening secure checkout…' : 'Check out now · $' + p.price;
+  v.buyNow = () => pay([p.id]); v.wlProduct = p.name;
   v.wlOpen = !st.wlDone; v.wlDone = !!st.wlDone;
   v.joinWaitlist = () => this.setState({ wlDone: true });
   return v; }; })(DC.registry('Product'));
+(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
+  if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('Product'));

@@ -1,0 +1,56 @@
+/*
+ * GET  /.netlify/functions/checkout  -> { ready: [ids on sale] }
+ * POST /.netlify/functions/checkout  { ids: [...] } -> { url } (Stripe Checkout, one payment for the cart)
+ * Needs the STRIPE_SECRET_KEY environment variable in Netlify. Prices come from Stripe
+ * (price lookup key = product id), never from the browser.
+ */
+const S = require('./_stripe');
+
+exports.handler = async (event) => {
+  if (event.httpMethod === 'GET') {
+    if (!S.configured()) return S.json(200, { ready: [] });
+    try {
+      const ids = S.allIds().filter(S.sellable);
+      const prices = await S.pricesFor(ids);
+      return S.json(200, { ready: ids.filter((id) => prices[id]) }, { 'Cache-Control': 'public, max-age=60' });
+    } catch (e) {
+      console.error('ready check failed:', e.message);
+      return S.json(200, { ready: [] });
+    }
+  }
+  if (event.httpMethod !== 'POST') return S.json(405, { error: 'Method not allowed' });
+  if (!S.configured()) return S.json(503, { error: 'Checkout isn’t open yet. Join the waitlist and we’ll email you.' });
+
+  let ids;
+  try { ids = JSON.parse(event.body || '{}').ids; } catch (e) { ids = null; }
+  if (!Array.isArray(ids) || !ids.length || ids.length > 30 || !ids.every((x) => typeof x === 'string')) return S.json(400, { error: 'Your cart is empty.' });
+  ids = [...new Set(ids)];
+  const unknown = ids.filter((id) => !S.data.products[id] && !S.data.bundles[id]);
+  if (unknown.length) return S.json(400, { error: 'Some cart items no longer exist. Remove them and try again.' });
+
+  // Don't charge twice for a product that's also inside a bundle in the cart.
+  for (const b of ids.filter((id) => S.data.bundles[id])) {
+    const dup = ids.filter((id) => id !== b && (S.data.bundles[b].items.includes(id) || (S.data.bundles[id] && S.data.bundles[id].items.some((i) => S.data.bundles[b].items.includes(i)))));
+    if (dup.length) return S.json(409, { error: 'The ' + S.nameOf(b) + ' already includes ' + dup.map(S.nameOf).join(', ') + '. Remove ' + (dup.length > 1 ? 'those' : 'it') + ' from your cart so you don’t pay twice.' });
+  }
+
+  try {
+    const prices = await S.pricesFor(ids.filter(S.sellable));
+    const missing = ids.filter((id) => !prices[id]);
+    if (missing.length) return S.json(409, { error: 'Not on sale yet: ' + missing.map(S.nameOf).join(', ') + '. Remove ' + (missing.length > 1 ? 'them' : 'it') + ' to check out the rest.' });
+    const base = S.siteUrl();
+    const session = await S.stripe('POST', '/checkout/sessions', {
+      mode: 'payment',
+      line_items: ids.map((id) => ({ price: prices[id].id, quantity: 1 })),
+      success_url: base + '/order-complete/?session_id={CHECKOUT_SESSION_ID}',
+      cancel_url: base + '/cart/',
+      allow_promotion_codes: 'true',
+      payment_intent_data: { description: ('STAT-RN: ' + ids.map(S.nameOf).join(', ')).slice(0, 1000) },
+      metadata: { ids: ids.join(',').slice(0, 500) }
+    });
+    return S.json(200, { url: session.url });
+  } catch (e) {
+    console.error('checkout failed:', e.message);
+    return S.json(502, { error: 'Checkout could not start. Please try again in a minute.' });
+  }
+};
