@@ -1,0 +1,57 @@
+/* Product page logic, from design/Product.dc.html */
+DC.define('Product', class Component extends DCLogic {
+  componentDidMount() {
+    try { const id = window.localStorage.getItem('statrn-product'); const c = JSON.parse(window.localStorage.getItem('statrn-cart') || '[]'); this.setState({ id: id || null, cart: Array.isArray(c) ? c : [] }); } catch (e) {}
+  }
+  renderVals() {
+    const CATALOG = window.STATRN_CATALOG;
+    const BUNDLES = window.STATRN_BUNDLES;
+
+    const readCart = () => { try { const c = JSON.parse(window.localStorage.getItem('statrn-cart') || '[]'); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
+    const writeCart = (c) => { try { window.localStorage.setItem('statrn-cart', JSON.stringify(c)); window.dispatchEvent(new Event('statrn-cart')); } catch (e) {} };
+    const bundleOf = (id) => BUNDLES.find((b) => b.id === id);
+    const covered = (cart, id) => cart.some((c) => { const b = bundleOf(c); return b && b.items.includes(id); });
+    const addToCart = (cart, id) => {
+      if (cart.includes(id) || covered(cart, id)) return cart;
+      const b = bundleOf(id);
+      const next = b ? cart.filter((c) => !b.items.includes(c) && !(id === 'b-all' && bundleOf(c))) : cart.slice();
+      next.push(id); writeCart(next); return next;
+    };
+
+    const st = this.state || {};
+    const cart = st.cart || [];
+    const id = (st.id && CATALOG.some((x) => x.id === st.id)) ? st.id : (this.props.product ?? 'disease');
+    const p = CATALOG.find((x) => x.id === id) || CATALOG[0];
+    const img = st.img || 'cover';
+    const open = (nid) => () => { try { window.localStorage.setItem('statrn-product', nid); } catch (e) {} this.setState({ id: nid, img: 'cover' }); };
+    const added = cart.includes(p.id) || covered(cart, p.id);
+    const b = BUNDLES.filter((x) => x.items.includes(p.id) && x.id !== 'b-all')[0] || BUNDLES.find((x) => x.id === 'b-all');
+    const names = b.items.map((i) => (CATALOG.find((x) => x.id === i) || {}).name).filter(Boolean);
+    const bAdded = cart.includes(b.id);
+    const stages = p.stage.split(' ');
+    const related = CATALOG.filter((x) => x.id !== p.id && x.stage.split(' ').some((s) => stages.includes(s))).slice(0, 4);
+    const thumbStyle = (on) => 'width: 100%; aspect-ratio: 1 / 1; height: auto; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: #FFFFFF; border: ' + (on ? '2.5px solid #C8102E' : '1.5px solid #C5CCD6');
+    return {
+      p,
+      hasBadge: !!p.badge,
+      priceText: '$' + p.price,
+      mainImg: img === 'sample' ? p.sample : img === 'devices' ? p.devices : img === 'contents' ? p.contents : img === 'more' ? p.more : p.cover,
+      mainAlt: p.name + (img === 'sample' ? ', sample page' : img === 'devices' ? ', shown on a laptop and a phone' : img === 'contents' ? ', ' + p.contentsLabel : img === 'more' ? ', ' + p.moreLabel : ', cover'),
+      thumbs: [['cover', p.cover, 'Show cover'], ['devices', p.devices, 'Show it on a laptop and phone'], ['sample', p.sample, 'Show a sample page'], ['contents', p.contents, 'Show the ' + p.contentsLabel], ['more', p.more, 'Show the ' + p.moreLabel]].map(([k, src, label]) => ({ src, label, pressed: img === k ? 'true' : 'false', style: thumbStyle(img === k), pick: () => this.setState({ img: k }) })),
+      added,
+      addLabel: added ? (cart.includes(p.id) ? 'In your cart' : 'Included in a bundle in your cart') : 'Add to cart · $' + p.price,
+      addStyle: 'min-height: 52px; padding: 0 28px; border-radius: 12px; border: 0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; ' + (added ? 'background: #E1E5EB; color: #3D4757' : 'background: #C8102E; color: #FFFFFF'),
+      add: () => this.setState({ cart: addToCart(cart, p.id) }),
+      hasBundle: !!b,
+      bundle: { name: b.name, priceText: '$' + b.price, wasText: '$' + b.was, list: b.id === 'b-all' ? 'All 17 STAT-RN products' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
+      related: related.map((x) => ({ name: x.name, cover: x.cover, priceText: '$' + x.price, open: open(x.id) }))
+    };
+  }
+});
+(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  const v = base.call(this); const st = this.state || {}; const p = v.p;
+  v.checkoutUrl = p.checkoutUrl || ''; v.hasCheckout = !!p.checkoutUrl; v.noCheckout = !p.checkoutUrl;
+  v.buyLabel = 'Check out now · $' + p.price; v.wlProduct = p.name;
+  v.wlOpen = !st.wlDone; v.wlDone = !!st.wlDone;
+  v.joinWaitlist = () => this.setState({ wlDone: true });
+  return v; }; })(DC.registry('Product'));

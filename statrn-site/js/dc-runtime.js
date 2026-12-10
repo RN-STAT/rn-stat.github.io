@@ -1,0 +1,384 @@
+/*
+ * STAT-RN page runtime. Plain JavaScript, no dependencies.
+ *
+ * Each page ships its markup as a <template> (holes {{name}}, <template data-sc="if">,
+ * <template data-sc="for">, <template data-sc="import">) plus a small component class
+ * whose renderVals() returns the values for the holes. This file renders the template
+ * with those values and re-renders when setState() is called, patching the page in place.
+ */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var registry = {};
+  var templates = {};
+  var nextId = 1;
+
+  /* ---------------------------------------------------------------- page routes */
+  var CFG = global.DC_PAGE || {};
+  var ROOT = CFG.root || '';
+  var COURSE_SLUG = {
+    'Anatomy & Physiology I': 'anatomy-physiology-1',
+    'Anatomy & Physiology II': 'anatomy-physiology-2',
+    'Pathophysiology': 'pathophysiology',
+    'Pharmacology': 'pharmacology',
+    'OB / Maternal-Newborn': 'ob-maternal-newborn',
+    'Med-Surg I': 'med-surg-1',
+    'Med-Surg II': 'med-surg-2',
+    'Pediatrics': 'pediatrics'
+  };
+  var FIXED_COURSE = { PathoChapter: 'Pathophysiology', PharmChapter: 'Pharmacology', PedsChapter: 'Pediatrics' };
+  var STATIC = { Main: '', About: 'about/', Donate: 'donate/', Downloads: 'downloads/', StudyTools: 'study-tools/', Shop: 'shop/', Cart: 'cart/' };
+
+  function ls(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
+  function chapterSlug(num) {
+    var m = /(\d+)\s*$/.exec(num || '');
+    if (/^Atlas\s+(\w+)/i.test(num || '')) return 'atlas-' + /^Atlas\s+(\w+)/i.exec(num)[1].toLowerCase();
+    return m ? 'chapter-' + (m[1].length < 2 ? '0' : '') + m[1] : 'chapter-01';
+  }
+  function courseUrl(course) { return COURSE_SLUG[course] ? COURSE_SLUG[course] + '/' : 'anatomy-physiology-1/'; }
+  function chapterUrl(page) {
+    var course = FIXED_COURSE[page] || ls('statrn-course');
+    if (page === 'Chapter' && course !== 'Anatomy & Physiology II') course = 'Anatomy & Physiology I';
+    return courseUrl(course) + chapterSlug(ls('statrn-chapter')) + '/';
+  }
+  /* "Chapter.dc.html#x" style links -> real URLs, read at click time from localStorage */
+  function resolve(href) {
+    var m = /^([A-Za-z]+)\.dc\.html(#.*)?$/.exec(href || '');
+    if (!m) return null;
+    var page = m[1], hash = m[2] || '', path;
+    if (page in STATIC) path = STATIC[page];
+    else if (page === 'Course') path = courseUrl(ls('statrn-course'));
+    else if (/Chapter$/.test(page)) path = chapterUrl(page);
+    else if (page === 'Product') path = 'shop/' + (ls('statrn-product') || 'disease') + '/';
+    else path = '';
+    return ROOT + path;
+  }
+  function resolveFull(href) {
+    var m = /^([A-Za-z]+)\.dc\.html(#.*)?$/.exec(href || '');
+    if (!m) return null;
+    return (resolve(m[1] + '.dc.html') || './') + (m[2] || '');
+  }
+  /* If a page's own course/chapter/product changes in localStorage, go to that URL. */
+  function identityUrl() {
+    var id = CFG.identity;
+    if (!id) return null;
+    for (var k in id) {
+      if (ls(k) !== null && ls(k) !== id[k]) {
+        if (CFG.page === 'Course') return ROOT + courseUrl(ls('statrn-course'));
+        if (CFG.page === 'Product') return ROOT + 'shop/' + ls('statrn-product') + '/';
+        if (/Chapter$/.test(CFG.page)) {
+          if (k === 'statrn-course' && !FIXED_COURSE[CFG.page] && ls('statrn-chapter') === id['statrn-chapter']) {
+            // course switched without picking a chapter: open that course's page
+            return ROOT + courseUrl(ls('statrn-course'));
+          }
+          return ROOT + chapterUrl(CFG.page);
+        }
+      }
+    }
+    return null;
+  }
+
+  /* ---------------------------------------------------------------- compile */
+  function parts(s) {
+    var out = [], re = /\{\{([^}]*)\}\}/g, last = 0, m;
+    while ((m = re.exec(s))) {
+      if (m.index > last) out.push(s.slice(last, m.index));
+      out.push({ e: m[1].trim() });
+      last = re.lastIndex;
+    }
+    if (last < s.length) out.push(s.slice(last));
+    return out;
+  }
+  function hasHole(p) { for (var i = 0; i < p.length; i++) if (typeof p[i] !== 'string') return true; return false; }
+
+  function compileKids(parent) {
+    var out = [];
+    var kids = parent.childNodes;
+    for (var i = 0; i < kids.length; i++) {
+      var c = compileNode(kids[i]);
+      if (c) out.push(c);
+    }
+    return out;
+  }
+  function compileNode(n) {
+    if (n.nodeType === 3) {
+      var p = parts(n.data);
+      return { t: 3, id: nextId++, p: p, dyn: hasHole(p), s: n.data };
+    }
+    if (n.nodeType !== 1) return null;
+    if (n.localName === 'template' && n.getAttribute('data-sc')) {
+      var kind = n.getAttribute('data-sc');
+      var body = compileKids(n.content);
+      if (kind === 'if') return { t: 'if', id: nextId++, e: parts(n.getAttribute('value'))[0].e, k: body };
+      if (kind === 'for') return { t: 'for', id: nextId++, e: parts(n.getAttribute('list'))[0].e, as: n.getAttribute('as'), k: body };
+      if (kind === 'import') {
+        var props = [];
+        for (var a = 0; a < n.attributes.length; a++) {
+          var at = n.attributes[a];
+          if (/^(data-sc|name|hint-.*)$/.test(at.name)) continue;
+          props.push([at.name.replace(/-([a-z])/g, function (_, ch) { return ch.toUpperCase(); }), parts(at.value)]);
+        }
+        return { t: 'import', id: nextId++, name: n.getAttribute('name'), props: props };
+      }
+    }
+    var attrs = [];
+    for (var j = 0; j < n.attributes.length; j++) {
+      var at2 = n.attributes[j];
+      attrs.push([at2.name, parts(at2.value)]);
+    }
+    return { t: 1, id: nextId++, tag: n.localName, ns: n.namespaceURI, a: attrs, k: compileKids(n.localName === 'template' ? n.content : n) };
+  }
+
+  /* ---------------------------------------------------------------- render */
+  function lookup(expr, scope, vals) {
+    if (expr === 'true') return true;
+    if (expr === 'false') return false;
+    var path = expr.split('.');
+    var v = (scope && Object.prototype.hasOwnProperty.call(scope, path[0])) ? scope[path[0]] : (vals ? vals[path[0]] : undefined);
+    for (var i = 1; i < path.length && v != null; i++) v = v[path[i]];
+    return v;
+  }
+  function text(v) { return (v === null || v === undefined || v === false || v === true) ? '' : String(v); }
+  function joinParts(p, scope, vals) {
+    var s = '';
+    for (var i = 0; i < p.length; i++) s += typeof p[i] === 'string' ? p[i] : text(lookup(p[i].e, scope, vals));
+    return s;
+  }
+
+  function Ctx(root) { this.root = root; this.mounts = []; this.refs = []; }
+
+  function buildList(nodes, scope, vals, ctx, key, out, comp) {
+    for (var i = 0; i < nodes.length; i++) buildNode(nodes[i], scope, vals, ctx, key, out, comp);
+    return out;
+  }
+  function buildNode(c, scope, vals, ctx, key, out, comp) {
+    if (c.t === 3) {
+      var tn = doc.createTextNode(c.dyn ? joinParts(c.p, scope, vals) : c.s);
+      tn.__dcKey = key + c.id;
+      out.push(tn);
+      return;
+    }
+    if (c.t === 'if') {
+      if (lookup(c.e, scope, vals)) buildList(c.k, scope, vals, ctx, key, out, comp);
+      return;
+    }
+    if (c.t === 'for') {
+      var list = lookup(c.e, scope, vals) || [];
+      for (var i = 0; i < list.length; i++) {
+        var sc = Object.create(scope || null);
+        sc[c.as] = list[i];
+        buildList(c.k, sc, vals, ctx, key + c.id + '.' + i + '/', out, comp);
+      }
+      return;
+    }
+    if (c.t === 'import') {
+      var props = {};
+      for (var p = 0; p < c.props.length; p++) {
+        var pp = c.props[p][1];
+        props[c.props[p][0]] = (pp.length === 1 && typeof pp[0] !== 'string') ? lookup(pp[0].e, scope, vals) : joinParts(pp, scope, vals);
+      }
+      var slot = key + c.id;
+      comp.__kids = comp.__kids || {};
+      var child = comp.__kids[slot];
+      if (!child) {
+        child = comp.__kids[slot] = new registry[c.name](props);
+        child.__root = ctx.root;
+        ctx.mounts.push(child);
+      }
+      child.props = props;
+      var cv = child.renderVals();
+      buildList(templates[c.name], null, cv, ctx, slot + '>', out, child);
+      return;
+    }
+    var el = c.ns && c.ns !== 'http://www.w3.org/1999/xhtml' ? doc.createElementNS(c.ns, c.tag) : doc.createElement(c.tag);
+    el.__dcKey = key + c.id;
+    for (var a = 0; a < c.a.length; a++) {
+      var name = c.a[a][0], pr = c.a[a][1];
+      var single = pr.length === 1 && typeof pr[0] !== 'string';
+      if (name.slice(0, 2) === 'on' && single) {
+        var fn = lookup(pr[0].e, scope, vals);
+        if (typeof fn === 'function') {
+          var ev = name.slice(2);
+          if (ev === 'change' && (c.tag === 'textarea' || (c.tag === 'input' && !/^(checkbox|radio|file)$/.test(attrOf(c, 'type'))))) ev = 'input';
+          (el.__dcOn = el.__dcOn || {})[ev] = fn;
+        }
+        continue;
+      }
+      if (name === 'ref' && single) {
+        var rf = lookup(pr[0].e, scope, vals);
+        if (typeof rf === 'function') ctx.refs.push([el.__dcKey, rf]);
+        continue;
+      }
+      var v;
+      if (single) {
+        v = lookup(pr[0].e, scope, vals);
+        if (v === false || v === null || v === undefined) {
+          if (name.slice(0, 5) === 'aria-' && v === false) v = 'false';
+          else continue;
+        } else if (v === true) v = name.slice(0, 5) === 'aria-' ? 'true' : '';
+        else v = String(v);
+      } else v = hasHole(pr) ? joinParts(pr, scope, vals) : pr[0] === undefined ? '' : pr.join('');
+      if (name === 'href') {
+        var r = resolveFull(v);
+        if (r !== null) { el.__dcRoute = v; v = r; }
+      }
+      if (name === 'value' && single && /^(input|textarea|select)$/.test(c.tag)) el.__dcValue = v;
+      el.setAttribute(name, v);
+    }
+    buildList(c.k, scope, vals, ctx, key, [], comp).forEach(function (k) { el.appendChild(k); });
+    out.push(el);
+  }
+  function attrOf(c, n) { for (var i = 0; i < c.a.length; i++) if (c.a[i][0] === n) return c.a[i][1].join(''); return ''; }
+
+  /* ---------------------------------------------------------------- patch */
+  function same(o, n) {
+    if (o.nodeType !== n.nodeType) return false;
+    if (o.nodeType === 3) return true;
+    return o.nodeName === n.nodeName && (o.nodeName !== 'INPUT' || o.type === n.type);
+  }
+  function patchNode(o, n) {
+    if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+    var oa = o.attributes, na = n.attributes, i;
+    for (i = oa.length - 1; i >= 0; i--) if (!n.hasAttribute(oa[i].name)) o.removeAttribute(oa[i].name);
+    for (i = 0; i < na.length; i++) if (o.getAttribute(na[i].name) !== na[i].value) o.setAttribute(na[i].name, na[i].value);
+    o.__dcOn = n.__dcOn; o.__dcRoute = n.__dcRoute; o.__dcValue = n.__dcValue;
+    if (n.__dcValue !== undefined && o.value !== n.__dcValue && doc.activeElement !== o) o.value = n.__dcValue;
+    else if (n.__dcValue !== undefined && o.value !== n.__dcValue && o.nodeName === 'SELECT') o.value = n.__dcValue;
+    patchChildren(o, Array.prototype.slice.call(n.childNodes));
+  }
+  function patchChildren(parent, kids) {
+    var old = {};
+    for (var c = parent.firstChild; c; c = c.nextSibling) if (c.__dcKey) old[c.__dcKey] = c;
+    var ref = parent.firstChild;
+    for (var i = 0; i < kids.length; i++) {
+      var n = kids[i];
+      var o = n.__dcKey && old[n.__dcKey];
+      if (o && same(o, n)) { delete old[n.__dcKey]; patchNode(o, n); n = o; }
+      if (n === ref) ref = ref.nextSibling;
+      else parent.insertBefore(n, ref);
+    }
+    while (ref) { var nx = ref.nextSibling; parent.removeChild(ref); ref = nx; }
+  }
+  function finishNew(root) {
+    // properties the markup can't carry (muted video, controlled values)
+    var vids = root.querySelectorAll ? root.querySelectorAll('video[muted]') : [];
+    for (var i = 0; i < vids.length; i++) vids[i].muted = true;
+  }
+
+  /* ---------------------------------------------------------------- components */
+  function Logic(props) { this.props = props || {}; this.state = undefined; }
+  Logic.prototype.setState = function (patch) {
+    if (typeof patch === 'function') patch = patch(this.state || {}, this.props);
+    this.state = Object.assign({}, this.state || {}, patch || {});
+    schedule(this.__root);
+  };
+  Logic.prototype.forceUpdate = function () { schedule(this.__root); };
+  Logic.prototype.renderVals = function () { return {}; };
+
+  function Root(name, mount) {
+    this.name = name; this.mount = mount; this.comp = new registry[name]({}); this.comp.__root = this;
+    this.pending = false; this.first = true;
+  }
+  Root.prototype.render = function (opts) {
+    this.pending = false;
+    var ctx = new Ctx(this);
+    var vals = this.comp.renderVals();
+    var nodes = buildList(templates[this.name], null, vals, ctx, '', [], this.comp);
+    if (this.first) {
+      while (this.mount.firstChild) this.mount.removeChild(this.mount.firstChild);
+      nodes.forEach(function (n) { this.mount.appendChild(n); }, this);
+      finishNew(this.mount);
+    } else {
+      patchChildren(this.mount, nodes);
+      finishNew(this.mount);
+    }
+    if (opts && opts.noLifecycle) { this.first = false; return; }
+    var self = this;
+    // refs: find the live element for each key
+    if (ctx.refs.length) {
+      var byKey = {};
+      var walker = doc.createTreeWalker(this.mount, 1, null);
+      for (var el = walker.currentNode; el; el = walker.nextNode()) if (el.__dcKey) byKey[el.__dcKey] = el;
+      ctx.refs.forEach(function (r) { try { r[1](byKey[r[0]] || null); } catch (e) { console.error(e); } });
+    }
+    var mounts = ctx.mounts;
+    if (this.first) mounts.push(this.comp);
+    this.first = false;
+    mounts.forEach(function (c) { if (c.componentDidMount) { try { c.componentDidMount(); } catch (e) { console.error(e); } } });
+    if (self.pending) self.render();
+  };
+  var queue = [];
+  function schedule(root) {
+    if (!root || root.pending) return;
+    root.pending = true;
+    if (root.first) return;
+    queue.push(root);
+    Promise.resolve().then(function () {
+      var q = queue; queue = [];
+      q.forEach(function (r) { if (r.pending) r.render(); });
+    });
+  }
+
+  /* ---------------------------------------------------------------- events */
+  function dispatch(e) {
+    var handled = false;
+    for (var n = e.target; n && n !== doc; n = n.parentNode) {
+      var fn = n.__dcOn && n.__dcOn[e.type];
+      if (fn) {
+        handled = true;
+        try { fn(e); } catch (err) { console.error(err); }
+        if (e.cancelBubble) break;
+      }
+    }
+    if (e.type !== 'click') return;
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (a && a.__dcRoute && !e.defaultPrevented && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && a.target !== '_blank') {
+      e.preventDefault();
+      var url = resolveFull(a.__dcRoute);
+      var here = global.location.pathname;
+      var dest = new URL(url, global.location.href);
+      if (dest.pathname === here && dest.hash) { global.location.hash = dest.hash; var t = doc.getElementById(dest.hash.slice(1)); if (t) t.scrollIntoView(); return; }
+      global.location.href = url;
+      return;
+    }
+    if (handled) {
+      var go = identityUrl();
+      if (go) global.location.href = go;
+    }
+  }
+
+  function start() {
+    ['click', 'input', 'change', 'keydown', 'submit'].forEach(function (t) { doc.addEventListener(t, dispatch); });
+    // page identity (course, chapter or product) for this URL
+    if (CFG.identity) for (var k in CFG.identity) { try { global.localStorage.setItem(k, CFG.identity[k]); } catch (e) {} }
+    var mount = doc.getElementById('dc-root');
+    if (!mount || !CFG.page) return;
+    var root = new Root(CFG.page, mount);
+    global.DC.root = root;
+    root.render();
+  }
+
+  function loadTemplates() {
+    var ts = doc.querySelectorAll('template[data-dc-template]');
+    for (var i = 0; i < ts.length; i++) templates[ts[i].getAttribute('data-dc-template')] = compileKids(ts[i].content);
+  }
+
+  global.DC = {
+    registry: function (n) { return registry[n]; },
+    Logic: Logic,
+    define: function (name, cls) { registry[name] = cls; },
+    loadTemplates: loadTemplates,
+    templates: templates,
+    Root: Root,
+    resolve: resolveFull,
+    start: function () { loadTemplates(); start(); },
+    prerender: function (name, mount) {
+      loadTemplates();
+      if (CFG.identity) for (var k in CFG.identity) { try { global.localStorage.setItem(k, CFG.identity[k]); } catch (e) {} }
+      var r = new Root(name, mount);
+      r.render({ noLifecycle: true });
+      return r;
+    }
+  };
+  global.DCLogic = Logic;
+})(window);

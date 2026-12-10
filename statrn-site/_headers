@@ -1,75 +1,54 @@
-# Make every PDF and PowerPoint save to the device instead of opening in the browser.
-/files/notes/statrn-ap1-chapter-01-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 01 Student Notes.pdf"
+# Notes, slides and worksheets save to the device instead of opening in the browser.
+/files/ap2/notes/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-02-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 02 Student Notes.pdf"
+/files/pediatrics/worksheets/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-03-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 03 Student Notes.pdf"
+/files/ap1/slides/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-04-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 04 Student Notes.pdf"
+/files/pathophysiology/slides/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-05-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 05 Student Notes.pdf"
+/files/pathophysiology/notes/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-06-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 06 Student Notes.pdf"
+/files/pediatrics/slides/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-07-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 07 Student Notes.pdf"
+/files/pathophysiology/worksheets/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-08-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 08 Student Notes.pdf"
+/files/pharmacology/worksheets/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-09-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 09 Student Notes.pdf"
+/files/pediatrics/notes/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-10-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 10 Student Notes.pdf"
+/files/ap1/notes/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-11-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 11 Student Notes.pdf"
+/files/pharmacology/notes/*
+  Content-Disposition: attachment
 
-/files/notes/statrn-ap1-chapter-12-notes.pdf
-  Content-Disposition: attachment; filename="STAT-RN Chapter 12 Student Notes.pdf"
+/files/notes/*
+  Content-Disposition: attachment
 
-/files/slides/statrn-ap1-chapter-01-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 01 Instructor Slides.pptx"
+/files/pharmacology/slides/*
+  Content-Disposition: attachment
 
-/files/slides/statrn-ap1-chapter-02-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 02 Instructor Slides.pptx"
+/files/ap2/worksheets/*
+  Content-Disposition: attachment
 
-/files/slides/statrn-ap1-chapter-03-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 03 Instructor Slides.pptx"
+/files/ap1/worksheets/*
+  Content-Disposition: attachment
 
-/files/slides/statrn-ap1-chapter-04-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 04 Instructor Slides.pptx"
+/files/ap2/slides/*
+  Content-Disposition: attachment
 
-/files/slides/statrn-ap1-chapter-05-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 05 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-06-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 06 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-07-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 07 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-08-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 08 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-09-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 09 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-10-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 10 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-11-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 11 Instructor Slides.pptx"
-
-/files/slides/statrn-ap1-chapter-12-slides.pptx
-  Content-Disposition: attachment; filename="STAT-RN Chapter 12 Instructor Slides.pptx"
+/files/other/worksheets/*
+  Content-Disposition: attachment
 
 /files/*
   Cache-Control: public, max-age=604800
