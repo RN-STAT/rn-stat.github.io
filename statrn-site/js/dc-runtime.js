@@ -279,6 +279,43 @@
     this.name = name; this.mount = mount; this.comp = new registry[name]({}); this.comp.__root = this;
     this.pending = false; this.first = true;
   }
+
+  /* Give each link a real, item-specific href (chapter rows, product cards), so
+     new tabs, no-JS visitors and search engines get the right page. Clicks still
+     resolve through __dcRoute. */
+  function namesIn(text, names) {
+    var hit = names.filter(function (n) { return text.indexOf(n) !== -1; });
+    return hit.filter(function (n) { return !hit.some(function (o) { return o !== n && o.indexOf(n) !== -1; }); });
+  }
+  function fixLinks(rootEl) {
+    var cat = window.STATRN_CATALOG || [];
+    var names = cat.map(function (p) { return p.name; });
+    var as = rootEl.querySelectorAll('a');
+    for (var i = 0; i < as.length; i++) {
+      var a = as[i], r = a.__dcRoute;
+      if (!r) continue;
+      var m = /^([A-Za-z]+)\.dc\.html(#.*)?$/.exec(r);
+      if (!m) continue;
+      var page = m[1], hash = m[2] || '';
+      if (/Chapter$/.test(page)) {
+        var t = a.textContent;
+        var c = /Atlas\s+([A-Z])/.exec(t), num = c ? 'Atlas ' + c[1] : null;
+        if (!num) { c = /(?:Chapter|Ch\.)\s*(\d+)/.exec(t); num = c ? c[1] : null; }
+        if (!num) continue;
+        var course = FIXED_COURSE[page] || ls('statrn-course');
+        if (page === 'Chapter') course = (parseInt(num, 10) >= 13) ? 'Anatomy & Physiology II' : 'Anatomy & Physiology I';
+        a.setAttribute('href', ROOT + courseUrl(course) + chapterSlug(num) + '/' + hash);
+      } else if (page === 'Product' && names.length) {
+        var el = a, found = null;
+        for (var up = 0; el && up < 6 && !found; up++, el = el.parentElement) {
+          var txt = el.textContent + ' ' + [].map.call(el.querySelectorAll('img[alt]'), function (im) { return im.alt; }).join(' ');
+          var h = namesIn(txt, names);
+          if (h.length === 1) found = h[0]; else if (h.length > 1) break;
+        }
+        if (found) a.setAttribute('href', ROOT + 'shop/' + cat[names.indexOf(found)].id + '/' + hash);
+      }
+    }
+  }
   Root.prototype.render = function (opts) {
     this.pending = false;
     var ctx = new Ctx(this);
@@ -292,6 +329,7 @@
       patchChildren(this.mount, nodes);
       finishNew(this.mount);
     }
+    try { fixLinks(this.mount); } catch (e) { console.error(e); }
     if (opts && opts.noLifecycle) { this.first = false; return; }
     var self = this;
     // refs: find the live element for each key
