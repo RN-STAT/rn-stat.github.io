@@ -1,3 +1,7 @@
+/* Keep the designed light colors: stop browsers from auto-darkening the site. */
+:root { color-scheme: only light; }
+html.statrn-dark { color-scheme: only dark; }
+
 
 /* static-site additions */
 [hidden]{display:none!important}

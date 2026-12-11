@@ -354,6 +354,7 @@ function headHtml(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.desc)}">
 ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${url}">
