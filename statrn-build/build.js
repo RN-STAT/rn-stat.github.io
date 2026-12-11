@@ -779,7 +779,7 @@ function writeMeta() {
   {
     const MARK = 'STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup>';
     const CSS = '<style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}</style>';
-    const JS = '<script>(function(){function f(){document.querySelectorAll(".srn-d").forEach(function(e){var n=e.parentElement;while(n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){if(+m[0]>150&&+m[1]<80&&+m[2]<90)e.style.color="#FFD1D8";break}n=n.parentElement}})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script>';
+    const JS = '<script>(function(){function red(c){var m=(c||"").match(/[\\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script>';
     const TXT = /STAT-RN(?:™|&trade;|<sup[^>]*>(?:™|&trade;)<\/sup>)?/g;
     const ATTR = /(\s(?:title|alt|aria-label|content|placeholder)=")([^"]*)"/g;
     const brand = (h) => {

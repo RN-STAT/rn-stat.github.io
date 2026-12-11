@@ -1356,5 +1356,5 @@
 <script src="../../js/pages/PathoChapter-2.js"></script>
 <script src="../../js/forms.js"></script>
 <script>DC.start();</script>
-<script>(function(){function f(){document.querySelectorAll(".srn-d").forEach(function(e){var n=e.parentElement;while(n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){if(+m[0]>150&&+m[1]<80&&+m[2]<90)e.style.color="#FFD1D8";break}n=n.parentElement}})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>
+<script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>
 </html>
