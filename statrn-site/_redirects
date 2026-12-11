@@ -5,6 +5,3 @@
 /cart/* /  302
 /order-complete /  302
 /order-complete/* /  302
-# Donations hidden for now.
-/donate /  302
-/donate/* /  302
