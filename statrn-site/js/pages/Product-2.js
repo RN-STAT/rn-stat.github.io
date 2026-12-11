@@ -39,7 +39,7 @@ DC.define('Product', class Component extends DCLogic {
       mainAlt: p.name + (img === 'sample' ? ', sample page' : img === 'devices' ? ', shown on a laptop and a phone' : img === 'contents' ? ', ' + p.contentsLabel : img === 'more' ? ', ' + p.moreLabel : ', cover'),
       thumbs: [['cover', p.cover, 'Show cover'], ['devices', p.devices, 'Show it on a laptop and phone'], ['sample', p.sample, 'Show a sample page'], ['contents', p.contents, 'Show the ' + p.contentsLabel], ['more', p.more, 'Show the ' + p.moreLabel]].map(([k, src, label]) => ({ src, label, pressed: img === k ? 'true' : 'false', style: thumbStyle(img === k), pick: () => this.setState({ img: k }) })),
       added,
-      addLabel: added ? (cart.includes(p.id) ? 'In your cart' : 'Included in a bundle in your cart') : 'Add to cart · $' + p.price,
+      addLabel: added ? (cart.includes(p.id) ? 'In your crash cart' : 'Included in a bundle in your crash cart') : 'Add to cart · $' + p.price,
       addStyle: 'min-height: 52px; padding: 0 28px; border-radius: 12px; border: 0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; ' + (added ? 'background: #E1E5EB; color: #3D4757' : 'background: #C8102E; color: #FFFFFF'),
       add: () => this.setState({ cart: addToCart(cart, p.id) }),
       hasBundle: !!b,

@@ -2,7 +2,7 @@
 DC.define('Course', class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Pediatrics'];
+    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
     let stored = null;
     try { stored = window.localStorage.getItem('statrn-course'); } catch (e) {}
     const course = st.course ?? (names.includes(stored) ? stored : 'Anatomy & Physiology I');
@@ -35,6 +35,10 @@ DC.define('Course', class Component extends DCLogic {
       'Med-Surg II': [
         ['Which ECG change is classic for hyperkalemia?', ['Tall, peaked T waves', 'U waves', 'ST depression', 'Flattened T waves'], 0, 'Peaked T waves are an early sign of hyperkalemia. U waves and flattened T waves point to hypokalemia.'],
         ['A conscious client has a blood glucose of 58 mg/dL. What should the nurse do first?', ['Give regular insulin', 'Give 15 g of fast-acting carbohydrate', 'Give a protein snack', 'Recheck the glucose in 1 hour'], 1, 'Follow the rule of 15: give 15 g of fast-acting carbohydrate and recheck in 15 minutes.']
+      ],
+      'Critical Care': [
+        ["Which ECMO type supports both the heart and the lungs?", ["VV", "VA", "Both equally", "Neither"], 1, "VA returns blood to an artery and supports the heart."],
+        ["The high-pressure alarm sounds. What is a likely cause?", ["Disconnected tubing", "Secretions in the airway", "Cuff leak", "Tube pulled out"], 1, "High pressure means obstruction."]
       ],
       'OB / Maternal-Newborn': [
         ['A client is receiving IV magnesium sulfate. Which finding suggests toxicity?', ['Respiratory rate of 10/min', 'Deep tendon reflexes 2+', 'Urine output 40 mL/hr', 'Blood pressure 150/96'], 0, 'Respirations below 12/min signal toxicity. Stop the infusion, notify the provider, and have calcium gluconate ready.'],
@@ -82,6 +86,34 @@ DC.define('Course', class Component extends DCLogic {
         { title: "Cancer and immunity", chapters: [ch("Chapter 15", "Cancer, immune and blood-forming drugs")] },
         { title: "OB and reproductive", chapters: [ch("Chapter 16", "OB, newborn and reproductive drugs")] }
       ],
+      'OB / Maternal-Newborn': [
+        { title: "Pregnancy", chapters: [ch("Chapter 1", "Pregnancy basics and prenatal care"), ch("Chapter 2", "Fetal development and the placenta"), ch("Chapter 3", "Changes and discomforts of pregnancy")] },
+        { title: "Pregnancy complications", chapters: [ch("Chapter 4", "High blood pressure and diabetes in pregnancy"), ch("Chapter 5", "Bleeding, Rh and infections in pregnancy")] },
+        { title: "Labor and birth", chapters: [ch("Chapter 6", "Labor and birth"), ch("Chapter 7", "Fetal heart monitoring"), ch("Chapter 8", "Labor pain relief, induction and emergencies")] },
+        { title: "Postpartum", chapters: [ch("Chapter 9", "Postpartum assessment and care"), ch("Chapter 10", "Postpartum complications")] },
+        { title: "Newborn", chapters: [ch("Chapter 11", "Newborn assessment and care"), ch("Chapter 12", "High-risk newborns")] }
+      ],
+      'Med-Surg I': [
+        { title: "Foundations", chapters: [ch("Chapter 1", "Fluids and electrolytes"), ch("Chapter 2", "Acid-base balance and ABGs"), ch("Chapter 3", "Perioperative care")] },
+        { title: "Lungs", chapters: [ch("Chapter 4", "Breathing problems I: oxygen, COPD and asthma"), ch("Chapter 5", "Breathing problems II: pneumonia, PE and chest tubes")] },
+        { title: "Heart and vessels", chapters: [ch("Chapter 6", "Heart problems I: CAD, MI and heart failure"), ch("Chapter 7", "Heart problems II: blood pressure, rhythms and vessels")] },
+        { title: "Kidneys", chapters: [ch("Chapter 8", "Kidney and urinary problems")] },
+        { title: "GI and liver", chapters: [ch("Chapter 9", "GI problems I: upper GI and bleeding"), ch("Chapter 10", "GI problems II: liver, pancreas and bowel")] }
+      ],
+      'Med-Surg II': [
+        { title: "Hormones", chapters: [ch("Chapter 1", "Diabetes"), ch("Chapter 2", "Thyroid, adrenal and pituitary")] },
+        { title: "Brain and nerves", chapters: [ch("Chapter 3", "Neuro assessment, ICP and head injury"), ch("Chapter 4", "Stroke and seizures"), ch("Chapter 5", "Spinal cord injury and chronic neuro diseases")] },
+        { title: "Cancer and immune", chapters: [ch("Chapter 6", "Cancer care and oncologic emergencies"), ch("Chapter 7", "Immune disorders and transfusions")] },
+        { title: "Bones and skin", chapters: [ch("Chapter 8", "Musculoskeletal care"), ch("Chapter 9", "Burns and skin care")] },
+        { title: "Emergencies", chapters: [ch("Chapter 10", "Shock, sepsis and emergencies")] }
+      ],
+      'Critical Care': [
+        { title: "Monitoring and breathing", chapters: [ch("Chapter 1", "ICU basics and hemodynamic monitoring"), ch("Chapter 2", "Mechanical ventilation"), ch("Chapter 3", "ARDS and acute respiratory failure")] },
+        { title: "Drips and the heart", chapters: [ch("Chapter 4", "ICU drips, sedation and delirium"), ch("Chapter 5", "Cardiac critical care"), ch("Chapter 6", "Codes, ACLS and rhythms")] },
+        { title: "Advanced support", chapters: [ch("Chapter 7", "ECMO")] },
+        { title: "Brain, trauma and organs", chapters: [ch("Chapter 8", "Neuro critical care"), ch("Chapter 9", "Trauma, DIC and multi-organ failure"), ch("Chapter 10", "Kidney, liver and GI crises")] },
+        { title: "End of life", chapters: [ch("Chapter 11", "End of life, organ donation and family care")] }
+      ],
       'Pediatrics': [
         { title: "Foundations of pediatric nursing", chapters: [ch("Chapter 1", "Perspectives of pediatric nursing"), ch("Chapter 2", "Social, cultural, religious, and family influences on child health promotion"), ch("Chapter 3", "Developmental and genetic influences on child health promotion"), ch("Chapter 4", "Communication and physical assessment of the child and family"), ch("Chapter 5", "Pain assessment and management in children"), ch("Chapter 6", "Childhood communicable and infectious diseases")] },
         { title: "Newborns and infants", chapters: [ch("Chapter 7", "Health promotion of the newborn and family"), ch("Chapter 8", "Health problems of newborns"), ch("Chapter 9", "Health promotion of the infant and family"), ch("Chapter 10", "Health problems of infants")] },
@@ -93,7 +125,7 @@ DC.define('Course', class Component extends DCLogic {
     const parts = (CHAPTERS[course] || []).map((p) => ({
       title: p.title,
       chapters: p.chapters.map((x) => ({
-        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : 'Chapter.dc.html',
+        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : course === 'OB / Maternal-Newborn' ? 'OBChapter.dc.html' : course === 'Med-Surg I' ? 'MS1Chapter.dc.html' : course === 'Med-Surg II' ? 'MS2Chapter.dc.html' : course === 'Critical Care' ? 'CCChapter.dc.html' : 'Chapter.dc.html',
         pick: () => { try { window.localStorage.setItem('statrn-course', course); window.localStorage.setItem('statrn-chapter', x.num); } catch (e) {} }
       }))
     }));
@@ -143,8 +175,12 @@ DC.define('Course', class Component extends DCLogic {
         name,
         current: name === course ? 'page' : 'false',
         style: base + (name === course ? 'background: #FDECEE; color: #B3192E; font-weight: 600' : 'background: transparent; color: #0F1B2D'),
-        pick: () => choose(name)
-      }))
+        pick: () => { this.setState({ subjOpen: false }); choose(name); }
+      })),
+      subjToggle: () => this.setState({ subjOpen: !(this.state || {}).subjOpen }),
+      subjOpenAttr: (this.state || {}).subjOpen ? 'true' : 'false',
+      subjArrow: (this.state || {}).subjOpen ? '▴' : '▾',
+      subjListClass: (this.state || {}).subjOpen ? 'crs-list open' : 'crs-list'
     };
   }
 });

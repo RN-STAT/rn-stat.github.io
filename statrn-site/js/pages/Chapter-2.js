@@ -659,7 +659,7 @@ DC.define('Chapter', class Component extends DCLogic {
       hasSecs: secNames.length > 1,
       notesTop: (el) => { this._notesTop = el; },
       secLabel: 'Section ' + (sec + 1) + ' of ' + secNames.length,
-      reviewedLabel: 'Last updated: Dec 9, 2026 · Double-check facts with the open sources on the About page',
+      reviewedLabel: 'Last updated: Dec 2026 \u00b7 Written by a nursing student \u00b7 Double-check with your course materials',
       reportErr: () => { try { window.localStorage.setItem('statrn-report', 'Error report: ' + cur.num + ', section ' + (sec + 1) + ' (' + (secNames[sec] || '') + '): '); } catch (e) {} },
       secTabs: secNames.map((name, k) => ({
         label: (prog.secs.includes(k) && k !== sec ? '✓ ' : '') + (k + 1) + '. ' + name,

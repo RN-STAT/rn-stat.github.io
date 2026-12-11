@@ -23,14 +23,35 @@ DC.define('Cart', class Component extends DCLogic {
     const find = (id) => CATALOG.find((x) => x.id === id) || BUNDLES.find((x) => x.id === id);
     const lines = cart.map(find).filter(Boolean);
     const total = lines.reduce((s, x) => s + x.price, 0);
+    const codeBlue = () => {
+      try {
+        if (window.localStorage.getItem('statrn-sound') === '0') return;
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        const ctx = window.__statrnCodeCtx || (window.__statrnCodeCtx = new AC());
+        if (ctx.state === 'suspended') ctx.resume();
+        const t0 = ctx.currentTime + 0.02;
+        for (let i = 0; i < 6; i++) {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = 'square'; o.frequency.value = i % 2 ? 660 : 880;
+          const t = t0 + i * 0.28;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+          g.gain.setValueAtTime(0.07, t + 0.22); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.27);
+        }
+      } catch (e) {}
+    };
     const save = (next) => { writeCart(next); this.setState({ cart: next }); };
+    const nProd = lines.reduce((n, x) => n + (x.items ? x.items.length : 1), 0);
+    const ccLevel = cart.includes('b-all') ? 5 : nProd === 0 ? 0 : nProd <= 2 ? 1 : nProd <= 5 ? 2 : nProd <= 9 ? 3 : 4;
     return {
+      cc0: ccLevel === 0, cc1: ccLevel === 1, cc2: ccLevel === 2, cc3: ccLevel === 3, cc4: ccLevel === 4, cc5: ccLevel === 5,
+      ccLine: ccLevel === 0 ? 'Code blue! Your crash cart is empty. Stock it up.' : ccLevel === 5 ? 'Fully stocked. You are ready for anything.' : 'You\u2019ve got this. Keep stocking your cart.',
       empty: lines.length === 0,
       full: lines.length > 0,
       lines: lines.map((x) => {
         const b = !!x.items;
         const first = b ? CATALOG.find((c) => c.id === x.items[0]) : x;
-        return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: b ? x.items.length + ' products, save $' + (x.was - x.price) : x.format, remove: () => save(cart.filter((c) => c !== x.id)) };
+        return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: b ? x.items.length + ' products, save $' + (x.was - x.price) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); } };
       }),
       countText: lines.length === 1 ? '1 item' : lines.length + ' items',
       totalText: '$' + total,

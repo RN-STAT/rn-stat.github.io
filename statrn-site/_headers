@@ -2,6 +2,9 @@
 /files/ap2/notes/*
   Content-Disposition: attachment
 
+/files/med-surg-2/worksheets/*
+  Content-Disposition: attachment
+
 /files/pediatrics/worksheets/*
   Content-Disposition: attachment
 
@@ -17,6 +20,12 @@
 /files/pediatrics/slides/*
   Content-Disposition: attachment
 
+/files/med-surg-1/slides/*
+  Content-Disposition: attachment
+
+/files/med-surg-1/notes/*
+  Content-Disposition: attachment
+
 /files/pathophysiology/worksheets/*
   Content-Disposition: attachment
 
@@ -29,13 +38,25 @@
 /files/ap1/notes/*
   Content-Disposition: attachment
 
+/files/critical-care/slides/*
+  Content-Disposition: attachment
+
 /files/pharmacology/notes/*
+  Content-Disposition: attachment
+
+/files/ob-maternal-newborn/worksheets/*
   Content-Disposition: attachment
 
 /files/notes/*
   Content-Disposition: attachment
 
+/files/med-surg-2/slides/*
+  Content-Disposition: attachment
+
 /files/pharmacology/slides/*
+  Content-Disposition: attachment
+
+/files/med-surg-2/notes/*
   Content-Disposition: attachment
 
 /files/ap2/worksheets/*
@@ -44,7 +65,22 @@
 /files/ap1/worksheets/*
   Content-Disposition: attachment
 
+/files/ob-maternal-newborn/slides/*
+  Content-Disposition: attachment
+
 /files/ap2/slides/*
+  Content-Disposition: attachment
+
+/files/ob-maternal-newborn/notes/*
+  Content-Disposition: attachment
+
+/files/critical-care/worksheets/*
+  Content-Disposition: attachment
+
+/files/med-surg-1/worksheets/*
+  Content-Disposition: attachment
+
+/files/critical-care/notes/*
   Content-Disposition: attachment
 
 /files/other/worksheets/*

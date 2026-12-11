@@ -22,12 +22,15 @@ DC.define('Header', class Component extends DCLogic {
         }, true);
       }
     } catch (e) {}
+    this._navClose = (e) => { try { const a = e.target && e.target.closest ? e.target.closest('a') : null; if (a && a.closest('.hdr-nav') && (this.state || {}).menu) this.setState({ menu: false, open: false }); } catch (err) {} };
+    try { document.addEventListener('click', this._navClose); } catch (e) {}
     this._cart = () => { try { const c = JSON.parse(window.localStorage.getItem('statrn-cart') || '[]'); this.setState({ cartN: Array.isArray(c) ? c.length : 0 }); } catch (e) {} };
     this._cart();
     try { window.addEventListener('statrn-cart', this._cart); window.addEventListener('storage', this._cart); } catch (e) {}
     try { const on = window.localStorage.getItem('statrn-dark') === '1'; document.documentElement.classList.toggle('statrn-dark', on); if (on) this.setState({ dark: true }); } catch (e) {}
   }
   componentWillUnmount() {
+    try { document.removeEventListener('click', this._navClose); } catch (e) {}
     try { window.removeEventListener('statrn-cart', this._cart); window.removeEventListener('storage', this._cart); } catch (e) {}
   }
   renderVals() {
@@ -36,7 +39,7 @@ DC.define('Header', class Component extends DCLogic {
     const open = !!st.open;
     const current = this.props.current ?? 'home';
     const course = this.props.course ?? '';
-    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Pediatrics'];
+    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
     const link = 'text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; ';
     const active = link + 'color: #B3192E; font-weight: 600';
     const idle = link + 'color: #0F1B2D';
@@ -56,6 +59,7 @@ DC.define('Header', class Component extends DCLogic {
       cartLabel: st.cartN ? 'Cart, ' + st.cartN + (st.cartN === 1 ? ' item' : ' items') : 'Cart, empty',
       downloadsStyle: current === 'downloads' ? active : idle,
       toolsStyle: current === 'tools' ? active : idle,
+      dark, light: !dark,
       darkOn: dark ? 'true' : 'false',
       darkLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',
       darkText: dark ? 'Light' : 'Dark',

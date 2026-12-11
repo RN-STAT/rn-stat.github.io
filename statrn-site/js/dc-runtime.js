@@ -24,10 +24,12 @@
     'OB / Maternal-Newborn': 'ob-maternal-newborn',
     'Med-Surg I': 'med-surg-1',
     'Med-Surg II': 'med-surg-2',
+    'Critical Care': 'critical-care',
     'Pediatrics': 'pediatrics'
   };
-  var FIXED_COURSE = { PathoChapter: 'Pathophysiology', PharmChapter: 'Pharmacology', PedsChapter: 'Pediatrics' };
-  var STATIC = { Main: '', About: 'about/', Donate: 'donate/', Downloads: 'downloads/', StudyTools: 'study-tools/', Shop: 'shop/', Cart: 'cart/' };
+  var FIXED_COURSE = { PathoChapter: 'Pathophysiology', PharmChapter: 'Pharmacology', PedsChapter: 'Pediatrics',
+    OBChapter: 'OB / Maternal-Newborn', MS1Chapter: 'Med-Surg I', MS2Chapter: 'Med-Surg II', CCChapter: 'Critical Care' };
+  var STATIC = { Main: '', About: 'about/', Donate: 'donate/', Downloads: 'downloads/', StudyTools: 'study-tools/', Shop: 'shop/', Cart: 'cart/', Legal: 'policies/' };
 
   function ls(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
   function chapterSlug(num) {
@@ -43,7 +45,7 @@
   }
   /* "Chapter.dc.html#x" style links -> real URLs, read at click time from localStorage */
   function resolve(href) {
-    var m = /^([A-Za-z]+)\.dc\.html(#.*)?$/.exec(href || '');
+    var m = /^([A-Za-z0-9]+)\.dc\.html(#.*)?$/.exec(href || '');
     if (!m) return null;
     var page = m[1], hash = m[2] || '', path;
     if (page in STATIC) path = STATIC[page];
@@ -54,7 +56,7 @@
     return ROOT + path;
   }
   function resolveFull(href) {
-    var m = /^([A-Za-z]+)\.dc\.html(#.*)?$/.exec(href || '');
+    var m = /^([A-Za-z0-9]+)\.dc\.html(#.*)?$/.exec(href || '');
     if (!m) return null;
     return (resolve(m[1] + '.dc.html') || './') + (m[2] || '');
   }
@@ -294,7 +296,7 @@
     for (var i = 0; i < as.length; i++) {
       var a = as[i], r = a.__dcRoute;
       if (!r) continue;
-      var m = /^([A-Za-z]+)\.dc\.html(#.*)?$/.exec(r);
+      var m = /^([A-Za-z0-9]+)\.dc\.html(#.*)?$/.exec(r);
       if (!m) continue;
       var page = m[1], hash = m[2] || '';
       if (/Chapter$/.test(page)) {

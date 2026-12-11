@@ -17,13 +17,14 @@ const PAID = new Set();
 let FN_DATA = null;
 const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
 
-const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Pediatrics'];
+const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
 const COURSE_SLUG = {
   'Anatomy & Physiology I': 'anatomy-physiology-1', 'Anatomy & Physiology II': 'anatomy-physiology-2',
   'Pathophysiology': 'pathophysiology', 'Pharmacology': 'pharmacology', 'OB / Maternal-Newborn': 'ob-maternal-newborn',
-  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Pediatrics': 'pediatrics'
+  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Critical Care': 'critical-care', 'Pediatrics': 'pediatrics'
 };
-const CHAPTER_DESIGN = { 'Anatomy & Physiology I': 'Chapter', 'Anatomy & Physiology II': 'Chapter', 'Pathophysiology': 'PathoChapter', 'Pharmacology': 'PharmChapter', 'Pediatrics': 'PedsChapter' };
+const CHAPTER_DESIGN = { 'Anatomy & Physiology I': 'Chapter', 'Anatomy & Physiology II': 'Chapter', 'Pathophysiology': 'PathoChapter', 'Pharmacology': 'PharmChapter', 'Pediatrics': 'PedsChapter',
+  'OB / Maternal-Newborn': 'OBChapter', 'Med-Surg I': 'MS1Chapter', 'Med-Surg II': 'MS2Chapter', 'Critical Care': 'CCChapter' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
@@ -50,7 +51,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -115,6 +116,15 @@ function cartCheckout(t) {
 <template data-sc="if" value="{{payErr}}"><p role="alert" style="margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEE; border: 1px solid #F3B8C0; color: #8A1023; font-size: 15px">{{payErrText}}</p></template>
 <template data-sc="if" value="{{noCheckout}}">${btn}${shopWaitlist('wl-cart', false)}</template>`);
 }
+function shopCheckout(t) {
+  const b = /<button type="button" onClick="\{\{checkout\}\}"([^>]*)>Check out · \{\{totalText\}\}<\/button>/.exec(t);
+  if (!b) throw new Error('shop checkout button not found');
+  t = t.replace(b[0], `<button type="button" onClick="{{checkout}}" disabled="{{paying}}" data-checkout${b[1]}>{{coLabel}}</button>
+<template data-sc="if" value="{{payErr}}"><p role="alert" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #FDECEE; border: 1px solid #F3B8C0; color: #8A1023; font-size: 14px">{{payErrText}}</p></template>`);
+  const note = 'Checkout opens when the STAT-RN store launches. Your crash cart is saved on this device.';
+  if (!t.includes(note)) throw new Error('shop checkout note not found');
+  return t.replace(note, '{{coNoteText}}');
+}
 function shopMerch(t) {
   // merch "Get early access" link -> on-page waitlist form
   const m = /<a href="\[YOUR SHOP WAITLIST FORM LINK\]"[^>]*>[^<]*<\/a>/.exec(t);
@@ -169,8 +179,18 @@ const EXTRA = {
   return v; }; })(DC.registry('Cart'));
 ` + LISTEN('Cart'),
   Shop: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
-  const v = base.call(this); const st = this.state || {}; v.wlProduct = 'Merch';${WL}
-  return v; }; })(DC.registry('Shop'));`
+  const v = base.call(this); const st = this.state || {}; v.wlProduct = 'Merch';${WL}${SHOP_LIVE}
+  let ids = []; try { ids = JSON.parse(localStorage.getItem('statrn-cart') || '[]'); } catch (e) {}
+  const all = window.STATRN_CATALOG.concat(window.STATRN_BUNDLES);
+  const notReady = ids.filter((id) => !(S && S.isReady(id))).map((id) => (all.find((x) => x.id === id) || {}).name).filter(Boolean);
+  const ready = ids.length > 0 && notReady.length === 0;
+  v.coLabel = st.paying ? 'Opening secure checkout…' : 'Check out · ' + v.totalText;
+  v.checkout = ready ? () => pay(ids) : () => this.setState({ coNote: true });
+  v.coNoteText = (S && S.ready && S.ready.length && notReady.length < ids.length)
+    ? 'Not on sale yet: ' + notReady.join(', ') + '. Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.'
+    : 'Checkout opens when the STAT-RN store launches. Your crash cart is saved on this device.';
+  return v; }; })(DC.registry('Shop'));
+` + LISTEN('Shop')
 };
 
 /* ------------------------------------------------------------ catalog.js */
@@ -285,7 +305,7 @@ const TEMPLATE_FIX = {
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),
-  Shop: (t) => shopMerch(t)
+  Shop: (t) => shopCheckout(shopMerch(t))
 };
 function designTemplate(name, root) {
   let t = toTemplate(plainDownloads(D[name].body));
@@ -329,7 +349,8 @@ function writePage(p) {
   const root = w.DC.prerender(p.design, w.document.getElementById('dc-root'));
   const vals = root.comp.renderVals();
   if (p.after) p.after(vals);
-  const rendered = w.document.getElementById('dc-root').innerHTML;
+  // links the page code built on the live origin -> relative, so previews and local copies stay self-contained
+  const rendered = w.document.getElementById('dc-root').innerHTML.split(SITE + '/').join(p.root || './');
   // page script, once per design and depth
   const jsName = `${p.design}${p.root ? '-' + (p.root.length / 3) : ''}.js`;
   if (!written[jsName]) { fs.writeFileSync(path.join(OUT, 'js', 'pages', jsName), scriptFor(p.design, p.root)); written[jsName] = 1; }
@@ -375,6 +396,8 @@ function main() {
     'Who makes STAT-RN, why it is free, and how to send feedback or report a mistake in the notes.'));
   writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
     'STAT-RN is always free for nursing students. A small one-time or monthly donation covers hosting and the statrneducation.com domain.'));
+  writePage(page('Legal', 'policies/', 'Policies | Privacy, terms and refunds | STAT-RN',
+    'How STAT-RN handles your data, the terms for using the site and shop, and the refund policy for digital study guides.'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
