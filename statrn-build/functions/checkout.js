@@ -26,7 +26,7 @@ exports.handler = async (event) => {
         } catch (e) { inStripe = 'could not list: ' + String(e.message || '').slice(0, 120); }
       }
       const amounts = {}; for (const id of ready.concat(mismatch)) amounts[id] = { stripe: prices[id].unit_amount / 100, store: Number(S.priceOf ? S.priceOf(id) : NaN) };
-      return S.json(200, { ready, amounts, mismatch, status: 'ok', key: S.keyInfo(), missing, inStripe, mode: /_test_/.test(process.env.STRIPE_SECRET_KEY || '') ? 'test' : 'live' }, { 'Cache-Control': 'public, max-age=60' });
+      return S.json(200, { ready, amounts, mismatch, status: 'ok', key: S.keyInfo(), missing, inStripe, mode: /_test_/.test(process.env.STRIPE_SECRET_KEY || process.env.STATRN || '') ? 'test' : 'live' }, { 'Cache-Control': 'public, max-age=60' });
     } catch (e) {
       console.log('ready check failed (key ' + S.keyInfo() + '): ' + e.message);
       return S.json(200, { ready: [], status: 'stripe error', key: S.keyInfo(), error: String(e.message || '').replace(/(sk|rk|pk)_(live|test)_[A-Za-z0-9*]+/g, '[key]').slice(0, 200) });

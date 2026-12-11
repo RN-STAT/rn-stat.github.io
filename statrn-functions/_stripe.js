@@ -27,7 +27,7 @@ async function stripe(method, path, params) {
   return d;
 }
 
-const KEY = () => (process.env.STRIPE_SECRET_KEY || '').trim().replace(/^["']|["']$/g, '');
+const KEY = () => (process.env.STRIPE_SECRET_KEY || process.env.STATRN || '').trim().replace(/^["']|["']$/g, '');
 const configured = () => /^(sk|rk)_(test|live)_/.test(KEY());
 /* Safe to log: the key's type and length, never the key. */
 const keyInfo = () => { const k = KEY(); return k ? 'starts "' + k.slice(0, 3) + '", ' + k.length + ' characters' : 'not set'; };
