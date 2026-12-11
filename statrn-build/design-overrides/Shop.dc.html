@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STAT-RN shop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes statrnBeat{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.statrn-pulse polyline{stroke-dasharray:100;stroke-dashoffset:0;animation:statrnBeat 1.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.statrn-pulse polyline{animation:none}}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #C8102E;outline-offset:2px;border-radius:4px}html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}button:disabled{cursor:default}
+body{margin:0;background:#F7F8FA}
+a{color:#0F1B2D}a:hover{color:#B3192E}
+@media (max-width: 760px){[style*="padding: 20px 32px"],[style*="padding: 28px 32px"],[style*="padding: 32px 32px 0"],[style*="padding: 32px 32px 96px"],[style*="padding: 40px 32px 0"],[style*="padding: 40px 32px 64px"],[style*="padding: 40px 32px 72px"],[style*="padding: 40px 32px 96px"],[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 72px 32px 64px"],[style*="padding: 72px 32px 96px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-left:16px!important;padding-right:16px!important}[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-top:48px!important;padding-bottom:48px!important}[style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"]{gap:24px!important}[style*="padding: 28px;"],[style*="padding: 32px;"]{padding:20px!important}.hdr-menu{display:inline-flex!important}.hdr-nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding-top:8px}.hdr-nav.open{display:flex!important}.hdr-nav ul{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important}.ch-aside{display:none!important}.ch-aside.open{display:block!important;flex:1 1 100%!important;position:static!important;max-height:none!important;padding:16px 16px 0!important}.ch-toggle{display:flex!important}.nb{padding:28px 14px 36px 42px!important;font-size:18px!important;background-image:linear-gradient(to right,transparent 30px,#F2A7B0 30px,#F2A7B0 32px,transparent 32px),repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#CFE0F2 35px,#CFE0F2 36px)!important}.sec-tabs{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px}.sec-tabs button{flex:0 0 auto;white-space:nowrap}}.nb svg{max-width:100%;height:auto}.hdr-menu,.ch-toggle{display:none}
+html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.statrn-dark img,html.statrn-dark video{filter:invert(1) hue-rotate(180deg)}
+@media (max-width: 760px){.shop-split{padding:0!important}.cc-panel{position:static!important;max-width:none!important;margin:24px 16px!important}.shop-mbar{display:flex!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; background: #F7F8FA; width: 100%">
+
+<div style="position: sticky; top: 0; z-index: 50">
+<dc-import name="Header" current="shop" hint-size="100%,88px"></dc-import>
+</div>
+<a href="#bundles" style="display: block; background: #FFE58A; color: #0F1B2D; text-align: center; padding: 11px 16px; font-size: 15px; font-weight: 600; text-decoration: none">Save up to $184 with a bundle &nbsp;·&nbsp; Instant PDF download &nbsp;·&nbsp; <span style="text-decoration: underline">See the bundles</span></a>
+
+<section style="background: #0F1B2D; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 56px 32px 48px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 3px; color: #FFE58A">THE STAT-RN STUDY SERIES</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(40px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -1px">Print it. Study it. Pass it.</h1>
+<p style="margin: 0; max-width: 620px; font-size: 19px; line-height: 1.55; color: #D5DBE3">Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#products" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none">Shop the guides</a>
+<a href="#bundles" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1.5px solid #FFFFFF; color: #FFFFFF; font-weight: 600; text-decoration: none">See the bundles</a>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: #C9D2DE">
+<li>✓ Instant PDF download</li>
+<li>✓ Free sample page on every guide</li>
+<li>✓ Every purchase helps keep the site's notes and quizzes free</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 32px; padding-top: 8px"><div style="display: flex; flex-direction: column"><span style="font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 26px; color: #FFE58A">17</span><span style="font-size: 13px; color: #D5DBE3">printable products</span></div><div style="display: flex; flex-direction: column"><span style="font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 26px; color: #FFE58A">261</span><span style="font-size: 13px; color: #D5DBE3">practice questions</span></div><div style="display: flex; flex-direction: column"><span style="font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 26px; color: #FFE58A">664</span><span style="font-size: 13px; color: #D5DBE3">flashcards</span></div><div style="display: flex; flex-direction: column"><span style="font-family: \'Space Grotesk\', sans-serif; font-weight: 700; font-size: 26px; color: #FFE58A">PDF</span><span style="font-size: 13px; color: #D5DBE3">instant download</span></div></div>
+</div>
+<div style="flex: 1 1 440px; max-width: 580px; min-width: 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 470" style="width: 100%; height: auto; display: block" role="img" aria-label="A nursing student studies an open book at a desk next to an IV pole. A stethoscope hangs from the pole, and the IV bag of normal saline is labeled energy drink.">
+  <circle cx="300" cy="200" r="190" fill="#1E3350"/>
+  <polyline points="40,92 150,92 166,62 186,124 202,92 300,92" fill="none" stroke="#2F4A70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(-6 92 150)"><rect x="62" y="122" width="62" height="58" rx="4" fill="#FFE58A"/><text x="93" y="150" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="15" fill="#0F1B2D">ABCs</text><text x="93" y="168" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#0F1B2D">first!</text></g>
+  <g transform="rotate(5 150 200)"><rect x="124" y="176" width="54" height="50" rx="4" fill="#F7B6C0"/><text x="151" y="206" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="14" fill="#0F1B2D">STAT</text></g>
+  <rect x="452" y="70" width="7" height="330" rx="3" fill="#C7CDD6"/>
+  <path d="M424 74 H488" stroke="#C7CDD6" stroke-width="6" stroke-linecap="round"/>
+  <path d="M428 74 q-6 0 -6 9 M484 74 q6 0 6 9" fill="none" stroke="#C7CDD6" stroke-width="4" stroke-linecap="round"/>
+  <path d="M455 398 L420 418 M455 398 L490 418 M455 398 L455 424" stroke="#C7CDD6" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="418" cy="422" r="7" fill="#8A95A5"/><circle cx="492" cy="422" r="7" fill="#8A95A5"/><circle cx="455" cy="428" r="7" fill="#8A95A5"/>
+  <path d="M484 84 v8" stroke="#C7CDD6" stroke-width="3"/>
+  <rect x="452" y="92" width="76" height="104" rx="14" fill="#EAF4FB" stroke="#B9D3E8" stroke-width="3"/>
+  <rect x="462" y="104" width="56" height="62" rx="6" fill="#FFFFFF"/>
+  <text x="490" y="121" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="11" fill="#0F1B2D">0.9% NaCl</text>
+  <text x="490" y="136" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9" fill="#C8102E">ENERGY</text>
+  <text x="490" y="147" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="9" fill="#C8102E">DRINK</text>
+  <path d="M492 151 l-6 9 h5 l-3 7 l9 -11 h-5 l3 -5 z" fill="#FFE58A" stroke="#C9A800" stroke-width="1"/>
+  <rect x="482" y="196" width="16" height="12" rx="3" fill="#B9D3E8"/>
+  <rect x="484" y="208" width="12" height="26" rx="4" fill="#EAF4FB" stroke="#B9D3E8" stroke-width="2"/>
+  <circle cx="490" cy="222" r="2.5" fill="#7FB3DD"/>
+  <path d="M490 234 C 490 290, 430 280, 410 300 S 392 336, 376 326" fill="none" stroke="#B9D3E8" stroke-width="4" stroke-linecap="round"/>
+  <rect x="358" y="312" width="34" height="42" rx="6" fill="#C8102E"/>
+  <rect x="358" y="322" width="34" height="8" fill="#FFFFFF" opacity="0.85"/>
+  <path d="M376 326 L376 312" stroke="#B9D3E8" stroke-width="4" stroke-linecap="round"/>
+  <path d="M424 80 C 418 120, 404 150, 398 182" fill="none" stroke="#0F1B2D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M428 80 C 440 120, 444 150, 436 182" fill="none" stroke="#0F1B2D" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="398" cy="186" r="5" fill="#C7CDD6"/><circle cx="436" cy="186" r="5" fill="#C7CDD6"/>
+  <path d="M426 82 C 426 160, 430 210, 420 250 C 414 272, 398 276, 392 262" fill="none" stroke="#0F1B2D" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="390" cy="266" r="15" fill="#C7CDD6" stroke="#8A95A5" stroke-width="3"/>
+  <circle cx="390" cy="266" r="8" fill="#EEF1F5"/>
+  <g>
+    <rect x="178" y="236" width="112" height="120" rx="20" fill="#2F4A70"/>
+    <path d="M170 360 C 172 290, 196 262, 234 262 C 272 262, 296 290, 298 360 Z" fill="#C8102E"/>
+    <path d="M218 264 L234 292 L250 264" fill="none" stroke="#9E0C24" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="224" y="236" width="20" height="30" rx="8" fill="#D9A27A"/>
+    <circle cx="234" cy="206" r="38" fill="#E8B48A"/>
+    <path d="M196 204 C 194 168, 216 158, 234 158 C 256 158, 276 170, 272 204 C 266 186, 252 180, 234 180 C 214 180, 202 188, 196 204 Z" fill="#2B1B17"/>
+    <circle cx="234" cy="152" r="17" fill="#2B1B17"/>
+    <path d="M220 150 Q234 140 248 150" fill="none" stroke="#FFE58A" stroke-width="4" stroke-linecap="round"/>
+    <path d="M218 212 q6 4 12 0 M240 212 q6 4 12 0" fill="none" stroke="#2B1B17" stroke-width="3" stroke-linecap="round"/>
+    <path d="M228 226 q6 4 12 0" fill="none" stroke="#9E5A3C" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="214" cy="222" r="5" fill="#F2A08A" opacity="0.6"/><circle cx="254" cy="222" r="5" fill="#F2A08A" opacity="0.6"/>
+    <path d="M182 300 C 168 330, 178 352, 204 350" fill="none" stroke="#C8102E" stroke-width="22" stroke-linecap="round"/>
+    <path d="M288 300 C 300 330, 292 350, 270 348" fill="none" stroke="#C8102E" stroke-width="22" stroke-linecap="round"/>
+  </g>
+  <rect x="40" y="350" width="400" height="22" rx="6" fill="#3B5A85"/>
+  <rect x="60" y="372" width="14" height="70" rx="4" fill="#2F4A70"/><rect x="408" y="372" width="14" height="70" rx="4" fill="#2F4A70"/>
+  <defs>
+    <clipPath id="statrnPgL"><path d="M132 352 L132 300 C 170 288, 210 290, 234 306 L234 356 C 210 342, 170 340, 132 352 Z"/></clipPath>
+    <clipPath id="statrnPgR"><path d="M340 352 L340 300 C 302 288, 262 290, 238 306 L238 356 C 262 342, 302 340, 340 352 Z"/></clipPath>
+  </defs>
+  <path d="M124 360 L124 300 C 170 283, 212 287, 236 302 C 260 287, 302 283, 348 300 L348 360 Z" fill="#0F1B2D"/>
+  <rect x="132" y="284" width="102" height="76" fill="#FFFFFF" clip-path="url(#statrnPgL)"/>
+  <rect x="238" y="284" width="102" height="76" fill="#FFFFFF" clip-path="url(#statrnPgR)"/>
+  <image href="/_blob/77f630ab13aee5fb3d70cdea00084daa" x="132" y="284" width="102" height="132" preserveAspectRatio="xMidYMin slice" clip-path="url(#statrnPgL)"/>
+  <image href="/_blob/2a98ecd1a541ad0727ae88d41d28d363" x="238" y="284" width="102" height="132" preserveAspectRatio="xMidYMin slice" clip-path="url(#statrnPgR)"/>
+  <path d="M236 304 L236 358" stroke="#8A95A5" stroke-width="2"/>
+  <path d="M206 300 C 222 304, 230 310, 234 316 L234 356 C 228 350, 218 346, 206 344 Z" fill="#0F1B2D" opacity="0.12"/>
+  <path d="M266 300 C 250 304, 242 310, 238 316 L238 356 C 244 350, 254 346, 266 344 Z" fill="#0F1B2D" opacity="0.12"/>
+  <circle cx="198" cy="354" r="10" fill="#E8B48A"/>
+  <circle cx="280" cy="352" r="10" fill="#E8B48A"/>
+  <rect x="274" y="324" width="8" height="30" rx="3" fill="#FFE58A" transform="rotate(28 278 339)"/>
+  <rect x="46" y="326" width="70" height="12" rx="2" fill="#C8102E"/>
+  <rect x="50" y="314" width="64" height="12" rx="2" fill="#FFFFFF"/>
+  <rect x="44" y="338" width="74" height="12" rx="2" fill="#0F1B2D" stroke="#2F4A70"/>
+  <polyline points="54,320 68,320 71,316 75,324 78,320 108,320" fill="none" stroke="#C8102E" stroke-width="2"/>
+</svg>
+</div>
+</div>
+</section>
+
+<div class="shop-split" style="max-width: 1500px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 8px; padding: 0 24px 0 0; box-sizing: border-box"><div style="flex: 999 1 620px; min-width: 0"><section id="products" aria-labelledby="products-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="products-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px)">Find what you need right now</h2>
+<p style="margin: 0; font-size: 17px; color: #4A5668">Pick where you are in nursing school.</p>
+</div>
+<div role="group" aria-label="Filter by where you are in school" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{s.pick}}" aria-pressed="{{s.pressed}}" style="{{s.style}}">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="12">
+<article style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column">
+<a href="Product.dc.html" onClick="{{p.open}}" aria-label="{{p.viewLabel}}" style="display: block; background: #EEF1F5; aspect-ratio: 4 / 3; overflow: hidden; border-bottom: 4px solid {{p.bandColor}}"><img src="{{p.devices}}" alt="{{p.devAlt}}" style="width: 100%; height: 100%; object-fit: cover"></a>
+<div style="padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<div style="display: flex; justify-content: space-between; gap: 8px; align-items: center">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #5B6676">{{p.kind}}</span>
+<sc-if value="{{p.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; font-weight: 700; letter-spacing: .5px; color: #0F1B2D; background: #FFE58A; border-radius: 999px; padding: 3px 9px">{{p.badge}}</span></sc-if>
+</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2"><a href="Product.dc.html" onClick="{{p.open}}" style="color: #0F1B2D; text-decoration: none">{{p.name}}</a></h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3D4757">{{p.what}}</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #3D4757">
+<sc-for list="{{p.points}}" as="pt" hint-placeholder-count="3"><li>{{pt}}</li></sc-for>
+</ul>
+<a href="{{p.sample}}" target="_blank" rel="noopener noreferrer" aria-label="{{p.sampleLabel}}" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; color: #B3192E; font-size: 14.5px; font-weight: 600">See a free page <span aria-hidden="true">→</span></a>
+<div style="margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid #EEF1F5">
+<div style="display: flex; flex-direction: column"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">{{p.price}}</span><span style="font-size: 12.5px; color: #5B6676">{{p.format}}</span></div>
+<button type="button" onClick="{{p.add}}" disabled="{{p.added}}" style="{{p.addStyle}}">{{p.addLabel}}</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="bundles" aria-labelledby="bundles-h" style="background: #FFFFFF; border-top: 1px solid #E1E5EB; border-bottom: 1px solid #E1E5EB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 id="bundles-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px)">Bundle up and save</h2>
+<p style="margin: 0; font-size: 17px; color: #4A5668">Everything for one semester, or everything at once.</p>
+</div>
+<img src="/_blob/527d94142bbe8776634eaf945a2e87d7" alt="An open STAT-RN book with the rest of the STAT-RN products fanned out around it" style="width: 100%; height: auto; display: block; border-radius: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px">
+<article style="border: 1.5px solid #E1E5EB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C8102E">A&amp;P LAB</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">A&amp;P Lab Bundle</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; color: #3D4757"><li>A&amp;P I Lab Booklet</li><li>A&amp;P II Lab Booklet</li><li>A&amp;P Lab Practical Cards</li><li>A&amp;P Lab Workbook</li></ul>
+<div style="margin-top: auto; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">$24.99</span><span style="font-size: 15px; color: #5B6676; text-decoration: line-through">$35.96</span><span style="font-size: 13px; font-weight: 700; color: #C8102E">Save $10.97</span></div>
+<button type="button" onClick="{{bundle_aplab.add}}" disabled="{{bundle_aplab.added}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #0F1B2D; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{bundle_aplab.label}}</button>
+</article>
+<article style="border: 1.5px solid #E1E5EB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C8102E">CLINICAL YEAR</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">Clinical Year Bundle</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; color: #3D4757"><li>OB Survival Guide</li><li>Peds Survival Guide</li><li>OB and Peds Flashcards</li><li>Clinical Templates</li></ul>
+<div style="margin-top: auto; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">$49</span><span style="font-size: 15px; color: #5B6676; text-decoration: line-through">$60</span><span style="font-size: 13px; font-weight: 700; color: #C8102E">Save $11</span></div>
+<button type="button" onClick="{{bundle_clin.add}}" disabled="{{bundle_clin.added}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #0F1B2D; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{bundle_clin.label}}</button>
+</article>
+<article style="border: 1.5px solid #E1E5EB; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C8102E">SENIOR YEAR</div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">NCLEX® Bundle</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; color: #3D4757"><li>Prep Textbook for the NCLEX-RN®</li><li>Priority Guide for the NCLEX-RN®</li><li>Pharm Flashcards</li></ul>
+<div style="margin-top: auto; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">$49</span><span style="font-size: 15px; color: #5B6676; text-decoration: line-through">$67</span><span style="font-size: 13px; font-weight: 700; color: #C8102E">Save $18</span></div>
+<button type="button" onClick="{{bundle_nclex.add}}" disabled="{{bundle_nclex.added}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #0F1B2D; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{bundle_nclex.label}}</button>
+</article>
+<article style="border: 2px solid #C8102E; border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 12px; background: #FDECEE">
+<div style="display: flex; justify-content: space-between; align-items: center"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 2px; color: #C8102E">ALL OF IT</div><span style="font-size: 11.5px; font-weight: 700; color: #0F1B2D; background: #FFE58A; border-radius: 999px; padding: 3px 9px">Best value</span></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">The Complete STAT-RN Library</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3D4757">All 17 products: 4 survival guides, both A&amp;P lab booklets, the pocket guide, 4 card sets, the Clinical Templates, 3 workbooks, and both NCLEX® books. Free updates to this edition.</p>
+<div style="margin-top: auto; display: flex; align-items: baseline; gap: 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px">$99</span><span style="font-size: 15px; color: #5B6676; text-decoration: line-through">$283</span><span style="font-size: 13px; font-weight: 700; color: #C8102E">Save $184</span></div>
+<button type="button" onClick="{{bundle_all.add}}" disabled="{{bundle_all.added}}" style="min-height: 48px; border-radius: 10px; border: 0; background: #C8102E; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{bundle_all.label}}</button>
+</article>
+</div>
+</div>
+</section>
+
+</div><aside id="crash-cart" class="cc-panel" aria-label="Your crash cart" style="flex: 1 1 340px; max-width: 400px; position: sticky; top: 104px; margin: 40px 0; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 18px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 10px 30px rgba(15,27,45,0.08)">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px">Your Crash Cart</h2><p role="status" style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #4A5568">{{ccLine}}</p></div>
+<sc-if value="{{ccCode}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="Code blue! A student nurse sprints with the crash cart, holding a saline flush and shouting, Flush? The defibrillator shows ventricular fibrillation. Select the defibrillator to silence the alarm."><style>.alarm{animation:ccblink 0.6s steps(2) infinite}.vf{animation:ccshake 0.25s linear infinite}@keyframes ccblink{50%{opacity:0.15} }@keyframes ccshake{50%{transform:translateY(1.5px)} }@media (prefers-reduced-motion: reduce){.alarm,.vf{animation:none} }.run{animation:ccbob 0.36s ease-in-out infinite}.pa{animation:ccpa 0.36s steps(1) infinite}.pb{animation:ccpb 0.36s steps(1) infinite}.spd{animation:ccspd 0.5s linear infinite}@keyframes ccbob{50%{transform:translateY(-3px)}}@keyframes ccpa{50%{opacity:0}}@keyframes ccpb{0%{opacity:0}50%{opacity:1}}@keyframes ccspd{from{transform:translateX(12px);opacity:0.9}to{transform:translateX(-14px);opacity:0}}@media (prefers-reduced-motion: reduce){.run,.pa,.pb,.spd{animation:none}.pb{opacity:0}}</style><ellipse cx="170" cy="278" rx="150" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse><path class="spd" d="M4 110 h22" stroke="#8A93A3" stroke-width="3" stroke-linecap="round" style="animation-delay:0s"></path><path class="spd" d="M10 150 h16" stroke="#8A93A3" stroke-width="3" stroke-linecap="round" style="animation-delay:0.15s"></path><path class="spd" d="M2 195 h24" stroke="#8A93A3" stroke-width="3" stroke-linecap="round" style="animation-delay:0.3s"></path><path class="spd" d="M14 240 h14" stroke="#8A93A3" stroke-width="3" stroke-linecap="round" style="animation-delay:0.1s"></path><g class="run">st rhythm.">
+
+<rect x="152" y="120" width="140" height="138" rx="8" fill="#C8102E"></rect>
+<rect x="144" y="112" width="156" height="12" rx="4" fill="#9E0C24"></rect>
+<rect x="182" y="129" width="80" height="14" rx="3" fill="#FFFFFF"></rect>
+<text x="222" y="139.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#C8102E" letter-spacing="1">CRASH CART</text>
+<rect x="162" y="230" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,233 280,233 288,242 156,242" fill="#F5C7CF"></polygon>
+<rect x="155" y="242" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="248" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="203" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,206 280,206 288,215 156,215" fill="#F5C7CF"></polygon>
+<rect x="155" y="215" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="221" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="176" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,179 280,179 288,188 156,188" fill="#F5C7CF"></polygon>
+<rect x="155" y="188" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="194" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="149" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,152 280,152 288,161 156,161" fill="#F5C7CF"></polygon>
+<rect x="155" y="161" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="167" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<path d="M292 134 L302 134 L302 176 L292 176" fill="none" stroke="#8A93A3" stroke-width="4" stroke-linecap="round"></path>
+<g><circle cx="168" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="168" cy="267" r="4" fill="#D5DBE3"></circle><circle cx="276" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="276" cy="267" r="4" fill="#D5DBE3"></circle></g>
+<rect x="166" y="58" width="112" height="54" rx="8" fill="#3A4556"></rect>
+<rect x="176" y="67" width="62" height="34" rx="3" fill="#0F1B2D"></rect>
+<polyline class="vf" points="178,84 181,78 184,92 187,74 190,95 193,80 196,88 199,72 202,97 205,79 208,90 211,75 214,93 217,82 220,96 223,73 226,88 229,79 232,94 236,84" fill="none" stroke="#FF5A6E" stroke-width="2" stroke-linejoin="round"></polyline><text x="180" y="75" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#FF5A6E">VF</text><text x="235" y="75" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="6" fill="#FF5A6E">HR ---</text>
+<circle class="alarm" cx="256" cy="76" r="6" fill="#C8102E"></circle><rect class="alarm" x="173" y="64" width="68" height="40" rx="5" fill="none" stroke="#FF5A6E" stroke-width="2"></rect><circle cx="256" cy="95" r="6" fill="#FFE58A"></circle>
+<path d="M249 76 l4 -5 l-1 4 h4 l-4 5 l1 -4 z" fill="#FFFFFF" transform="translate(2 0)"></path>
+<rect x="281" y="62" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<rect x="281" y="86" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<path d="M287 106 C292 122 300 118 302 134" fill="none" stroke="#0F1B2D" stroke-width="2"></path>
+<g class="pa"><path d="M80 172 L62 210 L40 226" fill="none" stroke="#172E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="34" cy="228" rx="13" ry="6" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5" transform="rotate(-35 34 228)"></ellipse><path d="M94 172 L114 212 L110 254" fill="none" stroke="#172E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="118" cy="260" rx="13" ry="6" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5" transform="rotate(0 118 260)"></ellipse></g><g class="pb"><path d="M94 172 L104 214 L84 240" fill="none" stroke="#172E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="78" cy="244" rx="13" ry="6" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5" transform="rotate(-30 78 244)"></ellipse><path d="M80 172 L76 214 L72 254" fill="none" stroke="#172E6E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"></path><ellipse cx="80" cy="260" rx="13" ry="6" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5" transform="rotate(0 80 260)"></ellipse></g><g transform="rotate(12 86 172)"><path d="M112 95 Q126 99 131 113 L121 121 Q115 110 108 104 Z" fill="#1E3A8A"></path><path d="M125 116 L147 131" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path><path d="M124 115 L146 130" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path><ellipse cx="151" cy="134" rx="7.5" ry="6" fill="#E8B894"></ellipse><path d="M146 129 Q152 126 156 131" fill="none" stroke="#D9A47E" stroke-width="1.5"></path><path d="M62 91 Q86 84 110 91 Q119 95 120 108 L117 172 Q86 178 55 172 L52 108 Q53 95 62 91 Z" fill="#1E3A8A"></path><path d="M98 88 Q110 92 116 100 L117 172 Q106 175 98 176 Z" fill="#172E6E" opacity="0.55"></path><path d="M77 88 L86 104 L95 88 Z" fill="#E8B894"></path><path d="M76 87 L86 105 L96 87" fill="none" stroke="#2C4FA8" stroke-width="2.5" stroke-linejoin="round"></path><rect x="94" y="112" width="18" height="16" rx="2" fill="none" stroke="#2C4FA8" stroke-width="1.5"></rect><path d="M60 150 L74 150 L74 162 M98 150 L112 150 L112 162" fill="none" stroke="#2C4FA8" stroke-width="1.5"></path><path d="M56 95 Q46 103 44 122 L56 125 Q58 110 63 104 Z" fill="#1E3A8A"></path><path d="M50 124 L47 150" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path><path d="M50 124 L47 150" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path><rect x="43" y="141" width="9" height="4" rx="1" fill="#0F1B2D"></rect><ellipse cx="46" cy="155" rx="6" ry="7" fill="#E8B894"></ellipse><path d="M68 89 C62 110 70 126 82 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path><path d="M104 89 C108 108 100 124 90 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path><circle cx="86" cy="131" r="5" fill="#AEB7C4" stroke="#5B6472" stroke-width="1.5"></circle><rect x="96" y="106" width="15" height="11" rx="2" fill="#FFFFFF" stroke="#D5DBE3"></rect><rect x="101" y="103" width="5" height="4" rx="1" fill="#8A93A3"></rect><text x="103.5" y="114.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#C8102E">SN</text><path d="M80 74 L80 90 Q86 94 92 90 L92 74 Z" fill="#E8B894"></path><path d="M80 80 Q86 86 92 80 L92 76 L80 76 Z" fill="#D9A47E"></path><circle cx="101" cy="44" r="8" fill="#3B2A20"></circle><ellipse cx="72" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="100" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="86" cy="62" rx="14" ry="17" fill="#E8B894"></ellipse><path d="M71 62 C68 40 82 38 88 40 C98 40 104 48 101 62 C99 52 92 48 86 48 C80 50 76 52 71 62 Z" fill="#3B2A20"></path><path d="M75 57 L83 52.5 M89 52.5 L97 57" fill="none" stroke="#3B2A20" stroke-width="1.7" stroke-linecap="round"></path><ellipse cx="80" cy="61" rx="3" ry="3.4" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.8"></ellipse><ellipse cx="92" cy="61" rx="3" ry="3.4" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.8"></ellipse><circle cx="80" cy="61.5" r="1.3" fill="#0F1B2D"></circle><circle cx="92" cy="61.5" r="1.3" fill="#0F1B2D"></circle><path d="M86 63 Q84 68 87 69" fill="none" stroke="#C48A66" stroke-width="1.4" stroke-linecap="round"></path><ellipse cx="86" cy="74" rx="3" ry="3.6" fill="#7A2E2A"></ellipse><path d="M103 50 Q106 56 103 58 Q100 56 103 50 Z" fill="#7EC8F0"></path><g aria-hidden="true"><rect x="143.5" y="93" width="13" height="3" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1"></rect><rect x="149" y="96" width="2" height="9" fill="#D5DBE3" stroke="#0F1B2D" stroke-width="0.6"></rect><rect x="142" y="104" width="16" height="2.5" rx="1" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1"></rect><rect x="145" y="106" width="10" height="25" rx="1.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.1"></rect><rect x="145.6" y="114" width="8.8" height="8" fill="#1E9BD7"></rect><text x="150" y="120.3" text-anchor="middle" font-family="Inter, sans-serif" font-size="4.3" font-weight="700" fill="#FFFFFF">NS</text><g stroke="#0F1B2D" stroke-width="0.5"><line x1="145" y1="109" x2="148" y2="109"></line><line x1="145" y1="111.5" x2="147" y2="111.5"></line><line x1="145" y1="124.5" x2="148" y2="124.5"></line><line x1="145" y1="127" x2="147" y2="127"></line></g><path d="M148.6 131 H151.4 L150.8 137 H149.2 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.8"></path><ellipse cx="151" cy="133" rx="6.5" ry="5" fill="#E8B894"></ellipse><path d="M145.5 131 Q151 128.5 156 131.5" fill="none" stroke="#D9A47E" stroke-width="1.3"></path></g>
+</g></g><path d="M110 16 H176 Q182 16 182 22 V38 Q182 44 176 44 H122 L108 54 L113 44 H110 Q104 44 104 38 V22 Q104 16 110 16 Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="1.5" stroke-linejoin="round"></path><text x="143" y="35" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="12" font-weight="700" fill="#C8102E">Flush?!</text><rect x="160" y="52" width="140" height="60" rx="10" fill="#FFFFFF" fill-opacity="0" style="cursor: pointer; outline: none" role="button" tabindex="0" aria-label="Silence the alarm" onClick="{{silence}}"></rect></svg></sc-if><sc-if value="{{cc0}}" hint-placeholder-val="{{ true }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="A bedside patient monitor shows a normal heart rhythm: heart rate 78, oxygen 98 percent, blood pressure 118 over 76, respirations 16. The patient is stable."><style>.hb{animation:cchb 0.77s ease-out infinite}@keyframes cchb{0%,100%{opacity:1}50%{opacity:0.25}}@media (prefers-reduced-motion: reduce){.hb{animation:none}}</style>
+<defs><clipPath id="ccsw1"><rect x="76" y="50" width="0" height="34"><animate attributeName="width" from="0" to="94" dur="2.3s" repeatCount="indefinite"/></rect></clipPath><clipPath id="ccsw2"><rect x="76" y="98" width="0" height="24"><animate attributeName="width" from="0" to="94" dur="2.3s" repeatCount="indefinite"/></rect></clipPath><clipPath id="ccsw3"><rect x="76" y="134" width="0" height="26"><animate attributeName="width" from="0" to="94" dur="4s" repeatCount="indefinite"/></rect></clipPath></defs>
+<ellipse cx="165" cy="278" rx="120" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse>
+<rect x="160" y="178" width="10" height="72" rx="3" fill="#8A93A3"></rect>
+<path d="M112 256 H218" stroke="#5B6472" stroke-width="8" stroke-linecap="round"></path>
+<circle cx="116" cy="266" r="8" fill="#0F1B2D"></circle><circle cx="116" cy="266" r="3" fill="#D5DBE3"></circle>
+<circle cx="165" cy="266" r="8" fill="#0F1B2D"></circle><circle cx="165" cy="266" r="3" fill="#D5DBE3"></circle>
+<circle cx="214" cy="266" r="8" fill="#0F1B2D"></circle><circle cx="214" cy="266" r="3" fill="#D5DBE3"></circle>
+<rect x="60" y="28" width="210" height="154" rx="12" fill="#3A4556"></rect>
+<rect x="70" y="38" width="190" height="134" rx="5" fill="#0F1B2D"></rect>
+<text x="78" y="48" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#5FD39A">II  NSR</text>
+<polyline points="78,72 84,72 86,69 88,72 91,72 92,74 94,56 96,79 98,72 103,72 106,67 110,72 112,72 118,72 120,69 122,72 125,72 126,74 128,56 130,79 132,72 137,72 140,67 144,72 146,72 152,72 154,69 156,72 159,72 160,74 162,56 164,79 166,72 171,72 174,67 178,72" fill="none" stroke="#5FD39A" stroke-opacity="0.18" stroke-width="1.6" stroke-linejoin="round"></polyline>
+<polyline clip-path="url(#ccsw1)" points="78,72 84,72 86,69 88,72 91,72 92,74 94,56 96,79 98,72 103,72 106,67 110,72 112,72 118,72 120,69 122,72 125,72 126,74 128,56 130,79 132,72 137,72 140,67 144,72 146,72 152,72 154,69 156,72 159,72 160,74 162,56 164,79 166,72 171,72 174,67 178,72" fill="none" stroke="#5FD39A" stroke-width="1.8" stroke-linejoin="round"></polyline>
+<text x="78" y="98" font-family="Space Grotesk, sans-serif" font-size="6" font-weight="700" fill="#4FC3F7">Pleth</text>
+<polyline points="78,118 83,104 87,108 90,106 98,116 104,118 104,118 109,104 113,108 116,106 124,116 130,118 130,118 135,104 139,108 142,106 150,116 156,118 156,118 161,104 165,108 168,106 176,116 182,118" fill="none" stroke="#4FC3F7" stroke-opacity="0.18" stroke-width="1.6"></polyline>
+<polyline clip-path="url(#ccsw2)" points="78,118 83,104 87,108 90,106 98,116 104,118 104,118 109,104 113,108 116,106 124,116 130,118 130,118 135,104 139,108 142,106 150,116 156,118 156,118 161,104 165,108 168,106 176,116 182,118" fill="none" stroke="#4FC3F7" stroke-width="1.8"></polyline>
+<text x="78" y="134" font-family="Space Grotesk, sans-serif" font-size="6" font-weight="700" fill="#FFE58A">Resp</text>
+<path d="M78 150 C88 138 98 138 108 150 S128 162 138 150 S158 138 168 150" fill="none" stroke="#FFE58A" stroke-opacity="0.18" stroke-width="1.6"></path>
+<path clip-path="url(#ccsw3)" d="M78 150 C88 138 98 138 108 150 S128 162 138 150 S158 138 168 150" fill="none" stroke="#FFE58A" stroke-width="1.8"></path>
+<line x1="176" y1="42" x2="176" y2="168" stroke="#22334A" stroke-width="1"></line>
+<text x="182" y="52" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#5FD39A">HR</text>
+<path class="hb" d="M214 47 c-2 -3 -6 -1 -4 2 l4 4 l4 -4 c2 -3 -2 -5 -4 -2 z" fill="#5FD39A"></path>
+<text x="254" y="80" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#5FD39A">78</text>
+<text x="182" y="98" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#4FC3F7">SpO₂ %</text>
+<text x="254" y="120" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="22" font-weight="700" fill="#4FC3F7">98</text>
+<text x="182" y="134" font-family="Space Grotesk, sans-serif" font-size="6.5" font-weight="700" fill="#FFFFFF">NIBP</text>
+<text x="254" y="148" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">118/76</text>
+<text x="182" y="164" font-family="Space Grotesk, sans-serif" font-size="6.5" font-weight="700" fill="#FFE58A">RR</text>
+<text x="254" y="165" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="#FFE58A">16</text>
+<circle cx="250" cy="176" r="2.2" fill="#5FD39A"></circle>
+</svg></sc-if><sc-if value="{{cc1}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="A confident student nurse stands next to a crash cart stocked with STAT-RN study guides. The defibrillator shows a normal sinus rhythm. 1 of 4 drawers are filled and still open."><style>.ccf{animation:ccfill 0.5s ease-out both;transform-box:fill-box}@keyframes ccfill{from{opacity:0;transform:translateY(-8px)}}@media (prefers-reduced-motion: reduce){.ccf{animation:none}}</style>
+<ellipse cx="180" cy="278" rx="150" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse>
+<rect x="152" y="120" width="140" height="138" rx="8" fill="#C8102E"></rect>
+<rect x="144" y="112" width="156" height="12" rx="4" fill="#9E0C24"></rect>
+<rect x="182" y="129" width="80" height="14" rx="3" fill="#FFFFFF"></rect>
+<text x="222" y="139.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#C8102E" letter-spacing="1">CRASH CART</text>
+<rect x="162" y="230" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,233 280,233 288,242 156,242" fill="#F5C7CF"></polygon>
+<rect x="155" y="242" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="248" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="203" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,206 280,206 288,215 156,215" fill="#F5C7CF"></polygon>
+<rect x="155" y="215" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="221" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="176" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,179 280,179 288,188 156,188" fill="#F5C7CF"></polygon>
+<rect x="155" y="188" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="194" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="149" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,152 280,152 288,161 156,161" fill="#F5C7CF"></polygon>
+<rect class="ccf" style="animation-delay:0.00s" x="163" y="149" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.09s" x="164" y="151" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.18s" x="177" y="146" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.27s" x="188" y="150" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.36s" x="203" y="147" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.45s" x="213" y="148" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.54s" x="214" y="150" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.63s" x="227" y="145" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.72s" x="228" y="147" width="9" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.81s" x="239" y="149" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.90s" x="252" y="147" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.99s" x="253" y="149" width="8" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:1.08s" x="263" y="150" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="161" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="167" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<path d="M292 134 L302 134 L302 176 L292 176" fill="none" stroke="#8A93A3" stroke-width="4" stroke-linecap="round"></path>
+<g><circle cx="168" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="168" cy="267" r="4" fill="#D5DBE3"></circle><circle cx="276" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="276" cy="267" r="4" fill="#D5DBE3"></circle></g>
+<rect x="166" y="58" width="112" height="54" rx="8" fill="#3A4556"></rect>
+<rect x="176" y="67" width="62" height="34" rx="3" fill="#0F1B2D"></rect>
+<polyline class="nsr" points="177,88 186,88 188,85 190,88 193,88 195,90 197,72 199,94 201,88 205,88 208,84 212,88 216,88 218,85 220,88 223,88 225,90 227,72 229,94 231,88 236,88" fill="none" stroke="#39D98A" stroke-width="2" stroke-linejoin="round"></polyline><text x="180" y="75" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#39D98A">NSR</text><text x="235" y="75" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="6" fill="#39D98A">HR 78</text>
+<circle cx="256" cy="76" r="6" fill="#C8102E"></circle><circle cx="256" cy="95" r="6" fill="#FFE58A"></circle>
+<path d="M249 76 l4 -5 l-1 4 h4 l-4 5 l1 -4 z" fill="#FFFFFF" transform="translate(2 0)"></path>
+<rect x="281" y="62" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<rect x="281" y="86" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<path d="M287 106 C292 122 300 118 302 134" fill="none" stroke="#0F1B2D" stroke-width="2"></path>
+<g>
+<path d="M60 170 L58 262 L82 262 L85 186 L88 262 L112 262 L111 170 Z" fill="#172E6E"></path>
+<path d="M85 186 L85 252" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M58 255 L82 255 M88 255 L112 255" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M52 262 Q54 256 70 256 Q84 256 84 264 L84 270 L52 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<path d="M86 264 Q86 256 100 256 Q116 256 118 262 L118 270 L86 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<rect x="52" y="267" width="32" height="3" fill="#C9D1DC"></rect><rect x="86" y="267" width="32" height="3" fill="#C9D1DC"></rect>
+<path d="M112 95 Q126 99 131 113 L121 121 Q115 110 108 104 Z" fill="#1E3A8A"></path>
+<path d="M125 116 L147 131" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M124 115 L146 130" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<ellipse cx="151" cy="134" rx="7.5" ry="6" fill="#E8B894"></ellipse>
+<path d="M146 129 Q152 126 156 131" fill="none" stroke="#D9A47E" stroke-width="1.5"></path>
+<path d="M62 91 Q86 84 110 91 Q119 95 120 108 L117 172 Q86 178 55 172 L52 108 Q53 95 62 91 Z" fill="#1E3A8A"></path>
+<path d="M98 88 Q110 92 116 100 L117 172 Q106 175 98 176 Z" fill="#172E6E" opacity="0.55"></path>
+<path d="M77 88 L86 104 L95 88 Z" fill="#E8B894"></path>
+<path d="M76 87 L86 105 L96 87" fill="none" stroke="#2C4FA8" stroke-width="2.5" stroke-linejoin="round"></path>
+<rect x="94" y="112" width="18" height="16" rx="2" fill="none" stroke="#2C4FA8" stroke-width="1.5"></rect>
+<path d="M60 150 L74 150 L74 162 M98 150 L112 150 L112 162" fill="none" stroke="#2C4FA8" stroke-width="1.5"></path>
+<path d="M56 95 Q46 103 44 122 L56 125 Q58 110 63 104 Z" fill="#1E3A8A"></path>
+<rect x="24" y="136" width="25" height="33" rx="2" fill="#0F1B2D"></rect><rect x="24" y="155" width="25" height="14" fill="#C8102E"></rect><polyline points="26,155 31,155 33,151 35,159 37,155 47,155" fill="none" stroke="#FFE58A" stroke-width="1.3"></polyline>
+<text x="36.5" y="146" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="4.6" font-weight="700" fill="#FFFFFF">STAT-RN</text>
+<path d="M50 124 L47 150" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M50 124 L47 150" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<rect x="43" y="141" width="9" height="4" rx="1" fill="#0F1B2D"></rect>
+<ellipse cx="46" cy="155" rx="6" ry="7" fill="#E8B894"></ellipse>
+<path d="M68 89 C62 110 70 126 82 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<path d="M104 89 C108 108 100 124 90 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<circle cx="86" cy="131" r="5" fill="#AEB7C4" stroke="#5B6472" stroke-width="1.5"></circle>
+<rect x="96" y="106" width="15" height="11" rx="2" fill="#FFFFFF" stroke="#D5DBE3"></rect>
+<rect x="101" y="103" width="5" height="4" rx="1" fill="#8A93A3"></rect>
+<text x="103.5" y="114.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#C8102E">SN</text>
+<path d="M80 74 L80 90 Q86 94 92 90 L92 74 Z" fill="#E8B894"></path>
+<path d="M80 80 Q86 86 92 80 L92 76 L80 76 Z" fill="#D9A47E"></path>
+<circle cx="101" cy="44" r="8" fill="#3B2A20"></circle>
+<ellipse cx="72" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="100" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse>
+<ellipse cx="86" cy="62" rx="14" ry="17" fill="#E8B894"></ellipse>
+<path d="M71 62 C68 40 82 38 88 40 C98 40 104 48 101 62 C99 52 92 48 86 48 C80 50 76 52 71 62 Z" fill="#3B2A20"></path>
+<path d="M75 55.5 Q79 53 83 55 M89 55 Q93 53 97 55.5" fill="none" stroke="#3B2A20" stroke-width="1.7" stroke-linecap="round"></path><path d="M77.5 61 Q80 59 82.5 61" fill="none" stroke="#0F1B2D" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="92" cy="61" rx="1.6" ry="2" fill="#0F1B2D"></ellipse><path d="M86 62 Q84 68 87 69" fill="none" stroke="#C48A66" stroke-width="1.4" stroke-linecap="round"></path><path d="M79.5 71 Q86 79 92.5 71 Z" fill="#FFFFFF" stroke="#A0524A" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="77" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle><circle cx="95" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle>
+</g>
+
+</svg></sc-if><sc-if value="{{cc2}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="A confident student nurse stands next to a crash cart stocked with STAT-RN study guides. The defibrillator shows a normal sinus rhythm. 2 of 4 drawers are filled and still open."><style>.ccf{animation:ccfill 0.5s ease-out both;transform-box:fill-box}@keyframes ccfill{from{opacity:0;transform:translateY(-8px)}}@media (prefers-reduced-motion: reduce){.ccf{animation:none}}</style>
+<ellipse cx="180" cy="278" rx="150" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse>
+<rect x="152" y="120" width="140" height="138" rx="8" fill="#C8102E"></rect>
+<rect x="144" y="112" width="156" height="12" rx="4" fill="#9E0C24"></rect>
+<rect x="182" y="129" width="80" height="14" rx="3" fill="#FFFFFF"></rect>
+<text x="222" y="139.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#C8102E" letter-spacing="1">CRASH CART</text>
+<rect x="162" y="230" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,233 280,233 288,242 156,242" fill="#F5C7CF"></polygon>
+<rect x="155" y="242" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="248" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="203" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,206 280,206 288,215 156,215" fill="#F5C7CF"></polygon>
+<rect x="155" y="215" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="221" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="176" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,179 280,179 288,188 156,188" fill="#F5C7CF"></polygon>
+<rect class="ccf" style="animation-delay:0.00s" x="163" y="176" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.09s" x="164" y="178" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.18s" x="177" y="173" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.27s" x="188" y="177" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.36s" x="203" y="174" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.45s" x="213" y="175" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.54s" x="214" y="177" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.63s" x="227" y="172" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.72s" x="228" y="174" width="9" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.81s" x="239" y="176" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.90s" x="252" y="174" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.99s" x="253" y="176" width="8" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:1.08s" x="263" y="177" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="188" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="194" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="149" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,152 280,152 288,161 156,161" fill="#F5C7CF"></polygon>
+<rect x="163" y="149" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="164" y="151" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="177" y="146" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="188" y="150" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="203" y="147" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="213" y="148" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="214" y="150" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="227" y="145" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="228" y="147" width="9" height="2.5" fill="#C8102E"></rect>
+<rect x="239" y="149" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="252" y="147" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="253" y="149" width="8" height="2.5" fill="#C8102E"></rect>
+<rect x="263" y="150" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="161" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="167" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<path d="M292 134 L302 134 L302 176 L292 176" fill="none" stroke="#8A93A3" stroke-width="4" stroke-linecap="round"></path>
+<g><circle cx="168" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="168" cy="267" r="4" fill="#D5DBE3"></circle><circle cx="276" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="276" cy="267" r="4" fill="#D5DBE3"></circle></g>
+<rect x="166" y="58" width="112" height="54" rx="8" fill="#3A4556"></rect>
+<rect x="176" y="67" width="62" height="34" rx="3" fill="#0F1B2D"></rect>
+<polyline class="nsr" points="177,88 186,88 188,85 190,88 193,88 195,90 197,72 199,94 201,88 205,88 208,84 212,88 216,88 218,85 220,88 223,88 225,90 227,72 229,94 231,88 236,88" fill="none" stroke="#39D98A" stroke-width="2" stroke-linejoin="round"></polyline><text x="180" y="75" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#39D98A">NSR</text><text x="235" y="75" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="6" fill="#39D98A">HR 78</text>
+<circle cx="256" cy="76" r="6" fill="#C8102E"></circle><circle cx="256" cy="95" r="6" fill="#FFE58A"></circle>
+<path d="M249 76 l4 -5 l-1 4 h4 l-4 5 l1 -4 z" fill="#FFFFFF" transform="translate(2 0)"></path>
+<rect x="281" y="62" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<rect x="281" y="86" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<path d="M287 106 C292 122 300 118 302 134" fill="none" stroke="#0F1B2D" stroke-width="2"></path>
+<g>
+<path d="M60 170 L58 262 L82 262 L85 186 L88 262 L112 262 L111 170 Z" fill="#172E6E"></path>
+<path d="M85 186 L85 252" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M58 255 L82 255 M88 255 L112 255" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M52 262 Q54 256 70 256 Q84 256 84 264 L84 270 L52 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<path d="M86 264 Q86 256 100 256 Q116 256 118 262 L118 270 L86 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<rect x="52" y="267" width="32" height="3" fill="#C9D1DC"></rect><rect x="86" y="267" width="32" height="3" fill="#C9D1DC"></rect>
+<path d="M112 95 Q126 99 131 113 L121 121 Q115 110 108 104 Z" fill="#1E3A8A"></path>
+<path d="M125 116 L147 131" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M124 115 L146 130" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<ellipse cx="151" cy="134" rx="7.5" ry="6" fill="#E8B894"></ellipse>
+<path d="M146 129 Q152 126 156 131" fill="none" stroke="#D9A47E" stroke-width="1.5"></path>
+<path d="M62 91 Q86 84 110 91 Q119 95 120 108 L117 172 Q86 178 55 172 L52 108 Q53 95 62 91 Z" fill="#1E3A8A"></path>
+<path d="M98 88 Q110 92 116 100 L117 172 Q106 175 98 176 Z" fill="#172E6E" opacity="0.55"></path>
+<path d="M77 88 L86 104 L95 88 Z" fill="#E8B894"></path>
+<path d="M76 87 L86 105 L96 87" fill="none" stroke="#2C4FA8" stroke-width="2.5" stroke-linejoin="round"></path>
+<rect x="94" y="112" width="18" height="16" rx="2" fill="none" stroke="#2C4FA8" stroke-width="1.5"></rect>
+<path d="M60 150 L74 150 L74 162 M98 150 L112 150 L112 162" fill="none" stroke="#2C4FA8" stroke-width="1.5"></path>
+<path d="M56 95 Q46 103 44 122 L56 125 Q58 110 63 104 Z" fill="#1E3A8A"></path>
+<rect x="24" y="136" width="25" height="33" rx="2" fill="#0F1B2D"></rect><rect x="24" y="155" width="25" height="14" fill="#C8102E"></rect><polyline points="26,155 31,155 33,151 35,159 37,155 47,155" fill="none" stroke="#FFE58A" stroke-width="1.3"></polyline>
+<text x="36.5" y="146" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="4.6" font-weight="700" fill="#FFFFFF">STAT-RN</text>
+<path d="M50 124 L47 150" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M50 124 L47 150" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<rect x="43" y="141" width="9" height="4" rx="1" fill="#0F1B2D"></rect>
+<ellipse cx="46" cy="155" rx="6" ry="7" fill="#E8B894"></ellipse>
+<path d="M68 89 C62 110 70 126 82 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<path d="M104 89 C108 108 100 124 90 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<circle cx="86" cy="131" r="5" fill="#AEB7C4" stroke="#5B6472" stroke-width="1.5"></circle>
+<rect x="96" y="106" width="15" height="11" rx="2" fill="#FFFFFF" stroke="#D5DBE3"></rect>
+<rect x="101" y="103" width="5" height="4" rx="1" fill="#8A93A3"></rect>
+<text x="103.5" y="114.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#C8102E">SN</text>
+<path d="M80 74 L80 90 Q86 94 92 90 L92 74 Z" fill="#E8B894"></path>
+<path d="M80 80 Q86 86 92 80 L92 76 L80 76 Z" fill="#D9A47E"></path>
+<circle cx="101" cy="44" r="8" fill="#3B2A20"></circle>
+<ellipse cx="72" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="100" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse>
+<ellipse cx="86" cy="62" rx="14" ry="17" fill="#E8B894"></ellipse>
+<path d="M71 62 C68 40 82 38 88 40 C98 40 104 48 101 62 C99 52 92 48 86 48 C80 50 76 52 71 62 Z" fill="#3B2A20"></path>
+<path d="M75 55.5 Q79 53 83 55 M89 55 Q93 53 97 55.5" fill="none" stroke="#3B2A20" stroke-width="1.7" stroke-linecap="round"></path><path d="M77.5 61 Q80 59 82.5 61" fill="none" stroke="#0F1B2D" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="92" cy="61" rx="1.6" ry="2" fill="#0F1B2D"></ellipse><path d="M86 62 Q84 68 87 69" fill="none" stroke="#C48A66" stroke-width="1.4" stroke-linecap="round"></path><path d="M79.5 71 Q86 79 92.5 71 Z" fill="#FFFFFF" stroke="#A0524A" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="77" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle><circle cx="95" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle>
+</g>
+
+</svg></sc-if><sc-if value="{{cc3}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="A confident student nurse stands next to a crash cart stocked with STAT-RN study guides. The defibrillator shows a normal sinus rhythm. 3 of 4 drawers are filled and still open."><style>.ccf{animation:ccfill 0.5s ease-out both;transform-box:fill-box}@keyframes ccfill{from{opacity:0;transform:translateY(-8px)}}@media (prefers-reduced-motion: reduce){.ccf{animation:none}}</style>
+<ellipse cx="180" cy="278" rx="150" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse>
+<rect x="152" y="120" width="140" height="138" rx="8" fill="#C8102E"></rect>
+<rect x="144" y="112" width="156" height="12" rx="4" fill="#9E0C24"></rect>
+<rect x="182" y="129" width="80" height="14" rx="3" fill="#FFFFFF"></rect>
+<text x="222" y="139.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#C8102E" letter-spacing="1">CRASH CART</text>
+<rect x="162" y="230" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,233 280,233 288,242 156,242" fill="#F5C7CF"></polygon>
+<rect x="155" y="242" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="248" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="203" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,206 280,206 288,215 156,215" fill="#F5C7CF"></polygon>
+<rect class="ccf" style="animation-delay:0.00s" x="163" y="203" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.09s" x="164" y="205" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.18s" x="177" y="200" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.27s" x="188" y="204" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.36s" x="203" y="201" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.45s" x="213" y="202" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.54s" x="214" y="204" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.63s" x="227" y="199" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.72s" x="228" y="201" width="9" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.81s" x="239" y="203" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.90s" x="252" y="201" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.99s" x="253" y="203" width="8" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:1.08s" x="263" y="204" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="215" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="221" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="176" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,179 280,179 288,188 156,188" fill="#F5C7CF"></polygon>
+<rect x="163" y="176" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="164" y="178" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="177" y="173" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="188" y="177" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="203" y="174" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="213" y="175" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="214" y="177" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="227" y="172" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="228" y="174" width="9" height="2.5" fill="#C8102E"></rect>
+<rect x="239" y="176" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="252" y="174" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="253" y="176" width="8" height="2.5" fill="#C8102E"></rect>
+<rect x="263" y="177" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="188" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="194" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="149" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,152 280,152 288,161 156,161" fill="#F5C7CF"></polygon>
+<rect x="163" y="149" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="164" y="151" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="177" y="146" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="188" y="150" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="203" y="147" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="213" y="148" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="214" y="150" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="227" y="145" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="228" y="147" width="9" height="2.5" fill="#C8102E"></rect>
+<rect x="239" y="149" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="252" y="147" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="253" y="149" width="8" height="2.5" fill="#C8102E"></rect>
+<rect x="263" y="150" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="161" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="167" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<path d="M292 134 L302 134 L302 176 L292 176" fill="none" stroke="#8A93A3" stroke-width="4" stroke-linecap="round"></path>
+<g><circle cx="168" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="168" cy="267" r="4" fill="#D5DBE3"></circle><circle cx="276" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="276" cy="267" r="4" fill="#D5DBE3"></circle></g>
+<rect x="166" y="58" width="112" height="54" rx="8" fill="#3A4556"></rect>
+<rect x="176" y="67" width="62" height="34" rx="3" fill="#0F1B2D"></rect>
+<polyline class="nsr" points="177,88 186,88 188,85 190,88 193,88 195,90 197,72 199,94 201,88 205,88 208,84 212,88 216,88 218,85 220,88 223,88 225,90 227,72 229,94 231,88 236,88" fill="none" stroke="#39D98A" stroke-width="2" stroke-linejoin="round"></polyline><text x="180" y="75" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#39D98A">NSR</text><text x="235" y="75" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="6" fill="#39D98A">HR 78</text>
+<circle cx="256" cy="76" r="6" fill="#C8102E"></circle><circle cx="256" cy="95" r="6" fill="#FFE58A"></circle>
+<path d="M249 76 l4 -5 l-1 4 h4 l-4 5 l1 -4 z" fill="#FFFFFF" transform="translate(2 0)"></path>
+<rect x="281" y="62" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<rect x="281" y="86" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<path d="M287 106 C292 122 300 118 302 134" fill="none" stroke="#0F1B2D" stroke-width="2"></path>
+<g>
+<path d="M60 170 L58 262 L82 262 L85 186 L88 262 L112 262 L111 170 Z" fill="#172E6E"></path>
+<path d="M85 186 L85 252" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M58 255 L82 255 M88 255 L112 255" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M52 262 Q54 256 70 256 Q84 256 84 264 L84 270 L52 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<path d="M86 264 Q86 256 100 256 Q116 256 118 262 L118 270 L86 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<rect x="52" y="267" width="32" height="3" fill="#C9D1DC"></rect><rect x="86" y="267" width="32" height="3" fill="#C9D1DC"></rect>
+<path d="M112 95 Q126 99 131 113 L121 121 Q115 110 108 104 Z" fill="#1E3A8A"></path>
+<path d="M125 116 L147 131" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M124 115 L146 130" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<ellipse cx="151" cy="134" rx="7.5" ry="6" fill="#E8B894"></ellipse>
+<path d="M146 129 Q152 126 156 131" fill="none" stroke="#D9A47E" stroke-width="1.5"></path>
+<path d="M62 91 Q86 84 110 91 Q119 95 120 108 L117 172 Q86 178 55 172 L52 108 Q53 95 62 91 Z" fill="#1E3A8A"></path>
+<path d="M98 88 Q110 92 116 100 L117 172 Q106 175 98 176 Z" fill="#172E6E" opacity="0.55"></path>
+<path d="M77 88 L86 104 L95 88 Z" fill="#E8B894"></path>
+<path d="M76 87 L86 105 L96 87" fill="none" stroke="#2C4FA8" stroke-width="2.5" stroke-linejoin="round"></path>
+<rect x="94" y="112" width="18" height="16" rx="2" fill="none" stroke="#2C4FA8" stroke-width="1.5"></rect>
+<path d="M60 150 L74 150 L74 162 M98 150 L112 150 L112 162" fill="none" stroke="#2C4FA8" stroke-width="1.5"></path>
+<path d="M56 95 Q46 103 44 122 L56 125 Q58 110 63 104 Z" fill="#1E3A8A"></path>
+<rect x="24" y="136" width="25" height="33" rx="2" fill="#0F1B2D"></rect><rect x="24" y="155" width="25" height="14" fill="#C8102E"></rect><polyline points="26,155 31,155 33,151 35,159 37,155 47,155" fill="none" stroke="#FFE58A" stroke-width="1.3"></polyline>
+<text x="36.5" y="146" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="4.6" font-weight="700" fill="#FFFFFF">STAT-RN</text>
+<path d="M50 124 L47 150" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M50 124 L47 150" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<rect x="43" y="141" width="9" height="4" rx="1" fill="#0F1B2D"></rect>
+<ellipse cx="46" cy="155" rx="6" ry="7" fill="#E8B894"></ellipse>
+<path d="M68 89 C62 110 70 126 82 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<path d="M104 89 C108 108 100 124 90 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<circle cx="86" cy="131" r="5" fill="#AEB7C4" stroke="#5B6472" stroke-width="1.5"></circle>
+<rect x="96" y="106" width="15" height="11" rx="2" fill="#FFFFFF" stroke="#D5DBE3"></rect>
+<rect x="101" y="103" width="5" height="4" rx="1" fill="#8A93A3"></rect>
+<text x="103.5" y="114.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#C8102E">SN</text>
+<path d="M80 74 L80 90 Q86 94 92 90 L92 74 Z" fill="#E8B894"></path>
+<path d="M80 80 Q86 86 92 80 L92 76 L80 76 Z" fill="#D9A47E"></path>
+<circle cx="101" cy="44" r="8" fill="#3B2A20"></circle>
+<ellipse cx="72" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="100" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse>
+<ellipse cx="86" cy="62" rx="14" ry="17" fill="#E8B894"></ellipse>
+<path d="M71 62 C68 40 82 38 88 40 C98 40 104 48 101 62 C99 52 92 48 86 48 C80 50 76 52 71 62 Z" fill="#3B2A20"></path>
+<path d="M75 55.5 Q79 53 83 55 M89 55 Q93 53 97 55.5" fill="none" stroke="#3B2A20" stroke-width="1.7" stroke-linecap="round"></path><path d="M77.5 61 Q80 59 82.5 61" fill="none" stroke="#0F1B2D" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="92" cy="61" rx="1.6" ry="2" fill="#0F1B2D"></ellipse><path d="M86 62 Q84 68 87 69" fill="none" stroke="#C48A66" stroke-width="1.4" stroke-linecap="round"></path><path d="M79.5 71 Q86 79 92.5 71 Z" fill="#FFFFFF" stroke="#A0524A" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="77" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle><circle cx="95" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle>
+</g>
+
+</svg></sc-if><sc-if value="{{cc4}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="A confident student nurse stands next to a crash cart stocked with STAT-RN study guides. The defibrillator shows a normal sinus rhythm. 4 of 4 drawers are filled and still open."><style>.ccf{animation:ccfill 0.5s ease-out both;transform-box:fill-box}@keyframes ccfill{from{opacity:0;transform:translateY(-8px)}}@media (prefers-reduced-motion: reduce){.ccf{animation:none}}</style>
+<ellipse cx="180" cy="278" rx="150" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse>
+<rect x="152" y="120" width="140" height="138" rx="8" fill="#C8102E"></rect>
+<rect x="144" y="112" width="156" height="12" rx="4" fill="#9E0C24"></rect>
+<rect x="182" y="129" width="80" height="14" rx="3" fill="#FFFFFF"></rect>
+<text x="222" y="139.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#C8102E" letter-spacing="1">CRASH CART</text>
+<rect x="162" y="230" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,233 280,233 288,242 156,242" fill="#F5C7CF"></polygon>
+<rect class="ccf" style="animation-delay:0.00s" x="163" y="230" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.09s" x="164" y="232" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.18s" x="177" y="227" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.27s" x="188" y="231" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.36s" x="203" y="228" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.45s" x="213" y="229" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.54s" x="214" y="231" width="11" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.63s" x="227" y="226" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.72s" x="228" y="228" width="9" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:0.81s" x="239" y="230" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.90s" x="252" y="228" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect class="ccf" style="animation-delay:0.99s" x="253" y="230" width="8" height="2.5" fill="#C8102E"></rect>
+<rect class="ccf" style="animation-delay:1.08s" x="263" y="231" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="242" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="248" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="203" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,206 280,206 288,215 156,215" fill="#F5C7CF"></polygon>
+<rect x="163" y="203" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="164" y="205" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="177" y="200" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="188" y="204" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="203" y="201" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="213" y="202" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="214" y="204" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="227" y="199" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="228" y="201" width="9" height="2.5" fill="#C8102E"></rect>
+<rect x="239" y="203" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="252" y="201" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="253" y="203" width="8" height="2.5" fill="#C8102E"></rect>
+<rect x="263" y="204" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="215" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="221" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="176" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,179 280,179 288,188 156,188" fill="#F5C7CF"></polygon>
+<rect x="163" y="176" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="164" y="178" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="177" y="173" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="188" y="177" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="203" y="174" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="213" y="175" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="214" y="177" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="227" y="172" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="228" y="174" width="9" height="2.5" fill="#C8102E"></rect>
+<rect x="239" y="176" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="252" y="174" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="253" y="176" width="8" height="2.5" fill="#C8102E"></rect>
+<rect x="263" y="177" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="188" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="194" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<rect x="162" y="149" width="120" height="22" rx="3" fill="#5A0614"></rect>
+<polygon points="164,152 280,152 288,161 156,161" fill="#F5C7CF"></polygon>
+<rect x="163" y="149" width="13" height="17" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="164" y="151" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="177" y="146" width="10" height="20" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="188" y="150" width="14" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="203" y="147" width="9" height="19" rx="1.2" fill="#B9CBE6" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="213" y="148" width="13" height="18" rx="1.2" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="214" y="150" width="11" height="2.5" fill="#C8102E"></rect>
+<rect x="227" y="145" width="11" height="21" rx="1.2" fill="#1E3A8A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="228" y="147" width="9" height="2.5" fill="#C8102E"></rect>
+<rect x="239" y="149" width="12" height="17" rx="1.2" fill="#FFE58A" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="252" y="147" width="10" height="19" rx="1.2" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="253" y="149" width="8" height="2.5" fill="#C8102E"></rect>
+<rect x="263" y="150" width="12" height="16" rx="1.2" fill="#C8102E" stroke="#0F1B2D" stroke-width="0.7"></rect>
+<rect x="155" y="161" width="134" height="16" rx="3" fill="#E23A52" stroke="#B30D28" stroke-width="1"></rect>
+<rect x="210" y="167" width="24" height="4" rx="2" fill="#FFFFFF" opacity="0.9"></rect>
+<path d="M292 134 L302 134 L302 176 L292 176" fill="none" stroke="#8A93A3" stroke-width="4" stroke-linecap="round"></path>
+<g><circle cx="168" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="168" cy="267" r="4" fill="#D5DBE3"></circle><circle cx="276" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="276" cy="267" r="4" fill="#D5DBE3"></circle></g>
+<rect x="166" y="58" width="112" height="54" rx="8" fill="#3A4556"></rect>
+<rect x="176" y="67" width="62" height="34" rx="3" fill="#0F1B2D"></rect>
+<polyline class="nsr" points="177,88 186,88 188,85 190,88 193,88 195,90 197,72 199,94 201,88 205,88 208,84 212,88 216,88 218,85 220,88 223,88 225,90 227,72 229,94 231,88 236,88" fill="none" stroke="#39D98A" stroke-width="2" stroke-linejoin="round"></polyline><text x="180" y="75" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#39D98A">NSR</text><text x="235" y="75" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="6" fill="#39D98A">HR 78</text>
+<circle cx="256" cy="76" r="6" fill="#C8102E"></circle><circle cx="256" cy="95" r="6" fill="#FFE58A"></circle>
+<path d="M249 76 l4 -5 l-1 4 h4 l-4 5 l1 -4 z" fill="#FFFFFF" transform="translate(2 0)"></path>
+<rect x="281" y="62" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<rect x="281" y="86" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<path d="M287 106 C292 122 300 118 302 134" fill="none" stroke="#0F1B2D" stroke-width="2"></path>
+<g>
+<path d="M60 170 L58 262 L82 262 L85 186 L88 262 L112 262 L111 170 Z" fill="#172E6E"></path>
+<path d="M85 186 L85 252" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M58 255 L82 255 M88 255 L112 255" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M52 262 Q54 256 70 256 Q84 256 84 264 L84 270 L52 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<path d="M86 264 Q86 256 100 256 Q116 256 118 262 L118 270 L86 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<rect x="52" y="267" width="32" height="3" fill="#C9D1DC"></rect><rect x="86" y="267" width="32" height="3" fill="#C9D1DC"></rect>
+<path d="M112 95 Q126 99 131 113 L121 121 Q115 110 108 104 Z" fill="#1E3A8A"></path>
+<path d="M125 116 L147 131" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M124 115 L146 130" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<ellipse cx="151" cy="134" rx="7.5" ry="6" fill="#E8B894"></ellipse>
+<path d="M146 129 Q152 126 156 131" fill="none" stroke="#D9A47E" stroke-width="1.5"></path>
+<path d="M62 91 Q86 84 110 91 Q119 95 120 108 L117 172 Q86 178 55 172 L52 108 Q53 95 62 91 Z" fill="#1E3A8A"></path>
+<path d="M98 88 Q110 92 116 100 L117 172 Q106 175 98 176 Z" fill="#172E6E" opacity="0.55"></path>
+<path d="M77 88 L86 104 L95 88 Z" fill="#E8B894"></path>
+<path d="M76 87 L86 105 L96 87" fill="none" stroke="#2C4FA8" stroke-width="2.5" stroke-linejoin="round"></path>
+<rect x="94" y="112" width="18" height="16" rx="2" fill="none" stroke="#2C4FA8" stroke-width="1.5"></rect>
+<path d="M60 150 L74 150 L74 162 M98 150 L112 150 L112 162" fill="none" stroke="#2C4FA8" stroke-width="1.5"></path>
+<path d="M56 95 Q46 103 44 122 L56 125 Q58 110 63 104 Z" fill="#1E3A8A"></path>
+<rect x="24" y="136" width="25" height="33" rx="2" fill="#0F1B2D"></rect><rect x="24" y="155" width="25" height="14" fill="#C8102E"></rect><polyline points="26,155 31,155 33,151 35,159 37,155 47,155" fill="none" stroke="#FFE58A" stroke-width="1.3"></polyline>
+<text x="36.5" y="146" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="4.6" font-weight="700" fill="#FFFFFF">STAT-RN</text>
+<path d="M50 124 L47 150" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M50 124 L47 150" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<rect x="43" y="141" width="9" height="4" rx="1" fill="#0F1B2D"></rect>
+<ellipse cx="46" cy="155" rx="6" ry="7" fill="#E8B894"></ellipse>
+<path d="M68 89 C62 110 70 126 82 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<path d="M104 89 C108 108 100 124 90 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<circle cx="86" cy="131" r="5" fill="#AEB7C4" stroke="#5B6472" stroke-width="1.5"></circle>
+<rect x="96" y="106" width="15" height="11" rx="2" fill="#FFFFFF" stroke="#D5DBE3"></rect>
+<rect x="101" y="103" width="5" height="4" rx="1" fill="#8A93A3"></rect>
+<text x="103.5" y="114.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#C8102E">SN</text>
+<path d="M80 74 L80 90 Q86 94 92 90 L92 74 Z" fill="#E8B894"></path>
+<path d="M80 80 Q86 86 92 80 L92 76 L80 76 Z" fill="#D9A47E"></path>
+<circle cx="101" cy="44" r="8" fill="#3B2A20"></circle>
+<ellipse cx="72" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="100" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse>
+<ellipse cx="86" cy="62" rx="14" ry="17" fill="#E8B894"></ellipse>
+<path d="M71 62 C68 40 82 38 88 40 C98 40 104 48 101 62 C99 52 92 48 86 48 C80 50 76 52 71 62 Z" fill="#3B2A20"></path>
+<path d="M75 55.5 Q79 53 83 55 M89 55 Q93 53 97 55.5" fill="none" stroke="#3B2A20" stroke-width="1.7" stroke-linecap="round"></path><path d="M77.5 61 Q80 59 82.5 61" fill="none" stroke="#0F1B2D" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="92" cy="61" rx="1.6" ry="2" fill="#0F1B2D"></ellipse><path d="M86 62 Q84 68 87 69" fill="none" stroke="#C48A66" stroke-width="1.4" stroke-linecap="round"></path><path d="M79.5 71 Q86 79 92.5 71 Z" fill="#FFFFFF" stroke="#A0524A" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="77" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle><circle cx="95" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle>
+</g>
+
+</svg></sc-if><sc-if value="{{cc5}}" hint-placeholder-val="{{ false }}"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 290" style="width: 100%; max-width: 300px; margin: 0 auto; height: auto; display: block" role="img" aria-label="A confident student nurse stands next to a crash cart stocked with STAT-RN study guides. The defibrillator shows a normal sinus rhythm. Every drawer is full and closed.">
+<ellipse cx="180" cy="278" rx="150" ry="7" fill="#0F1B2D" opacity="0.08"></ellipse>
+<rect x="152" y="120" width="140" height="138" rx="8" fill="#C8102E"></rect>
+<rect x="144" y="112" width="156" height="12" rx="4" fill="#9E0C24"></rect>
+<rect x="182" y="129" width="80" height="14" rx="3" fill="#FFFFFF"></rect>
+<text x="222" y="139.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="700" fill="#C8102E" letter-spacing="1">STOCKED ✓</text>
+<g fill="#E23A52"><rect x="162" y="149" width="120" height="22" rx="4"></rect><rect x="162" y="176" width="120" height="22" rx="4"></rect><rect x="162" y="203" width="120" height="22" rx="4"></rect><rect x="162" y="230" width="120" height="22" rx="4"></rect></g>
+<g fill="#FFFFFF" opacity="0.9"><rect x="210" y="158" width="24" height="4" rx="2"></rect><rect x="210" y="185" width="24" height="4" rx="2"></rect><rect x="210" y="212" width="24" height="4" rx="2"></rect><rect x="210" y="239" width="24" height="4" rx="2"></rect></g>
+<path d="M292 134 L302 134 L302 176 L292 176" fill="none" stroke="#8A93A3" stroke-width="4" stroke-linecap="round"></path>
+<g><circle cx="168" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="168" cy="267" r="4" fill="#D5DBE3"></circle><circle cx="276" cy="267" r="10" fill="#0F1B2D"></circle><circle cx="276" cy="267" r="4" fill="#D5DBE3"></circle></g>
+<rect x="166" y="58" width="112" height="54" rx="8" fill="#3A4556"></rect>
+<rect x="176" y="67" width="62" height="34" rx="3" fill="#0F1B2D"></rect>
+<polyline class="nsr" points="177,88 186,88 188,85 190,88 193,88 195,90 197,72 199,94 201,88 205,88 208,84 212,88 216,88 218,85 220,88 223,88 225,90 227,72 229,94 231,88 236,88" fill="none" stroke="#39D98A" stroke-width="2" stroke-linejoin="round"></polyline><text x="180" y="75" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#39D98A">NSR</text><text x="235" y="75" text-anchor="end" font-family="Space Grotesk, sans-serif" font-size="6" fill="#39D98A">HR 78</text>
+<circle cx="256" cy="76" r="6" fill="#C8102E"></circle><circle cx="256" cy="95" r="6" fill="#FFE58A"></circle>
+<path d="M249 76 l4 -5 l-1 4 h4 l-4 5 l1 -4 z" fill="#FFFFFF" transform="translate(2 0)"></path>
+<rect x="281" y="62" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<rect x="281" y="86" width="13" height="20" rx="3" fill="#D5DBE3" stroke="#8A93A3" stroke-width="1.5"></rect>
+<path d="M287 106 C292 122 300 118 302 134" fill="none" stroke="#0F1B2D" stroke-width="2"></path>
+<g>
+<path d="M60 170 L58 262 L82 262 L85 186 L88 262 L112 262 L111 170 Z" fill="#172E6E"></path>
+<path d="M85 186 L85 252" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M58 255 L82 255 M88 255 L112 255" stroke="#0F1F52" stroke-width="1.5"></path>
+<path d="M52 262 Q54 256 70 256 Q84 256 84 264 L84 270 L52 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<path d="M86 264 Q86 256 100 256 Q116 256 118 262 L118 270 L86 270 Z" fill="#FFFFFF" stroke="#C9D1DC" stroke-width="1.5"></path>
+<rect x="52" y="267" width="32" height="3" fill="#C9D1DC"></rect><rect x="86" y="267" width="32" height="3" fill="#C9D1DC"></rect>
+<path d="M112 95 Q126 99 131 113 L121 121 Q115 110 108 104 Z" fill="#1E3A8A"></path>
+<path d="M125 116 L147 131" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M124 115 L146 130" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<ellipse cx="151" cy="134" rx="7.5" ry="6" fill="#E8B894"></ellipse>
+<path d="M146 129 Q152 126 156 131" fill="none" stroke="#D9A47E" stroke-width="1.5"></path>
+<path d="M62 91 Q86 84 110 91 Q119 95 120 108 L117 172 Q86 178 55 172 L52 108 Q53 95 62 91 Z" fill="#1E3A8A"></path>
+<path d="M98 88 Q110 92 116 100 L117 172 Q106 175 98 176 Z" fill="#172E6E" opacity="0.55"></path>
+<path d="M77 88 L86 104 L95 88 Z" fill="#E8B894"></path>
+<path d="M76 87 L86 105 L96 87" fill="none" stroke="#2C4FA8" stroke-width="2.5" stroke-linejoin="round"></path>
+<rect x="94" y="112" width="18" height="16" rx="2" fill="none" stroke="#2C4FA8" stroke-width="1.5"></rect>
+<path d="M60 150 L74 150 L74 162 M98 150 L112 150 L112 162" fill="none" stroke="#2C4FA8" stroke-width="1.5"></path>
+<path d="M56 95 Q46 103 44 122 L56 125 Q58 110 63 104 Z" fill="#1E3A8A"></path>
+<rect x="24" y="136" width="25" height="33" rx="2" fill="#0F1B2D"></rect><rect x="24" y="155" width="25" height="14" fill="#C8102E"></rect><polyline points="26,155 31,155 33,151 35,159 37,155 47,155" fill="none" stroke="#FFE58A" stroke-width="1.3"></polyline>
+<text x="36.5" y="146" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="4.6" font-weight="700" fill="#FFFFFF">STAT-RN</text>
+<path d="M50 124 L47 150" stroke="#D9A47E" stroke-width="10" stroke-linecap="round"></path>
+<path d="M50 124 L47 150" stroke="#E8B894" stroke-width="8" stroke-linecap="round"></path>
+<rect x="43" y="141" width="9" height="4" rx="1" fill="#0F1B2D"></rect>
+<ellipse cx="46" cy="155" rx="6" ry="7" fill="#E8B894"></ellipse>
+<path d="M68 89 C62 110 70 126 82 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<path d="M104 89 C108 108 100 124 90 128" fill="none" stroke="#5B6472" stroke-width="2.6"></path>
+<circle cx="86" cy="131" r="5" fill="#AEB7C4" stroke="#5B6472" stroke-width="1.5"></circle>
+<rect x="96" y="106" width="15" height="11" rx="2" fill="#FFFFFF" stroke="#D5DBE3"></rect>
+<rect x="101" y="103" width="5" height="4" rx="1" fill="#8A93A3"></rect>
+<text x="103.5" y="114.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="7" font-weight="700" fill="#C8102E">SN</text>
+<path d="M80 74 L80 90 Q86 94 92 90 L92 74 Z" fill="#E8B894"></path>
+<path d="M80 80 Q86 86 92 80 L92 76 L80 76 Z" fill="#D9A47E"></path>
+<circle cx="101" cy="44" r="8" fill="#3B2A20"></circle>
+<ellipse cx="72" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse><ellipse cx="100" cy="63" rx="3" ry="4.5" fill="#D9A47E"></ellipse>
+<ellipse cx="86" cy="62" rx="14" ry="17" fill="#E8B894"></ellipse>
+<path d="M71 62 C68 40 82 38 88 40 C98 40 104 48 101 62 C99 52 92 48 86 48 C80 50 76 52 71 62 Z" fill="#3B2A20"></path>
+<path d="M75 55.5 Q79 53 83 55 M89 55 Q93 53 97 55.5" fill="none" stroke="#3B2A20" stroke-width="1.7" stroke-linecap="round"></path><path d="M77.5 61 Q80 59 82.5 61" fill="none" stroke="#0F1B2D" stroke-width="1.8" stroke-linecap="round"></path><ellipse cx="92" cy="61" rx="1.6" ry="2" fill="#0F1B2D"></ellipse><path d="M86 62 Q84 68 87 69" fill="none" stroke="#C48A66" stroke-width="1.4" stroke-linecap="round"></path><path d="M79.5 71 Q86 79 92.5 71 Z" fill="#FFFFFF" stroke="#A0524A" stroke-width="1.5" stroke-linejoin="round"></path><circle cx="77" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle><circle cx="95" cy="68" r="3" fill="#E58F7E" opacity="0.3"></circle>
+</g>
+
+</svg></sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; padding: 14px; border: 1.5px dashed #C5CCD6; border-radius: 12px; font-size: 14.5px; line-height: 1.5; color: #3D4757; text-align: center">Tap <b>Add to cart</b> on any guide. It shows up right here.</p></sc-if>
+<sc-if value="{{full}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto">
+<sc-for list="{{lines}}" as="l" hint-placeholder-count="2">
+<div style="display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid #E1E5EB; border-radius: 10px">
+<img src="{{l.img}}" alt="" style="width: 40px; height: 52px; object-fit: cover; object-position: top; border-radius: 4px; border: 1px solid #E1E5EB; flex: none">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14.5px; line-height: 1.25">{{l.name}}</span><span style="font-size: 12.5px; color: #5B6676">{{l.detail}}</span>
+<button type="button" onClick="{{l.remove}}" style="align-self: flex-start; min-height: 30px; padding: 0; border: 0; background: transparent; color: #B3192E; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Remove</button></div>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px">{{l.priceText}}</span>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{showUpsell}}" hint-placeholder-val="{{ false }}">
+<div style="background: #FDECEE; border: 1.5px solid #F2A7B0; border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 14px">Get all 17 products for <b>$99</b> instead.</span>
+<button type="button" onClick="{{switchAll}}" style="min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #C8102E; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Switch to the Library</button>
+</div>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid #E1E5EB">
+<div style="display: flex; justify-content: space-between; font-size: 14.5px"><span>{{countText}}</span><span>{{totalText}}</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 14.5px; color: #5B6676"><span>Delivery</span><span>Instant download</span></div>
+<div style="display: flex; justify-content: space-between; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px"><span>Total</span><span>{{totalText}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #5B6676">Pay with</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="padding: 6px 10px; border: 1px solid #C5CCD6; border-radius: 8px; font-size: 13px; font-weight: 600">Card</span><span style="padding: 6px 10px; border: 1px solid #C5CCD6; border-radius: 8px; font-size: 13px; font-weight: 600">Apple Pay</span><span style="padding: 6px 10px; border: 1px solid #C5CCD6; border-radius: 8px; font-size: 13px; font-weight: 600">Google Pay</span></div>
+</div>
+<button type="button" onClick="{{checkout}}" style="min-height: 52px; border-radius: 12px; border: 0; background: #C8102E; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer">Check out · {{totalText}}</button>
+<sc-if value="{{coNote}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 10px 12px; background: #FFFBEA; border: 1px solid #E0B800; border-radius: 10px; font-size: 13.5px; line-height: 1.5">Checkout opens when the STAT-RN store launches. Your crash cart is saved on this device.</p></sc-if>
+<p style="margin: 0; font-size: 12px; line-height: 1.5; color: #5B6676">Secure payment. PDFs download right away. Each purchase is for one student. For study only, not medical advice.</p>
+</sc-if>
+</aside></div>
+<sc-if value="{{hasCart}}" hint-placeholder-val="{{ false }}"><a href="#crash-cart" class="shop-mbar" style="display: none; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; min-height: 52px; padding: 0 18px; border-radius: 14px; background: #0F1B2D; color: #FFFFFF; font-weight: 700; text-decoration: none; align-items: center; justify-content: space-between; box-shadow: 0 8px 24px rgba(15,27,45,0.3)"><span>{{mbarText}}</span><span>Check out ↓</span></a></sc-if>
+<section aria-labelledby="why-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px">
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+<h2 id="why-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px)">Why students pick STAT-RN</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3D4757">I made these for myself during my BSN, between night shifts as a PICU care assistant. Then my classmates kept asking for copies. Every guide is built the same way, so once you learn one, you can study from all of them.</p>
+</div>
+<div style="flex: 2 1 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px">
+<div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">One topic, one page</h3><p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #3D4757">The big idea, the numbers, what the nurse does first, and red flags.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Traps on every page</h3><p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #3D4757">The wrong answers that catch students, and a memory hook to beat them.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Next Gen ready</h3><p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #3D4757">Matrix, drop-down, highlight, and bowtie items, plus 6 unfolding case studies.</p></div>
+<div style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 18px">Made to print</h3><p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #3D4757">Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.</p></div>
+</div>
+</section>
+
+<section id="merch" aria-labelledby="merch-h" style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 24px; padding: 36px; border-radius: 20px; background: #FFFFFF; border: 1px solid #E1E5EB">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px">
+<span style="align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #0F1B2D; color: #FFFFFF; font-size: 12.5px; font-weight: 700; letter-spacing: 1px">COMING SOON</span>
+<h2 id="merch-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 3vw, 38px)">STAT-RN merch is on the way</h2>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.55; color: #3D4757">Stickers, tees, badge reels and more with the pulse logo. Join the early-access list to get first pick when it drops.</p>
+</div>
+<a href="[YOUR SHOP WAITLIST FORM LINK]" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 10px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none">Get early access</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px"><div style="flex: 1 1 180px; max-width: 220px; display: flex; flex-direction: column; gap: 8px"><svg viewBox="0 0 320 220" width="100%" role="img" aria-hidden="true" style="display:block;border-radius:12px;background:#FDECEE"><rect x="40" y="44" width="150" height="96" rx="18" fill="#0F1B2D" transform="rotate(-8 115 92)"/><g transform="translate(58,70) scale(1.05)"><text x="0" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">STAT</text><polyline points="52,11 60,11 63,3 68,19 72,11 80,11" fill="none" stroke="#FF5A6E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">RN</text></g><circle cx="232" cy="80" r="46" fill="#FFE58A" stroke="#E0B800" stroke-width="3"/><text x="232" y="74" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#0F1B2D">STUDY TILL</text><text x="232" y="93" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="13" fill="#0F1B2D">ABSOLUTELY</text><text x="232" y="110" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#C8102E">TIRED</text><rect x="150" y="140" width="130" height="50" rx="25" fill="#C8102E" transform="rotate(6 215 165)"/><text x="215" y="172" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#fff" transform="rotate(6 215 165)">Future RN</text></svg><span style="font-weight: 600; font-size: 15px">Sticker pack</span></div><div style="flex: 1 1 180px; max-width: 220px; display: flex; flex-direction: column; gap: 8px"><svg viewBox="0 0 320 220" width="100%" role="img" aria-hidden="true" style="display:block;border-radius:12px;background:#EAF0F8"><path d="M110 40 L140 30 Q160 46 180 30 L210 40 L246 72 L224 96 L210 86 L210 196 L110 196 L110 86 L96 96 L74 72 Z" fill="#0F1B2D"/><g transform="translate(118,92) scale(0.82)"><text x="0" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">STAT</text><polyline points="52,11 60,11 63,3 68,19 72,11 80,11" fill="none" stroke="#FF5A6E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#FFFFFF">RN</text></g><text x="160" y="138" text-anchor="middle" font-family="Inter" font-size="9" fill="#C9D2DE">Study Till Absolutely Tired</text></svg><span style="font-weight: 600; font-size: 15px">Pulse logo tee</span></div><div style="flex: 1 1 180px; max-width: 220px; display: flex; flex-direction: column; gap: 8px"><svg viewBox="0 0 320 220" width="100%" role="img" aria-hidden="true" style="display:block;border-radius:12px;background:#FFFBEA"><rect x="150" y="20" width="20" height="60" rx="6" fill="#B9CBE6"/><circle cx="160" cy="118" r="58" fill="#C8102E"/><circle cx="160" cy="118" r="48" fill="#fff"/><g transform="translate(110,108) scale(0.86)"><text x="0" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#0F1B2D">STAT</text><polyline points="52,11 60,11 63,3 68,19 72,11 80,11" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#0F1B2D">RN</text></g><line x1="160" y1="176" x2="160" y2="204" stroke="#5B6676" stroke-width="3"/></svg><span style="font-weight: 600; font-size: 15px">Badge reel</span></div><div style="flex: 1 1 180px; max-width: 220px; display: flex; flex-direction: column; gap: 8px"><svg viewBox="0 0 320 220" width="100%" role="img" aria-hidden="true" style="display:block;border-radius:12px;background:#EEF1F5"><path d="M120 70 Q120 30 160 30 Q200 30 200 70" fill="none" stroke="#C9B48A" stroke-width="8"/><rect x="90" y="66" width="140" height="138" rx="6" fill="#F3E9D2"/><text x="160" y="118" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="15" fill="#0F1B2D">Slides to answers,</text><text x="160" y="146" text-anchor="middle" font-family="Space Grotesk" font-weight="700" font-size="26" fill="#C8102E">STAT.</text><g transform="translate(122,166) scale(0.72)"><text x="0" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#0F1B2D">STAT</text><polyline points="52,11 60,11 63,3 68,19 72,11 80,11" fill="none" stroke="#C8102E" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="17" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="20" fill="#0F1B2D">RN</text></g></svg><span style="font-weight: 600; font-size: 15px">"STAT." tote</span></div><div style="flex: 1 1 180px; max-width: 220px; display: flex; flex-direction: column; gap: 8px"><svg viewBox="0 0 320 220" width="100%" role="img" aria-hidden="true" style="display:block;border-radius:12px;background:#FDECEE"><path d="M70 150 Q70 60 160 56 Q250 60 250 150 Z" fill="#0F1B2D"/><path d="M70 150 Q160 176 250 150 L250 164 Q160 190 70 164 Z" fill="#22334A"/><polyline points="96,112 132,112 142,90 156,134 168,112 224,112" fill="none" stroke="#FF5A6E" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-weight: 600; font-size: 15px">Pulse scrub cap</span></div></div>
+</div>
+</section>
+
+<section id="buy" aria-labelledby="buy-h" style="background: #0F1B2D; color: #FFFFFF"><div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px"><div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end"><h2 id="buy-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px)">How buying works</h2><a href="#crash-cart" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none">{{cartLinkText}}</a></div><div style="display: flex; flex-wrap: wrap; gap: 28px"><div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #FFE58A">1</div><div style="font-weight: 700; font-size: 18px">Add to cart</div><div style="font-size: 15px; line-height: 1.55; color: #D5DBE3">Pick single guides or save with a bundle.</div></div><div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #FFE58A">2</div><div style="font-weight: 700; font-size: 18px">Check out here</div><div style="font-size: 15px; line-height: 1.55; color: #D5DBE3">Pay securely without leaving the STAT-RN site.</div></div><div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 6px"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; color: #FFE58A">3</div><div style="font-weight: 700; font-size: 18px">Download and print</div><div style="font-size: 15px; line-height: 1.55; color: #D5DBE3">Your PDFs are ready right away. Print as many copies as you need for yourself.</div></div></div></div></section>
+
+<section aria-labelledby="faq-h" style="max-width: 900px; margin: 0 auto; padding: 72px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<h2 id="faq-h" style="margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.4vw, 42px)">Questions</h2>
+<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Do I get a printed book?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">No. You get PDFs right after checkout. Print at home or at a copy shop. Use letter paper and double-sided printing; flip flashcards on the long edge.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Can I share my copy with my study group?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">Each purchase is for one student. If your group wants copies, the bundles are the cheapest way in.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Will this replace my textbook or instructor?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">No. These guides are for studying and review. Your instructor, your clinical site’s policies, and current guidelines come first.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">Are the NCLEX® questions real exam questions?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">No. Every question is original and written in NCLEX® style, with a rationale for each option. STAT-RN is not affiliated with NCSBN.</p></details>
+<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What if a file won’t open?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">Message us through the shop and we’ll send it again.</p></details>
+</section>
+
+
+
+<footer style="background: #0F1B2D; color: #C9D2DE; border-top: 1px solid #22334A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center">
+<span><strong style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; white-space: nowrap">STAT<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">-</span><svg class="statrn-pulse" width="1.5em" height="0.75em" viewBox="0 0 48 24" aria-hidden="true" style="display: inline-block; vertical-align: -0.04em; margin: 0 0.06em; overflow: visible"><polyline pathLength="100" points="0,12 14,12 18,3 24,21 29,12 48,12" fill="none" stroke="#FF5A6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>RN™</strong> · Built by a nursing student, for nursing students. · Study Till Absolutely Tired™. · Powered by energy drinks and care plans.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+<a href="https://www.tiktok.com/@studywithstatrn" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>TikTok @studywithstatrn</a>
+<a href="https://www.instagram.com/studywithstatrn/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE58A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#FFE58A"></circle></svg>Instagram @studywithstatrn</a>
+<a href="Downloads.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Downloads</a><a href="FutureRN.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Future RN</a><a href="About.dc.html#feedback" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Send feedback</a>
+<a href="Legal.dc.html#privacy" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Privacy</a>
+<a href="Legal.dc.html#terms" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Terms</a>
+<a href="Legal.dc.html#refunds" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Refunds</a>
+</div>
+</div>
+<p style="margin: 0; padding-top: 14px; border-top: 1px solid #22334A; line-height: 1.6; color: #AEB9C7">STAT-RN is a study aid, not medical advice. Always follow your instructors, your clinical site's policies, and current guidelines. © 2026 STAT-RN. NCLEX®, NCLEX-RN®, and Next Generation NCLEX® are registered trademarks of NCSBN. STAT-RN is an independent study aid, not affiliated with or endorsed by NCSBN.</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4500}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try { const c = JSON.parse(window.localStorage.getItem('statrn-cart') || '[]'); this.setState({ cart: Array.isArray(c) ? c : [] }); } catch (e) {}
+  }
+  renderVals() {
+    const CATALOG = [{"id": "disease", "stage": "fund", "kind": "SURVIVAL GUIDE", "name": "Disease Survival Guide", "price": 22, "format": "88-page PDF", "badge": "Start here", "what": "The 73 most-tested diseases, one page each.", "points": ["Pathophysiology in plain words", "Signs, tests, treatment, nurse priorities", "Medical illustrations on every page"], "inside": ["Cardiovascular", "Respiratory", "Renal and fluids", "GI and liver", "Endocrine", "Neuro", "Blood and infection", "Musculoskeletal and skin", "Pediatrics", "OB and repro", "Mental health"], "who": "Med-surg and fundamentals students who want one clear page per disease.", "cover": "/_blob/896aa31242edd9a22f971d70d5b56fb7", "sample": "/_blob/2a98ecd1a541ad0727ae88d41d28d363", "devices": "/_blob/5915b282a4082008bbdd4cf6b8e2f630", "contents": "/_blob/b949ce15dad4e528c6883efb181ec4a4", "more": "/_blob/5f19b1791458fe1d188aa02ad92cf550", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "pharmguide", "stage": "fund", "kind": "SURVIVAL GUIDE", "name": "Pharm Survival Guide", "price": 19, "format": "60-page PDF", "badge": "", "what": "45 must-know drug classes, one page each.", "points": ["How it works, side effects, what to monitor", "Hold rules, antidotes, and drug levels", "Memory hooks for every class"], "inside": ["Cardiovascular", "Blood thinners", "Respiratory", "Endocrine", "Pain and neuro", "Mental health", "Anti-infectives", "GI", "Musculoskeletal and GU", "OB and newborn", "Safety and emergency"], "who": "Pharmacology students and anyone who mixes up drug classes.", "cover": "/_blob/4219d2291a8e819a56449253522c70e6", "sample": "/_blob/5dc53090f5536f4a4ac5acdb5480962f", "devices": "/_blob/5cccb7f7ecfbbe086d2e65b2da1cf3c9", "contents": "/_blob/1dcac188c0c292e480c6ef452030092b", "more": "/_blob/e0fc95a6d9721c1615cde37b9e7c5814", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "ap1", "stage": "pre", "kind": "LAB BOOKLET", "name": "A&P I Lab Booklet", "price": 8.99, "format": "32-page PDF", "badge": "Launch price", "what": "Every station for the A&P I lab practical, one page per lab, plus practice pages and a mock practical.", "points": ["128 structures with how to spot each one", "Pictures, practical tips and look-alike traps", "Practice page for every lab, plus a 20-station mock practical"], "inside": ["Microscope and orientation", "Cells and mitosis", "Tissues", "Skin", "Bone tissue", "Skull", "Vertebrae and thorax", "Arms, legs and girdles", "Joints", "Muscle tissue", "Axial muscles", "Limb muscles", "Practice pages", "Mock lab practical", "Answer key"], "who": "Students in the first semester of A&P with a lab practical coming up.", "file": "/_blob/647970f6193bcea03bed019f67189c3c", "cover": "/_blob/6e915c97d810ba72943aa7c67a57516c", "sample": "/_blob/d79c958b4ddaecac51914fc6c87ed39a", "devices": "/_blob/c95d83c328de31a5388868fec96cf813", "contents": "/_blob/026a8385175c21cd4adf5543a8cc4ec0", "more": "/_blob/a134caa854dc29b776bd48c9bcc2b369", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "ap2", "stage": "pre", "kind": "LAB BOOKLET", "name": "A&P II Lab Booklet", "price": 8.99, "format": "32-page PDF", "badge": "Launch price", "what": "Every station for the A&P II lab practical, one page per lab, plus practice pages and a mock practical.", "points": ["131 structures with how to spot each one", "Heart, vessels, brain, kidney and more", "Practice page for every lab, plus a 20-station mock practical"], "inside": ["Nervous tissue", "Spinal cord", "Brain and cranial nerves", "Eye and ear", "Endocrine glands", "Blood", "Heart", "Vessels", "Lymphatic and respiratory", "Digestive", "Urinary", "Reproductive", "Practice pages", "Mock lab practical", "Answer key"], "who": "Students in the second semester of A&P with a lab practical coming up.", "file": "/_blob/87d7d02bde2083db70fb569ce2eb05fe", "cover": "/_blob/6ecf29d4accba39ab19f876127805681", "sample": "/_blob/8d9ee60edf5825bc6ed102125cca793c", "devices": "/_blob/abbb526967c59233ca2b26812e139cc9", "contents": "/_blob/d5edaad66d47db23faa935d14611ef27", "more": "/_blob/d783c00c045c3a3212c509591d1e1375", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "apcards", "stage": "pre", "kind": "FLASHCARDS", "name": "A&P Lab Practical Cards", "price": 7.99, "format": "3 × 5 cards, PDF", "badge": "Launch price", "what": "259 flashcards for both A&P lab courses, one 3 × 5 card per page.", "points": ["Structure on the front", "How to spot it and what it does on the back", "Flip through on your phone or print on 3 × 5 index cards"], "inside": ["A&P I: 128 cards", "A&P II: 131 cards", "How to print and study"], "who": "Anyone who learns best by quizzing with cards before a practical.", "file": "/_blob/fcf8d555d61c69e88e6c5faf6ef3265b", "cover": "/_blob/f83e38053d4750ef29feff8391a236d2", "sample": "/_blob/69fbccaf14858b7a36af93b585bc65dd", "devices": "/_blob/ac4ea2eeb0a08078c63fa063cba6c3bf", "contents": "/_blob/a3769ce78999343a3607dd4c7a0c53f2", "more": "/_blob/cf19d6c8d014fe710897cc98edd2dc9c", "contentsLabel": "card front and back", "moreLabel": "more cards"}, {"id": "apwork", "stage": "pre", "kind": "WORKBOOK", "name": "A&P Lab Workbook", "price": 9.99, "format": "31-page PDF", "badge": "Launch price", "what": "Practice for all 24 A&P labs, plus two mixed reviews, with a full answer key.", "points": ["Name it and match it for every lab", "Look-and-name picture practice", "Explain the common practical mistakes"], "inside": ["A&P I labs 1–12", "A&P II labs 13–24", "A&P I and A&P II mixed reviews", "Answer key"], "who": "Students who want to practice, not just reread, before a lab practical.", "file": "/_blob/a59f826d6c1ef688f87a9ca9897abcc5", "cover": "/_blob/6ec14df22fc86c1dfa5dd0463a72d531", "sample": "/_blob/9e5387ed1a25dd0e5e869b219a900e31", "devices": "/_blob/6ddaac417de45b0b12d3d20a13c62fd6", "contents": "/_blob/57a60e3d069cce57aa2f63efba24fec0", "more": "/_blob/5b77e55137ecf74ddc17a565c36d49da", "contentsLabel": "answer key", "moreLabel": "last page"}, {"id": "ob", "stage": "clin", "kind": "SURVIVAL GUIDE", "name": "OB Survival Guide", "price": 17, "format": "56-page PDF", "badge": "", "what": "46 must-know OB topics, from first visit to first feed.", "points": ["Fetal heart rate strips drawn and explained", "Nurse-does-first actions and red flags", "Antepartum to newborn, in order"], "inside": ["Antepartum", "Pregnancy complications", "Labor and birth", "Fetal monitoring", "Postpartum", "Newborn"], "who": "Students in maternal-newborn class and clinicals.", "cover": "/_blob/c8f28a9bffe2738051e93999fc988fb2", "sample": "/_blob/ee12f4cc29a40b7b227ae9276192f285", "devices": "/_blob/d7748732caea2ad0af094698857042ef", "contents": "/_blob/1d1763e256d0e714b5bcf7f8f2b9c6a2", "more": "/_blob/1dc53bedd5403275041ace29fafe8d4e", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "peds", "stage": "clin", "kind": "SURVIVAL GUIDE", "name": "Peds Survival Guide", "price": 17, "format": "58-page PDF", "badge": "", "what": "47 must-know peds topics, by body system.", "points": ["Growth, safety, and vital signs by age", "Respiratory, cardiac, GI, neuro, and heme", "Weight-based thinking built in"], "inside": ["Growth and development", "Assessment and safety", "Respiratory", "Cardiac", "GI and GU", "Neuro", "Heme, immune, and endocrine"], "who": "Students in pediatrics class and clinicals.", "cover": "/_blob/4448de1e8b58f51eae4312d2c3805d3f", "sample": "/_blob/9fbb7b42261c6de389e8927efa06e01b", "devices": "/_blob/2dfcd206f9ef4e4e0f6197d47e0a1109", "contents": "/_blob/42f8cb24bd6032e665fc6ae41debe407", "more": "/_blob/f80b9aebd02305df1d019f197b025850", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "pocket", "stage": "fund clin", "kind": "POCKET GUIDE", "name": "Clinical Pocket Guide", "price": 12, "format": "32-page pocket PDF", "badge": "", "what": "Everything you reach for on the floor, in one pocket.", "points": ["Normal values, scales, and hold rules", "Antidotes, code meds, and CPR by age", "Bedside Spanish phrases"], "inside": ["Head-to-toe order and vital signs", "Med safety, math, and antidotes", "Heart sounds, ECG, and cardiac labs", "Neuro, GI, and GU checks", "Electrolytes, IV fluids, and ABGs", "Airway, glucose, and insulin", "Isolation, wounds, and pressure injury", "Bedside Spanish", "CPR, rapid response, and normal labs"], "who": "Anyone heading to clinical who wants answers in their scrub pocket.", "cover": "/_blob/033108b11f6aa81ca9e88ff832f0ce6c", "sample": "/_blob/2ac1e6089c8b57f985768676f2ca0970", "devices": "/_blob/e3704a7ddeb4b49b6795a83c3f7a9d39", "contents": "/_blob/d86f4d22d16443905f01d7ed3b98e7d9", "more": "/_blob/8fc9b6af81f6ca256e3816fe87dc4a94", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "templates", "stage": "fund clin", "kind": "TEMPLATES", "name": "Clinical Templates", "price": 10, "format": "14-page PDF", "badge": "", "what": "11 fill-in sheets so you walk into clinical prepared.", "points": ["Brain sheets for adult, peds, and mother-baby", "SBAR, head-to-toe, and care plan", "Med prep cards and a concept map"], "inside": ["Brain sheets (2 layouts)", "Shift timeline", "Head-to-toe assessment", "SBAR handoff", "Care plan", "Med prep cards", "Concept map", "Peds brain sheet", "Mother-baby brain sheet", "Post-conference reflection"], "who": "Students who want to stop rebuilding paperwork every clinical day.", "cover": "/_blob/e2ad298fd4a1487cc3486fdb7c650a11", "sample": "/_blob/45db621e9abd8d658216e135ac759d84", "devices": "/_blob/83228c50689fbdc012453a124afc97af", "contents": "/_blob/b30f32afa84cd860ba94a9ff8e02cc19", "more": "/_blob/9f4e00c0dd4e03e2512eca67838a92c2", "contentsLabel": "how-to page", "moreLabel": "back cover"}, {"id": "pharmcards", "stage": "fund nclex", "kind": "FLASHCARDS", "name": "Pharm Flashcards", "price": 16, "format": "3 × 5 cards, PDF", "badge": "", "what": "195 cards: 45 drug classes and 150 single drugs.", "points": ["Class, action, and key side effects", "Nursing priorities and antidotes", "Memory hook on every card"], "inside": ["45 drug-class cards", "150 single-drug cards by system", "How-to-study title sheet", "Prints double-sided and cuts to 3 × 5"], "who": "Pharm students and NCLEX studiers who learn best by flipping cards.", "cover": "/_blob/12d6e7fdf64d370e5a3636d84695194b", "sample": "/_blob/f6ed5033091fae33c9aa3233cfc93af0", "devices": "/_blob/286c350e8e30177ef7ba69c3f657797c", "contents": "/_blob/fc7722dba738656aa109ccc9794fa273", "more": "/_blob/318b179bb46ab066de14044df4f5423a", "contentsLabel": "another card sheet", "moreLabel": "card backs"}, {"id": "clincards", "stage": "fund", "kind": "FLASHCARDS", "name": "Clinical Flashcards", "price": 14, "format": "3 × 5 cards, PDF", "badge": "", "what": "90 cards: lab values, med math, and peds pharm.", "points": ["36 lab values with nursing actions", "24 med math problems, worked out", "30 peds doses by weight"], "inside": ["36 lab value cards", "24 med math cards", "30 peds pharm cards", "Prints double-sided and cuts to 3 × 5"], "who": "Students drilling labs and dosage calculation before exams.", "cover": "/_blob/e99234a92eb7bcdd79ccc30d3ca55a1d", "sample": "/_blob/16f8ba11afcaec63d34c1dc87c57b8de", "devices": "/_blob/531ee24370b87cff83bffb684b5c1a00", "contents": "/_blob/c43b3d7f663fb7215e32cd7c18f641a1", "more": "/_blob/cfddfbe60df693086dcc5079ace4146c", "contentsLabel": "another card sheet", "moreLabel": "card backs"}, {"id": "obpedscards", "stage": "clin", "kind": "FLASHCARDS", "name": "OB and Peds Flashcards", "price": 16, "format": "3 × 5 cards, PDF", "badge": "New", "what": "120 cards, 60 OB and 60 peds, with fetal strips.", "points": ["Fetal strip pattern cards", "Confused pairs side by side", "Nurse-does-first on every back"], "inside": ["60 OB cards, antepartum through newborn", "Fetal heart rate pattern cards", "60 peds cards by body system", "27 confused-pair cards", "Prints double-sided and cuts to 3 × 5"], "who": "Students in their OB and peds semester.", "cover": "/_blob/19b93750cc93a2705e353d5edaf4c543", "sample": "/_blob/ebcb2732d6793c0009cfe84910925eae", "devices": "/_blob/cd5a04bf3f8ee581aea2ed6ed4a1996f", "contents": "/_blob/4f045ea766fa5b6603c60d5ba389d788", "more": "/_blob/af1e3b8aa51e9c4dbe10bea5a04138e0", "contentsLabel": "another card sheet", "moreLabel": "card backs"}, {"id": "dose", "stage": "fund", "kind": "WORKBOOK", "name": "Dosage Calculations Workbook", "price": 18, "format": "71-page PDF", "badge": "New", "what": "140 med math problems with every step worked out.", "points": ["One method, dimensional analysis, taught step by step", "Oral, injections, IV rates, peds, and drips", "Timed 30-problem final exam"], "inside": ["Math and conversions", "Dimensional analysis", "Oral medications", "Injections and reconstitution", "IV flow rates", "Weight-based dosing", "Pediatric dosing", "Critical care drips", "Final exam and score log"], "who": "Students facing a med math exam, and anyone who freezes on drip rates.", "cover": "/_blob/abf544aa49758caa1d80b3e912ea13a3", "sample": "/_blob/b7ceb350eb35c5493f5611a2e7306cbf", "devices": "/_blob/083612fd7a39a9e3fbfddae60231e92c", "contents": "/_blob/dedce9e601ec21777d8f6084ccf1ec89", "more": "/_blob/59de926447cff7a2ca6f7dd1fc8e954b", "contentsLabel": "contents page", "moreLabel": "quick reference page"}, {"id": "ecg", "stage": "clin nclex", "kind": "WORKBOOK", "name": "ECG Rhythm Workbook", "price": 19, "format": "63-page PDF", "badge": "New", "what": "81 rhythm strips with a 5-step method and every answer explained.", "points": ["Strips drawn to real paper timing", "Rate, PR, QRS, rhythm, and first action for each", "One-page rhythm table and a 24-strip final exam"], "inside": ["Reading the strip", "Sinus rhythms", "Atrial rhythms", "Junctional rhythms and heart blocks", "Ventricular rhythms", "Pacemakers and strip clues", "Final exam and score log"], "who": "Med-surg and critical care students, and anyone who panics at a monitor alarm.", "cover": "/_blob/96320e500f0ad1e9a22b48de877a5489", "sample": "/_blob/c6fbbecc01f992c90f34fc56a3d7c6be", "devices": "/_blob/0eebeb3ad1defc7c35a2f76f67de34cc", "contents": "/_blob/88597efd76642b5e9f70b1a6475f6000", "more": "/_blob/f8884409c008c4b5abd68a2b047c16da", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "priority", "stage": "nclex", "kind": "NCLEX® BOOK", "name": "Priority Guide for the NCLEX-RN®", "price": 17, "format": "32-page PDF", "badge": "", "what": "23 strategy topics: who first, what first, who can do it.", "points": ["ABCs, Maslow, and acute vs. chronic", "Delegation, isolation, and triage", "Practice scenarios and wrong-answer traps"], "inside": ["Test strategy", "Prioritization", "Delegation and management", "Safety and infection", "Meds and labs"], "who": "Senior students who freeze on \"which client first\" questions.", "cover": "/_blob/2351453c66a4a15cfdf20a79e170f6b6", "sample": "/_blob/906058090631d7d9f7218ec7fe0569e5", "devices": "/_blob/2fef015b43b46d1d2d6169d49593792d", "contents": "/_blob/045c13478ec491b43ebf24731061706d", "more": "/_blob/4b38c83689e5fe6e1ae94fc4e9d38e8a", "contentsLabel": "contents page", "moreLabel": "back cover"}, {"id": "textbook", "stage": "nclex", "kind": "NCLEX® BOOK", "name": "Prep Textbook for the NCLEX-RN®", "price": 34, "format": "132-page PDF", "badge": "New", "what": "261 original practice questions with full rationales.", "points": ["All 8 item types, including bowtie and matrix", "6 unfolding Next Gen case studies", "85-item mock exam and topic index"], "inside": ["8 client needs chapters with answer keys", "6 Next Gen case studies", "ECG and fetal strip exhibits", "85-item mock exam", "Topic index and score log"], "who": "Anyone 3 months or less from the NCLEX-RN®.", "cover": "/_blob/610126551e4b20e166d2abfb770ba9d4", "sample": "/_blob/77f630ab13aee5fb3d70cdea00084daa", "devices": "/_blob/c1120c0eff82586be078b5ffe212c270", "contents": "/_blob/208bdedd8b0f1d86ba458558ef489074", "more": "/_blob/232b15d97b15ac22662cb878a328a5ba", "contentsLabel": "contents page", "moreLabel": "back cover"}];
+    const BUNDLES = [{"id": "b-clinical", "name": "Clinical Year Bundle", "price": 49, "was": 60, "items": ["ob", "peds", "obpedscards", "templates"]}, {"id": "b-nclex", "name": "NCLEX® Bundle", "price": 49, "was": 67, "items": ["textbook", "priority", "pharmcards"]}, {"id": "b-aplab", "name": "A&P Lab Bundle", "price": 24.99, "was": 35.96, "items": ["ap1", "ap2", "apcards", "apwork"]}, {"id": "b-all", "name": "The Complete STAT-RN Library", "price": 99, "was": 283, "items": ["disease", "pharmguide", "ap1", "ap2", "apcards", "apwork", "ob", "peds", "pocket", "templates", "pharmcards", "clincards", "obpedscards", "dose", "ecg", "priority", "textbook"]}];
+
+    const readCart = () => { try { const c = JSON.parse(window.localStorage.getItem('statrn-cart') || '[]'); return Array.isArray(c) ? c : []; } catch (e) { return []; } };
+    const writeCart = (c) => { try { window.localStorage.setItem('statrn-cart', JSON.stringify(c)); window.dispatchEvent(new Event('statrn-cart')); } catch (e) {} };
+    const bundleOf = (id) => BUNDLES.find((b) => b.id === id);
+    const covered = (cart, id) => cart.some((c) => { const b = bundleOf(c); return b && b.items.includes(id); });
+    const addToCart = (cart, id) => {
+      if (cart.includes(id) || covered(cart, id)) return cart;
+      const b = bundleOf(id);
+      const next = b ? cart.filter((c) => !b.items.includes(c) && !(id === 'b-all' && bundleOf(c))) : cart.slice();
+      next.push(id); writeCart(next); return next;
+    };
+
+    const st = this.state || {};
+    const pick = st.stage || 'all';
+    const cart = st.cart || [];
+    const STAGES = [['all', 'Everything'], ['pre', 'Pre-nursing and A&P'], ['fund', 'Fundamentals and med-surg'], ['clin', 'OB and peds clinicals'], ['nclex', 'NCLEX prep']];
+    const base = 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; ';
+    const open = (id) => () => { try { window.localStorage.setItem('statrn-product', id); } catch (e) {} };
+    const bun = (id) => { const inCart = cart.includes(id); const b = BUNDLES.find((x) => x.id === id); return { added: inCart, label: inCart ? 'In your crash cart' : (id === 'b-all' ? 'Add the library' : 'Add the bundle'), add: () => this.setState({ cart: addToCart(cart, id) }) }; };
+    const codeBlue = () => {
+      try {
+        if (window.localStorage.getItem('statrn-sound') === '0') return;
+        const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+        const ctx = window.__statrnCodeCtx || (window.__statrnCodeCtx = new AC());
+        if (ctx.state === 'suspended') ctx.resume();
+        const t0 = ctx.currentTime + 0.02;
+        window.__statrnCodeOsc = [];
+        for (let i = 0; i < 11; i++) {
+          const o = ctx.createOscillator(); const g = ctx.createGain();
+          o.type = 'square'; o.frequency.value = i % 2 ? 660 : 880;
+          const t = t0 + i * 0.28;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+          g.gain.setValueAtTime(0.07, t + 0.22); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.27); window.__statrnCodeOsc.push(o);
+        }
+      } catch (e) {}
+    };
+    const silence = () => { try { (window.__statrnCodeOsc || []).forEach((o) => { try { o.stop(); } catch (e) {} }); window.__statrnCodeOsc = []; } catch (e) {} this.setState({ ccMuted: true }); };
+    const startCode = () => { this.setState({ ccCode: true, ccMuted: false }); clearTimeout(window.__statrnCodeT); window.__statrnCodeT = setTimeout(() => this.setState({ ccCode: false }), 3000); };
+    const code = !!st.ccCode;
+    const find = (id) => CATALOG.find((x) => x.id === id) || BUNDLES.find((x) => x.id === id);
+    const lines = cart.map(find).filter(Boolean);
+    const total = lines.reduce((n, x) => n + x.price, 0);
+    const save = (next) => { writeCart(next); this.setState({ cart: next, coNote: false }); };
+    const nProd = lines.reduce((n, x) => n + (x.items ? x.items.length : 1), 0);
+    const ccLevel = nProd === 0 ? 0 : (cart.includes('b-all') || nProd >= CATALOG.length) ? 5 : Math.max(1, Math.min(4, Math.ceil(nProd * 4 / CATALOG.length)));
+    return {
+      stages: STAGES.map(([id, label]) => ({
+        label,
+        pressed: pick === id ? 'true' : 'false',
+        style: base + (pick === id ? 'background: #0F1B2D; color: #FFFFFF; border: 1.5px solid #0F1B2D' : 'background: #FFFFFF; color: #0F1B2D; border: 1.5px solid #C5CCD6'),
+        pick: () => this.setState({ stage: id })
+      })),
+      products: CATALOG.filter((p) => pick === 'all' || p.stage.split(' ').includes(pick)).map((p) => {
+        const added = cart.includes(p.id) || covered(cart, p.id);
+        return {
+          ...p,
+          price: '$' + p.price,
+          hasBadge: !!p.badge,
+          viewLabel: 'View ' + p.name,
+          sampleLabel: 'See a free page from the ' + p.name + ' (opens in a new tab)',
+          devAlt: p.name + ' shown on a laptop and a phone',
+          bandColor: p.kind.startsWith('NCLEX') ? '#C8102E' : p.kind === 'FLASHCARDS' ? '#FFE58A' : '#0F1B2D',
+          open: open(p.id),
+          added,
+          addLabel: added ? 'In cart' : 'Add to cart',
+          addStyle: 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font: inherit; font-weight: 600; cursor: pointer; ' + (added ? 'background: #E1E5EB; color: #3D4757' : 'background: #0F1B2D; color: #FFFFFF'),
+          add: () => this.setState({ cart: addToCart(cart, p.id) })
+        };
+      }),
+      bundle_clin: bun('b-clinical'),
+      bundle_nclex: bun('b-nclex'),
+      bundle_aplab: bun('b-aplab'),
+      bundle_all: bun('b-all'),
+      hasCart: cart.length > 0,
+      ccCode: code, silence, cc0: !code && ccLevel === 0, cc1: !code && ccLevel === 1, cc2: !code && ccLevel === 2, cc3: !code && ccLevel === 3, cc4: !code && ccLevel === 4, cc5: !code && ccLevel === 5,
+      ccLine: code ? (st.ccMuted ? 'Alarm silenced. Now restock that cart!' : 'Code blue! Tap the defib to silence the alarm.') : ccLevel === 0 ? 'Patient stable. Your crash cart is empty. Stock it up.' : ccLevel === 5 ? 'Fully stocked. You are ready for anything.' : 'You\u2019ve got this. Keep stocking your cart.',
+      empty: lines.length === 0,
+      full: lines.length > 0,
+      lines: lines.map((x) => { const bb = !!x.items; const first = bb ? CATALOG.find((c) => c.id === x.items[0]) : x; return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: bb ? x.items.length + ' products, save $' + (x.was - x.price).toFixed(2) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); startCode(); } }; }),
+      countText: lines.length === 1 ? '1 item' : lines.length + ' items',
+      totalText: '$' + total.toFixed(2),
+      showUpsell: total > 99 && !cart.includes('b-all'),
+      switchAll: () => save(['b-all']),
+      checkout: () => this.setState({ coNote: true }),
+      coNote: !!st.coNote,
+      mbarText: 'Crash cart: ' + (lines.length === 1 ? '1 item' : lines.length + ' items') + ' · $' + total.toFixed(2),
+      cartLinkText: 'See your crash cart'
+    };
+  }
+}
+</script>
+</body>
+</html>

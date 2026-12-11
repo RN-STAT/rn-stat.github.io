@@ -30,28 +30,32 @@ DC.define('Cart', class Component extends DCLogic {
         const ctx = window.__statrnCodeCtx || (window.__statrnCodeCtx = new AC());
         if (ctx.state === 'suspended') ctx.resume();
         const t0 = ctx.currentTime + 0.02;
-        for (let i = 0; i < 6; i++) {
+        window.__statrnCodeOsc = [];
+        for (let i = 0; i < 11; i++) {
           const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'square'; o.frequency.value = i % 2 ? 660 : 880;
           const t = t0 + i * 0.28;
           g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
           g.gain.setValueAtTime(0.07, t + 0.22); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
-          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.27);
+          o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.27); window.__statrnCodeOsc.push(o);
         }
       } catch (e) {}
     };
+    const silence = () => { try { (window.__statrnCodeOsc || []).forEach((o) => { try { o.stop(); } catch (e) {} }); window.__statrnCodeOsc = []; } catch (e) {} this.setState({ ccMuted: true }); };
+    const startCode = () => { this.setState({ ccCode: true, ccMuted: false }); clearTimeout(window.__statrnCodeT); window.__statrnCodeT = setTimeout(() => this.setState({ ccCode: false }), 3000); };
+    const code = !!st.ccCode;
     const save = (next) => { writeCart(next); this.setState({ cart: next }); };
     const nProd = lines.reduce((n, x) => n + (x.items ? x.items.length : 1), 0);
-    const ccLevel = cart.includes('b-all') ? 5 : nProd === 0 ? 0 : nProd <= 2 ? 1 : nProd <= 5 ? 2 : nProd <= 9 ? 3 : 4;
+    const ccLevel = nProd === 0 ? 0 : (cart.includes('b-all') || nProd >= CATALOG.length) ? 5 : Math.max(1, Math.min(4, Math.ceil(nProd * 4 / CATALOG.length)));
     return {
-      cc0: ccLevel === 0, cc1: ccLevel === 1, cc2: ccLevel === 2, cc3: ccLevel === 3, cc4: ccLevel === 4, cc5: ccLevel === 5,
-      ccLine: ccLevel === 0 ? 'Code blue! Your crash cart is empty. Stock it up.' : ccLevel === 5 ? 'Fully stocked. You are ready for anything.' : 'You\u2019ve got this. Keep stocking your cart.',
+      ccCode: code, silence, cc0: !code && ccLevel === 0, cc1: !code && ccLevel === 1, cc2: !code && ccLevel === 2, cc3: !code && ccLevel === 3, cc4: !code && ccLevel === 4, cc5: !code && ccLevel === 5,
+      ccLine: code ? (st.ccMuted ? 'Alarm silenced. Now restock that cart!' : 'Code blue! Tap the defib to silence the alarm.') : ccLevel === 0 ? 'Patient stable. Your crash cart is empty. Stock it up.' : ccLevel === 5 ? 'Fully stocked. You are ready for anything.' : 'You\u2019ve got this. Keep stocking your cart.',
       empty: lines.length === 0,
       full: lines.length > 0,
       lines: lines.map((x) => {
         const b = !!x.items;
         const first = b ? CATALOG.find((c) => c.id === x.items[0]) : x;
-        return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: b ? x.items.length + ' products, save $' + (x.was - x.price).toFixed(2) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); } };
+        return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: b ? x.items.length + ' products, save $' + (x.was - x.price).toFixed(2) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); startCode(); } };
       }),
       countText: lines.length === 1 ? '1 item' : lines.length + ' items',
       totalText: '$' + total.toFixed(2),
