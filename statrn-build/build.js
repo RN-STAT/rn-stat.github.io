@@ -775,6 +775,29 @@ function writeMeta() {
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  // Brand mark: every "STAT-RN" in page text gets the red dash (logo color) and a ™.
+  {
+    const MARK = 'STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup>';
+    const CSS = '<style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}</style>';
+    const JS = '<script>(function(){function f(){document.querySelectorAll(".srn-d").forEach(function(e){var n=e.parentElement;while(n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){if(+m[0]>150&&+m[1]<80&&+m[2]<90)e.style.color="#FFD1D8";break}n=n.parentElement}})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script>';
+    const TXT = /STAT-RN(?:™|&trade;|<sup[^>]*>(?:™|&trade;)<\/sup>)?/g;
+    const ATTR = /(\s(?:title|alt|aria-label|content|placeholder)=")([^"]*)"/g;
+    const brand = (h) => {
+      const parts = h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<textarea\b[\s\S]*?<\/textarea>)/i);
+      return parts.map((seg, i) => {
+        if (i % 2) return /^<title>/i.test(seg) ? seg.replace(/STAT-RN(?!™)/g, 'STAT-RN™') : seg;
+        return seg.split(/(<[^>]*>)/).map((t, j) => j % 2
+          ? t.replace(ATTR, (m, a, v) => a + v.replace(/STAT-RN(?!™)/g, 'STAT-RN™') + '"')
+          : t.replace(TXT, MARK)).join('');
+      }).join('');
+    };
+    let nb = 0;
+    const walkB = (d) => { for (const f of fs.readdirSync(d)) { const q = path.join(d, f); const st = fs.statSync(q); if (st.isDirectory()) walkB(q); else if (f.endsWith('.html')) {
+      let h = fs.readFileSync(q, 'utf8'); if (!h.includes('STAT-RN')) continue;
+      h = brand(h); if (h.includes('srn-d') && !h.includes('.srn-d{')) { h = h.replace('</head>', CSS + '</head>'); h = h.replace(/<\/body>(?![\s\S]*<\/body>)/, JS + '</body>'); }
+      fs.writeFileSync(q, h); nb++; } } };
+    walkB(OUT); console.log('brand mark pages', nb);
+  }
   fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
