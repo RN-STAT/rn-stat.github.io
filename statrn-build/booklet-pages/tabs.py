@@ -25,6 +25,7 @@ JOBS = {
   'STAT-RN A&P Lab Workbook.pdf': (WORK, None),
 }
 W, H = 612, 792
+TY = {'STAT-RN A&P I Lab Booklet.pdf': 31, 'STAT-RN A&P II Lab Booklet.pdf': 31, 'STAT-RN A&P Lab Workbook.pdf': 31}
 TOP, BOT = 720, 72
 
 def overlay(secs, cur):
@@ -61,6 +62,7 @@ for fn, (secs, _) in JOBS.items():
     top = {}
     for name, a, b in secs:
         top[name] = w.add_outline_item(name, a - 1)
+    w.add_outline_item('Thank you', TY[fn] - 1)
     w.page_mode = '/UseOutlines'
     w.write(os.path.join(OUT, fn)); print(fn, len(w.pages))
 
@@ -70,5 +72,6 @@ r = PdfReader(os.path.join(SRC, fn)); w = PdfWriter(clone_from=r)
 w.add_outline_item('How to print', 1)
 for p, lab in [(3,'01'),(7,'02'),(9,'03'),(11,'04'),(15,'05'),(17,'06'),(19,'07'),(23,'08'),(25,'09'),(29,'10'),(31,'11'),(33,'12'),(35,'13'),(39,'14'),(41,'15'),(45,'16'),(47,'17'),(49,'18'),(51,'19'),(55,'20'),(57,'21'),(61,'22'),(63,'23'),(65,'24')]:
     w.add_outline_item(('A&P I' if int(lab) <= 12 else 'A&P II') + ' · Lab ' + lab, p - 1)
+w.add_outline_item('Thank you', len(w.pages) - 1)
 w.page_mode = '/UseOutlines'
 w.write(os.path.join(OUT, fn)); print(fn, len(w.pages))
