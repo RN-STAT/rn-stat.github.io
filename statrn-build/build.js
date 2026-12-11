@@ -250,6 +250,7 @@ const EXTRA = {
      v.tbpLine = n < a ? 'Coming soon to the STAT-RN shop.' : n < e ? 'On sale now: 25% off with code DEC25 through Jan 1.' : 'Instant PDF download, $47.99.';
      return v; }; })(DC.registry('Main'));`,
   Product: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  { const pid = !(this.state && this.state.id) && window.DC_PAGE && window.DC_PAGE.identity && window.DC_PAGE.identity['statrn-product']; if (pid) this.props = Object.assign({}, this.props, { product: pid }); }
   const v = base.call(this); const st = this.state || {}; const p = v.p;${SHOP_LIVE}
 
   const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming soon' : '';
@@ -388,7 +389,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/media/hero-poster2.jpg">
+<meta property="og:image" content="${p.ogImage || SITE + '/media/hero-poster2.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
@@ -661,7 +662,7 @@ function main() {
   for (const p of SHOP ? cat : []) {
     writePage(page('Product', `shop/${p.id}/`, `${p.name} | STAT-RN Shop`,
       `${p.name}: ${p.what} ${p.format}, $${p.price}. From the STAT-RN shop for nursing students.`.slice(0, 300),
-      { catalog: true, identity: { 'statrn-product': p.id } }));
+      { catalog: true, identity: { 'statrn-product': p.id }, ogImage: p.cover && ASSETS[p.cover] && !PAID.has(ASSETS[p.cover]) ? SITE + '/' + ASSETS[p.cover].split('/').map(encodeURIComponent).join('/') : null }));
   }
 
   // courses and chapters

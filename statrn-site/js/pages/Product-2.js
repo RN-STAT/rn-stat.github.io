@@ -50,6 +50,7 @@ DC.define('Product', class Component extends DCLogic {
   }
 });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  { const pid = !(this.state && this.state.id) && window.DC_PAGE && window.DC_PAGE.identity && window.DC_PAGE.identity['statrn-product']; if (pid) this.props = Object.assign({}, this.props, { product: pid }); }
   const v = base.call(this); const st = this.state || {}; const p = v.p;
   const S = window.STATRN_SHOP;
   v.paying = !!st.paying; v.payErr = !!st.payErr; v.payErrText = st.payErr || '';
