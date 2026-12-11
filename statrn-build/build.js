@@ -789,9 +789,9 @@ function writeMeta() {
     const TXT = /STAT-RN(?:™|&trade;|<sup[^>]*>(?:™|&trade;)<\/sup>)?/g;
     const ATTR = /(\s(?:title|alt|aria-label|content|placeholder)=")([^"]*)"/g;
     const brand = (h) => {
-      const parts = h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<textarea\b[\s\S]*?<\/textarea>)/i);
+      const parts = h.split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<title>[\s\S]*?<\/title>|<textarea\b[\s\S]*?<\/textarea>|<svg\b[\s\S]*?<\/svg>)/i);
       return parts.map((seg, i) => {
-        if (i % 2) return /^<title>/i.test(seg) ? seg.replace(/STAT-RN(?!™)/g, 'STAT-RN™') : seg;
+        if (i % 2) return /^<(title|svg)\b/i.test(seg) ? seg.replace(/STAT-RN(?!™)/g, 'STAT-RN™') : seg; // SVG text cannot hold HTML tags: plain mark only
         return seg.split(/(<[^>]*>)/).map((t, j) => j % 2
           ? t.replace(ATTR, (m, a, v) => a + v.replace(/STAT-RN(?!™)/g, 'STAT-RN™') + '"')
           : t.replace(TXT, MARK)).join('');
