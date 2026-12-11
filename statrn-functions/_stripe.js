@@ -19,7 +19,7 @@ async function stripe(method, path, params) {
   const url = API + path + (method === 'GET' && params ? '?' + body : '');
   const r = await fetch(url, {
     method,
-    headers: { Authorization: 'Bearer ' + process.env.STRIPE_SECRET_KEY, 'Content-Type': 'application/x-www-form-urlencoded' },
+    headers: { Authorization: 'Bearer ' + KEY(), 'Content-Type': 'application/x-www-form-urlencoded' },
     body: method === 'GET' ? undefined : body
   });
   const d = await r.json();
@@ -27,7 +27,10 @@ async function stripe(method, path, params) {
   return d;
 }
 
-const configured = () => /^(sk|rk)_(test|live)_/.test(process.env.STRIPE_SECRET_KEY || '');
+const KEY = () => (process.env.STRIPE_SECRET_KEY || '').trim().replace(/^["']|["']$/g, '');
+const configured = () => /^(sk|rk)_(test|live)_/.test(KEY());
+/* Safe to log: the key's type and length, never the key. */
+const keyInfo = () => { const k = KEY(); return k ? 'starts "' + k.slice(0, 3) + '", ' + k.length + ' characters' : 'not set'; };
 
 /* A product is sellable when its PDF is deployed; a bundle when all its products' PDFs are. */
 function sellable(id) {
@@ -84,4 +87,4 @@ const json = (status, obj, headers) => ({
 
 const siteUrl = () => (process.env.URL || 'https://statrneducation.com').replace(/\/$/, '');
 
-module.exports = { data, stripe, configured, sellable, allIds, nameOf, pricesFor, entitled, json, siteUrl };
+module.exports = { data, stripe, configured, keyInfo, sellable, allIds, nameOf, pricesFor, entitled, json, siteUrl };

@@ -8,7 +8,7 @@ const S = require('./_stripe');
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'GET') {
-    if (!S.configured()) return S.json(200, { ready: [] });
+    if (!S.configured()) { console.log('ready check: STRIPE_SECRET_KEY not usable (' + S.keyInfo() + '); expected sk_live_/rk_live_'); return S.json(200, { ready: [] }); }
     try {
       const ids = S.allIds().filter(S.sellable);
       const prices = await S.pricesFor(ids);
@@ -16,7 +16,7 @@ exports.handler = async (event) => {
       console.log('ready check: sellable=' + ids.join(',') + ' | found=' + ready.map((id) => id + ':' + prices[id].id + (prices[id].lookup_key ? '(lookup)' : '(product ' + prices[id].product + ')')).join(',') + ' | missing=' + ids.filter((id) => !prices[id]).join(','));
       return S.json(200, { ready }, { 'Cache-Control': 'public, max-age=60' });
     } catch (e) {
-      console.error('ready check failed:', e.message);
+      console.log('ready check failed (key ' + S.keyInfo() + '): ' + e.message);
       return S.json(200, { ready: [] });
     }
   }
