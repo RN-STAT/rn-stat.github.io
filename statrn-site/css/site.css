@@ -28,15 +28,3 @@ input:focus{outline:2px solid #0F1B2D;outline-offset:2px}
 .ch-files { flex: 1 1 100%; box-sizing: border-box; max-width: 848px; margin: 0 auto; padding: 16px 16px 0; }
 .ch-files:empty { display: none; }
 @media (max-width: 760px) { .ch-toggle { max-width: none; margin: 16px 16px 0 !important; } }
-
-/* Shop: on laptops and desktops, once the cart has items, the total and Check out button come
-   right under "Your Crash Cart" so they're on screen without scrolling. */
-@media (min-width: 761px) {
-  .cc-panel { max-height: calc(100vh - 120px); overflow-y: auto; overscroll-behavior: contain; }
-  .cc-panel:has(button[data-checkout]) > * { order: 3; }
-  .cc-panel:has(button[data-checkout]) > :first-child { order: 0; }
-  .cc-panel:has(button[data-checkout]) > div[style*="border-top"] { order: 1; border-top: 0 !important; padding-top: 0 !important; }
-  .cc-panel:has(button[data-checkout]) > button[data-checkout] { order: 2; flex-shrink: 0; }
-  .cc-panel:has(button[data-checkout]) > svg { max-width: 120px !important; }
-  .cc-panel:has(button[data-checkout]) > div[style*="max-height: 320px"] { max-height: none !important; }
-}
