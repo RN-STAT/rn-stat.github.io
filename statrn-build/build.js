@@ -241,6 +241,7 @@ const EXTRA = {
   const v = base.call(this); const n = Date.now();
   v.launchOn = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
   v.launchNY = n >= Date.parse('2027-01-01T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00'); v.launchXmas = v.launchOn && !v.launchNY;
+  v.logoXmas = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2026-12-26T00:00:00-05:00'); v.logoNY = v.launchNY; v.logoHoliday = v.logoXmas || v.logoNY; v.logoNormal = !v.logoHoliday;
   return v; }; })(DC.registry('Header'));`,
   Main: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now(), a = Date.parse('2026-12-25T00:00:00-05:00'), e = Date.parse('2027-01-02T00:00:00-05:00');
@@ -433,9 +434,65 @@ function launchBar(t) {
   const bar = ny + '<template data-sc="if" value="{{launchXmas}}"><a id="launch-bar" href="/shop/textbook/" style="display: block; background: #C8102E; color: #FFFFFF; text-decoration: none; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.4; text-align: center; padding: 11px 16px"><strong style="font-weight: 700">\u{1F384} The NCLEX-RN® Prep Textbook is here.</strong> 25% off with code <span style="padding: 1px 8px; border-radius: 6px; background: #FFE58A; color: #0F1B2D; font-weight: 700; letter-spacing: .5px">DEC25</span> through Jan 1. <span style="text-decoration: underline; font-weight: 600; white-space: nowrap">Shop now →</span></a></template>\n';
   return t.slice(0, k) + bar + t.slice(k);
 }
+/* Holiday logo: on Dec 25 the heart rhythm becomes a string of Christmas lights, and on Jan 1 it
+   fires off fireworks. Every other day it is the normal logo. Same size and line, so the header never shifts. */
+function holidayLogo(t) {
+  const re = /<svg class="statrn-pulse"[\s\S]*?<\/svg>/g, m = t.match(re);
+  if (!m || m.length !== 1) throw new Error('Header: logo heart rhythm not found once');
+  const f = (n) => +n.toFixed(2);
+  const polar = (r, a) => [f(r * Math.sin(a * Math.PI / 180)), f(-r * Math.cos(a * Math.PI / 180))];
+  /* Dec 25: a lit Christmas tree in place of the heart rhythm. */
+  const star = (cx, cy, R, r) => 'M' + Array.from({ length: 10 }, (_, i) => { const [x, y] = polar(i % 2 ? r : R, i * 36); return f(cx + x) + ' ' + f(cy + y); }).join(' L') + ' Z';
+  const orn = [[17, 9, '#FF3B5C'], [22.5, 11, '#3AA0FF'], [14.5, 15.5, '#FFD84D'], [24, 17.5, '#FF5BD1'], [19, 19, '#2FE0C8'], [12, 23, '#3AA0FF'], [27.5, 23.5, '#FFD84D'], [16.5, 26, '#FF3B5C'], [23, 27, '#8E5BFF'], [9.5, 30.5, '#FF5BD1'], [30, 30.5, '#2FE0C8'], [20, 31.5, '#FFD84D']];
+  const ornStars = [[19.5, 13.5, '#FFE066'], [11.5, 27.5, '#7CF0FF'], [26.5, 28, '#FF8AE2']];
+  const conf = [[3, 39], [7, 38.2], [11.5, 39.3], [28, 39.4], [33, 38.4], [37, 39.2], [1, 38], [39, 38]];
+  const confCol = ['#FF3B5C', '#3AA0FF', '#FFD84D', '#2FE0C8', '#FF5BD1', '#8E5BFF'];
+  const tree = '<svg class="statrn-pulse holi" width="1.25em" height="1.25em" viewBox="0 0 40 40" aria-hidden="true" style="display: inline-block; vertical-align: -0.2em; margin: 0 0.12em; overflow: visible">'
+    + '<defs><linearGradient id="holiG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FBF5F"></stop><stop offset=".55" stop-color="#1F8A3E"></stop><stop offset="1" stop-color="#11602A"></stop></linearGradient><radialGradient id="holiS"><stop offset="0" stop-color="#FFF7B0" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFD84D" stop-opacity="0"></stop></radialGradient></defs>'
+    + '<rect x="18.3" y="33" width="3.4" height="4" fill="#7A4A2A"></rect>'
+    + '<path d="M4 34 Q8 35.6 12 34 Q16 35.8 20 34 Q24 35.8 28 34 Q32 35.6 36 34 L24 20 H16 Z" fill="url(#holiG)"></path>'
+    + '<path d="M7 25.5 Q10.5 27 14 25.5 Q17 27.2 20 25.5 Q23 27.2 26 25.5 Q29.5 27 33 25.5 L22.5 12.5 H17.5 Z" fill="url(#holiG)"></path>'
+    + '<path d="M10.5 17 Q13.5 18.4 16.5 17 Q20 18.6 23.5 17 Q26.5 18.4 29.5 17 L20 4.5 Z" fill="url(#holiG)"></path>'
+    + '<path d="M13 13.5 Q20 17.5 26.5 12.5 M9.8 21.8 Q20 27.5 30.3 21 M6.8 30.2 Q20 36 33.4 29.5" fill="none" stroke="#B9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 1.7" class="tinsel"></path>'
+    + '<path d="M13 13.5 Q20 17.5 26.5 12.5 M9.8 21.8 Q20 27.5 30.3 21 M6.8 30.2 Q20 36 33.4 29.5" fill="none" stroke="#9C86F2" stroke-width=".8" stroke-linecap="round" opacity=".85"></path>'
+    + orn.map(([x, y, c], i) => '<circle class="orn" style="animation-delay:' + f(i * 0.23) + 's" cx="' + x + '" cy="' + y + '" r="1.3" fill="' + c + '"></circle>').join('')
+    + ornStars.map(([x, y, c], i) => '<path class="orn" style="animation-delay:' + f(0.4 + i * 0.5) + 's" d="' + star(x, y, 1.9, 0.8) + '" fill="' + c + '"></path>').join('')
+    + '<rect x="6.5" y="33.5" width="7" height="5" rx=".6" fill="#E0233F"></rect><rect x="9.4" y="33.5" width="1.2" height="5" fill="#FFD84D"></rect><path d="M10 33.5 q-2.2 -2.2 -3 -.4 q1.2 .9 3 .4 q2.2 -2.2 3 -.4 q-1.2 .9 -3 .4" fill="none" stroke="#FFD84D" stroke-width=".8"></path>'
+    + '<rect x="26" y="32.5" width="7.5" height="6" rx=".6" fill="#8E5BFF"></rect><rect x="29.15" y="32.5" width="1.2" height="6" fill="#FFB8E6"></rect><rect x="26" y="34.9" width="7.5" height="1.1" fill="#FFB8E6"></rect>'
+    + '<rect x="14.5" y="35" width="4.5" height="3.6" rx=".5" fill="#3AA0FF"></rect><rect x="16.25" y="35" width="1" height="3.6" fill="#FFFFFF"></rect>'
+    + conf.map(([x, y], i) => '<circle cx="' + x + '" cy="' + y + '" r=".7" fill="' + confCol[i % 6] + '"></circle>').join('')
+    + '<circle class="glow" cx="20" cy="4" r="6.5" fill="url(#holiS)"></circle>'
+    + '<path d="' + star(20, 4.2, 4.2, 1.8) + '" fill="#FFD84D" stroke="#FF7A2F" stroke-width=".7" stroke-linejoin="round"></path>'
+    + '<path d="' + star(20, 4.4, 2.1, 0.9) + '" fill="#7CF0FF"></path></svg>';
+  /* Jan 1: fireworks go off in place of the heart rhythm: a rocket climbs, then a red, white and blue burst with long trailing sparks. */
+  const burst = (cx, cy, s, cls, inner, outer, tips) => {
+    const o = Array.from({ length: 28 }, (_, i) => { const a = i * 360 / 28 + (i % 2) * 4; const [x1, y1] = polar(4 * s, a), [x2, y2] = polar((i % 2 ? 12 : 14) * s, a); return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + outer[i % outer.length] + '" stroke-width="' + f(0.9 * s + 0.2) + '" stroke-linecap="round"></line>'; }).join('');
+    const tp = Array.from({ length: 14 }, (_, i) => { const [x, y] = polar(15.3 * s, i * 360 / 14 + 6); return '<circle cx="' + x + '" cy="' + y + '" r="' + f(0.7 * s + 0.15) + '" fill="' + tips + '"></circle>'; }).join('');
+    const n = Array.from({ length: 18 }, (_, i) => { const [x1, y1] = polar(1.4 * s, i * 20), [x2, y2] = polar(7.5 * s, i * 20); return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + inner + '" stroke-width="' + f(0.8 * s + 0.15) + '" stroke-linecap="round"></line>'; }).join('');
+    const willow = [-3, 0, 3].map((dx) => '<path d="M' + f(dx * s * 0.5) + ' 0 Q' + f(dx * s) + ' ' + f(6 * s) + ' ' + f(dx * s * 1.3) + ' ' + f(13 * s) + '" fill="none" stroke="#FFF3D6" stroke-width="' + f(0.6 * s + 0.1) + '" stroke-linecap="round" opacity=".8"></path>').join('');
+    return '<g transform="translate(' + cx + ' ' + cy + ')"><g class="fwb ' + cls + '">' + o + tp + n + willow + '<circle r="' + f(1.6 * s) + '" fill="#FF2D44"></circle></g></g>';
+  };
+  const rocket = (x, y1, y2, cls) => '<line class="fwr ' + cls + '" pathLength="100" x1="' + x + '" y1="' + y1 + '" x2="' + x + '" y2="' + y2 + '" stroke="#FFE7B0" stroke-width="1" stroke-linecap="round"></line>';
+  const fw = '<svg class="statrn-pulse holi" width="1.5em" height="1em" viewBox="0 0 48 32" aria-hidden="true" style="display: inline-block; vertical-align: -0.12em; margin: 0 0.06em; overflow: visible">'
+    + rocket(24, 34, 12, 'k1') + rocket(9, 34, 14, 'k2') + rocket(39, 34, 10, 'k3')
+    + burst(9, 13, 0.55, 'k2', '#FFFFFF', ['#3A6BFF', '#FF4D5E'], '#9DB4FF')
+    + burst(39, 9, 0.6, 'k3', '#FFE58A', ['#FF4D5E', '#FFB13B'], '#FFE58A')
+    + burst(24, 11, 1, 'k1', '#FFFFFF', ['#FF3B4F', '#FF3B4F', '#5B7CFF'], '#7F9BFF') + '</svg>';
+  const css = '<style>.holi .orn{animation:holiTwinkle 1.6s ease-in-out infinite}.holi .glow{animation:holiGlow 2.4s ease-in-out infinite}.holi .tinsel{animation:holiTinsel 1.2s linear infinite}'
+    + '@keyframes holiTwinkle{0%,100%{opacity:1}50%{opacity:.35}}@keyframes holiGlow{0%,100%{opacity:.55}50%{opacity:1}}@keyframes holiTinsel{to{stroke-dashoffset:-3.6}}'
+    + '.holi .fwr{stroke-dasharray:22 200;stroke-dashoffset:22;opacity:0;animation:holiRocket 3s ease-out infinite}.holi .fwb{transform-origin:0 0;opacity:0;animation:holiBurst 3s ease-out infinite}'
+    + '.holi .k2{animation-delay:1s}.holi .k3{animation-delay:2s}'
+    + '@keyframes holiRocket{0%{stroke-dashoffset:22;opacity:1}24%{stroke-dashoffset:-78;opacity:1}27%,100%{stroke-dashoffset:-78;opacity:0}}'
+    + '@keyframes holiBurst{0%,24%{transform:scale(.08);opacity:0}28%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.12) translateY(2px);opacity:0}}'
+    + '@media (prefers-reduced-motion: reduce){.holi .orn,.holi .glow,.holi .tinsel{animation:none}.holi .fwr{display:none}.holi .fwb{animation:none;opacity:1}}</style>';
+  const rep = '<template data-sc="if" value="{{logoNormal}}">' + m[0] + '</template><template data-sc="if" value="{{logoXmas}}">' + tree + '</template><template data-sc="if" value="{{logoNY}}">' + fw + '</template>';
+  t = t.replace(m[0], rep);
+  const h = t.indexOf('<header style=');
+  return t.slice(0, h) + '<template data-sc="if" value="{{logoHoliday}}">' + css + '</template>\n' + t.slice(h);
+}
 const TEMPLATE_FIX = {
   Main: (t) => launchTop(mainForms(t)),
-  Header: (t) => launchBar(t),
+  Header: (t) => holidayLogo(launchBar(t)),
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),

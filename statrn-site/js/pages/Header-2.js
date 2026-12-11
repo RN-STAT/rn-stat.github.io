@@ -91,4 +91,5 @@ DC.define('Header', class Component extends DCLogic {
   const v = base.call(this); const n = Date.now();
   v.launchOn = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
   v.launchNY = n >= Date.parse('2027-01-01T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00'); v.launchXmas = v.launchOn && !v.launchNY;
+  v.logoXmas = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2026-12-26T00:00:00-05:00'); v.logoNY = v.launchNY; v.logoHoliday = v.logoXmas || v.logoNY; v.logoNormal = !v.logoHoliday;
   return v; }; })(DC.registry('Header'));
