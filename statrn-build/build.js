@@ -443,28 +443,41 @@ function holidayLogo(t) {
   const polar = (r, a) => [f(r * Math.sin(a * Math.PI / 180)), f(-r * Math.cos(a * Math.PI / 180))];
   /* Dec 25: a lit Christmas tree in place of the heart rhythm. */
   const star = (cx, cy, R, r) => 'M' + Array.from({ length: 10 }, (_, i) => { const [x, y] = polar(i % 2 ? r : R, i * 36); return f(cx + x) + ' ' + f(cy + y); }).join(' L') + ' Z';
-  const orn = [[17, 9, '#FF3B5C'], [22.5, 11, '#3AA0FF'], [14.5, 15.5, '#FFD84D'], [24, 17.5, '#FF5BD1'], [19, 19, '#2FE0C8'], [12, 23, '#3AA0FF'], [27.5, 23.5, '#FFD84D'], [16.5, 26, '#FF3B5C'], [23, 27, '#8E5BFF'], [9.5, 30.5, '#FF5BD1'], [30, 30.5, '#2FE0C8'], [20, 31.5, '#FFD84D']];
-  const ornStars = [[19.5, 13.5, '#FFE066'], [11.5, 27.5, '#7CF0FF'], [26.5, 28, '#FF8AE2']];
-  const conf = [[3, 39], [7, 38.2], [11.5, 39.3], [28, 39.4], [33, 38.4], [37, 39.2], [1, 38], [39, 38]];
-  const confCol = ['#FF3B5C', '#3AA0FF', '#FFD84D', '#2FE0C8', '#FF5BD1', '#8E5BFF'];
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const tiers = [[3.8, 12.5, 5.2], [8, 18, 8.2], [12.5, 23.5, 11.2], [17, 29, 14], [21.5, 34, 16.8]];
+  const tierPath = ([ty, by, w]) => { const n = Math.max(3, Math.round(w / 2.3)); let d = 'M20 ' + ty + ' L' + f(20 + w) + ' ' + by; for (let i = n; i > 0; i--) { const x1 = 20 - w + (2 * w) * (i - 1) / n, xm = 20 - w + (2 * w) * (i - 0.5) / n; d += ' Q' + f(xm) + ' ' + f(by - 1.7) + ' ' + f(x1) + ' ' + f(by + (i % 2 ? 0.4 : 0)); } return d + ' Z'; };
+  const needleCols = ['#2E8B47', '#3FA45A', '#1B6B34', '#4DB86A', '#256F3B'];
+  const needles = ([ty, by, w]) => Array.from({ length: Math.round(w * 4.5) }, () => { const t = 0.3 + rnd() * 0.7, y = ty + (by - ty) * t, hw = w * t, x = 20 + (rnd() * 2 - 1) * hw * 0.82, dir = x >= 20 ? 1 : -1; return '<line x1="' + f(x) + '" y1="' + f(y) + '" x2="' + f(x + dir * (0.4 + rnd() * 0.6)) + '" y2="' + f(y + 0.4 + rnd() * 0.5) + '" stroke="' + needleCols[Math.floor(rnd() * 5)] + '" stroke-width=".32" stroke-linecap="round"></line>'; }).join('');
+  const tierSvg = tiers.slice().reverse().map((tr) => { const d = tierPath(tr); return '<path d="' + d + '" fill="url(#holiT)"></path>' + needles(tr) + '<path d="' + d + '" fill="url(#holiSh)"></path>'; }).join('');
+  const glass = (id, c1, c2, c3) => '<radialGradient id="' + id + '" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".18" stop-color="' + c1 + '"></stop><stop offset=".7" stop-color="' + c2 + '"></stop><stop offset="1" stop-color="' + c3 + '"></stop></radialGradient>';
+  const balls = [[16.2, 15.6, 'R'], [23.6, 19.6, 'G'], [13, 24.4, 'B'], [26.6, 25.8, 'R'], [18.6, 29.6, 'S'], [10.4, 31.4, 'G'], [29.6, 32.2, 'B'], [21.8, 10.6, 'S'], [17.5, 21.5, 'G']];
+  const lightCols = ['#FFE9A8', '#FFB347', '#FF5A5A', '#7FC4FF', '#FFE9A8', '#9CFF9C'];
+  const lights = [];
+  for (let k = 0; lights.length < 22 && k < 400; k++) { const y = 7 + rnd() * 26, tr = tiers.find(([ty, by]) => y >= ty + 1 && y <= by - 0.6); if (!tr) continue; const hw = tr[2] * (y - tr[0]) / (tr[1] - tr[0]) * 0.88, x = 20 + (rnd() * 2 - 1) * hw; if (balls.some(([bx, by]) => Math.hypot(bx - x, by - y) < 2.2) || lights.some(([lx, ly]) => Math.hypot(lx - x, ly - y) < 2.4)) continue; lights.push([f(x), f(y)]); }
+  const swag = 'M13.4 13.6 Q20 17.8 26.4 12.8 M9.9 22 Q20 27.8 30.2 21.2 M6.6 30.6 Q20 36.4 33.6 29.8';
   const tree = '<svg class="statrn-pulse holi" width="1.25em" height="1.25em" viewBox="0 0 40 40" aria-hidden="true" style="display: inline-block; vertical-align: -0.2em; margin: 0 0.12em; overflow: visible">'
-    + '<defs><linearGradient id="holiG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FBF5F"></stop><stop offset=".55" stop-color="#1F8A3E"></stop><stop offset="1" stop-color="#11602A"></stop></linearGradient><filter id="holiB" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation=".9"></feGaussianBlur></filter><radialGradient id="holiS"><stop offset="0" stop-color="#FFF7B0" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFD84D" stop-opacity="0"></stop></radialGradient></defs>'
-    + '<rect x="18.3" y="33" width="3.4" height="4" fill="#7A4A2A"></rect>'
-    + '<path d="M4 34 Q8 35.6 12 34 Q16 35.8 20 34 Q24 35.8 28 34 Q32 35.6 36 34 L24 20 H16 Z" fill="url(#holiG)"></path>'
-    + '<path d="M7 25.5 Q10.5 27 14 25.5 Q17 27.2 20 25.5 Q23 27.2 26 25.5 Q29.5 27 33 25.5 L22.5 12.5 H17.5 Z" fill="url(#holiG)"></path>'
-    + '<path d="M10.5 17 Q13.5 18.4 16.5 17 Q20 18.6 23.5 17 Q26.5 18.4 29.5 17 L20 4.5 Z" fill="url(#holiG)"></path>'
-    + '<path d="M13 13.5 Q20 17.5 26.5 12.5 M9.8 21.8 Q20 27.5 30.3 21 M6.8 30.2 Q20 36 33.4 29.5" fill="none" stroke="#B9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 1.7" class="tinsel"></path>'
-    + '<path d="M13 13.5 Q20 17.5 26.5 12.5 M9.8 21.8 Q20 27.5 30.3 21 M6.8 30.2 Q20 36 33.4 29.5" fill="none" stroke="#9C86F2" stroke-width=".8" stroke-linecap="round" opacity=".85"></path>'
-    + orn.map(([x, y, c], i) => '<circle class="halo g' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r="3" fill="' + c + '" filter="url(#holiB)"></circle>').join('')
-    + orn.map(([x, y, c], i) => '<circle class="orn g' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r="1.35" fill="' + c + '"></circle><circle class="orn g' + (i % 3) + '" cx="' + f(x - 0.4) + '" cy="' + f(y - 0.45) + '" r=".45" fill="#FFFFFF"></circle>').join('')
-    + ornStars.map(([x, y, c], i) => '<path class="orn g' + ((i + 1) % 3) + '" d="' + star(x, y, 1.9, 0.8) + '" fill="' + c + '"></path>').join('')
-    + '<rect x="6.5" y="33.5" width="7" height="5" rx=".6" fill="#E0233F"></rect><rect x="9.4" y="33.5" width="1.2" height="5" fill="#FFD84D"></rect><path d="M10 33.5 q-2.2 -2.2 -3 -.4 q1.2 .9 3 .4 q2.2 -2.2 3 -.4 q-1.2 .9 -3 .4" fill="none" stroke="#FFD84D" stroke-width=".8"></path>'
-    + '<rect x="26" y="32.5" width="7.5" height="6" rx=".6" fill="#8E5BFF"></rect><rect x="29.15" y="32.5" width="1.2" height="6" fill="#FFB8E6"></rect><rect x="26" y="34.9" width="7.5" height="1.1" fill="#FFB8E6"></rect>'
-    + '<rect x="14.5" y="35" width="4.5" height="3.6" rx=".5" fill="#3AA0FF"></rect><rect x="16.25" y="35" width="1" height="3.6" fill="#FFFFFF"></rect>'
-    + conf.map(([x, y], i) => '<circle cx="' + x + '" cy="' + y + '" r=".7" fill="' + confCol[i % 6] + '"></circle>').join('')
-    + '<circle class="glow" cx="20" cy="4" r="6.5" fill="url(#holiS)"></circle>'
-    + '<path d="' + star(20, 4.2, 4.2, 1.8) + '" fill="#FFD84D" stroke="#FF7A2F" stroke-width=".7" stroke-linejoin="round"></path>'
-    + '<path d="' + star(20, 4.4, 2.1, 0.9) + '" fill="#7CF0FF"></path></svg>';
+    + '<defs><linearGradient id="holiT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8F4A"></stop><stop offset="1" stop-color="#0D4A22"></stop></linearGradient>'
+    + '<linearGradient id="holiSh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".12"></stop><stop offset=".45" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset="1" stop-color="#000000" stop-opacity=".42"></stop></linearGradient>'
+    + '<linearGradient id="holiBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6B4428"></stop><stop offset="1" stop-color="#2E1B0E"></stop></linearGradient>'
+    + '<linearGradient id="holiGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C2"></stop><stop offset=".45" stop-color="#F2C230"></stop><stop offset="1" stop-color="#9C6B05"></stop></linearGradient>'
+    + '<linearGradient id="holiBoxR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8344F"></stop><stop offset="1" stop-color="#8A0C1F"></stop></linearGradient>'
+    + '<linearGradient id="holiBoxG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3FA0FF"></stop><stop offset="1" stop-color="#14408F"></stop></linearGradient>'
+    + glass('holiR', '#FF5A6E', '#C8102E', '#5E0612') + glass('holiG', '#FFE07A', '#D9A420', '#6E4E08') + glass('holiB', '#7FB2FF', '#2D62D6', '#0D2563') + glass('holiS', '#F4F7FB', '#B9C3D0', '#5D6878')
+    + '<filter id="holiBlur" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation=".8"></feGaussianBlur></filter>'
+    + '<radialGradient id="holiStarGlow"><stop offset="0" stop-color="#FFF7C8" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFD84D" stop-opacity="0"></stop></radialGradient></defs>'
+    + '<ellipse cx="20" cy="37.4" rx="15" ry="1.7" fill="#E6EDF5"></ellipse><ellipse cx="20" cy="37" rx="10" ry="1" fill="#FFFFFF"></ellipse>'
+    + '<rect x="18.6" y="32.5" width="2.8" height="4.2" fill="url(#holiBark)"></rect>'
+    + tierSvg
+    + '<path d="' + swag + '" fill="none" stroke="#9C7410" stroke-width=".55" opacity=".9"></path><path d="' + swag + '" fill="none" stroke="#F6D36B" stroke-width=".9" stroke-linecap="round" stroke-dasharray=".05 1.1" class="tinsel"></path>'
+    + balls.map(([x, y, c]) => '<rect x="' + f(x - 0.4) + '" y="' + f(y - 1.75) + '" width=".8" height=".6" fill="#C9A23A"></rect><circle cx="' + x + '" cy="' + y + '" r="1.25" fill="url(#holi' + c + ')"></circle>').join('')
+    + lights.map(([x, y], i) => '<circle class="halo g' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r="1.7" fill="' + lightCols[i % 6] + '" filter="url(#holiBlur)"></circle>').join('')
+    + lights.map(([x, y], i) => '<circle class="orn g' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r=".48" fill="' + lightCols[i % 6] + '"></circle>').join('')
+    + '<rect x="7.5" y="33.4" width="7" height="4.6" rx=".4" fill="url(#holiBoxR)"></rect><rect x="10.5" y="33.4" width="1" height="4.6" fill="url(#holiGold)"></rect><rect x="7.5" y="35.2" width="7" height=".9" fill="url(#holiGold)"></rect><path d="M11 33.4 q-2.3 -2 -3 -.2 q1.3 .8 3 .2 q2.3 -2 3 -.2 q-1.3 .8 -3 .2" fill="none" stroke="#E2B53A" stroke-width=".75"></path>'
+    + '<rect x="25.6" y="32.8" width="7.2" height="5.3" rx=".4" fill="url(#holiBoxG)"></rect><rect x="28.7" y="32.8" width="1" height="5.3" fill="#E9EEF5"></rect><rect x="25.6" y="35" width="7.2" height=".9" fill="#E9EEF5"></rect>'
+    + '<rect x="15" y="35.2" width="4.2" height="3.1" rx=".35" fill="url(#holiBoxR)"></rect><rect x="16.6" y="35.2" width=".9" height="3.1" fill="#F4F7FB"></rect>'
+    + '<circle class="glow" cx="20" cy="3.6" r="6.5" fill="url(#holiStarGlow)"></circle>'
+    + '<path d="' + star(20, 3.8, 3.8, 1.6) + '" fill="url(#holiGold)" stroke="#8A6005" stroke-width=".35" stroke-linejoin="round"></path>'
+    + '<path d="' + star(19.6, 3.4, 1.4, 0.6) + '" fill="#FFFBE0" opacity=".8"></path></svg>';
   /* Jan 1: fireworks go off in place of the heart rhythm: a rocket climbs, then a red, white and blue burst with long trailing sparks. */
   const burst = (cx, cy, s, cls, inner, outer, tips) => {
     const o = Array.from({ length: 28 }, (_, i) => { const a = i * 360 / 28 + (i % 2) * 4; const [x1, y1] = polar(4 * s, a), [x2, y2] = polar((i % 2 ? 12 : 14) * s, a); return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + outer[i % outer.length] + '" stroke-width="' + f(0.9 * s + 0.2) + '" stroke-linecap="round"></line>'; }).join('');
@@ -481,8 +494,8 @@ function holidayLogo(t) {
     + burst(24, 11, 1, 'k1', '#FFFFFF', ['#FF3B4F', '#FF3B4F', '#5B7CFF'], '#7F9BFF') + '</svg>';
   const css = '<style>.holi .orn{animation:holiBlink 1.5s steps(1,end) infinite}.holi .halo{opacity:0;animation:holiHalo 1.5s steps(1,end) infinite}.holi .g1{animation-delay:.5s}.holi .g2{animation-delay:1s}'
     + '.holi .glow{animation:holiGlow 1.5s ease-in-out infinite}.holi .tinsel{animation:holiTinsel 1.2s linear infinite}'
-    + '@keyframes holiBlink{0%{opacity:1}66%{opacity:.3}}@keyframes holiHalo{0%{opacity:.9}66%{opacity:0}}@keyframes holiGlow{0%,100%{opacity:.45}50%{opacity:1}}@keyframes holiTinsel{to{stroke-dashoffset:-3.6}}'
-    + '.holi .fwr{stroke-dasharray:22 200;stroke-dashoffset:22;opacity:0;animation:holiRocket 3s ease-out infinite}.holi .fwb{transform-origin:0 0;opacity:0;animation:holiBurst 3s ease-out infinite}'
+    + '@keyframes holiBlink{0%{opacity:1}66%{opacity:.3}}@keyframes holiHalo{0%{opacity:1}66%{opacity:.08}}@keyframes holiGlow{0%,100%{opacity:.45}50%{opacity:1}}@keyframes holiTinsel{to{stroke-dashoffset:-3.6}}'
+    + '.holi .fwr{stroke-dasharray:22 200;stroke-dashoffset:22;opacity:0;animation:holiRocket 3s ease-out infinite}.holi .fwb{filter:drop-shadow(0 0 .8px rgba(255,235,235,.9));transform-origin:0 0;opacity:0;animation:holiBurst 3s ease-out infinite}'
     + '.holi .k2{animation-delay:1s}.holi .k3{animation-delay:2s}'
     + '@keyframes holiRocket{0%{stroke-dashoffset:22;opacity:1}24%{stroke-dashoffset:-78;opacity:1}27%,100%{stroke-dashoffset:-78;opacity:0}}'
     + '@keyframes holiBurst{0%,24%{transform:scale(.08);opacity:0}28%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.12) translateY(2px);opacity:0}}'
