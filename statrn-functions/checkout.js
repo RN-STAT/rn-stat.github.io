@@ -14,7 +14,16 @@ exports.handler = async (event) => {
       const prices = await S.pricesFor(ids);
       const ready = ids.filter((id) => prices[id]);
       console.log('ready check: sellable=' + ids.join(',') + ' | found=' + ready.map((id) => id + ':' + prices[id].id + (prices[id].lookup_key ? '(lookup)' : '(product ' + prices[id].product + ')')).join(',') + ' | missing=' + ids.filter((id) => !prices[id]).join(','));
-      return S.json(200, { ready, status: 'ok', key: S.keyInfo(), missing: ids.filter((id) => !prices[id]) }, { 'Cache-Control': 'public, max-age=60' });
+      const missing = ids.filter((id) => !prices[id]);
+      let inStripe;
+      if (missing.length) {
+        // Names and prices only (they're public on the store anyway), to spot typos.
+        try {
+          const pr = await S.stripe('GET', '/products', { active: 'true', limit: '30', 'expand[]': 'data.default_price' });
+          inStripe = pr.data.map((x) => x.name + ' = ' + (x.default_price && x.default_price.unit_amount != null ? '$' + (x.default_price.unit_amount / 100).toFixed(2) + ' ' + String(x.default_price.currency).toUpperCase() + (x.default_price.type === 'recurring' ? ' (recurring)' : '') : 'no default price'));
+        } catch (e) { inStripe = 'could not list: ' + String(e.message || '').slice(0, 120); }
+      }
+      return S.json(200, { ready, status: 'ok', key: S.keyInfo(), missing, inStripe, mode: /_test_/.test(process.env.STRIPE_SECRET_KEY || '') ? 'test' : 'live' }, { 'Cache-Control': 'public, max-age=60' });
     } catch (e) {
       console.log('ready check failed (key ' + S.keyInfo() + '): ' + e.message);
       return S.json(200, { ready: [], status: 'stripe error', key: S.keyInfo(), error: String(e.message || '').replace(/(sk|rk|pk)_(live|test)_[A-Za-z0-9*]+/g, '[key]').slice(0, 200) });
@@ -56,3 +65,5 @@ exports.handler = async (event) => {
     return S.json(502, { error: 'Checkout could not start. Please try again in a minute.' });
   }
 };
+// deployed 2026-12-11T05:15:21Z
+// deployed 2026-12-11T06:05:30Z
