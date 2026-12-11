@@ -20,6 +20,7 @@ input:focus{outline:2px solid #0F1B2D;outline-offset:2px}
 .pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
 .pp-card{background:#FFFFFF;border:1px solid #E1E5EB;border-radius:20px;box-shadow:0 8px 24px rgba(15,27,45,.08);overflow:hidden;display:flex;flex-direction:column}
 .pp-card video{width:100%;aspect-ratio:9/16;background:#0F1B2D;display:block}
+@media (min-width: 761px){.pp-card video{max-height:max(420px,calc(100vh - 130px));object-fit:contain}}
 .pp-card details{font-size:15px;border-top:1px solid #E3E7EC;padding-top:10px}
 .pp-card summary{cursor:pointer;font-weight:600;color:#0F1B2D;min-height:44px;display:flex;align-items:center}
 .pp-card details ol{margin:4px 0 0;padding-left:20px;color:#3A4657;line-height:1.55}
