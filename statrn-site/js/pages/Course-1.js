@@ -162,6 +162,7 @@ DC.define('Course', class Component extends DCLogic {
     const done = Object.keys(answers).length;
     return {
       course,
+      isPatho: course === 'Pathophysiology',
       files,
       hasFiles: files.length > 0,
       pickCourse: choose,

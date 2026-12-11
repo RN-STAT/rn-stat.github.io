@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pathopharm in motion · STAT-RN</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Caveat:wght@700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes statrnBeat{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.statrn-pulse polyline{stroke-dasharray:100;stroke-dashoffset:0;animation:statrnBeat 1.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.statrn-pulse polyline{animation:none}}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #C8102E;outline-offset:2px;border-radius:4px}html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}button:disabled{cursor:default}
+body{margin:0;background:#F7F8FA}
+a{color:#0F1B2D}a:hover{color:#B3192E}
+@media (max-width: 760px){[style*="padding: 20px 32px"],[style*="padding: 28px 32px"],[style*="padding: 32px 32px 0"],[style*="padding: 32px 32px 96px"],[style*="padding: 40px 32px 0"],[style*="padding: 40px 32px 64px"],[style*="padding: 40px 32px 72px"],[style*="padding: 40px 32px 96px"],[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 72px 32px 64px"],[style*="padding: 72px 32px 96px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-left:16px!important;padding-right:16px!important}[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-top:48px!important;padding-bottom:48px!important}[style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"]{gap:24px!important}[style*="padding: 28px;"],[style*="padding: 32px;"]{padding:20px!important}.hdr-menu{display:inline-flex!important}.hdr-nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding-top:8px}.hdr-nav.open{display:flex!important}.hdr-nav ul{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important}.ch-aside{display:none!important}.ch-aside.open{display:block!important;flex:1 1 100%!important;position:static!important;max-height:none!important;padding:16px 16px 0!important}.ch-toggle{display:flex!important}.nb{padding:28px 14px 36px 42px!important;font-size:18px!important;background-image:linear-gradient(to right,transparent 30px,#F2A7B0 30px,#F2A7B0 32px,transparent 32px),repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#CFE0F2 35px,#CFE0F2 36px)!important}.sec-tabs{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px}.sec-tabs button{flex:0 0 auto;white-space:nowrap}}.nb svg{max-width:100%;height:auto}.hdr-menu,.ch-toggle{display:none}
+html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.statrn-dark img,html.statrn-dark video{filter:invert(1) hue-rotate(180deg)}
+.pp-hero{background:#C8102E;color:#FFFFFF}
+.pp-wrap{max-width:1160px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
+.pp-card{background:#FFFFFF;border:1px solid #E1E5EB;border-radius:20px;box-shadow:0 8px 24px rgba(15,27,45,.08);overflow:hidden;display:flex;flex-direction:column}
+.pp-card video{width:100%;aspect-ratio:9/16;background:#0F1B2D;display:block}
+.pp-card details{font-size:15px;border-top:1px solid #E3E7EC;padding-top:10px}
+.pp-card summary{cursor:pointer;font-weight:600;color:#0F1B2D;min-height:44px;display:flex;align-items:center}
+.pp-card details ol{margin:4px 0 0;padding-left:20px;color:#3A4657;line-height:1.55}
+.pp-card details li{margin:4px 0}
+@media (max-width: 760px){.pp-wrap{padding:0 20px}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; background: #F7F8FA; width: 100%">
+
+<div style="position: sticky; top: 0; z-index: 50">
+<dc-import name="Header" current="pathopharm" hint-size="100%,88px"></dc-import>
+</div>
+
+
+<section class="pp-hero">
+<div class="pp-wrap" style="padding-top: 48px; padding-bottom: 48px; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #FFE1E5">
+<a href="Main.dc.html" style="color: #FFFFFF">Home</a>
+<span aria-hidden="true">/</span>
+<a href="StudyTools.dc.html" style="color: #FFFFFF">Study tools</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page" style="font-weight: 600">Pathopharm in motion</span>
+</nav>
+<p style="margin: 6px 0 0; font-family: 'Caveat', cursive; font-weight: 700; font-size: 34px; line-height: 1; color: #FFE1E5">Pathopharm in motion</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 6vw, 64px); line-height: 1.02; letter-spacing: -1.5px">See the disease.<br>Learn the drugs.</h1>
+<p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.55">1-minute animations of NCLEX favorites. Watch the patho step by step, then get the key drugs and a test trap. Free, like everything on STAT-RN.</p>
+<ul aria-label="What you get" style="display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 0; padding: 0; list-style: none">
+<li style="background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px">6 videos</li>
+<li style="background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px">Patho + pharm</li>
+<li style="background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px">NCLEX test traps</li>
+<li style="background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 14px">No sound needed</li>
+</ul>
+</div>
+</section>
+
+<section class="pp-wrap" style="padding-top: 40px; padding-bottom: 72px; display: flex; flex-direction: column; gap: 40px; color: #0F1B2D">
+<div class="pp-grid">
+<article class="pp-card">
+<video controls muted playsinline preload="none" poster="media/dka.jpg" aria-label="DKA animation"><source src="media/dka.mp4" type="video/mp4"></video>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">DKA</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">From no insulin to ketoacidosis, plus the potassium trap.</p>
+<details><summary>Read the steps</summary><ol>
+<li>No insulin: glucose can't enter cells and builds up in the blood.</li>
+<li>Cells burn fat, which makes ketones (acids). pH drops.</li>
+<li>Kussmaul breathing blows off CO₂. Breath smells fruity.</li>
+<li>Glucose pulls water into the urine: polyuria, dehydration.</li>
+<li>Serum K⁺ looks high, but total body K⁺ is low. Insulin drives K⁺ back into cells.</li>
+<li>Treat: fluids first, check K⁺, regular insulin IV, add dextrose near 250.</li>
+<li>Drugs: regular insulin IV, potassium chloride IV, 0.9% NS then D5.</li>
+</ol></details>
+<div style="margin-top: auto; background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5"><b style="color: #FF8A9A">Test trap:</b> regular insulin is the insulin given IV for DKA. Check K⁺ before you start it.</div>
+</div>
+</article>
+<article class="pp-card">
+<video controls muted playsinline preload="none" poster="media/dka-vs-hhs.jpg" aria-label="DKA vs HHS animation"><source src="media/dka-vs-hhs.mp4" type="video/mp4"></video>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">DKA vs HHS</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Same high sugar, different patients, different danger.</p>
+<details><summary>Read the steps</summary><ol>
+<li>DKA: type 1, fast onset, glucose 250 or higher (ADA 2024: 200 or higher), ketones, pH under 7.30.</li>
+<li>HHS: type 2, slow onset, glucose over 600, few or no ketones, extreme dehydration.</li>
+<li>In HHS, a little insulin still works, so fat isn't broken down.</li>
+<li>Treat: fluids first (HHS needs the most), then insulin IV, watch K⁺ and neuro status.</li>
+<li>Drugs: 0.9% NS, regular insulin IV, potassium chloride IV.</li>
+</ol></details>
+<div style="margin-top: auto; background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5"><b style="color: #FF8A9A">Test trap:</b> insulin before fluids pulls water into cells and can crash the BP.</div>
+</div>
+</article>
+<article class="pp-card">
+<video controls muted playsinline preload="none" poster="media/siadh-vs-di.jpg" aria-label="SIADH vs DI animation"><source src="media/siadh-vs-di.mp4" type="video/mp4"></video>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">SIADH vs DI</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Too much ADH vs too little, shown with sodium and urine.</p>
+<details><summary>Read the steps</summary><ol>
+<li>ADH tells the kidneys to hold on to water.</li>
+<li>SIADH ("soaked inside"): too much water kept, sodium under 135, low dark urine, seizure risk.</li>
+<li>DI ("dry inside"): huge amounts of dilute urine, sodium over 145, specific gravity under 1.005.</li>
+<li>Drugs: tolvaptan or 3% saline for SIADH; desmopressin for central DI; thiazides for nephrogenic DI.</li>
+</ol></details>
+<div style="margin-top: auto; background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5"><b style="color: #FF8A9A">Test trap:</b> raise low sodium slowly. Too fast can damage the brain.</div>
+</div>
+</article>
+<article class="pp-card">
+<video controls muted playsinline preload="none" poster="media/heart-failure.jpg" aria-label="Heart failure animation"><source src="media/heart-failure.mp4" type="video/mp4"></video>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Cardiac</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Heart failure</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Left = lungs. Right = rest of the body.</p>
+<details><summary>Read the steps</summary><ol>
+<li>Left-sided HF backs blood into the lungs: crackles, orthopnea, frothy sputum.</li>
+<li>Right-sided HF backs blood into the body: JVD, leg edema, weight gain.</li>
+<li>The #1 cause of right-sided HF is left-sided HF.</li>
+<li>Nursing: daily weight, report 2–3 lb in a day or 5 lb in a week, low sodium, high Fowler's.</li>
+<li>Drugs: furosemide, lisinopril, metoprolol, digoxin.</li>
+</ol></details>
+<div style="margin-top: auto; background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5"><b style="color: #FF8A9A">Test trap:</b> low K⁺ from furosemide raises the risk of digoxin toxicity.</div>
+</div>
+</article>
+<article class="pp-card">
+<video controls muted playsinline preload="none" poster="media/shock.jpg" aria-label="Shock animation"><source src="media/shock.mp4" type="video/mp4"></video>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Critical care</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Shock: 4 types</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">The pump, the pipes, the fluid, or a block.</p>
+<details><summary>Read the steps</summary><ol>
+<li>Hypovolemic: not enough fluid. Cool, clammy skin. Give fluids or blood.</li>
+<li>Cardiogenic: the pump fails, often after an MI. Go easy on fluids.</li>
+<li>Distributive: vessels get too wide. Septic, anaphylactic, or neurogenic.</li>
+<li>Obstructive: something blocks flow. Tension pneumothorax, tamponade, massive PE.</li>
+<li>Drugs: fluids and blood, norepinephrine, epinephrine IM, dobutamine.</li>
+</ol></details>
+<div style="margin-top: auto; background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5"><b style="color: #FF8A9A">Test trap:</b> neurogenic shock = low BP with a slow HR and warm, dry skin.</div>
+</div>
+</article>
+<article class="pp-card">
+<video controls muted playsinline preload="none" poster="media/increased-icp.jpg" aria-label="Increased ICP animation"><source src="media/increased-icp.mp4" type="video/mp4"></video>
+<div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Neuro</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Increased ICP</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Early vs late signs, and what you do about them.</p>
+<details><summary>Read the steps</summary><ol>
+<li>The skull is a closed box: brain, blood, and CSF. Normal ICP is 5–15.</li>
+<li>Earliest sign: a change in level of consciousness.</li>
+<li>Infants: bulging fontanel, high-pitched cry, growing head size.</li>
+<li>Late: Cushing's triad (high BP with widening pulse pressure, slow HR, irregular breathing) and a fixed, dilated pupil.</li>
+<li>Nursing: HOB 30°, head midline, suction under 10 seconds, quiet room.</li>
+<li>Drugs: mannitol, 3% saline, levetiracetam, acetaminophen.</li>
+</ol></details>
+<div style="margin-top: auto; background: #0F1B2D; color: #FFFFFF; border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5"><b style="color: #FF8A9A">Test trap:</b> LOC changes first. Cushing's triad is a late, emergency sign.</div>
+</div>
+</article>
+</div>
+<div style="background: #FFFFFF; border: 2px dashed #E3C9CE; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">More coming every week</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Next up: stroke, sepsis, COPD vs asthma, AKI, and cirrhosis. Follow <a href="https://www.tiktok.com/@studywithstatrn" target="_blank" rel="noopener noreferrer" style="color: #B3192E; font-weight: 600">@studywithstatrn</a> to catch them first. Want the full picture? Open the <a href="Course.dc.html" onClick="{{openPatho}}" style="color: #B3192E; font-weight: 600">Pathophysiology notes</a>.</p>
+</div>
+</section>
+
+
+<footer style="background: #0F1B2D; color: #C9D2DE; border-top: 1px solid #22334A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center">
+<span><strong style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; white-space: nowrap">STAT<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">-</span><svg class="statrn-pulse" width="1.5em" height="0.75em" viewBox="0 0 48 24" aria-hidden="true" style="display: inline-block; vertical-align: -0.04em; margin: 0 0.06em; overflow: visible"><polyline pathLength="100" points="0,12 14,12 18,3 24,21 29,12 48,12" fill="none" stroke="#FF5A6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>RN™</strong> · Built by a nursing student, for nursing students. · Study Till Absolutely Tired™. · Powered by energy drinks and care plans.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+<a href="https://www.tiktok.com/@studywithstatrn" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>TikTok @studywithstatrn</a>
+<a href="https://www.instagram.com/studywithstatrn/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE58A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#FFE58A"></circle></svg>Instagram @studywithstatrn</a>
+<a href="Downloads.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Downloads</a><a href="FutureRN.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Future RN</a><a href="About.dc.html#feedback" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Send feedback</a>
+<a href="Legal.dc.html#privacy" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Privacy</a>
+<a href="Legal.dc.html#terms" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Terms</a>
+<a href="Legal.dc.html#refunds" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Refunds</a>
+</div>
+</div>
+<p style="margin: 0; padding-top: 14px; border-top: 1px solid #22334A; line-height: 1.6; color: #AEB9C7">STAT-RN is a study aid, not medical advice. Always follow your instructors, your clinical site's policies, and current guidelines. © 2026 STAT-RN. Not affiliated with NCSBN.</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      openPatho: () => { try { window.localStorage.setItem('statrn-course', 'Pathophysiology'); } catch (e) {} }
+    };
+  }
+}
+</script>
+</body>
+</html>

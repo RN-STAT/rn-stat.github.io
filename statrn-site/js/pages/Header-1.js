@@ -61,6 +61,8 @@ DC.define('Header', class Component extends DCLogic {
       cartLabel: st.cartN ? 'Cart, ' + st.cartN + (st.cartN === 1 ? ' item' : ' items') : 'Cart, empty',
       downloadsStyle: current === 'downloads' ? active : idle,
       toolsStyle: current === 'tools' ? active : idle,
+      ppStyle: current === 'pathopharm' ? active : idle,
+      ppCurrent: current === 'pathopharm' ? 'page' : 'false',
       dark, light: !dark,
       darkOn: dark ? 'true' : 'false',
       darkLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',

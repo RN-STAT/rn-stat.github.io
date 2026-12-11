@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STAT-RN course</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+@keyframes statrnBeat{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.statrn-pulse polyline{stroke-dasharray:100;stroke-dashoffset:0;animation:statrnBeat 1.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.statrn-pulse polyline{animation:none}}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #C8102E;outline-offset:2px;border-radius:4px}html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}button:disabled{cursor:default}
+body{margin:0;background:#F7F8FA}
+a{color:#0F1B2D}a:hover{color:#B3192E}
+@media (max-width: 760px){[style*="padding: 20px 32px"],[style*="padding: 28px 32px"],[style*="padding: 32px 32px 0"],[style*="padding: 32px 32px 96px"],[style*="padding: 40px 32px 0"],[style*="padding: 40px 32px 64px"],[style*="padding: 40px 32px 72px"],[style*="padding: 40px 32px 96px"],[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 72px 32px 64px"],[style*="padding: 72px 32px 96px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-left:16px!important;padding-right:16px!important}[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-top:48px!important;padding-bottom:48px!important}[style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"]{gap:24px!important}[style*="padding: 28px;"],[style*="padding: 32px;"]{padding:20px!important}.hdr-menu{display:inline-flex!important}.hdr-nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding-top:8px}.hdr-nav.open{display:flex!important}.hdr-nav ul{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important}.ch-aside{display:none!important}.ch-aside.open{display:block!important;flex:1 1 100%!important;position:static!important;max-height:none!important;padding:16px 16px 0!important}.ch-toggle{display:flex!important}.nb{padding:28px 14px 36px 42px!important;font-size:18px!important;background-image:linear-gradient(to right,transparent 30px,#F2A7B0 30px,#F2A7B0 32px,transparent 32px),repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#CFE0F2 35px,#CFE0F2 36px)!important}.sec-tabs{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px}.sec-tabs button{flex:0 0 auto;white-space:nowrap}}.nb svg{max-width:100%;height:auto}.hdr-menu,.ch-toggle{display:none}
+html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.statrn-dark img,html.statrn-dark video{filter:invert(1) hue-rotate(180deg)}
+@media (max-width: 760px){.crs-aside{max-width:none!important;flex:1 1 100%!important}.crs-h{display:none!important}.crs-btn{display:flex!important}.crs-list{display:none!important}.crs-list.open{display:flex!important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; background: #F7F8FA; width: 100%">
+
+<div style="position: sticky; top: 0; z-index: 50">
+<dc-import name="Header" current="course" course="{{course}}" on-pick-course="{{pickCourse}}" hint-size="100%,88px"></dc-import>
+</div>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #5B6676">
+<a href="Main.dc.html" style="color: #5B6676">Home</a>
+<span aria-hidden="true">/</span>
+<span>Courses</span>
+<span aria-hidden="true">/</span>
+<span aria-current="page" style="color: #0F1B2D; font-weight: 600">{{course}}</span>
+</nav>
+<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">You're studying</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 4.17vw, 60px); line-height: 1.05; letter-spacing: -2px">{{course}}</h1>
+<sc-if value="{{isPatho}}" hint-placeholder-val="{{ false }}">
+<a href="Pathopharm.dc.html" style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 14px 18px; border: 1px solid #F3B5BE; border-left: 5px solid #C8102E; border-radius: 12px; background: #FFF4F5; color: #0F1B2D; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">New: Pathopharm in motion</strong><span style="font-size: 15px; color: #3A4657">Watch DKA, shock, heart failure and more in 1-minute videos.</span></span>
+<span style="font-weight: 600; color: #B3192E">Watch →</span>
+</a>
+</sc-if>
+</section>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<aside class="crs-aside" style="flex: 1 1 260px; max-width: 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h2 class="crs-h" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #5B6676">All subjects</h2>
+<button type="button" class="crs-btn" onClick="{{subjToggle}}" aria-expanded="{{subjOpenAttr}}" style="display: none; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 0 16px; border: 1px solid #C5CCD6; border-radius: 10px; background: #FFFFFF; color: #0F1B2D; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span>Switch course</span><span aria-hidden="true">{{subjArrow}}</span></button>
+<ul class="{{subjListClass}}" style="margin: 0; padding: 8px; list-style: none; display: flex; flex-direction: column; gap: 2px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px">
+<sc-for list="{{subjects}}" as="s" hint-placeholder-count="19">
+<li><button type="button" onClick="{{s.pick}}" aria-current="{{s.current}}" style="{{s.style}}">{{s.name}}</button></li>
+</sc-for>
+</ul>
+</aside>
+
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 18px; padding: 28px; border: 1px solid #F2D46B; border-top: 4px solid #E0B800; border-radius: 14px; background: #FFFBEA">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Study notes</h2>
+<a href="Downloads.dc.html" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #C8102E; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">PDF + PowerPoint downloads →</a>
+</div>
+<sc-if value="{{hasChapters}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{parts}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h3 style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{p.title}}</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid #E1E5EB; border-radius: 10px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{p.chapters}}" as="ch" hint-placeholder-count="4">
+<li style="border-top: 1px solid #EEF1F5"><a href="{{ch.href}}" onClick="{{ch.pick}}" style="display: flex; gap: 14px; align-items: baseline; padding: 12px 16px; min-height: 44px; box-sizing: border-box; font-size: 16px; line-height: 1.4; color: #0F1B2D; text-decoration: none"><span style="min-width: 76px; font-size: 13px; font-weight: 600; color: #5B6676">{{ch.num}}</span><span style="flex: 1">{{ch.title}}</span><span aria-hidden="true" style="color: #B3192E; font-weight: 600">→</span></a></li>
+</sc-for>
+</ol>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{noChapters}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="Stethoscope with the words Future RN, coming soon" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px 40px; padding: 36px 28px; border-radius: 14px; background: #0F1B2D; box-sizing: border-box">
+<svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true">
+<path d="M48 22 L48 70 C48 96 66 112 85 112 C104 112 122 96 122 70 L122 22" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+<circle cx="48" cy="20" r="7" fill="#C9D2DE"/><circle cx="122" cy="20" r="7" fill="#C9D2DE"/>
+<path d="M85 112 L85 128 C85 150 108 156 124 146" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+<circle cx="134" cy="136" r="20" fill="#C8102E"/><circle cx="134" cy="136" r="9" fill="#FFE58A"/>
+</svg>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(30px, 3.2vw, 46px); line-height: 1; letter-spacing: 2px; color: #FFFFFF">FUTURE <span style="color: #FF5A6E">RN</span></span>
+<span style="display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 999px; background: #FFE58A; color: #0F1B2D; font-size: 15px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase">Coming soon</span>
+<span style="max-width: 360px; font-size: 16px; line-height: 1.5; color: #C9D2DE">Chapter-by-chapter notes for {{course}} are on the way, with key terms, priorities and test traps flagged.</span>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="quiz" style="background: #EAF0F8; border-top: 1px solid #E1E5EB">
+<div style="max-width: 1200px; margin: 0 auto; padding: 80px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 2.78vw, 40px); line-height: 1.1; letter-spacing: -1px">Test your knowledge</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A4657">NCLEX-style questions on {{course}}. Pick an answer to see the rationale.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<span role="status" style="font-size: 16px; font-weight: 600">{{scoreLabel}}</span>
+<button type="button" onClick="{{resetQuiz}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #C5CCD6; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #0F1B2D; cursor: pointer">Try again</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="2">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF; box-sizing: border-box">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{q.number}}</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; line-height: 1.35">{{q.prompt}}</p>
+<div role="group" aria-label="Answer choices" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{q.options}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.chosen}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">{{q.verdict}}</strong> {{q.rationale}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<footer style="background: #0F1B2D; color: #C9D2DE; border-top: 1px solid #22334A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center">
+<span><strong style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; white-space: nowrap">STAT<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">-</span><svg class="statrn-pulse" width="1.5em" height="0.75em" viewBox="0 0 48 24" aria-hidden="true" style="display: inline-block; vertical-align: -0.04em; margin: 0 0.06em; overflow: visible"><polyline pathLength="100" points="0,12 14,12 18,3 24,21 29,12 48,12" fill="none" stroke="#FF5A6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>RN™</strong> · Built by a nursing student, for nursing students. · Study Till Absolutely Tired™. · Powered by energy drinks and care plans.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+<a href="https://www.tiktok.com/@studywithstatrn" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>TikTok @studywithstatrn</a>
+<a href="https://www.instagram.com/studywithstatrn/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE58A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#FFE58A"></circle></svg>Instagram @studywithstatrn</a>
+<a href="Downloads.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Downloads</a><a href="FutureRN.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Future RN</a><a href="About.dc.html#feedback" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Send feedback</a>
+<a href="Legal.dc.html#privacy" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Privacy</a>
+<a href="Legal.dc.html#terms" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Terms</a>
+<a href="Legal.dc.html#refunds" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Refunds</a>
+</div>
+</div>
+<p style="margin: 0; padding-top: 14px; border-top: 1px solid #22334A; line-height: 1.6; color: #AEB9C7">STAT-RN is a study aid, not medical advice. Always follow your instructors, your clinical site's policies, and current guidelines. © 2026 STAT-RN. Not affiliated with NCSBN.</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
+    let stored = null;
+    try { stored = window.localStorage.getItem('statrn-course'); } catch (e) {}
+    const course = st.course ?? (names.includes(stored) ? stored : 'Anatomy & Physiology I');
+    const choose = (name) => {
+      try { window.localStorage.setItem('statrn-course', name); } catch (e) {}
+      this.setState({ course: name });
+    };
+    const base = 'width: 100%; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 8px; font: inherit; font-size: 15px; line-height: 1.35; text-align: left; cursor: pointer; ';
+    const BANK = {
+      'Anatomy & Physiology I': [
+        ['Which organelle produces most of the cell\'s ATP?', ['Ribosome', 'Golgi apparatus', 'Mitochondrion', 'Lysosome'], 2, 'Mitochondria carry out aerobic cellular respiration, which makes most of the cell\'s ATP.'],
+        ['Which neurotransmitter triggers skeletal muscle contraction at the neuromuscular junction?', ['Dopamine', 'Acetylcholine', 'Serotonin', 'GABA'], 1, 'Acetylcholine binds receptors on the muscle fiber and starts the action potential that leads to contraction.']
+      ],
+      'Anatomy & Physiology II': [
+        ['What is the functional unit of the kidney?', ['Alveolus', 'Nephron', 'Ureter', 'Renal pelvis'], 1, 'Each kidney has about a million nephrons, which filter blood and form urine.'],
+        ['Which vessel carries oxygenated blood from the lungs to the heart?', ['Pulmonary artery', 'Pulmonary vein', 'Superior vena cava', 'Aorta'], 1, 'The pulmonary veins return oxygenated blood to the left atrium. The pulmonary arteries carry deoxygenated blood to the lungs.']
+      ],
+      'Pathophysiology': [
+        ['What is the primary cause of type 1 diabetes?', ['Insulin resistance', 'Autoimmune destruction of beta cells', 'Excess glucagon', 'Obesity'], 1, 'In type 1 diabetes, the immune system destroys pancreatic beta cells, so the body makes little or no insulin.'],
+        ['Which type of shock results from severe blood or fluid loss?', ['Cardiogenic', 'Hypovolemic', 'Neurogenic', 'Anaphylactic'], 1, 'Hypovolemic shock is caused by low circulating volume, which reduces preload and cardiac output.']
+      ],
+      'Pharmacology': [
+        ['Before giving digoxin to an adult, what should the nurse assess first?', ['Blood pressure', 'Apical pulse for 1 full minute', 'Respiratory rate', 'Temperature'], 1, 'Digoxin slows the heart rate. Check the apical pulse for a full minute and hold the dose if it is below 60/min.'],
+        ['Which lab value is used to monitor IV unfractionated heparin?', ['PT/INR', 'aPTT', 'Hemoglobin A1C', 'Serum potassium'], 1, 'aPTT monitors unfractionated heparin. PT/INR monitors warfarin.']
+      ],
+      'Med-Surg I': [
+        ['What is a common SpO2 target for a client with COPD who retains CO2?', ['80% to 84%', '88% to 92%', '96% to 100%', '70% to 75%'], 1, 'For clients at risk of CO2 retention, oxygen is usually titrated to an SpO2 of 88% to 92%.'],
+        ['Which is an early sign of hypoxia?', ['Restlessness', 'Central cyanosis', 'Bradycardia', 'Clubbing of the fingers'], 0, 'Restlessness, anxiety, and tachycardia appear early. Cyanosis and bradycardia are late signs.']
+      ],
+      'Med-Surg II': [
+        ['Which ECG change is classic for hyperkalemia?', ['Tall, peaked T waves', 'U waves', 'ST depression', 'Flattened T waves'], 0, 'Peaked T waves are an early sign of hyperkalemia. U waves and flattened T waves point to hypokalemia.'],
+        ['A conscious client has a blood glucose of 58 mg/dL. What should the nurse do first?', ['Give regular insulin', 'Give 15 g of fast-acting carbohydrate', 'Give a protein snack', 'Recheck the glucose in 1 hour'], 1, 'Follow the rule of 15: give 15 g of fast-acting carbohydrate and recheck in 15 minutes.']
+      ],
+      'Critical Care': [
+        ["Which ECMO type supports both the heart and the lungs?", ["VV", "VA", "Both equally", "Neither"], 1, "VA returns blood to an artery and supports the heart."],
+        ["The high-pressure alarm sounds. What is a likely cause?", ["Disconnected tubing", "Secretions in the airway", "Cuff leak", "Tube pulled out"], 1, "High pressure means obstruction."]
+      ],
+      'OB / Maternal-Newborn': [
+        ['A client is receiving IV magnesium sulfate. Which finding suggests toxicity?', ['Respiratory rate of 10/min', 'Deep tendon reflexes 2+', 'Urine output 40 mL/hr', 'Blood pressure 150/96'], 0, 'Respirations below 12/min signal toxicity. Stop the infusion, notify the provider, and have calcium gluconate ready.'],
+        ['What is the normal fetal heart rate baseline at term?', ['90 to 110 bpm', '110 to 160 bpm', '160 to 200 bpm', '60 to 100 bpm'], 1, 'A normal FHR baseline is 110 to 160 bpm. Below 110 is bradycardia and above 160 is tachycardia.']
+      ],
+      'Pediatrics': [
+        ['Which finding is an early sign of respiratory distress in an infant?', ['Central cyanosis', 'Bradycardia', 'Nasal flaring', 'Decreased level of consciousness'], 2, 'Nasal flaring, tachypnea, and retractions are early signs. Cyanosis, bradycardia, and decreased LOC are late signs.'],
+        ['By what age does an infant usually triple their birth weight?', ['6 months', '12 months', '18 months', '24 months'], 1, 'Infants usually double their birth weight by about 5 to 6 months and triple it by 12 months.']
+      ]
+    };
+    const ch = (num, title) => ({ num: num, title: title });
+    const CHAPTERS = {
+      'Anatomy & Physiology I': [
+        { title: 'Organization of the Body', chapters: [ch('Chapter 1', 'The Study of Human Anatomy'), ch('Chapter 2', 'Cytology: The Study of Cells'), ch('Chapter 3', 'Histology: The Study of Tissues'), ch('Chapter 4', 'Human Development')] },
+        { title: 'Support and Movement', chapters: [ch('Chapter 5', 'The Integumentary System'), ch('Chapter 6', 'The Skeletal System I: Bone Tissue'), ch('Chapter 7', 'The Skeletal System II: Axial Skeleton'), ch('Chapter 8', 'The Skeletal System III: Appendicular Skeleton'), ch('Chapter 9', 'The Skeletal System IV: Joints'), ch('Chapter 10', 'The Muscular System I: Introduction'), ch('Chapter 11', 'The Muscular System II: Axial Musculature'), ch('Chapter 12', 'The Muscular System III: Appendicular Musculature'), ch('Atlas A', 'Regional and Surface Anatomy')] }
+      ],
+      'Anatomy & Physiology II': [
+        { title: 'Integration and Control', chapters: [ch('Chapter 13', 'The Nervous System I: Nervous Tissue'), ch('Chapter 14', 'The Nervous System II: Spinal Cord and Spinal Nerves'), ch('Chapter 15', 'The Nervous System III: Brain and Cranial Nerves'), ch('Chapter 16', 'The Nervous System IV: Autonomic Nervous System and Visceral Reflexes'), ch('Chapter 17', 'The Nervous System V: Sense Organs'), ch('Chapter 18', 'The Endocrine System')] },
+        { title: 'Maintenance', chapters: [ch('Chapter 19', 'The Circulatory System I: Blood'), ch('Chapter 20', 'The Circulatory System II: The Heart'), ch('Chapter 21', 'The Circulatory System III: Blood Vessels'), ch('Chapter 22', 'The Lymphatic System and Immunity'), ch('Chapter 23', 'The Respiratory System'), ch('Chapter 24', 'The Digestive System'), ch('Chapter 25', 'The Urinary System')] },
+        { title: 'Reproduction', chapters: [ch('Chapter 26', 'The Reproductive System')] }
+      ],
+      'Pathophysiology': [
+        { title: "Cells, genetics and cancer", chapters: [ch("Chapter 1", "Cell structure and function"), ch("Chapter 2", "Tissue adaptation and injury"), ch("Chapter 3", "Genetic control of cell function and inheritance"), ch("Chapter 4", "Genetic and congenital disorders"), ch("Chapter 5", "Neoplasia")] },
+        { title: "Fluids, stress and immunity", chapters: [ch("Chapter 6", "Alterations in fluids, electrolytes, and acid-base balance"), ch("Chapter 7", "Stress and adaptation"), ch("Chapter 8", "The immune response"), ch("Chapter 9", "Inflammation, tissue repair, and fever"), ch("Chapter 10", "Alterations in the immune response")] },
+        { title: "Blood", chapters: [ch("Chapter 11", "Alterations in white blood cells"), ch("Chapter 12", "Alterations in hemostasis and blood coagulation"), ch("Chapter 13", "Alterations in red blood cells")] },
+        { title: "Heart and circulation", chapters: [ch("Chapter 14", "Structure and function of the cardiovascular system"), ch("Chapter 15", "Alterations in blood flow"), ch("Chapter 16", "Alterations in blood pressure"), ch("Chapter 17", "Alterations in cardiac function"), ch("Chapter 18", "Heart failure and circulatory shock")] },
+        { title: "Respiratory", chapters: [ch("Chapter 19", "Structure and function of the respiratory system"), ch("Chapter 20", "Respiratory tract infections, neoplasms, and childhood disorders"), ch("Chapter 21", "Disorders of ventilation and gas exchange")] },
+        { title: "Kidney and urinary", chapters: [ch("Chapter 22", "Control of kidney function"), ch("Chapter 23", "Alterations in renal function"), ch("Chapter 24", "Acute and chronic kidney failure"), ch("Chapter 25", "Alterations in urine elimination")] },
+        { title: "GI, liver and nutrition", chapters: [ch("Chapter 26", "Structure and function of the gastrointestinal system"), ch("Chapter 27", "Alterations in gastrointestinal function"), ch("Chapter 28", "Alterations in hepatobiliary function"), ch("Chapter 29", "Alterations in body nutrition")] },
+        { title: "Endocrine", chapters: [ch("Chapter 30", "Organization and control of the endocrine system"), ch("Chapter 31", "Alterations in pituitary, thyroid, parathyroid, and adrenal function"), ch("Chapter 32", "Diabetes mellitus")] },
+        { title: "Reproductive and STIs", chapters: [ch("Chapter 33", "Alterations in the male reproductive system"), ch("Chapter 34", "Alterations in the female reproductive system"), ch("Chapter 35", "Sexually transmitted infections")] },
+        { title: "Nervous system, pain and senses", chapters: [ch("Chapter 36", "Structure and function of the nervous system"), ch("Chapter 37", "Alterations in brain function"), ch("Chapter 38", "Alterations in neuromuscular function"), ch("Chapter 39", "Pain"), ch("Chapter 40", "Alterations in special sensory function")] },
+        { title: "Bones, joints and skin", chapters: [ch("Chapter 41", "Structure and function of the skeletal system"), ch("Chapter 42", "Disorders of the skeletal system: trauma, infections, neoplasms, and childhood disorders"), ch("Chapter 43", "Disorders of the skeletal system: metabolic and rheumatic disorders"), ch("Chapter 44", "Alterations in skin function and integrity")] }
+      ],
+      'Pharmacology': [
+        { title: "Foundations", chapters: [ch("Chapter 1", "Pharmacology basics and medication safety"), ch("Chapter 2", "Autonomic nervous system drugs")] },
+        { title: "Pain", chapters: [ch("Chapter 3", "Pain, opioids and anesthesia")] },
+        { title: "Heart and blood", chapters: [ch("Chapter 4", "Blood pressure and heart failure drugs"), ch("Chapter 5", "Antianginals, antiarrhythmics and lipid drugs"), ch("Chapter 6", "Anticoagulants, antiplatelets and thrombolytics")] },
+        { title: "Lungs", chapters: [ch("Chapter 7", "Respiratory drugs")] },
+        { title: "Endocrine", chapters: [ch("Chapter 8", "Diabetes drugs"), ch("Chapter 9", "Thyroid, steroid and pituitary drugs")] },
+        { title: "GI", chapters: [ch("Chapter 10", "GI drugs")] },
+        { title: "Infection", chapters: [ch("Chapter 11", "Antibiotics and anti-infectives")] },
+        { title: "Brain and behavior", chapters: [ch("Chapter 12", "Seizure, Parkinson's and other neuro drugs"), ch("Chapter 13", "Psychiatric drugs")] },
+        { title: "Fluids and kidneys", chapters: [ch("Chapter 14", "Fluids, electrolytes and kidney drugs")] },
+        { title: "Cancer and immunity", chapters: [ch("Chapter 15", "Cancer, immune and blood-forming drugs")] },
+        { title: "OB and reproductive", chapters: [ch("Chapter 16", "OB, newborn and reproductive drugs")] }
+      ],
+      'OB / Maternal-Newborn': [
+        { title: "Pregnancy", chapters: [ch("Chapter 1", "Pregnancy basics and prenatal care"), ch("Chapter 2", "Fetal development and the placenta"), ch("Chapter 3", "Changes and discomforts of pregnancy")] },
+        { title: "Pregnancy complications", chapters: [ch("Chapter 4", "High blood pressure and diabetes in pregnancy"), ch("Chapter 5", "Bleeding, Rh and infections in pregnancy")] },
+        { title: "Labor and birth", chapters: [ch("Chapter 6", "Labor and birth"), ch("Chapter 7", "Fetal heart monitoring"), ch("Chapter 8", "Labor pain relief, induction and emergencies")] },
+        { title: "Postpartum", chapters: [ch("Chapter 9", "Postpartum assessment and care"), ch("Chapter 10", "Postpartum complications")] },
+        { title: "Newborn", chapters: [ch("Chapter 11", "Newborn assessment and care"), ch("Chapter 12", "High-risk newborns")] }
+      ],
+      'Med-Surg I': [
+        { title: "Foundations", chapters: [ch("Chapter 1", "Fluids and electrolytes"), ch("Chapter 2", "Acid-base balance and ABGs"), ch("Chapter 3", "Perioperative care")] },
+        { title: "Lungs", chapters: [ch("Chapter 4", "Breathing problems I: oxygen, COPD and asthma"), ch("Chapter 5", "Breathing problems II: pneumonia, PE and chest tubes")] },
+        { title: "Heart and vessels", chapters: [ch("Chapter 6", "Heart problems I: CAD, MI and heart failure"), ch("Chapter 7", "Heart problems II: blood pressure, rhythms and vessels")] },
+        { title: "Kidneys", chapters: [ch("Chapter 8", "Kidney and urinary problems")] },
+        { title: "GI and liver", chapters: [ch("Chapter 9", "GI problems I: upper GI and bleeding"), ch("Chapter 10", "GI problems II: liver, pancreas and bowel")] }
+      ],
+      'Med-Surg II': [
+        { title: "Hormones", chapters: [ch("Chapter 1", "Diabetes"), ch("Chapter 2", "Thyroid, adrenal and pituitary")] },
+        { title: "Brain and nerves", chapters: [ch("Chapter 3", "Neuro assessment, ICP and head injury"), ch("Chapter 4", "Stroke and seizures"), ch("Chapter 5", "Spinal cord injury and chronic neuro diseases")] },
+        { title: "Cancer and immune", chapters: [ch("Chapter 6", "Cancer care and oncologic emergencies"), ch("Chapter 7", "Immune disorders and transfusions")] },
+        { title: "Bones and skin", chapters: [ch("Chapter 8", "Musculoskeletal care"), ch("Chapter 9", "Burns and skin care")] },
+        { title: "Emergencies", chapters: [ch("Chapter 10", "Shock, sepsis and emergencies")] }
+      ],
+      'Critical Care': [
+        { title: "Monitoring and breathing", chapters: [ch("Chapter 1", "ICU basics and hemodynamic monitoring"), ch("Chapter 2", "Mechanical ventilation"), ch("Chapter 3", "ARDS and acute respiratory failure")] },
+        { title: "Drips and the heart", chapters: [ch("Chapter 4", "ICU drips, sedation and delirium"), ch("Chapter 5", "Cardiac critical care"), ch("Chapter 6", "Codes, ACLS and rhythms")] },
+        { title: "Advanced support", chapters: [ch("Chapter 7", "ECMO")] },
+        { title: "Brain, trauma and organs", chapters: [ch("Chapter 8", "Neuro critical care"), ch("Chapter 9", "Trauma, DIC and multi-organ failure"), ch("Chapter 10", "Kidney, liver and GI crises")] },
+        { title: "End of life", chapters: [ch("Chapter 11", "End of life, organ donation and family care")] }
+      ],
+      'Pediatrics': [
+        { title: "Foundations of pediatric nursing", chapters: [ch("Chapter 1", "Perspectives of pediatric nursing"), ch("Chapter 2", "Social, cultural, religious, and family influences on child health promotion"), ch("Chapter 3", "Developmental and genetic influences on child health promotion"), ch("Chapter 4", "Communication and physical assessment of the child and family"), ch("Chapter 5", "Pain assessment and management in children"), ch("Chapter 6", "Childhood communicable and infectious diseases")] },
+        { title: "Newborns and infants", chapters: [ch("Chapter 7", "Health promotion of the newborn and family"), ch("Chapter 8", "Health problems of newborns"), ch("Chapter 9", "Health promotion of the infant and family"), ch("Chapter 10", "Health problems of infants")] },
+        { title: "Toddlers through teens", chapters: [ch("Chapter 11", "Health promotion of the toddler and family"), ch("Chapter 12", "Health promotion of the preschooler and family"), ch("Chapter 13", "Health problems of toddlers and preschoolers"), ch("Chapter 14", "Health promotion of the school-age child and family"), ch("Chapter 15", "Health promotion of the adolescent and family"), ch("Chapter 16", "Health problems of school-age children and adolescents")] },
+        { title: "Special situations and hospital care", chapters: [ch("Chapter 17", "Impact of chronic illness, disability, or end-of-life care on the child and family"), ch("Chapter 18", "Impact of cognitive or sensory impairment on the child and family"), ch("Chapter 19", "Family-centered care of the child during illness and hospitalization"), ch("Chapter 20", "Pediatric nursing interventions and skills")] },
+        { title: "Children with illness", chapters: [ch("Chapter 21", "The child with respiratory dysfunction"), ch("Chapter 22", "The child with gastrointestinal dysfunction"), ch("Chapter 23", "The child with cardiovascular dysfunction"), ch("Chapter 24", "The child with hematologic or immunologic dysfunction"), ch("Chapter 25", "The child with cancer"), ch("Chapter 26", "The child with genitourinary dysfunction"), ch("Chapter 27", "The child with cerebral dysfunction"), ch("Chapter 28", "The child with endocrine dysfunction"), ch("Chapter 29", "The child with musculoskeletal or articular dysfunction"), ch("Chapter 30", "The child with neuromuscular or muscular dysfunction"), ch("Chapter 31", "The child with integumentary dysfunction")] }
+      ]
+    };
+    const parts = (CHAPTERS[course] || []).map((p) => ({
+      title: p.title,
+      chapters: p.chapters.map((x) => ({
+        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : course === 'OB / Maternal-Newborn' ? 'OBChapter.dc.html' : course === 'Med-Surg I' ? 'MS1Chapter.dc.html' : course === 'Med-Surg II' ? 'MS2Chapter.dc.html' : course === 'Critical Care' ? 'CCChapter.dc.html' : 'Chapter.dc.html',
+        pick: () => { try { window.localStorage.setItem('statrn-course', course); window.localStorage.setItem('statrn-chapter', x.num); } catch (e) {} }
+      }))
+    }));
+    const answers = (st.answers && st.answersFor === course) ? st.answers : {};
+    const letters = ['A', 'B', 'C', 'D'];
+    const optBase = 'width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; color: #0F1B2D; ';
+    let right = 0;
+    const set = BANK[course] || [];
+    const questions = set.map((q, qi) => {
+      const [prompt, opts, correct, rationale] = q;
+      const pick = answers[qi];
+      const answered = pick !== undefined;
+      if (answered && pick === correct) right += 1;
+      return {
+        number: 'Question ' + (qi + 1) + ' of ' + set.length,
+        prompt, rationale, answered,
+        verdict: answered ? (pick === correct ? 'Correct.' : 'Not quite. The answer is ' + letters[correct] + '.') : '',
+        verdictStyle: answered && pick === correct ? 'color: #1F7A4D' : 'color: #B3192E',
+        options: opts.map((text, i) => {
+          let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
+          if (answered && i === correct) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
+          else if (answered && i === pick) look = 'border: 2px solid #B3192E; background: #FDECEE;';
+          return {
+            label: letters[i] + '. ' + text,
+            chosen: answered && i === pick,
+            style: optBase + look,
+            pick: () => { if (!answered) this.setState({ answersFor: course, answers: { ...answers, [qi]: i } }); }
+          };
+        })
+      };
+    });
+    const FILES = {"Chapter 1": ["/_blob/9fad77612b45a5b8afe2cfd030eadbe5", "/_blob/863d0f4b1c7bad0d44bf9ba176db0d9a"], "Chapter 2": ["/_blob/71b7a422dda89d47769edc3108842ac4", "/_blob/9c674f2972cdc8607463ea8b04e81735"], "Chapter 3": ["/_blob/069aaa14654973db1971aba9ce05d15f", "/_blob/348483889f5c37f63d985bc6b5b55bbe"], "Chapter 4": ["/_blob/7c0520eea17d766069726c2c111962d8", "/_blob/8fa3062a01a277501017d4dac70be3b2"], "Chapter 5": ["/_blob/7d62cadc9520e97184be8f124f769431", "/_blob/53847ef2367972b78ae756bddabfda91"], "Chapter 6": ["/_blob/90745f34f60319ca522a24a8a0d36f70", "/_blob/e6874cfc0aa8b56b1c0f0abaabcd0e34"], "Chapter 7": ["/_blob/09bdbf5c1d0fd092f3a8d4c6961d75b7", "/_blob/dfac2e4bad8b430a831387402fd8f382"], "Chapter 8": ["/_blob/967eaa268efa8551dbde11b77602f410", "/_blob/bfc8a2e355d2446c09164761ad69cac7"], "Chapter 9": ["/_blob/c325ae4f5521e6c314cd0f5081b4ec1d", "/_blob/570fef8d6ae45cbf74d86cf051e33c31"], "Chapter 10": ["/_blob/dc2b0cf33b783ed34c52c8fc8f192e39", "/_blob/884cba9743bd3eb799498890f8dd4dc9"], "Chapter 11": ["/_blob/867f1a29e16a6981437d4d9b0318fe02", "/_blob/37c1bc0d1cdcc52b890f786c1d9d0f85"], "Chapter 12": ["/_blob/95566392867e726d0d03fb4993ac14e3", "/_blob/0160723ca3fd68c189d1007bcb464541"], "Atlas A": ["/_blob/6b344b99cf2c80c5c7145c18ea73475b", "/_blob/bb5740b21996892416d8169fe0ca5b62"]};
+    const files = course === 'Anatomy & Physiology I' ? parts.flatMap((p) => p.chapters).filter((c) => FILES[c.num]).map((c) => ({ num: c.num, title: c.title, pdf: FILES[c.num][0], pptx: FILES[c.num][1], pdfLabel: c.num + ' student notes PDF', pptxLabel: c.num + ' instructor slides PowerPoint' })) : [];
+    const done = Object.keys(answers).length;
+    return {
+      course,
+      isPatho: course === 'Pathophysiology',
+      files,
+      hasFiles: files.length > 0,
+      pickCourse: choose,
+      questions,
+      parts,
+      hasChapters: parts.length > 0,
+      noChapters: parts.length === 0,
+      scoreLabel: done === 0 ? '0 of ' + set.length + ' answered' : right + ' of ' + done + ' correct',
+      resetQuiz: () => this.setState({ answers: {}, answersFor: course }),
+      subjects: names.map((name) => ({
+        name,
+        current: name === course ? 'page' : 'false',
+        style: base + (name === course ? 'background: #FDECEE; color: #B3192E; font-weight: 600' : 'background: transparent; color: #0F1B2D'),
+        pick: () => { this.setState({ subjOpen: false }); choose(name); }
+      })),
+      subjToggle: () => this.setState({ subjOpen: !(this.state || {}).subjOpen }),
+      subjOpenAttr: (this.state || {}).subjOpen ? 'true' : 'false',
+      subjArrow: (this.state || {}).subjOpen ? '▴' : '▾',
+      subjListClass: (this.state || {}).subjOpen ? 'crs-list open' : 'crs-list'
+    };
+  }
+}
+</script>
+</body>
+</html>

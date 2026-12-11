@@ -92,6 +92,33 @@
 /media/*
   Cache-Control: public, max-age=604800
 
+/pathopharm/media/dka-vs-hhs.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/dka.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/heart-failure.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/increased-icp.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/shock.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/siadh-vs-di.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/*
+  Cache-Control: public, max-age=2592000
+
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

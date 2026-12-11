@@ -50,6 +50,7 @@
 
 </div>
 <a href="../study-tools/" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: #0F1B2D">Study tools</a>
+<a href="../pathopharm/" aria-current="false" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: #0F1B2D">Pathopharm</a>
 
 <a href="../about/" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: #0F1B2D">About</a>
 <a href="../future-rn/" aria-current="false" style="text-decoration: none; background: #FFFFFF; color: #0F1B2D; border: 1.5px solid #C5CCD6; padding: 8px 8px 8px 14px; border-radius: 8px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; font-weight: 700">Future <span style="background: #C8102E; color: #FFFFFF; padding: 3px 7px; border-radius: 3px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.5px">RN</span></a>
@@ -73,6 +74,7 @@
 </nav>
 <p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">You're studying</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 4.17vw, 60px); line-height: 1.05; letter-spacing: -2px">Anatomy &amp; Physiology I</h1>
+
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
@@ -251,6 +253,7 @@
 </template>
 </div>
 <a href="StudyTools.dc.html" style="{{toolsStyle}}">Study tools</a>
+<a href="Pathopharm.dc.html" aria-current="{{ppCurrent}}" style="{{ppStyle}}">Pathopharm</a>
 
 <a href="About.dc.html" style="{{aboutStyle}}">About</a>
 <a href="FutureRN.dc.html" aria-current="{{futureCurrent}}" style="{{futureStyle}}">Future <span style="background: #C8102E; color: #FFFFFF; padding: 3px 7px; border-radius: 3px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.5px">RN</span></a>
@@ -280,6 +283,12 @@
 </nav>
 <p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">You're studying</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 4.17vw, 60px); line-height: 1.05; letter-spacing: -2px">{{course}}</h1>
+<template data-sc="if" value="{{isPatho}}">
+<a href="Pathopharm.dc.html" style="align-self: flex-start; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; padding: 14px 18px; border: 1px solid #F3B5BE; border-left: 5px solid #C8102E; border-radius: 12px; background: #FFF4F5; color: #0F1B2D; text-decoration: none">
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 18px">New: Pathopharm in motion</strong><span style="font-size: 15px; color: #3A4657">Watch DKA, shock, heart failure and more in 1-minute videos.</span></span>
+<span style="font-weight: 600; color: #B3192E">Watch →</span>
+</a>
+</template>
 </section>
 
 <section style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">

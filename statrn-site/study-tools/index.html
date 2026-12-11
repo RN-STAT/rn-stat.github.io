@@ -50,6 +50,7 @@
 
 </div>
 <a href="../study-tools/" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: #B3192E; font-weight: 600">Study tools</a>
+<a href="../pathopharm/" aria-current="false" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: #0F1B2D">Pathopharm</a>
 
 <a href="../about/" style="text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; color: #0F1B2D">About</a>
 <a href="../future-rn/" aria-current="false" style="text-decoration: none; background: #FFFFFF; color: #0F1B2D; border: 1.5px solid #C5CCD6; padding: 8px 8px 8px 14px; border-radius: 8px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px; font-weight: 700">Future <span style="background: #C8102E; color: #FFFFFF; padding: 3px 7px; border-radius: 3px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.5px">RN</span></a>
@@ -72,6 +73,10 @@
 <p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">All 9 courses, one place</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 3.89vw, 56px); line-height: 1.05; letter-spacing: -1.5px">Study tools</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A4657; max-width: 680px">Plan for your exam, take mock exams, redo what you missed, learn the hardest topics step by step, put processes in order, label diagrams and drill med math. Open 24/7, unlike the hospital cafeteria on night shift.</p>
+<a href="../pathopharm/" style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 16px 20px; border: 1px solid #F3B5BE; border-left: 5px solid #C8102E; border-radius: 12px; background: #FFF4F5; color: #0F1B2D; text-decoration: none; max-width: 680px; box-sizing: border-box">
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 19px">New: Pathopharm in motion</strong><span style="font-size: 15px; color: #3A4657">6 one-minute videos: watch the patho, learn the drugs, spot the trap.</span></span>
+<span style="font-weight: 600; color: #B3192E">Watch →</span>
+</a>
 <div role="tablist" aria-label="Study tools" class="sec-tabs" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
 
 <button type="button" role="tab" aria-selected="true" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #0F1B2D; background: #0F1B2D; color: #FFFFFF; font-weight: 600">Search &amp; glossary</button>
@@ -721,6 +726,7 @@
 </template>
 </div>
 <a href="StudyTools.dc.html" style="{{toolsStyle}}">Study tools</a>
+<a href="Pathopharm.dc.html" aria-current="{{ppCurrent}}" style="{{ppStyle}}">Pathopharm</a>
 
 <a href="About.dc.html" style="{{aboutStyle}}">About</a>
 <a href="FutureRN.dc.html" aria-current="{{futureCurrent}}" style="{{futureStyle}}">Future <span style="background: #C8102E; color: #FFFFFF; padding: 3px 7px; border-radius: 3px; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; letter-spacing: 0.5px">RN</span></a>
@@ -749,6 +755,10 @@
 <p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">All 9 courses, one place</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 3.89vw, 56px); line-height: 1.05; letter-spacing: -1.5px">Study tools</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A4657; max-width: 680px">Plan for your exam, take mock exams, redo what you missed, learn the hardest topics step by step, put processes in order, label diagrams and drill med math. Open 24/7, unlike the hospital cafeteria on night shift.</p>
+<a href="Pathopharm.dc.html" style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; padding: 16px 20px; border: 1px solid #F3B5BE; border-left: 5px solid #C8102E; border-radius: 12px; background: #FFF4F5; color: #0F1B2D; text-decoration: none; max-width: 680px; box-sizing: border-box">
+<span style="display: flex; flex-direction: column; gap: 2px"><strong style="font-family: 'Space Grotesk', sans-serif; font-size: 19px">New: Pathopharm in motion</strong><span style="font-size: 15px; color: #3A4657">6 one-minute videos: watch the patho, learn the drugs, spot the trap.</span></span>
+<span style="font-weight: 600; color: #B3192E">Watch →</span>
+</a>
 <div role="tablist" aria-label="Study tools" class="sec-tabs" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px">
 <template data-sc="for" list="{{tabs}}" as="t">
 <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>

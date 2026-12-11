@@ -55,7 +55,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -507,6 +507,11 @@ const NETLIFY_FORMS = `<div hidden aria-hidden="true">
 </div>
 `;
 
+function copyDir(a, b) {
+  fs.mkdirSync(b, { recursive: true });
+  for (const f of fs.readdirSync(a)) fs.copyFileSync(path.join(a, f), path.join(b, f));
+}
+
 function main() {
   const { cat } = writeCatalog();
 
@@ -520,6 +525,9 @@ function main() {
     'How STAT-RN handles your data, the terms for using the site and shop, and the refund policy for digital study guides.'));
   writePage(page('FutureRN', 'future-rn/', 'Future RN | From nursing student to new grad nurse | STAT-RN',
     'Future RN: the road from nursing student to new grad nurse, from the maker of STAT-RN.'));
+  writePage(page('Pathopharm', 'pathopharm/', 'Pathopharm in motion | Free 1-minute patho and pharm videos | STAT-RN',
+    'Free 1-minute animations of NCLEX favorites: DKA, HHS, SIADH, DI, heart failure, shock, and increased ICP, each with key drugs and a test trap.'));
+  copyDir(path.join(HERE, 'static', 'pathopharm', 'media'), path.join(OUT, 'pathopharm', 'media'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
@@ -762,6 +770,8 @@ function writeMeta() {
     if (/\/(notes|slides|worksheets)$/.test(dir) || /^files\/(notes|slides)$/.test(dir)) lines.push('/' + encPath(dir) + '/*', '  Content-Disposition: attachment', '');
   }
   lines.push('/files/*', '  Cache-Control: public, max-age=604800', '', '/media/*', '  Cache-Control: public, max-age=604800', '',
+    ...fs.readdirSync(path.join(HERE, 'static', 'pathopharm', 'media')).filter((f) => f.endsWith('.mp4')).flatMap((f) => ['/pathopharm/media/' + f, '  Content-Type: video/mp4', '  Cache-Control: public, max-age=2592000', '']),
+    '/pathopharm/media/*', '  Cache-Control: public, max-age=2592000', '',
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
