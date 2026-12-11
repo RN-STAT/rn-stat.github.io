@@ -21,7 +21,7 @@ DC.define('Shop', class Component extends DCLogic {
     const st = this.state || {};
     const pick = st.stage || 'all';
     const cart = st.cart || [];
-    const STAGES = [['all', 'Everything'], ['pre', 'Pre-nursing and A&P'], ['fund', 'Fundamentals and med-surg'], ['clin', 'OB and peds clinicals'], ['nclex', 'NCLEX prep']];
+    const STAGES = [];
     const base = 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; ';
     const open = (id) => () => { try { window.localStorage.setItem('statrn-product', id); } catch (e) {} };
     const bun = (id) => { const inCart = cart.includes(id); const b = BUNDLES.find((x) => x.id === id); return { added: inCart, label: inCart ? 'In your crash cart' : (id === 'b-all' ? 'Add the library' : 'Add the bundle'), add: () => this.setState({ cart: addToCart(cart, id) }) }; };

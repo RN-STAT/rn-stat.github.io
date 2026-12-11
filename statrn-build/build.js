@@ -59,6 +59,82 @@ const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', '
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
+/* ------------------------------------------------------------ A&P-only shop (for now)
+ * Only the A&P lab products and the A&P Lab Bundle are listed. The other
+ * products stay in the design so they can come back by setting ALL_PRODUCTS=1. */
+const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
+const AP_IDS = ['ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
+const HIDDEN_PRODUCTS = [];
+function must(name, t, a, b) {
+  const n = t.split(a).length - 1;
+  if (n !== 1) throw new Error(name + ': expected once, found ' + n + ': ' + a.slice(0, 60));
+  return t.replace(a, () => b);
+}
+if (AP_ONLY) {
+  for (const n of ['Shop', 'Product', 'Cart']) {
+    let c = D[n].code;
+    c = c.replace(/^    const CATALOG = (\[.*\]);$/m, (m, j) => {
+      const all = JSON.parse(j); if (n === 'Shop') all.forEach((x) => { if (!AP_IDS.includes(x.id)) HIDDEN_PRODUCTS.push(x.id); });
+      return '    const CATALOG = ' + JSON.stringify(all.filter((x) => AP_IDS.includes(x.id))) + ';';
+    });
+    c = c.replace(/^    const BUNDLES = (\[.*\]);$/m, (m, j) => '    const BUNDLES = ' + JSON.stringify(JSON.parse(j).filter((x) => AP_BUNDLES.includes(x.id))) + ';');
+    if (n === 'Shop') c = c.replace(/const STAGES = \[[^\n]*\];/, 'const STAGES = [];');
+    D[n].code = c;
+  }
+  if (HIDDEN_PRODUCTS.length !== 13) throw new Error('A&P-only shop: expected 13 hidden products, got ' + HIDDEN_PRODUCTS.length);
+  const SOON = `<section id="coming-soon" aria-labelledby="soon-h" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; box-sizing: border-box">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
+<span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">COMING SOON</span>
+<h2 id="soon-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">More guides are on the way. Please hold for report.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Pharm, Med-Surg, OB, Peds, and NCLEX® guides are still being written between clinicals, care plans, and a medically concerning amount of coffee. Like your patient’s 0400 labs, they’re pending.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Want first dibs? Join the waitlist and we’ll tell you the second they drop. No call light needed.</p>
+<a href="Main.dc.html#waitlist" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #0F1B2D; color: #FFFFFF; font-weight: 600; text-decoration: none">Join the waitlist</a>
+</div>
+</section>
+`;
+  let s = D.Shop.body;
+  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save $13 with the A&amp;P Lab Bundle');
+  s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
+    'Printable A&amp;P lab booklets, practical cards, and a workbook made by a nursing student who works nights in a PICU. Every structure you need for the lab practical, with the traps and memory hooks that stick.');
+  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>4</span><span style="font-size: 13px; color: #D5DBE3">printable products');
+  s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
+  s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>24</span><span style="font-size: 13px; color: #D5DBE3">labs covered');
+  s = must('Shop', s, 'Pick where you are in nursing school.', 'Everything you need for the A&amp;P lab practical, ready to print.');
+  s = must('Shop', s, 'Everything for one semester, or everything at once.', 'All four A&amp;P lab guides in one download.');
+  const b0 = s.indexOf('<section id="bundles"'), b1 = s.indexOf('</section>', b0);
+  let sec = s.slice(b0, b1);
+  sec = sec.replace(/<img src="[^"]*" alt="An open STAT-RN book[^>]*>\n?/, '');
+  sec = sec.replace(/<article\b[\s\S]*?<\/article>\n?/g, (a) => /bundle_(clin|nclex|all)\.add/.test(a) ? '' : a);
+  if (/bundle_(clin|nclex|all)|An open STAT-RN book/.test(sec) || !/bundle_aplab/.test(sec)) throw new Error('Shop: bundle cards not trimmed');
+  s = s.slice(0, b0) + SOON + sec + s.slice(b1);
+  s = must('Shop', s, '>Next Gen ready</h3>', '>Practical ready</h3>');
+  s = must('Shop', s, 'Matrix, drop-down, highlight, and bowtie items, plus 6 unfolding case studies.', 'Look-and-name practice and look-alike traps, so the lab practical feels familiar.');
+  s = must('Shop', s, 'without leaving the STAT-RN site.', 'through Stripe checkout.');
+  s = must('Shop', s, 'Message us through the shop and we’ll send it again.', 'Email <a href="mailto:help@statrneducation.com" style="color: #B3192E; font-weight: 600">help@statrneducation.com</a> and we’ll send it again.');
+  s = s.replace(/<details\b(?:(?!<\/details>)[\s\S])*?Are the NCLEX® questions real exam questions\?[\s\S]*?<\/details>\n?/, '');
+  if (s.includes('Are the NCLEX® questions')) throw new Error('Shop: NCLEX question not removed');
+  D.Shop.body = s;
+  D.Product.body = must('Product', D.Product.body, 'Browse all 17 products', 'Browse the shop');
+  let m = D.Main.body;
+  m = must('Main', m, '17 study products made by a nursing student for nursing students. Instant PDF, print at home.', 'A&amp;P lab study tools made by a nursing student for nursing students. Instant PDF, print at home. More guides are coming soon (we’re still in clinicals too).');
+  m = must('Main', m, 'src="/_blob/527d94142bbe8776634eaf945a2e87d7" alt="An open STAT-RN book with the rest of the STAT-RN products fanned out around it"', 'src="/_blob/c95d83c328de31a5388868fec96cf813" alt="The STAT-RN A&amp;P I Lab Booklet on a laptop, tablet and phone"');
+  m = must('Main', m, '>Survival guides</h3>', '>Lab booklets</h3>');
+  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Every station for the A&amp;P I and A&amp;P II lab practicals, one page per lab.');
+  m = must('Main', m, '>Flashcards</h3>', '>Practical cards</h3>');
+  m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 print-and-cut cards to quiz yourself before the lab practical.');
+  m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
+  m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
+  m = must('Main', m, 'From $17 →', '$14 →');
+  m = must('Main', m, '>Clinical tools</h3>', '>Coming soon</h3>');
+  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'Pharm, Med-Surg, OB, Peds, and NCLEX® guides. Still charting. Please hold for report.');
+  m = must('Main', m, 'From $10 →', 'Join the waitlist →');
+  m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
+  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $39 for all four (you save $13).');
+  m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>Coming soon<\/h3>)/, (x, r) => '<a href="#waitlist"' + r);
+  if (!/<a href="#waitlist"[^>]*><h3[^>]*>Coming soon<\/h3>/.test(m)) throw new Error('Main: coming-soon card link not set');
+  D.Main.body = m;
+}
+
 /* ------------------------------------------------------------ template transforms */
 function toTemplate(body) {
   return body
@@ -336,7 +412,10 @@ function chapterFilesUnderMenu(name, t) {
   const block = t.slice(i, end); t = t.slice(0, i) + t.slice(end);
   const k = t.indexOf('</aside>');
   if (k < 0 || t.indexOf('</aside>', k + 1) >= 0) throw new Error(name + ': chapter list not found once');
-  return t.slice(0, k + 8) + '\n<div class="ch-files">' + block + '</div>' + t.slice(k + 8);
+  t = t.slice(0, k + 8) + '\n<div class="ch-files">' + block + '</div></div>' + t.slice(k + 8);
+  const b = t.lastIndexOf('<button', t.indexOf('class="ch-toggle"'));
+  if (b < 0 || b > k || t.indexOf('class="ch-toggle"', t.indexOf('class="ch-toggle"') + 1) >= 0) throw new Error(name + ': chapter toggle not found once before the list');
+  return t.slice(0, b) + '<div class="ch-left">' + t.slice(b);
 }
 function designTemplate(name, root) {
   let t = toTemplate(plainDownloads(D[name].body));
@@ -642,7 +721,7 @@ function writeMeta() {
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-  fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n'));
+  fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
   // media and files that are present

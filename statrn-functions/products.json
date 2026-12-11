@@ -1,15 +1,5 @@
 {
   "products": {
-    "disease": {
-      "name": "Disease Survival Guide",
-      "price": 22,
-      "file": null
-    },
-    "pharmguide": {
-      "name": "Pharm Survival Guide",
-      "price": 19,
-      "file": null
-    },
     "ap1": {
       "name": "A&P I Lab Booklet",
       "price": 12,
@@ -29,83 +19,9 @@
       "name": "A&P Lab Workbook",
       "price": 14,
       "file": "STAT-RN A&P Lab Workbook.pdf"
-    },
-    "ob": {
-      "name": "OB Survival Guide",
-      "price": 17,
-      "file": null
-    },
-    "peds": {
-      "name": "Peds Survival Guide",
-      "price": 17,
-      "file": null
-    },
-    "pocket": {
-      "name": "Clinical Pocket Guide",
-      "price": 12,
-      "file": null
-    },
-    "templates": {
-      "name": "Clinical Templates",
-      "price": 10,
-      "file": null
-    },
-    "pharmcards": {
-      "name": "Pharm Flashcards",
-      "price": 16,
-      "file": null
-    },
-    "clincards": {
-      "name": "Clinical Flashcards",
-      "price": 14,
-      "file": null
-    },
-    "obpedscards": {
-      "name": "OB and Peds Flashcards",
-      "price": 16,
-      "file": null
-    },
-    "dose": {
-      "name": "Dosage Calculations Workbook",
-      "price": 18,
-      "file": null
-    },
-    "ecg": {
-      "name": "ECG Rhythm Workbook",
-      "price": 19,
-      "file": null
-    },
-    "priority": {
-      "name": "Priority Guide for the NCLEX-RN®",
-      "price": 17,
-      "file": null
-    },
-    "textbook": {
-      "name": "Prep Textbook for the NCLEX-RN®",
-      "price": 34,
-      "file": null
     }
   },
   "bundles": {
-    "b-clinical": {
-      "name": "Clinical Year Bundle",
-      "price": 49,
-      "items": [
-        "ob",
-        "peds",
-        "obpedscards",
-        "templates"
-      ]
-    },
-    "b-nclex": {
-      "name": "NCLEX® Bundle",
-      "price": 49,
-      "items": [
-        "textbook",
-        "priority",
-        "pharmcards"
-      ]
-    },
     "b-aplab": {
       "name": "A&P Lab Bundle",
       "price": 39,
@@ -114,29 +30,6 @@
         "ap2",
         "apcards",
         "apwork"
-      ]
-    },
-    "b-all": {
-      "name": "The Complete STAT-RN Library",
-      "price": 99,
-      "items": [
-        "disease",
-        "pharmguide",
-        "ap1",
-        "ap2",
-        "apcards",
-        "apwork",
-        "ob",
-        "peds",
-        "pocket",
-        "templates",
-        "pharmcards",
-        "clincards",
-        "obpedscards",
-        "dose",
-        "ecg",
-        "priority",
-        "textbook"
       ]
     }
   }

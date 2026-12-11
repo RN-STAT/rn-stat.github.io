@@ -1,3 +1,30 @@
 # Donations hidden for now.
 /donate /  302
 /donate/* /  302
+# Only the A&P products are listed for now.
+/shop/disease /shop/  302
+/shop/disease/* /shop/  302
+/shop/pharmguide /shop/  302
+/shop/pharmguide/* /shop/  302
+/shop/ob /shop/  302
+/shop/ob/* /shop/  302
+/shop/peds /shop/  302
+/shop/peds/* /shop/  302
+/shop/pocket /shop/  302
+/shop/pocket/* /shop/  302
+/shop/templates /shop/  302
+/shop/templates/* /shop/  302
+/shop/pharmcards /shop/  302
+/shop/pharmcards/* /shop/  302
+/shop/clincards /shop/  302
+/shop/clincards/* /shop/  302
+/shop/obpedscards /shop/  302
+/shop/obpedscards/* /shop/  302
+/shop/dose /shop/  302
+/shop/dose/* /shop/  302
+/shop/ecg /shop/  302
+/shop/ecg/* /shop/  302
+/shop/priority /shop/  302
+/shop/priority/* /shop/  302
+/shop/textbook /shop/  302
+/shop/textbook/* /shop/  302
