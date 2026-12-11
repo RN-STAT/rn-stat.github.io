@@ -369,6 +369,11 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <link rel="icon" href="${p.root}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${p.root}apple-touch-icon.png">
 <link rel="manifest" href="${p.root}site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="STAT-RN">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${HEAD.fonts}" rel="stylesheet">
@@ -772,6 +777,7 @@ function writeMeta() {
   lines.push('/files/*', '  Cache-Control: public, max-age=604800', '', '/media/*', '  Cache-Control: public, max-age=604800', '',
     ...fs.readdirSync(path.join(HERE, 'static', 'pathopharm', 'media')).filter((f) => f.endsWith('.mp4')).flatMap((f) => ['/pathopharm/media/' + f, '  Content-Type: video/mp4', '  Cache-Control: public, max-age=2592000', '']),
     '/pathopharm/media/*', '  Cache-Control: public, max-age=2592000', '',
+    '/sw.js', '  Cache-Control: no-cache', '  Service-Worker-Allowed: /', '', '/site.webmanifest', '  Content-Type: application/manifest+json', '  Cache-Control: public, max-age=3600', '',
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
