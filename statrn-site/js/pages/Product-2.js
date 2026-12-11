@@ -26,8 +26,8 @@ DC.define('Product', class Component extends DCLogic {
     const open = (nid) => () => { try { window.localStorage.setItem('statrn-product', nid); } catch (e) {} this.setState({ id: nid, img: 'cover' }); };
     const added = cart.includes(p.id) || covered(cart, p.id);
     const b = BUNDLES.filter((x) => x.items.includes(p.id) && x.id !== 'b-all')[0] || BUNDLES.find((x) => x.id === 'b-all');
-    const names = b.items.map((i) => (CATALOG.find((x) => x.id === i) || {}).name).filter(Boolean);
-    const bAdded = cart.includes(b.id);
+    const names = !b ? [] : b.items.map((i) => (CATALOG.find((x) => x.id === i) || {}).name).filter(Boolean);
+    const bAdded = !!b && cart.includes(b.id);
     const stages = p.stage.split(' ');
     const related = CATALOG.filter((x) => x.id !== p.id && x.stage.split(' ').some((s) => stages.includes(s))).slice(0, 4);
     const thumbStyle = (on) => 'width: 100%; aspect-ratio: 1 / 1; height: auto; padding: 0; border-radius: 10px; overflow: hidden; cursor: pointer; background: #FFFFFF; border: ' + (on ? '2.5px solid #C8102E' : '1.5px solid #C5CCD6');
@@ -44,7 +44,7 @@ DC.define('Product', class Component extends DCLogic {
       addStyle: 'min-height: 52px; padding: 0 28px; border-radius: 12px; border: 0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; ' + (added ? 'background: #E1E5EB; color: #3D4757' : 'background: #C8102E; color: #FFFFFF'),
       add: () => this.setState({ cart: addToCart(cart, p.id) }),
       hasBundle: !!b,
-      bundle: { name: b.name, priceText: '$' + b.price, wasText: '$' + b.was, list: b.id === 'b-all' ? 'All 17 STAT-RN products' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
+      bundle: !b ? { add: () => {} } : { name: b.name, priceText: '$' + b.price, wasText: '$' + b.was, list: b.id === 'b-all' ? 'All 17 STAT-RN products' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
       related: related.map((x) => ({ name: x.name, cover: x.cover, priceText: '$' + x.price, open: open(x.id) }))
     };
   }

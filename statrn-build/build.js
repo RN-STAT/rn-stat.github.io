@@ -63,7 +63,7 @@ for (const n of NAMES) D[n] = readDesign(n);
  * Only the A&P lab products and the A&P Lab Bundle are listed. The other
  * products stay in the design so they can come back by setting ALL_PRODUCTS=1. */
 const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
-const AP_IDS = ['ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
+const AP_IDS = ['disease', 'ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
 const HIDDEN_PRODUCTS = [];
 function must(name, t, a, b) {
   const n = t.split(a).length - 1;
@@ -81,12 +81,12 @@ if (AP_ONLY) {
     if (n === 'Shop') c = c.replace(/const STAGES = \[[^\n]*\];/, 'const STAGES = [];');
     D[n].code = c;
   }
-  if (HIDDEN_PRODUCTS.length !== 13) throw new Error('A&P-only shop: expected 13 hidden products, got ' + HIDDEN_PRODUCTS.length);
+  if (HIDDEN_PRODUCTS.length !== 12) throw new Error('A&P-only shop: expected 12 hidden products, got ' + HIDDEN_PRODUCTS.length);
   const SOON = `<section id="coming-soon" aria-labelledby="soon-h" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
 <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">COMING SOON</span>
 <h2 id="soon-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">More guides are on the way. Please hold for report.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Pharm, Med-Surg, OB, Peds, and NCLEX® guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Pharm, OB, Peds, and NCLEX® guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Want first dibs? Join the waitlist and we’ll tell you the second they drop. No call light needed.</p>
 <a href="Main.dc.html#waitlist" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #0F1B2D; color: #FFFFFF; font-weight: 600; text-decoration: none">Join the waitlist</a>
 </div>
@@ -98,11 +98,11 @@ if (AP_ONLY) {
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
   s = must('Shop', s, 'Save up to $184 with a bundle', 'Launch prices: save $10.97 with the A&amp;P Lab Bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
-    'Printable A&amp;P lab booklets, practical cards, and a workbook made by a nursing student who works nights in a PICU. Every structure you need for the lab practical, with the traps and memory hooks that stick.');
-  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>4</span><span style="font-size: 13px; color: #D5DBE3">printable products');
+    'The Disease Survival Guide plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
+  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>5</span><span style="font-size: 13px; color: #D5DBE3">printable products');
   s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
-  s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>24</span><span style="font-size: 13px; color: #D5DBE3">labs covered');
-  s = must('Shop', s, 'Pick where you are in nursing school.', 'Everything you need for the A&amp;P lab practical, ready to print.');
+  s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>74</span><span style="font-size: 13px; color: #D5DBE3">diseases covered');
+  s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease Survival Guide and everything for the A&amp;P lab practical, ready to print.');
   s = must('Shop', s, 'Everything for one semester, or everything at once.', 'All four A&amp;P lab guides in one download.');
   const b0 = s.indexOf('<section id="bundles"'), b1 = s.indexOf('</section>', b0);
   let sec = s.slice(b0, b1);
@@ -119,17 +119,16 @@ if (AP_ONLY) {
   D.Shop.body = s;
   D.Product.body = must('Product', D.Product.body, 'Browse all 17 products', 'Browse the shop');
   let m = D.Main.body;
-  m = must('Main', m, '17 study products made by a nursing student for nursing students. Instant PDF, print at home.', 'A&amp;P lab study tools made by a nursing student for nursing students. Instant PDF, print at home. More guides are coming soon (we’re still in clinicals too).');
+  m = must('Main', m, '17 study products made by a nursing student for nursing students. Instant PDF, print at home.', 'The Disease Survival Guide and A&amp;P lab study tools, made by a nursing student for nursing students. Instant PDF, print at home. More guides are coming soon (we’re still in clinicals too).');
   m = must('Main', m, 'src="/_blob/527d94142bbe8776634eaf945a2e87d7" alt="An open STAT-RN book with the rest of the STAT-RN products fanned out around it"', 'src="/_blob/c95d83c328de31a5388868fec96cf813" alt="The STAT-RN A&amp;P I Lab Booklet on a laptop, tablet and phone"');
-  m = must('Main', m, '>Survival guides</h3>', '>Lab booklets</h3>');
-  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Every station for the A&amp;P I and A&amp;P II lab practicals, one page per lab.');
+  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'The Disease Survival Guide: 74 diseases, one page each. Plus A&amp;P I and II lab booklets.');
   m = must('Main', m, '>Flashcards</h3>', '>Practical cards</h3>');
   m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 flashcards, one 3 × 5 card per page. Quiz yourself before the practical.');
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
   m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
   m = must('Main', m, 'From $17 →', '$9.99 →');
   m = must('Main', m, '>Clinical tools</h3>', '>Coming soon</h3>');
-  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'Pharm, Med-Surg, OB, Peds, and NCLEX® guides. Still charting. Please hold for report.');
+  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'Pharm, OB, Peds, and NCLEX® guides. Still charting. Please hold for report.');
   m = must('Main', m, 'From $10 →', 'Join the waitlist →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
   m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $24.99 for all four (you save $10.97).');
