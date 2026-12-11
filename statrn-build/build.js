@@ -86,7 +86,7 @@ if (AP_ONLY) {
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
 <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">COMING SOON</span>
 <h2 id="soon-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">More guides are on the way. Please hold for report.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">The NCLEX-RN® Prep Textbook is done and goes on sale Dec 25: use code DEC25 for 25% off through Jan 1. The rest of the guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">The NCLEX-RN® Prep Textbook is done and coming soon. The rest of the guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Want first dibs? Join the waitlist and we’ll tell you the second they drop. No call light needed.</p>
 <a href="Main.dc.html#waitlist" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #0F1B2D; color: #FFFFFF; font-weight: 600; text-decoration: none">Join the waitlist</a>
 </div>
@@ -132,7 +132,7 @@ if (AP_ONLY) {
   m = must('Main', m, 'From $10 →', 'See the book →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
   m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $24.99 for all four (you save $10.97).');
-  m = must('Main', m, '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"', "<section id=\"textbook-promo\" aria-labelledby=\"tbp-h\" style=\"max-width: 1200px; margin: 0 auto; padding: 24px 32px 8px; box-sizing: border-box\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 28px; border-radius: 20px; background: #0F1B2D; color: #FFFFFF\">\n<a href=\"/shop/textbook/\" style=\"flex: 0 0 auto; display: block\"><img src=\"/_blob/9a560f3e07a694227813daf9229daea6\" alt=\"Cover of the NCLEX-RN Prep Textbook\" width=\"180\" height=\"233\" loading=\"lazy\" style=\"display: block; width: 180px; height: auto; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.45)\"></a>\n<div style=\"flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px\">\n<span id=\"tbp-badge\" style=\"align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #FFE58A; color: #0F1B2D; font-size: 12px; font-weight: 700; letter-spacing: 1px\">{{tbpBadge}}</span>\n<h2 id=\"tbp-h\" style=\"margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.1\">NCLEX-RN\u00ae Prep Textbook</h2>\n<p style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #D5DBE3\">96 review topics, 160 practice questions, and 6 Next Gen case studies, with a rationale for every answer. Built on the 2026 NCLEX-RN\u00ae test plan.</p>\n<p id=\"tbp-line\" style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #FFE58A; font-weight: 600\">{{tbpLine}}</p>\n<a href=\"/shop/textbook/\" style=\"align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none\">See it in the shop \u2192</a>\n</div></div>\n\n</section>\n" + '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"');
+  m = must('Main', m, '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"', "<section id=\"textbook-promo\" aria-labelledby=\"tbp-h\" style=\"max-width: 1200px; margin: 0 auto; padding: 24px 32px 8px; box-sizing: border-box\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 28px; border-radius: 20px; background: #0F1B2D; color: #FFFFFF\">\n<a href=\"/shop/textbook/\" style=\"flex: 0 0 auto; display: block\"><img src=\"/_blob/9a560f3e07a694227813daf9229daea6\" alt=\"Cover of the NCLEX-RN Prep Textbook\" width=\"180\" height=\"233\" loading=\"lazy\" style=\"display: block; width: 180px; height: auto; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.45)\"></a>\n<div style=\"flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px\">\n<span id=\"tbp-badge\" style=\"align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #FFE58A; color: #0F1B2D; font-size: 12px; font-weight: 700; letter-spacing: 1px\">{{tbpBadge}}</span>\n<h2 id=\"tbp-h\" style=\"margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.1\">NCLEX-RN\u00ae Prep Textbook</h2>\n<p style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #D5DBE3\">96 review topics, 160 practice questions, and 6 Next Gen case studies, with a rationale for every answer. Built on the 2026 NCLEX-RN\u00ae test plan.</p>\n<p id=\"tbp-line\" style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #FFE58A; font-weight: 600\">{{tbpLine}}</p>\n<style>.tbp-cta{position:relative;align-self:flex-start;display:inline-flex;align-items:stretch;min-height:64px;margin-top:6px;border-radius:12px;background:#FFE58A;color:#0F1B2D;text-decoration:none;transform:rotate(-2deg);box-shadow:0 6px 0 #E0B800,0 14px 28px rgba(0,0,0,.35);transition:transform .2s ease;overflow:hidden}.tbp-cta:hover,.tbp-cta:focus-visible{transform:rotate(0) translateY(-2px)}.tbp-cta:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}.tbp-cta .stub{display:flex;align-items:center;padding:0 14px 0 16px;border-right:2px dashed rgba(15,27,45,.35)}.tbp-cta .body{display:flex;flex-direction:column;justify-content:center;padding:8px 14px 8px 16px;line-height:1.1}.tbp-cta b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:2px}.tbp-cta small{margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.3px;color:#3B4A5E}.tbp-cta .go{display:flex;align-items:center;padding:0 18px;background:#0F1B2D;color:#FFE58A;font-size:22px;font-weight:700}.tbp-cta:before,.tbp-cta:after{content:\"\";position:absolute;left:58px;width:16px;height:16px;border-radius:50%;background:#0F1B2D}.tbp-cta:before{top:-8px}.tbp-cta:after{bottom:-8px}.tbp-cta .shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);transform:translateX(-120%);animation:tbpShine 3.2s ease-in-out infinite;pointer-events:none}@keyframes tbpShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}.tbp-cta.sale{background:#C8102E;color:#FFFFFF;box-shadow:0 6px 0 #8E0B20,0 14px 28px rgba(0,0,0,.35)}.tbp-cta.sale small{color:#FFE0E5}.tbp-cta.sale .stub{border-right-color:rgba(255,255,255,.45)}@media (prefers-reduced-motion: reduce){.tbp-cta .shine{animation:none;display:none}.tbp-cta{transition:none}}</style>\n<template data-sc=\"if\" value=\"{{tbpSoon}}\"><a class=\"tbp-cta\" href=\"/shop/textbook/\" aria-label=\"Coming soon. Preview the textbook in the shop.\"><span class=\"stub\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"24\" height=\"15\" rx=\"2\" fill=\"#0F1B2D\"></rect><rect x=\"2.5\" y=\"9\" width=\"27\" height=\"6\" rx=\"1.6\" fill=\"#22344F\"></rect><rect x=\"14\" y=\"9\" width=\"4\" height=\"19\" fill=\"#C8102E\"></rect><path d=\"M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2.6\" stroke-linejoin=\"round\"></path></svg></span><span class=\"body\"><b>COMING SOON</b><small>{{tbpSub}}</small></span><span class=\"go\" aria-hidden=\"true\">\u2192</span><span class=\"shine\" aria-hidden=\"true\"></span></a></template>\n<template data-sc=\"if\" value=\"{{tbpSale}}\"><a class=\"tbp-cta sale\" href=\"/shop/textbook/\" aria-label=\"Christmas sale: shop the textbook, 25 percent off with code DEC25.\"><span class=\"stub\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"24\" height=\"15\" rx=\"2\" fill=\"#0F1B2D\"></rect><rect x=\"2.5\" y=\"9\" width=\"27\" height=\"6\" rx=\"1.6\" fill=\"#22344F\"></rect><rect x=\"14\" y=\"9\" width=\"4\" height=\"19\" fill=\"#C8102E\"></rect><path d=\"M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2.6\" stroke-linejoin=\"round\"></path></svg></span><span class=\"body\"><b>SHOP THE SALE</b><small>25% off with code DEC25</small></span><span class=\"go\" aria-hidden=\"true\">\u2192</span><span class=\"shine\" aria-hidden=\"true\"></span></a></template>\n<template data-sc=\"if\" value=\"{{tbpAfter}}\"><a class=\"tbp-cta sale\" href=\"/shop/textbook/\" aria-label=\"Get the NCLEX-RN Prep Textbook in the shop.\"><span class=\"stub\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"24\" height=\"15\" rx=\"2\" fill=\"#0F1B2D\"></rect><rect x=\"2.5\" y=\"9\" width=\"27\" height=\"6\" rx=\"1.6\" fill=\"#22344F\"></rect><rect x=\"14\" y=\"9\" width=\"4\" height=\"19\" fill=\"#C8102E\"></rect><path d=\"M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2.6\" stroke-linejoin=\"round\"></path></svg></span><span class=\"body\"><b>GET THE BOOK</b><small>Instant PDF download</small></span><span class=\"go\" aria-hidden=\"true\">\u2192</span><span class=\"shine\" aria-hidden=\"true\"></span></a></template>\n</div></div>\n\n</section>\n" + '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"');
   m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>NCLEX prep book<\/h3>)/, (x, r) => '<a href="/shop/textbook/"' + r);
   if (!/<a href="\/shop\/textbook\/"[^>]*><h3[^>]*>NCLEX prep book<\/h3>/.test(m)) throw new Error('Main: coming-soon card link not set');
   D.Main.body = m;
@@ -237,15 +237,20 @@ const SHOP_LIVE = `
 const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
   if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
 const EXTRA = {
+  Header: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  const v = base.call(this); const n = Date.now();
+  v.launchOn = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
+  return v; }; })(DC.registry('Header'));`,
   Main: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now(), a = Date.parse('2026-12-25T00:00:00-05:00'), e = Date.parse('2027-01-02T00:00:00-05:00');
-  v.tbpBadge = n < a ? 'COMING DEC 25' : n < e ? 'CHRISTMAS SALE' : 'NEW';
-  v.tbpLine = n < a ? 'Christmas sale: 25% off with code DEC25, Dec 25 to Jan 1.' : n < e ? 'On sale now: 25% off with code DEC25 through Jan 1.' : 'Instant PDF download, $47.99.';
-  return v; }; })(DC.registry('Main'));`,
+  v.tbpSoon = n < a; v.tbpSale = n >= a && n < e; v.tbpNotSale = !v.tbpSale; v.tbpAfter = n >= e; v.tbpSub = 'Preview it in the shop';
+     v.tbpBadge = n < a ? 'NEW BOOK' : n < e ? 'CHRISTMAS SALE' : 'NEW';
+     v.tbpLine = n < a ? 'Coming soon to the STAT-RN shop.' : n < e ? 'On sale now: 25% off with code DEC25 through Jan 1.' : 'Instant PDF download, $47.99.';
+     return v; }; })(DC.registry('Main'));`,
   Product: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const st = this.state || {}; const p = v.p;${SHOP_LIVE}
 
-  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming ' + new Date(o.available).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming soon' : '';
   v.soonLabel = soonOf(p); v.canAdd = !v.soonLabel; v.isSoon = !!v.soonLabel;
   const ok = !!(S && S.isReady(p.id));
   v.hasCheckout = ok; v.noCheckout = !ok;
@@ -271,7 +276,7 @@ const EXTRA = {
 ` + LISTEN('Cart'),
   Shop: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const st = this.state || {}; v.wlProduct = 'Merch';${WL}${SHOP_LIVE}
-  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming ' + new Date(o.available).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming soon' : '';
   v.products = (v.products || []).map((p) => { const sl = soonOf(p); return sl ? Object.assign({}, p, { added: true, addLabel: sl, add: () => {},
     addStyle: 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid #E0B800; font: inherit; font-weight: 700; background: #FFF3C4; color: #0F1B2D; cursor: default' }) : p; });
   let ids = []; try { ids = JSON.parse(localStorage.getItem('statrn-cart') || '[]'); } catch (e) {}
@@ -407,8 +412,27 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 /* ------------------------------------------------------------ pages */
 const pages = [];
 const depthRoot = (p) => '../'.repeat((p.match(/\//g) || []).length);
+/* Launch week (Dec 25 to Jan 1): the textbook promo jumps to the top of the home page, and a
+   bar under the header on every page points to the sale. Outside that week both stay hidden. */
+function launchTop(t) {
+  const i = t.indexOf('<section id="textbook-promo"'), j = t.indexOf('</section>\n', i) + 11;
+  if (i < 0 || t.indexOf('<section id="textbook-promo"', i + 1) >= 0) throw new Error('Main: textbook promo not found once');
+  const sec = t.slice(i, j);
+  const top = sec.replace('id="textbook-promo"', 'id="textbook-launch"').replace(/id="tbp-([a-z]+)"/g, 'id="tbl-$1"').replace('aria-labelledby="tbp-h"', 'aria-labelledby="tbl-h"').replace('padding: 24px 32px 8px', 'padding: 32px 32px 8px');
+  t = t.slice(0, i) + '<template data-sc="if" value="{{tbpNotSale}}">' + sec + '</template>\n' + t.slice(j);
+  const k = t.indexOf('<section id="top"');
+  if (k < 0) throw new Error('Main: hero not found');
+  return t.slice(0, k) + '<template data-sc="if" value="{{tbpSale}}">' + top + '</template>\n' + t.slice(k);
+}
+function launchBar(t) {
+  const k = t.indexOf('<header style=');
+  if (k < 0 || t.indexOf('<header style=', k + 1) >= 0) throw new Error('Header: header not found once');
+  const bar = '<template data-sc="if" value="{{launchOn}}"><a id="launch-bar" href="/shop/textbook/" style="display: block; background: #C8102E; color: #FFFFFF; text-decoration: none; font-family: Inter, system-ui, sans-serif; font-size: 15px; line-height: 1.4; text-align: center; padding: 11px 16px"><strong style="font-weight: 700">\u{1F384} The NCLEX-RN® Prep Textbook is here.</strong> 25% off with code <span style="padding: 1px 8px; border-radius: 6px; background: #FFE58A; color: #0F1B2D; font-weight: 700; letter-spacing: .5px">DEC25</span> through Jan 1. <span style="text-decoration: underline; font-weight: 600; white-space: nowrap">Shop now →</span></a></template>\n';
+  return t.slice(0, k) + bar + t.slice(k);
+}
 const TEMPLATE_FIX = {
-  Main: (t) => mainForms(t),
+  Main: (t) => launchTop(mainForms(t)),
+  Header: (t) => launchBar(t),
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),
@@ -837,6 +861,25 @@ function writeMeta() {
   }
   fs.writeFileSync(path.join(HERE, 'missing-files.txt'), missing.join('\n') + '\n');
   console.log('assets copied', copied, 'missing', missing.length);
+  versionAssets();
+}
+/* Cache-busting: every page asks for its scripts and styles with a content hash (?v=), so a
+   browser or the offline helper never mixes a new page with an old saved script. */
+function versionAssets() {
+  const crypto = require('crypto'); const hashes = {}; let pages = 0, refs = 0;
+  const hashOf = (abs) => hashes[abs] || (hashes[abs] = crypto.createHash('md5').update(fs.readFileSync(abs)).digest('hex').slice(0, 10));
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else if (e.name.endsWith('.html')) fix(f); } };
+  const fix = (f) => {
+    const h = fs.readFileSync(f, 'utf8');
+    const out = h.replace(/(<script\b[^>]*\bsrc="|<link\b[^>]*\bhref=")([^"?#]+\.(?:js|css))"/g, (m, pre, url) => {
+      if (/^(https?:)?\/\//.test(url)) return m;
+      const abs = url.startsWith('/') ? path.join(OUT, url) : path.resolve(path.dirname(f), url);
+      if (!fs.existsSync(abs)) throw new Error('versionAssets: missing ' + url + ' in ' + f);
+      refs++; return pre + url + '?v=' + hashOf(abs) + '"';
+    });
+    if (out !== h) { fs.writeFileSync(f, out); pages++; }
+  };
+  walk(OUT); console.log('versioned', refs, 'script/style refs in', pages, 'pages');
 }
 
 main();

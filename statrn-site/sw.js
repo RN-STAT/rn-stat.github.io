@@ -1,6 +1,6 @@
 // STAT-RN offline helper: pages you open stay readable without signal.
 // Never touches checkout, downloads, or Netlify functions.
-const V = 'statrn-v1';
+const V = 'statrn-v2';
 const CORE = ['/', '/offline.html', '/favicon.svg', '/icon-192.png', '/css/site.css'];
 const SKIP = /^\/(\.netlify|_blob|cart|checkout|order-complete)(\/|$)|\.(pdf|mp4|zip)$/i;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(CORE)).then(() => self.skipWaiting())); });
