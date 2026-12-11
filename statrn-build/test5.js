@@ -15,7 +15,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
 
   // ready list
   const ready = await (await page.request.get(B + '.netlify/functions/checkout')).json();
-  ok(JSON.stringify(ready.ready.sort()) === JSON.stringify(['ap1', 'ap2', 'apcards', 'b-aplab']), 'ready = ' + ready.ready.join(','));
+  ok(JSON.stringify(ready.ready.sort()) === JSON.stringify(['ap1', 'ap2', 'apcards', 'apwork', 'b-aplab']), 'ready = ' + ready.ready.join(','));
 
   // product on sale vs not
   await page.goto(B + 'shop/ap1/');

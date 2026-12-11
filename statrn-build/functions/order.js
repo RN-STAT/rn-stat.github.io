@@ -18,14 +18,21 @@ exports.handler = async (event) => {
   let session, lines;
   try {
     session = await S.stripe('GET', '/checkout/sessions/' + sid);
-    lines = await S.stripe('GET', '/checkout/sessions/' + sid + '/line_items', { limit: '100' });
+    lines = await S.stripe('GET', '/checkout/sessions/' + sid + '/line_items', { limit: '100', 'expand[0]': 'data.price.product' });
   } catch (e) {
     return S.json(e.status === 404 ? 404 : 502, { error: e.status === 404 ? 'We couldn’t find that order.' : 'We couldn’t reach the payment service. Refresh in a minute.' });
   }
   if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return S.json(402, { error: 'Payment not confirmed yet.' });
   if (Date.now() / 1000 - session.created > DAYS * 86400) return S.json(410, { error: 'These download links have expired. Contact us from the About page with your receipt and we’ll send new ones.' });
 
-  const paidIds = lines.data.map((l) => l.price && l.price.lookup_key).filter(Boolean);
+  // What was bought: the ids our checkout function stored on the session (set server-side),
+  // else each paid line's price lookup key or its "statrn_<id>" product.
+  const fromMeta = ((session.metadata && session.metadata.ids) || '').split(',').filter((id) => S.data.products[id] || S.data.bundles[id]);
+  const fromLines = lines.data.map((l) => {
+    const p = l.price || {}; const prod = p.product && typeof p.product === 'object' ? p.product : { id: p.product || '' };
+    return p.lookup_key || (/^statrn_/.test(prod.id) ? prod.id.slice(7) : '') || (/^statrn_/.test(prod.name || '') ? prod.name.slice(7) : '');
+  }).filter(Boolean);
+  const paidIds = fromMeta.length ? fromMeta : fromLines;
   const ids = S.entitled(paidIds);
 
   if (q.id) {

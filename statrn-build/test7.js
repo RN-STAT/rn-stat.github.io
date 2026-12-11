@@ -45,7 +45,7 @@ const pages = ['', 'ob-maternal-newborn/', 'ob-maternal-newborn/chapter-01/', 'o
   ok(pol.length >= 3 && pol.every((h) => /policies/.test(h)), 'footer policy links → ' + pol.slice(0, 3).join(' '));
   // Crash cart checkout from /shop/
   await page.goto(B + 'shop/');
-  await page.evaluate(() => { localStorage.setItem('statrn-cart', JSON.stringify(['ap1', 'apcards'])); sessionStorage.clear(); });
+  await page.evaluate(() => { localStorage.setItem('statrn-cart', JSON.stringify(['ap1', 'apcards', 'apwork'])); sessionStorage.clear(); });
   await page.goto(B + 'shop/');
   const co = page.getByRole('button', { name: /^Check out · \$/ }).first();
   await co.waitFor({ timeout: 5000 });

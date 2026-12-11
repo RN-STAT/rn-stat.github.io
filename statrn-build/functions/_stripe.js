@@ -39,7 +39,8 @@ function sellable(id) {
 const allIds = () => Object.keys(data.products).concat(Object.keys(data.bundles));
 const nameOf = (id) => (data.products[id] || data.bundles[id] || {}).name || id;
 
-/* id -> active one-time Stripe price whose lookup key is that id */
+/* id -> active one-time USD Stripe price for that product. Looked up by the price's lookup key (= id),
+   else by a Stripe product whose ID or name is "statrn_<id>" (the products the sync script made). */
 async function pricesFor(ids) {
   const out = {};
   for (let i = 0; i < ids.length; i += 10) {
@@ -48,6 +49,19 @@ async function pricesFor(ids) {
     chunk.forEach((id, n) => { q['lookup_keys[' + n + ']'] = id; });
     const d = await stripe('GET', '/prices', q);
     for (const p of d.data) if (p.lookup_key && chunk.includes(p.lookup_key)) out[p.lookup_key] = p;
+  }
+  for (const id of ids.filter((x) => !out[x])) {
+    let prod = null;
+    try { prod = await stripe('GET', '/products/statrn_' + id); } catch (e) { if (e.status !== 404) throw e; }
+    if (!prod || !prod.active) {
+      const r = await stripe('GET', '/products/search', { query: "active:'true' AND name:'statrn_" + id + "'", limit: '1' });
+      prod = r.data[0] || null;
+    }
+    if (!prod) continue;
+    const pr = await stripe('GET', '/prices', { product: prod.id, active: 'true', type: 'one_time', limit: '10' });
+    const usd = pr.data.filter((p) => p.currency === 'usd');
+    out[id] = usd.find((p) => p.id === prod.default_price) || usd[0];
+    if (!out[id]) delete out[id];
   }
   return out;
 }

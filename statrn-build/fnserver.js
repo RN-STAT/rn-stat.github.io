@@ -5,13 +5,23 @@ process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
 process.env.URL = 'http://localhost:' + PORT;
 
 // fake Stripe: prices exist for ap1, ap2, apcards, b-aplab, and also 'disease' (no PDF -> must stay off)
-const PRICES = { ap1: 1200, ap2: 1200, apcards: 1400, 'b-aplab': 3900, disease: 2200 };
+const PRICES = { ap1: 1200, ap2: 1200, disease: 2200 };          // found by lookup key
+const PRODS = { apcards: 1400, 'b-aplab': 3900, apwork: 1400 };   // only as Stripe products statrn_<id> (like the sync script made)
 const sessions = {};
 const realFetch = global.fetch;
 global.fetch = async (u, o = {}) => {
   if (!String(u).startsWith('https://api.stripe.com/')) return realFetch(u, o);
   const p = new URL(u); const body = new URLSearchParams(o.body ? String(o.body) : '');
   const res = (s, d) => new Response(JSON.stringify(d), { status: s });
+  if (p.pathname === '/v1/prices' && p.searchParams.get('product')) {
+    const id = p.searchParams.get('product').replace('statrn_', '');
+    return res(200, { data: PRODS[id] ? [{ id: 'price_p_' + id, currency: 'usd', unit_amount: PRODS[id], product: 'statrn_' + id }] : [] });
+  }
+  let pm;
+  if ((pm = /^\/v1\/products\/statrn_(.+)$/.exec(p.pathname))) {
+    const id = pm[1]; return PRODS[id] ? res(200, { id: 'statrn_' + id, name: 'statrn_' + id, active: true, default_price: 'price_p_' + id }) : res(404, { error: { message: 'No such product' } });
+  }
+  if (p.pathname === '/v1/products/search') return res(200, { data: [] });
   if (p.pathname === '/v1/prices') {
     const keys = [...p.searchParams].filter(([k]) => k.startsWith('lookup_keys')).map(([, v]) => v);
     return res(200, { data: keys.filter((k) => PRICES[k]).map((k) => ({ id: 'price_' + k, lookup_key: k, unit_amount: PRICES[k] })) });
@@ -19,13 +29,13 @@ global.fetch = async (u, o = {}) => {
   if (p.pathname === '/v1/checkout/sessions' && o.method === 'POST') {
     const id = 'cs_test_' + Math.random().toString(36).slice(2);
     const items = [...body].filter(([k]) => /line_items\[\d+\]\[price\]/.test(k)).map(([, v]) => v);
-    sessions[id] = { id, items, created: Math.floor(Date.now() / 1000), payment_status: 'paid', customer_details: { email: 'buyer@example.com' }, success_url: body.get('success_url') };
+    sessions[id] = { id, items, metadata: { ids: body.get('metadata[ids]') || '' }, created: Math.floor(Date.now() / 1000), payment_status: 'paid', customer_details: { email: 'buyer@example.com' }, success_url: body.get('success_url') };
     return res(200, { id, url: 'http://localhost:' + PORT + '/__fake_stripe/' + id });
   }
   let m;
   if ((m = /^\/v1\/checkout\/sessions\/([^/]+)\/line_items$/.exec(p.pathname))) {
     const s = sessions[m[1]]; if (!s) return res(404, { error: { message: 'No such session' } });
-    return res(200, { data: s.items.map((pid) => ({ price: { id: pid, lookup_key: pid.replace('price_', '') } })) });
+    return res(200, { data: s.items.map((pid) => pid.startsWith('price_p_') ? { price: { id: pid, lookup_key: null, product: { id: 'statrn_' + pid.slice(8), name: 'statrn_' + pid.slice(8) } } } : { price: { id: pid, lookup_key: pid.replace('price_', '') } }) });
   }
   if ((m = /^\/v1\/checkout\/sessions\/([^/]+)$/.exec(p.pathname))) {
     const s = sessions[m[1]]; return s ? res(200, s) : res(404, { error: { message: 'No such session' } });
