@@ -8,6 +8,8 @@ const API = 'https://api.netlify.com/api/v1';
 const H = { Authorization: 'Bearer proxy-injected' };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
+/* Functions that send files: streamed so responses can exceed the 6 MB buffered limit. */
+const STREAM = new Set(['order', 'dltest']);
 async function api(method, url, body, headers = {}) {
   for (let i = 0; i < 5; i++) {
     try {
@@ -35,7 +37,7 @@ async function api(method, url, body, headers = {}) {
   const functions = {}, fnZip = {};
   if (FNDIR) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fn-'));
-    for (const name of ['checkout', 'order']) {
+    for (const name of ['checkout', 'order', 'dltest'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js')))) {
       const dir = path.join(tmp, name); fs.mkdirSync(dir);
       for (const f of [name + '.js', '_stripe.js', 'products.json']) fs.copyFileSync(path.join(FNDIR, f), path.join(dir, f));
       if (name === 'order') fs.cpSync(path.join(FNDIR, 'private'), path.join(dir, 'private'), { recursive: true });
@@ -49,7 +51,7 @@ async function api(method, url, body, headers = {}) {
   const dep = await api('POST', `/sites/${SITE}/deploys`, JSON.stringify({ files, functions, async: false }), { 'Content-Type': 'application/json' });
   for (const name of Object.keys(functions)) {
     if ((dep.required_functions || []).includes(functions[name])) {
-      await api('PUT', `/deploys/${dep.id}/functions/${name}?runtime=js`, fnZip[name], { 'Content-Type': 'application/octet-stream' });
+      await api('PUT', `/deploys/${dep.id}/functions/${name}?runtime=js${STREAM.has(name) ? '&invocation_mode=stream' : ''}`, fnZip[name], { 'Content-Type': 'application/octet-stream' });
       console.log('uploaded function', name);
     }
   }

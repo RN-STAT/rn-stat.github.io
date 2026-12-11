@@ -59,7 +59,7 @@ DC.define('Cart', class Component extends DCLogic {
       }),
       countText: lines.length === 1 ? '1 item' : lines.length + ' items',
       totalText: '$' + total.toFixed(2),
-      showUpsell: total > 99 && !cart.includes('b-all'),
+      showUpsell: BUNDLES.some((x) => x.id === 'b-all') && total > 99 && !cart.includes('b-all'),
       switchAll: () => save(['b-all'])
     };
   }

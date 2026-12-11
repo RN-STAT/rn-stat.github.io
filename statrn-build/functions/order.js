@@ -10,7 +10,8 @@ const S = require('./_stripe');
 /* Download links work for 14 days after purchase, the same as the refund window. */
 const DAYS = 14;
 
-exports.handler = async (event) => {
+/* Files are streamed (Netlify allows 20 MB streamed vs 6 MB buffered), so the larger guides download in full. */
+const core = async (event) => {
   const q = event.queryStringParameters || {};
   const sid = q.session_id || '';
   if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return S.json(400, { error: 'This link is missing its order number.' });
@@ -39,17 +40,17 @@ exports.handler = async (event) => {
   if (q.id) {
     if (!ids.includes(q.id)) return S.json(403, { error: 'That file isn’t part of this order.' });
     const file = S.data.products[q.id].file;
-    const buf = fs.readFileSync(path.join(__dirname, 'private', file));
+    const full = path.join(__dirname, 'private', file);
     return {
       statusCode: 200,
       headers: {
         'Content-Type': 'application/pdf',
+        'Content-Length': String(fs.statSync(full).size),
         'Content-Disposition': 'attachment; filename="' + file.replace(/[^\w .&()-]/g, '') + '"',
         'Cache-Control': 'private, no-store',
         'X-Robots-Tag': 'noindex'
       },
-      body: buf.toString('base64'),
-      isBase64Encoded: true
+      file: full
     };
   }
   return S.json(200, {
@@ -59,3 +60,20 @@ exports.handler = async (event) => {
     expiresAt: new Date((session.created + DAYS * 86400) * 1000).toISOString()
   });
 };
+
+/* Deployed with invocation_mode=stream, Netlify runs this on AWS Lambda response streaming. */
+if (typeof awslambda !== 'undefined' && awslambda.streamifyResponse) {
+  const { pipeline } = require('stream/promises');
+  exports.handler = awslambda.streamifyResponse(async (event, responseStream) => {
+    const { body, file, ...meta } = await core(event);
+    const out = awslambda.HttpResponseStream.from(responseStream, meta);
+    if (file) await pipeline(fs.createReadStream(file), out);
+    else { out.write(body || ''); out.end(); }
+  });
+} else {
+  /* Buffered fallback (local tests). */
+  exports.handler = async (event) => {
+    const { file, ...r } = await core(event);
+    return file ? Object.assign(r, { body: fs.readFileSync(file).toString('base64'), isBase64Encoded: true }) : r;
+  };
+}

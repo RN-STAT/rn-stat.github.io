@@ -11,7 +11,7 @@ const SRC = path.resolve(process.argv[2]);
 const OUT = path.resolve(process.argv[3]);
 const HERE = __dirname;
 const DESIGN = path.join(SRC, 'design');
-const SITE = 'https://statrneducation.com';
+const SITE = 'https://www.statrneducation.com';
 const FN = process.argv[4] ? path.resolve(process.argv[4]) : null;
 const PAID = new Set();
 /* The shop is hidden unless the build runs with SHOP=1. Its pages, links and checkout functions stay in this build, ready to turn on. */
@@ -221,6 +221,7 @@ function scriptFor(name, root) {
   c = c.replace(/try \{ dl = window\.claude && window\.claude\.use \? await window\.claude\.use\('downloads'\) : null; \} catch \(err\) \{ dl = null; \}/g, 'dl = null;');
   if (/window\.claude/.test(c)) throw new Error(name + ': window.claude left');
   c = c.replace(/^    const CATALOG = \[.*$/m, '    const CATALOG = window.STATRN_CATALOG;').replace(/^    const BUNDLES = \[.*$/m, '    const BUNDLES = window.STATRN_BUNDLES;');
+  c = c.replace(/showUpsell: total > 99 && !cart\.includes\('b-all'\)/g, "showUpsell: BUNDLES.some((x) => x.id === 'b-all') && total > 99 && !cart.includes('b-all')");
   c = fixBlobs(c, root);
   let out = `/* ${name} page logic, from design/${name}.dc.html */\nDC.define('${name}', ${c});\n`;
   if (EXTRA[name]) out += EXTRA[name] + '\n';
@@ -289,7 +290,7 @@ const EXTRA = {
   v.coLabel = st.paying ? 'Opening secure checkout…' : 'Check out · ' + v.totalText;
   v.checkout = ready ? () => pay(ids) : () => this.setState({ coNote: true });
   v.coNoteText = (S && S.ready && S.ready.length)
-    ? 'Not on sale yet: ' + notReady.join(', ') + '. ' + (notReady.length < ids.length ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.' : 'Right now you can buy the A&P lab booklets, cards, workbook and bundle.')
+    ? 'Not on sale yet: ' + notReady.join(', ') + '. ' + (notReady.length < ids.length ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.' : 'Remove it to check out.')
     : 'Checkout opens when the STAT-RN store launches. Your crash cart is saved on this device.';
   return v; }; })(DC.registry('Shop'));
 ` + LISTEN('Shop')
@@ -405,7 +406,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="${HEAD.fonts}" rel="stylesheet">
 <link rel="stylesheet" href="${p.root}css/site.css">
-<script>window.DC_PAGE=${JSON.stringify({ page: p.design, root: p.root, identity: p.identity || null })};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}</script>
+<script>window.DC_PAGE=${JSON.stringify({ page: p.design, root: p.root, identity: p.identity || null })};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}${FN_DATA ? `try{var k=JSON.parse(localStorage.getItem('statrn-cart')||'[]'),ok=${JSON.stringify(Object.keys(FN_DATA.products).concat(Object.keys(FN_DATA.bundles)))};k=Array.isArray(k)?k:[];var n=k.filter(function(x,i){return ok.indexOf(x)>-1&&k.indexOf(x)===i});if(n.length!==k.length)localStorage.setItem('statrn-cart',JSON.stringify(n))}catch(e){}` : ''}</script>
 <script defer src="${p.root}js/analytics.js"></script>
 </head>
 <body>
@@ -784,7 +785,7 @@ function writeOrderPage() {
 <p id="o-heart" hidden style="margin: 0; font-size: 18px; line-height: 1.6; color: #0F1B2D">From one tired nursing student to another: thank you. Every guide you buy helps keep STAT-RN free for the next student studying at 2 a.m. You’re going to be an amazing nurse.</p>
 <p id="o-pun" hidden style="margin: 0; padding: 14px 16px; border-left: 4px solid #E0B800; background: #FFF8D6; border-radius: 8px; font-size: 16px; line-height: 1.6; color: #3A4657"><b>Directions:</b> Take one PDF PRN for exam anxiety. Side effects may include confidence, highlighted notes, and saying “I know this one!” out loud. No prior authorization needed.</p>
 <ul id="o-list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%"></ul>
-<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
+<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Lost this page or trouble downloading? Email <a href="mailto:help@statrneducation.com" style="color: #B3192E">help@statrneducation.com</a> with your receipt.</p>
 <a href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
 </main>
 <script>

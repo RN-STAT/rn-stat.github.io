@@ -88,7 +88,7 @@ DC.define('Shop', class Component extends DCLogic {
       lines: lines.map((x) => { const bb = !!x.items; const first = bb ? CATALOG.find((c) => c.id === x.items[0]) : x; return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: bb ? x.items.length + ' products, save $' + (x.was - x.price).toFixed(2) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); startCode(); } }; }),
       countText: lines.length === 1 ? '1 item' : lines.length + ' items',
       totalText: '$' + total.toFixed(2),
-      showUpsell: total > 99 && !cart.includes('b-all'),
+      showUpsell: BUNDLES.some((x) => x.id === 'b-all') && total > 99 && !cart.includes('b-all'),
       switchAll: () => save(['b-all']),
       checkout: () => this.setState({ coNote: true }),
       coNote: !!st.coNote,
@@ -114,7 +114,7 @@ DC.define('Shop', class Component extends DCLogic {
   v.coLabel = st.paying ? 'Opening secure checkout…' : 'Check out · ' + v.totalText;
   v.checkout = ready ? () => pay(ids) : () => this.setState({ coNote: true });
   v.coNoteText = (S && S.ready && S.ready.length)
-    ? 'Not on sale yet: ' + notReady.join(', ') + '. ' + (notReady.length < ids.length ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.' : 'Right now you can buy the A&P lab booklets, cards, workbook and bundle.')
+    ? 'Not on sale yet: ' + notReady.join(', ') + '. ' + (notReady.length < ids.length ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.' : 'Remove it to check out.')
     : 'Checkout opens when the STAT-RN store launches. Your crash cart is saved on this device.';
   return v; }; })(DC.registry('Shop'));
 (function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {

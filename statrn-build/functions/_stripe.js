@@ -32,16 +32,22 @@ const configured = () => /^(sk|rk)_(test|live)_/.test(KEY());
 /* Safe to log: the key's type and length, never the key. */
 const keyInfo = () => { const k = KEY(); return k ? 'starts "' + k.slice(0, 3) + '", ' + k.length + ' characters' : 'not set'; };
 
-/* A product is sellable when its PDF is deployed; a bundle when all its products' PDFs are. */
+/* Scheduled launches and sales (dates in the catalog, ISO with time zone). The server's clock decides. */
+const now = () => Date.now();
+const released = (o) => !o || !o.available || now() >= Date.parse(o.available);
+const saleOf = (id) => { const o = data.products[id] || data.bundles[id]; const s = o && o.sale; return s && s.price && now() >= Date.parse(s.start) && now() < Date.parse(s.end) ? s : null; }; // a sale with its own price; code-only sales (Stripe promo codes) leave the price alone
+/* A product is sellable when its PDF is deployed and its launch date has come; a bundle when all its products are. */
 function sellable(id) {
   const p = data.products[id];
-  if (p) return !!p.file;
+  if (p) return !!p.file && released(p);
   const b = data.bundles[id];
-  return !!b && b.items.every((i) => data.products[i] && data.products[i].file);
+  return !!b && released(b) && b.items.every((i) => data.products[i] && data.products[i].file && released(data.products[i]));
 }
 const allIds = () => Object.keys(data.products).concat(Object.keys(data.bundles));
 const nameOf = (id) => (data.products[id] || data.bundles[id] || {}).name || id;
-const priceOf = (id) => (data.products[id] || data.bundles[id] || {}).price;
+const priceOf = (id) => { const s = saleOf(id); return s ? s.price : (data.products[id] || data.bundles[id] || {}).price; };
+/* Stripe lookup key: the id, or id + '__sale' while a sale runs (its own Stripe price). */
+const lookupOf = (id) => saleOf(id) ? id + '__sale' : id;
 
 /* id -> active one-time USD Stripe price for that product. Looked up by the price's lookup key (= id),
    else by a Stripe product whose ID or name is "statrn_<id>" (the products the sync script made). */
@@ -55,11 +61,11 @@ async function pricesFor(ids) {
   for (let i = 0; i < ids.length; i += 10) {
     const chunk = ids.slice(i, i + 10);
     const q = { active: 'true', limit: '100', type: 'one_time' };
-    chunk.forEach((id, n) => { q['lookup_keys[' + n + ']'] = id; });
+    chunk.forEach((id, n) => { q['lookup_keys[' + n + ']'] = lookupOf(id); });
     const d = await stripe('GET', '/prices', q);
-    for (const p of d.data) if (p.lookup_key && chunk.includes(p.lookup_key)) out[p.lookup_key] = p;
+    for (const p of d.data) { const id = chunk.find((x) => lookupOf(x) === p.lookup_key); if (id) out[id] = p; }
   }
-  for (const id of ids.filter((x) => !out[x])) {
+  for (const id of ids.filter((x) => !out[x] && !saleOf(x))) {
     let prod = null;
     try { prod = await stripe('GET', '/products/statrn_' + id); } catch (e) { if (e.status !== 404) throw e; }
     if (!prod || !prod.active) {
