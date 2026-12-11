@@ -74,6 +74,7 @@ DC.define('Header', class Component extends DCLogic {
         const here = isCourse && name === course;
         return {
           name,
+          label: ({ 'Anatomy & Physiology I': 'A&P 1', 'Anatomy & Physiology II': 'A&P 2' })[name] || name,
           current: here ? 'page' : 'false',
           style: 'display: block; padding: 10px 16px; font-size: 15px; line-height: 1.4; text-decoration: none; ' + (here ? 'background: #FDECEE; color: #B3192E; font-weight: 600' : 'color: #0F1B2D'),
           pick: () => {

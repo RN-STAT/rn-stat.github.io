@@ -740,7 +740,7 @@
 <template data-sc="if" value="{{open}}">
 <ul style="position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: 320px; max-width: 90vw; max-height: 440px; overflow-y: auto; margin: 0; padding: 8px 0; list-style: none; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; box-shadow: 0 16px 40px rgba(15,27,45,0.14)">
 <template data-sc="for" list="{{courses}}" as="c">
-<li><a href="Course.dc.html" onClick="{{c.pick}}" aria-current="{{c.current}}" style="{{c.style}}">{{c.name}}</a></li>
+<li><a href="Course.dc.html" onClick="{{c.pick}}" aria-current="{{c.current}}" style="{{c.style}}">{{c.label}}</a></li>
 </template>
 </ul>
 </template>

@@ -307,6 +307,9 @@
         var course = FIXED_COURSE[page] || ls('statrn-course');
         if (page === 'Chapter') course = (parseInt(num, 10) >= 13) ? 'Anatomy & Physiology II' : 'Anatomy & Physiology I';
         a.setAttribute('href', ROOT + courseUrl(course) + chapterSlug(num) + '/' + hash);
+      } else if (page === 'Course') {
+        var lbl = a.textContent.trim(), cn = ({ 'A&P 1': 'Anatomy & Physiology I', 'A&P 2': 'Anatomy & Physiology II' })[lbl] || lbl;
+        if (COURSE_SLUG[cn]) a.setAttribute('href', ROOT + COURSE_SLUG[cn] + '/' + hash);
       } else if (page === 'Product' && names.length) {
         var el = a, found = null;
         for (var up = 0; el && up < 6 && !found; up++, el = el.parentElement) {

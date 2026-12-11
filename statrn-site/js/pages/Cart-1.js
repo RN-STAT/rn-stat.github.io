@@ -31,10 +31,10 @@ DC.define('Cart', class Component extends DCLogic {
         if (ctx.state === 'suspended') ctx.resume();
         const t0 = ctx.currentTime + 0.02;
         window.__statrnCodeOsc = [];
-        for (let i = 0; i < 11; i++) {
+        for (let i = 0; i < 4; i++) {
           const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'square'; o.frequency.value = i % 2 ? 660 : 880;
-          const t = t0 + i * 0.28;
+          const t = t0 + i * 0.25;
           g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
           g.gain.setValueAtTime(0.07, t + 0.22); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
           o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t + 0.27); window.__statrnCodeOsc.push(o);
