@@ -61,3 +61,7 @@ input:focus{outline:2px solid #0F1B2D;outline-offset:2px}
 a[download][href*="/slides/"] { order: 1; }
 a[download][href*="/notes/"] { order: 2; }
 a[download][href*="/worksheets/"] { order: 3; }
+/* Centered footer */
+footer > div { align-items: center; text-align: center; }
+footer > div > div { justify-content: center !important; }
+footer > div > div > div { justify-content: center; }

@@ -51,10 +51,10 @@ DC.define('Cart', class Component extends DCLogic {
       lines: lines.map((x) => {
         const b = !!x.items;
         const first = b ? CATALOG.find((c) => c.id === x.items[0]) : x;
-        return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: b ? x.items.length + ' products, save $' + (x.was - x.price) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); } };
+        return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: b ? x.items.length + ' products, save $' + (x.was - x.price).toFixed(2) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); } };
       }),
       countText: lines.length === 1 ? '1 item' : lines.length + ' items',
-      totalText: '$' + total,
+      totalText: '$' + total.toFixed(2),
       showUpsell: total > 99 && !cart.includes('b-all'),
       switchAll: () => save(['b-all'])
     };

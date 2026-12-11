@@ -81,14 +81,14 @@ DC.define('Shop', class Component extends DCLogic {
       ccLine: ccLevel === 0 ? 'Code blue! Your crash cart is empty. Stock it up.' : ccLevel === 5 ? 'Fully stocked. You are ready for anything.' : 'You\u2019ve got this. Keep stocking your cart.',
       empty: lines.length === 0,
       full: lines.length > 0,
-      lines: lines.map((x) => { const bb = !!x.items; const first = bb ? CATALOG.find((c) => c.id === x.items[0]) : x; return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: bb ? x.items.length + ' products, save $' + (x.was - x.price) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); } }; }),
+      lines: lines.map((x) => { const bb = !!x.items; const first = bb ? CATALOG.find((c) => c.id === x.items[0]) : x; return { name: x.name, img: first.cover, priceText: '$' + x.price, detail: bb ? x.items.length + ' products, save $' + (x.was - x.price).toFixed(2) : x.format, remove: () => { save(cart.filter((c) => c !== x.id)); codeBlue(); } }; }),
       countText: lines.length === 1 ? '1 item' : lines.length + ' items',
-      totalText: '$' + total,
+      totalText: '$' + total.toFixed(2),
       showUpsell: total > 99 && !cart.includes('b-all'),
       switchAll: () => save(['b-all']),
       checkout: () => this.setState({ coNote: true }),
       coNote: !!st.coNote,
-      mbarText: 'Crash cart: ' + (lines.length === 1 ? '1 item' : lines.length + ' items') + ' · $' + total,
+      mbarText: 'Crash cart: ' + (lines.length === 1 ? '1 item' : lines.length + ' items') + ' · $' + total.toFixed(2),
       cartLinkText: 'See your crash cart'
     };
   }
