@@ -323,9 +323,25 @@ function hideShop(name, t) {
   if (/Shop\.dc\.html|Product\.dc\.html|Cart\.dc\.html/.test(t) && !['Shop', 'Product', 'Cart'].includes(name)) throw new Error(name + ': shop link left while the shop is hidden');
   return t;
 }
+/* Chapter pages: the chapter list is a drop-down on every screen size, and the chapter's
+   downloadable files sit right under it (moved out of the article, same template scope). */
+const CHAPTER_NAMES = new Set(Object.values(CHAPTER_DESIGN));
+function chapterFilesUnderMenu(name, t) {
+  const open = '<template data-sc="if" value="{{hasPdf}}"';
+  const i = t.indexOf(open);
+  if (i < 0 || t.indexOf(open, i + 1) >= 0) throw new Error(name + ': chapter files block not found once');
+  const re = /<template\b|<\/template>/g; re.lastIndex = i; let depth = 0, m, end = -1;
+  while ((m = re.exec(t))) { depth += m[0] === '</template>' ? -1 : 1; if (!depth) { end = m.index + m[0].length; break; } }
+  if (end < 0) throw new Error(name + ': chapter files block not closed');
+  const block = t.slice(i, end); t = t.slice(0, i) + t.slice(end);
+  const k = t.indexOf('</aside>');
+  if (k < 0 || t.indexOf('</aside>', k + 1) >= 0) throw new Error(name + ': chapter list not found once');
+  return t.slice(0, k + 8) + '\n<div class="ch-files">' + block + '</div>' + t.slice(k + 8);
+}
 function designTemplate(name, root) {
   let t = toTemplate(plainDownloads(D[name].body));
   if (TEMPLATE_FIX[name]) t = TEMPLATE_FIX[name](t);
+  if (CHAPTER_NAMES.has(name)) t = chapterFilesUnderMenu(name, t);
   if (!SHOP) t = hideShop(name, t);
   if (!DONATE && name === 'Header') {
     const m = /<a href="Donate\.dc\.html"[\s\S]*?<\/a>/.exec(t);
@@ -488,6 +504,7 @@ function writeThanks() {
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">STAT-RN</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Thanks! It went through.</h1>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">We got your message. If you joined a waitlist, we'll email you when it opens.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4657">Charted and timed. Because if it isn’t documented, it didn’t happen.</p>
 <a href="../" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none">Back to STAT-RN</a>
 </main>
 </body>
@@ -497,7 +514,7 @@ function writeThanks() {
   fs.writeFileSync(path.join(OUT, 'thanks', 'index.html'), html);
   const nf = html.replace(/\.\.\//g, '/').replace('Thanks! It went through.', 'This page called in sick.')
     .replace("We got your message. If you joined a waitlist, we'll email you when it opens.", 'The link may be old, or the page moved. Try the home page or pick a course from the menu.')
-    .replace('Back to STAT-RN', 'Go to the home page').replace(/<title>[^<]*/, '<title>Page not found | STAT-RN').replace(/<link rel="canonical"[^\n]*\n/, '');
+    .replace('Charted and timed. Because if it isn’t documented, it didn’t happen.', 'Don’t worry, it’s not a code. Just a lost link that needs a little reorientation to time and place.').replace('Back to STAT-RN', 'Go to the home page').replace(/<title>[^<]*/, '<title>Page not found | STAT-RN').replace(/<link rel="canonical"[^\n]*\n/, '');
   fs.writeFileSync(path.join(OUT, '404.html'), nf);
 }
 
