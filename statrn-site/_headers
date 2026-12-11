@@ -92,7 +92,19 @@
 /media/*
   Cache-Control: public, max-age=604800
 
+/pathopharm/media/ace-inhibitors.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/aki.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/anticoagulants.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/beta-blockers.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
@@ -101,6 +113,10 @@
   Cache-Control: public, max-age=2592000
 
 /pathopharm/media/copd-vs-asthma.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/digoxin.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
@@ -117,6 +133,10 @@
   Cache-Control: public, max-age=2592000
 
 /pathopharm/media/increased-icp.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/insulin.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
