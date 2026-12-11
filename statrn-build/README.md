@@ -18,5 +18,6 @@ The shop is hidden by default: no Shop button, no home-page shop section, no /sh
 
 - Hidden (default): `node build.js <src> <out> <fnDir>`, then `node deploy.js <out> <siteId>` (no functions).
 - Shop on: `SHOP=1 node build.js <src> <out> <fnDir>`, then `node deploy.js <out> <siteId> <fnDir>`.
+- Donate on: add `DONATE=1` before `node build.js` (set your donation link in design/Donate.dc.html first).
 
 The site's auto-publish is locked, so publish each deploy with `POST /sites/<siteId>/deploys/<deployId>/restore`.

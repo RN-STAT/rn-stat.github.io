@@ -14,6 +14,10 @@ const DESIGN = path.join(SRC, 'design');
 const SITE = 'https://statrneducation.com';
 const FN = process.argv[4] ? path.resolve(process.argv[4]) : null;
 const PAID = new Set();
+/* The shop is hidden unless the build runs with SHOP=1. Its pages, links and checkout functions stay in this build, ready to turn on. */
+const SHOP = process.env.SHOP === '1';
+/* The Donate button and page are hidden unless the build runs with DONATE=1. */
+const DONATE = process.env.DONATE === '1';
 let FN_DATA = null;
 const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
 
@@ -307,9 +311,27 @@ const TEMPLATE_FIX = {
   Cart: (t) => cartCheckout(t),
   Shop: (t) => shopCheckout(shopMerch(t))
 };
+function hideShop(name, t) {
+  if (name === 'Header') {
+    const m = /<a href="Shop\.dc\.html" aria-current="\{\{shopCurrent\}\}"[\s\S]*?<\/a>/.exec(t);
+    if (!m) throw new Error('header shop link not found'); t = t.replace(m[0], '');
+  }
+  if (name === 'Main') {
+    const m = /<section id="shop"[\s\S]*?<\/section>\n/.exec(t);
+    if (!m || /<section/.test(m[0].slice(8))) throw new Error('home shop section not found cleanly'); t = t.replace(m[0], '');
+  }
+  if (/Shop\.dc\.html|Product\.dc\.html|Cart\.dc\.html/.test(t) && !['Shop', 'Product', 'Cart'].includes(name)) throw new Error(name + ': shop link left while the shop is hidden');
+  return t;
+}
 function designTemplate(name, root) {
   let t = toTemplate(plainDownloads(D[name].body));
   if (TEMPLATE_FIX[name]) t = TEMPLATE_FIX[name](t);
+  if (!SHOP) t = hideShop(name, t);
+  if (!DONATE && name === 'Header') {
+    const m = /<a href="Donate\.dc\.html"[\s\S]*?<\/a>/.exec(t);
+    if (!m) throw new Error('header donate link not found'); t = t.replace(m[0], '');
+  }
+  if (!DONATE && name !== 'Donate' && /Donate\.dc\.html/.test(t)) throw new Error(name + ': donate link left while donations are hidden');
   t = t.replace(/action="(\.\.\/)?thanks\/"/g, `action="${root}thanks/"`);
   return fixBlobs(t, root);
 }
@@ -394,7 +416,7 @@ function main() {
     'Free nursing study notes for A&P, pathophysiology, pharmacology and pediatrics, with NCLEX-style quizzes, flashcards and a question of the day. Built by a nursing student.', { extraBody: NETLIFY_FORMS }));
   writePage(page('About', 'about/', 'About STAT-RN | Built by a nursing student, for nursing students',
     'Who makes STAT-RN, why it is free, and how to send feedback or report a mistake in the notes.'));
-  writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
+  if (DONATE) writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
     'STAT-RN is always free for nursing students. A small one-time or monthly donation covers hosting and the statrneducation.com domain.'));
   writePage(page('Legal', 'policies/', 'Policies | Privacy, terms and refunds | STAT-RN',
     'How STAT-RN handles your data, the terms for using the site and shop, and the refund policy for digital study guides.'));
@@ -402,10 +424,10 @@ function main() {
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
     'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.'));
-  writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
+  if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
     'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
-  writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
-  for (const p of cat) {
+  if (SHOP) writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
+  for (const p of SHOP ? cat : []) {
     writePage(page('Product', `shop/${p.id}/`, `${p.name} | STAT-RN Shop`,
       `${p.name}: ${p.what} ${p.format}, $${p.price}. From the STAT-RN shop for nursing students.`.slice(0, 300),
       { catalog: true, identity: { 'statrn-product': p.id } }));
@@ -454,10 +476,10 @@ function main() {
 
   // thank-you page (no-JS form fallback)
   writeThanks();
-  writeOrderPage();
+  if (SHOP) writeOrderPage();
   writeMeta();
   writeFunctions();
-  console.log('pages', pages.length);
+  console.log('pages', pages.length, SHOP ? '(shop on)' : '(shop hidden)', DONATE ? '(donate on)' : '(donate hidden)');
 }
 
 function writeThanks() {
@@ -547,6 +569,7 @@ function writeMeta() {
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+  fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n'));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
   // media and files that are present
