@@ -41,11 +41,17 @@ function sellable(id) {
 }
 const allIds = () => Object.keys(data.products).concat(Object.keys(data.bundles));
 const nameOf = (id) => (data.products[id] || data.bundles[id] || {}).name || id;
+const priceOf = (id) => (data.products[id] || data.bundles[id] || {}).price;
 
 /* id -> active one-time USD Stripe price for that product. Looked up by the price's lookup key (= id),
    else by a Stripe product whose ID or name is "statrn_<id>" (the products the sync script made). */
 async function pricesFor(ids) {
   const out = {};
+  const usdPrice = async (prod, id) => {
+    const pr = await stripe('GET', '/prices', { product: prod.id, active: 'true', type: 'one_time', limit: '10' });
+    const usd = pr.data.filter((p) => p.currency === 'usd');
+    return usd.find((p) => p.id === prod.default_price) || usd[0] || null;
+  };
   for (let i = 0; i < ids.length; i += 10) {
     const chunk = ids.slice(i, i + 10);
     const q = { active: 'true', limit: '100', type: 'one_time' };
@@ -60,15 +66,21 @@ async function pricesFor(ids) {
       const r = await stripe('GET', '/products/search', { query: "active:'true' AND name:'statrn_" + id + "'", limit: '1' });
       prod = r.data[0] || null;
     }
-    if (!prod) continue;
-    const pr = await stripe('GET', '/prices', { product: prod.id, active: 'true', type: 'one_time', limit: '10' });
-    const usd = pr.data.filter((p) => p.currency === 'usd');
-    out[id] = usd.find((p) => p.id === prod.default_price) || usd[0];
-    if (!out[id]) delete out[id];
+    if (prod) { const p = await usdPrice(prod, id); if (p) out[id] = p; continue; }
+    // A product made by hand in Stripe with the store's exact name, e.g. "A&P I Lab Booklet".
+    // Used only when its price matches the store price, so nobody is charged a different amount.
+    const name = nameOf(id), want = Math.round(Number(priceOf(id)) * 100);
+    if (!name || !want) continue;
+    const r = await stripe('GET', '/products/search', { query: "active:'true' AND name:'" + name.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'", limit: '10' });
+    const norm = (x) => String(x || '').trim().toLowerCase();
+    for (const pd of r.data.filter((x) => norm(x.name) === norm(name))) {
+      const p = await usdPrice(pd, id);
+      if (p && p.unit_amount === want) { out[id] = p; break; }
+      if (p) console.log('price mismatch for ' + id + ': Stripe ' + p.unit_amount + ' cents, store ' + want + ' cents');
+    }
   }
   return out;
 }
-
 /* products a set of paid ids gives access to (bundles expanded) */
 function entitled(ids) {
   const set = new Set();

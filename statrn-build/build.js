@@ -210,11 +210,11 @@ function writeCatalog() {
     const rel = o.file ? decodeURIComponent(fixBlobs(o.file, '')) : '';
     const has = !!rel && fs.existsSync(path.join(SRC, rel));
     if (rel) PAID.add(rel);
-    fnProducts[o.id] = { name: o.name, file: has ? path.basename(rel) : null };
+    fnProducts[o.id] = { name: o.name, price: o.price, file: has ? path.basename(rel) : null };
     const r = strip(o); delete r.file; r.deliverable = has; return r;
   });
   const B = bun.map((o) => {
-    fnBundles[o.id] = { name: o.name, items: o.items };
+    fnBundles[o.id] = { name: o.name, price: o.price, items: o.items };
     const r = strip(o); r.deliverable = o.items.every((id) => fnProducts[id] && fnProducts[id].file); return r;
   });
   FN_DATA = { products: fnProducts, bundles: fnBundles };
