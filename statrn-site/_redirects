@@ -1,0 +1,7 @@
+# Shop hidden for now: its old addresses go to the home page.
+/shop /  302
+/shop/* /  302
+/cart /  302
+/cart/* /  302
+/order-complete /  302
+/order-complete/* /  302
