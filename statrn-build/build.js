@@ -794,6 +794,7 @@ function writeMeta() {
     let nb = 0;
     const walkB = (d) => { for (const f of fs.readdirSync(d)) { const q = path.join(d, f); const st = fs.statSync(q); if (st.isDirectory()) walkB(q); else if (f.endsWith('.html')) {
       let h = fs.readFileSync(q, 'utf8'); if (!h.includes('STAT-RN')) continue;
+      h = h.split('© 2026 STAT-RN. ').join('© 2026 STAT-RN. All rights reserved. STAT-RN, the heartbeat logo, and Study Till Absolutely Tired™ are trademarks of STAT-RN. ');
       h = brand(h); if (h.includes('srn-d') && !h.includes('.srn-d{')) { h = h.replace('</head>', CSS + '</head>'); h = h.replace(/<\/body>(?![\s\S]*<\/body>)/, JS + '</body>'); }
       fs.writeFileSync(q, h); nb++; } } };
     walkB(OUT); console.log('brand mark pages', nb);
