@@ -54,6 +54,9 @@ DC.define('Product', class Component extends DCLogic {
   const S = window.STATRN_SHOP;
   v.paying = !!st.paying; v.payErr = !!st.payErr; v.payErrText = st.payErr || '';
   const pay = (ids) => { if (!S || st.paying) return; this.setState({ paying: true, payErr: '' }); S.start(ids).then((msg) => this.setState({ paying: false, payErr: msg })); };
+
+  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming ' + new Date(o.available).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  v.soonLabel = soonOf(p); v.canAdd = !v.soonLabel; v.isSoon = !!v.soonLabel;
   const ok = !!(S && S.isReady(p.id));
   v.hasCheckout = ok; v.noCheckout = !ok;
   v.buyLabel = st.paying ? 'Opening secure checkout…' : 'Check out now · $' + p.price;

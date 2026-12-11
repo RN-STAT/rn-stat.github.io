@@ -63,7 +63,7 @@ for (const n of NAMES) D[n] = readDesign(n);
  * Only the A&P lab products and the A&P Lab Bundle are listed. The other
  * products stay in the design so they can come back by setting ALL_PRODUCTS=1. */
 const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
-const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
+const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'textbook', 'ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
 const HIDDEN_PRODUCTS = [];
 function must(name, t, a, b) {
   const n = t.split(a).length - 1;
@@ -81,12 +81,12 @@ if (AP_ONLY) {
     if (n === 'Shop') c = c.replace(/const STAGES = \[[^\n]*\];/, 'const STAGES = [];');
     D[n].code = c;
   }
-  if (HIDDEN_PRODUCTS.length !== 8) throw new Error('A&P-only shop: expected 8 hidden products, got ' + HIDDEN_PRODUCTS.length);
+  if (HIDDEN_PRODUCTS.length !== 7) throw new Error('A&P-only shop: expected 7 hidden products, got ' + HIDDEN_PRODUCTS.length);
   const SOON = `<section id="coming-soon" aria-labelledby="soon-h" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
 <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">COMING SOON</span>
 <h2 id="soon-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">More guides are on the way. Please hold for report.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">The NCLEX® Prep Textbook is still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, it’s pending.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">The NCLEX-RN® Prep Textbook is done and goes on sale Dec 25: use code DEC25 for 25% off through Jan 1. The rest of the guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Want first dibs? Join the waitlist and we’ll tell you the second they drop. No call light needed.</p>
 <a href="Main.dc.html#waitlist" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #0F1B2D; color: #FFFFFF; font-weight: 600; text-decoration: none">Join the waitlist</a>
 </div>
@@ -98,11 +98,11 @@ if (AP_ONLY) {
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
   s = must('Shop', s, 'Save up to $184 with a bundle', 'Launch prices: save $10.97 with the A&amp;P Lab Bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
-    'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
-  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>9</span><span style="font-size: 13px; color: #D5DBE3">printable products');
+    'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide and Prep Textbook for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
+  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>10</span><span style="font-size: 13px; color: #D5DBE3">printable products');
   s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
   s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>74</span><span style="font-size: 13px; color: #D5DBE3">diseases covered');
-  s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
+  s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide and Prep Textbook for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
   s = must('Shop', s, 'Everything for one semester, or everything at once.', 'All four A&amp;P lab guides in one download.');
   const b0 = s.indexOf('<section id="bundles"'), b1 = s.indexOf('</section>', b0);
   let sec = s.slice(b0, b1);
@@ -127,13 +127,14 @@ if (AP_ONLY) {
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
   m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
   m = must('Main', m, 'From $17 →', '$9.99 →');
-  m = must('Main', m, '>Clinical tools</h3>', '>Coming soon</h3>');
-  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'The NCLEX® Prep Textbook. Still charting. Please hold for report.');
-  m = must('Main', m, 'From $10 →', 'Join the waitlist →');
+  m = must('Main', m, '>Clinical tools</h3>', '>NCLEX prep book</h3>');
+  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'The NCLEX-RN® Prep Textbook: 96 topics, 160 questions, and 6 Next Gen case studies.');
+  m = must('Main', m, 'From $10 →', 'See the book →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
   m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $24.99 for all four (you save $10.97).');
-  m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>Coming soon<\/h3>)/, (x, r) => '<a href="#waitlist"' + r);
-  if (!/<a href="#waitlist"[^>]*><h3[^>]*>Coming soon<\/h3>/.test(m)) throw new Error('Main: coming-soon card link not set');
+  m = must('Main', m, '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"', "<section id=\"textbook-promo\" aria-labelledby=\"tbp-h\" style=\"max-width: 1200px; margin: 0 auto; padding: 24px 32px 8px; box-sizing: border-box\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 28px; border-radius: 20px; background: #0F1B2D; color: #FFFFFF\">\n<a href=\"/shop/textbook/\" style=\"flex: 0 0 auto; display: block\"><img src=\"/_blob/9a560f3e07a694227813daf9229daea6\" alt=\"Cover of the NCLEX-RN Prep Textbook\" width=\"180\" height=\"233\" loading=\"lazy\" style=\"display: block; width: 180px; height: auto; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.45)\"></a>\n<div style=\"flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px\">\n<span id=\"tbp-badge\" style=\"align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #FFE58A; color: #0F1B2D; font-size: 12px; font-weight: 700; letter-spacing: 1px\">{{tbpBadge}}</span>\n<h2 id=\"tbp-h\" style=\"margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.1\">NCLEX-RN\u00ae Prep Textbook</h2>\n<p style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #D5DBE3\">96 review topics, 160 practice questions, and 6 Next Gen case studies, with a rationale for every answer. Built on the 2026 NCLEX-RN\u00ae test plan.</p>\n<p id=\"tbp-line\" style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #FFE58A; font-weight: 600\">{{tbpLine}}</p>\n<a href=\"/shop/textbook/\" style=\"align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 10px; background: #C8102E; color: #FFFFFF; font-weight: 600; text-decoration: none\">See it in the shop \u2192</a>\n</div></div>\n\n</section>\n" + '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"');
+  m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>NCLEX prep book<\/h3>)/, (x, r) => '<a href="/shop/textbook/"' + r);
+  if (!/<a href="\/shop\/textbook\/"[^>]*><h3[^>]*>NCLEX prep book<\/h3>/.test(m)) throw new Error('Main: coming-soon card link not set');
   D.Main.body = m;
 }
 
@@ -184,7 +185,7 @@ function shopWaitlist(id, dark) {
 function productCheckout(t) {
   const btn = '<button type="button" onClick="{{add}}" disabled="{{added}}" style="{{addStyle}}">{{addLabel}}</button>';
   if (!t.includes(btn)) throw new Error('product add button not found');
-  return t.replace(btn, btn + `
+  return t.replace(btn, `<template data-sc="if" value="{{canAdd}}">${btn}</template><template data-sc="if" value="{{isSoon}}"><span style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 12px; background: #FFF3C4; border: 1.5px solid #E0B800; color: #0F1B2D; font-size: 17px; font-weight: 700">{{soonLabel}}</span></template>` + `
 <template data-sc="if" value="{{hasCheckout}}"><button type="button" onClick="{{buyNow}}" disabled="{{paying}}" data-checkout style="display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 12px; background: #0F1B2D; color: #FFFFFF; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer">{{buyLabel}}</button></template>
 <template data-sc="if" value="{{payErr}}"><p role="alert" style="flex: 1 1 100%; margin: 0; padding: 12px 14px; border-radius: 10px; background: #FDECEE; border: 1px solid #F3B8C0; color: #8A1023; font-size: 15px">{{payErrText}}</p></template>
 <template data-sc="if" value="{{noCheckout}}"><div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 10px; padding: 16px; border: 1.5px dashed #C5CCD6; border-radius: 12px; background: #F7F8FA"><button type="button" disabled style="align-self: flex-start; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 0; background: #C5CCD6; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600">Checkout coming soon</button>${shopWaitlist('wl-product', false)}</div></template>`);
@@ -236,8 +237,16 @@ const SHOP_LIVE = `
 const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
   if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
 const EXTRA = {
+  Main: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  const v = base.call(this); const n = Date.now(), a = Date.parse('2026-12-25T00:00:00-05:00'), e = Date.parse('2027-01-02T00:00:00-05:00');
+  v.tbpBadge = n < a ? 'COMING DEC 25' : n < e ? 'CHRISTMAS SALE' : 'NEW';
+  v.tbpLine = n < a ? 'Christmas sale: 25% off with code DEC25, Dec 25 to Jan 1.' : n < e ? 'On sale now: 25% off with code DEC25 through Jan 1.' : 'Instant PDF download, $47.99.';
+  return v; }; })(DC.registry('Main'));`,
   Product: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const st = this.state || {}; const p = v.p;${SHOP_LIVE}
+
+  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming ' + new Date(o.available).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  v.soonLabel = soonOf(p); v.canAdd = !v.soonLabel; v.isSoon = !!v.soonLabel;
   const ok = !!(S && S.isReady(p.id));
   v.hasCheckout = ok; v.noCheckout = !ok;
   v.buyLabel = st.paying ? 'Opening secure checkout…' : 'Check out now · $' + p.price;
@@ -262,6 +271,9 @@ const EXTRA = {
 ` + LISTEN('Cart'),
   Shop: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const st = this.state || {}; v.wlProduct = 'Merch';${WL}${SHOP_LIVE}
+  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming ' + new Date(o.available).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  v.products = (v.products || []).map((p) => { const sl = soonOf(p); return sl ? Object.assign({}, p, { added: true, addLabel: sl, add: () => {},
+    addStyle: 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid #E0B800; font: inherit; font-weight: 700; background: #FFF3C4; color: #0F1B2D; cursor: default' }) : p; });
   let ids = []; try { ids = JSON.parse(localStorage.getItem('statrn-cart') || '[]'); } catch (e) {}
   const all = window.STATRN_CATALOG.concat(window.STATRN_BUNDLES);
   const notReady = ids.filter((id) => !(S && S.isReady(id))).map((id) => (all.find((x) => x.id === id) || {}).name).filter(Boolean);
@@ -288,7 +300,7 @@ function writeCatalog() {
     const rel = o.file ? decodeURIComponent(fixBlobs(o.file, '')) : '';
     const has = !!rel && fs.existsSync(path.join(SRC, rel));
     if (rel) PAID.add(rel);
-    fnProducts[o.id] = { name: o.name, price: o.price, file: has ? path.basename(rel) : null };
+    fnProducts[o.id] = Object.assign({ name: o.name, price: o.price, file: has ? path.basename(rel) : null }, o.sale ? { sale: o.sale } : {}, o.available ? { available: o.available } : {});
     const r = strip(o); delete r.file; r.deliverable = has; return r;
   });
   const B = bun.map((o) => {
@@ -324,6 +336,13 @@ ${C.map(line).join('\n')}
   var BUNDLES = [
 ${B.map(line).join('\n')}
   ];
+  /* Scheduled launch and sale: before "available" the product shows as coming soon; during "sale" it shows the
+     sale price next to the regular price. Checkout charges whatever the server's clock says. */
+  var now = Date.now();
+  CATALOG.forEach(function (o) {
+    if (o.available && now < Date.parse(o.available)) { o.deliverable = false; if (o.soonBadge) o.badge = o.soonBadge; if (o.soonFormat) o.format = o.soonFormat; }
+    else if (o.sale && now >= Date.parse(o.sale.start) && now < Date.parse(o.sale.end)) { if (o.sale.price) { o.regular = o.price; o.price = o.sale.price; } o.onSale = true; if (o.sale.badge) o.badge = o.sale.badge; if (o.sale.format) o.format = o.sale.format; }
+  });
   window.STATRN_CATALOG = CATALOG.map(fix);
   window.STATRN_BUNDLES = BUNDLES.map(fix);
 })();

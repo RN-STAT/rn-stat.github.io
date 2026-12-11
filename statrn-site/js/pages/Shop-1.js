@@ -104,6 +104,9 @@ DC.define('Shop', class Component extends DCLogic {
   const S = window.STATRN_SHOP;
   v.paying = !!st.paying; v.payErr = !!st.payErr; v.payErrText = st.payErr || '';
   const pay = (ids) => { if (!S || st.paying) return; this.setState({ paying: true, payErr: '' }); S.start(ids).then((msg) => this.setState({ paying: false, payErr: msg })); };
+  const soonOf = (o) => (o && o.available && Date.now() < Date.parse(o.available)) ? 'Coming ' + new Date(o.available).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  v.products = (v.products || []).map((p) => { const sl = soonOf(p); return sl ? Object.assign({}, p, { added: true, addLabel: sl, add: () => {},
+    addStyle: 'min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1.5px solid #E0B800; font: inherit; font-weight: 700; background: #FFF3C4; color: #0F1B2D; cursor: default' }) : p; });
   let ids = []; try { ids = JSON.parse(localStorage.getItem('statrn-cart') || '[]'); } catch (e) {}
   const all = window.STATRN_CATALOG.concat(window.STATRN_BUNDLES);
   const notReady = ids.filter((id) => !(S && S.isReady(id))).map((id) => (all.find((x) => x.id === id) || {}).name).filter(Boolean);
