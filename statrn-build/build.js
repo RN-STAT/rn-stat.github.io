@@ -448,15 +448,16 @@ function holidayLogo(t) {
   const conf = [[3, 39], [7, 38.2], [11.5, 39.3], [28, 39.4], [33, 38.4], [37, 39.2], [1, 38], [39, 38]];
   const confCol = ['#FF3B5C', '#3AA0FF', '#FFD84D', '#2FE0C8', '#FF5BD1', '#8E5BFF'];
   const tree = '<svg class="statrn-pulse holi" width="1.25em" height="1.25em" viewBox="0 0 40 40" aria-hidden="true" style="display: inline-block; vertical-align: -0.2em; margin: 0 0.12em; overflow: visible">'
-    + '<defs><linearGradient id="holiG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FBF5F"></stop><stop offset=".55" stop-color="#1F8A3E"></stop><stop offset="1" stop-color="#11602A"></stop></linearGradient><radialGradient id="holiS"><stop offset="0" stop-color="#FFF7B0" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFD84D" stop-opacity="0"></stop></radialGradient></defs>'
+    + '<defs><linearGradient id="holiG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3FBF5F"></stop><stop offset=".55" stop-color="#1F8A3E"></stop><stop offset="1" stop-color="#11602A"></stop></linearGradient><filter id="holiB" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation=".9"></feGaussianBlur></filter><radialGradient id="holiS"><stop offset="0" stop-color="#FFF7B0" stop-opacity=".95"></stop><stop offset="1" stop-color="#FFD84D" stop-opacity="0"></stop></radialGradient></defs>'
     + '<rect x="18.3" y="33" width="3.4" height="4" fill="#7A4A2A"></rect>'
     + '<path d="M4 34 Q8 35.6 12 34 Q16 35.8 20 34 Q24 35.8 28 34 Q32 35.6 36 34 L24 20 H16 Z" fill="url(#holiG)"></path>'
     + '<path d="M7 25.5 Q10.5 27 14 25.5 Q17 27.2 20 25.5 Q23 27.2 26 25.5 Q29.5 27 33 25.5 L22.5 12.5 H17.5 Z" fill="url(#holiG)"></path>'
     + '<path d="M10.5 17 Q13.5 18.4 16.5 17 Q20 18.6 23.5 17 Q26.5 18.4 29.5 17 L20 4.5 Z" fill="url(#holiG)"></path>'
     + '<path d="M13 13.5 Q20 17.5 26.5 12.5 M9.8 21.8 Q20 27.5 30.3 21 M6.8 30.2 Q20 36 33.4 29.5" fill="none" stroke="#B9A6FF" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 1.7" class="tinsel"></path>'
     + '<path d="M13 13.5 Q20 17.5 26.5 12.5 M9.8 21.8 Q20 27.5 30.3 21 M6.8 30.2 Q20 36 33.4 29.5" fill="none" stroke="#9C86F2" stroke-width=".8" stroke-linecap="round" opacity=".85"></path>'
-    + orn.map(([x, y, c], i) => '<circle class="orn" style="animation-delay:' + f(i * 0.23) + 's" cx="' + x + '" cy="' + y + '" r="1.3" fill="' + c + '"></circle>').join('')
-    + ornStars.map(([x, y, c], i) => '<path class="orn" style="animation-delay:' + f(0.4 + i * 0.5) + 's" d="' + star(x, y, 1.9, 0.8) + '" fill="' + c + '"></path>').join('')
+    + orn.map(([x, y, c], i) => '<circle class="halo g' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r="3" fill="' + c + '" filter="url(#holiB)"></circle>').join('')
+    + orn.map(([x, y, c], i) => '<circle class="orn g' + (i % 3) + '" cx="' + x + '" cy="' + y + '" r="1.35" fill="' + c + '"></circle><circle class="orn g' + (i % 3) + '" cx="' + f(x - 0.4) + '" cy="' + f(y - 0.45) + '" r=".45" fill="#FFFFFF"></circle>').join('')
+    + ornStars.map(([x, y, c], i) => '<path class="orn g' + ((i + 1) % 3) + '" d="' + star(x, y, 1.9, 0.8) + '" fill="' + c + '"></path>').join('')
     + '<rect x="6.5" y="33.5" width="7" height="5" rx=".6" fill="#E0233F"></rect><rect x="9.4" y="33.5" width="1.2" height="5" fill="#FFD84D"></rect><path d="M10 33.5 q-2.2 -2.2 -3 -.4 q1.2 .9 3 .4 q2.2 -2.2 3 -.4 q-1.2 .9 -3 .4" fill="none" stroke="#FFD84D" stroke-width=".8"></path>'
     + '<rect x="26" y="32.5" width="7.5" height="6" rx=".6" fill="#8E5BFF"></rect><rect x="29.15" y="32.5" width="1.2" height="6" fill="#FFB8E6"></rect><rect x="26" y="34.9" width="7.5" height="1.1" fill="#FFB8E6"></rect>'
     + '<rect x="14.5" y="35" width="4.5" height="3.6" rx=".5" fill="#3AA0FF"></rect><rect x="16.25" y="35" width="1" height="3.6" fill="#FFFFFF"></rect>'
@@ -478,13 +479,14 @@ function holidayLogo(t) {
     + burst(9, 13, 0.55, 'k2', '#FFFFFF', ['#3A6BFF', '#FF4D5E'], '#9DB4FF')
     + burst(39, 9, 0.6, 'k3', '#FFE58A', ['#FF4D5E', '#FFB13B'], '#FFE58A')
     + burst(24, 11, 1, 'k1', '#FFFFFF', ['#FF3B4F', '#FF3B4F', '#5B7CFF'], '#7F9BFF') + '</svg>';
-  const css = '<style>.holi .orn{animation:holiTwinkle 1.6s ease-in-out infinite}.holi .glow{animation:holiGlow 2.4s ease-in-out infinite}.holi .tinsel{animation:holiTinsel 1.2s linear infinite}'
-    + '@keyframes holiTwinkle{0%,100%{opacity:1}50%{opacity:.35}}@keyframes holiGlow{0%,100%{opacity:.55}50%{opacity:1}}@keyframes holiTinsel{to{stroke-dashoffset:-3.6}}'
+  const css = '<style>.holi .orn{animation:holiBlink 1.5s steps(1,end) infinite}.holi .halo{opacity:0;animation:holiHalo 1.5s steps(1,end) infinite}.holi .g1{animation-delay:.5s}.holi .g2{animation-delay:1s}'
+    + '.holi .glow{animation:holiGlow 1.5s ease-in-out infinite}.holi .tinsel{animation:holiTinsel 1.2s linear infinite}'
+    + '@keyframes holiBlink{0%{opacity:1}66%{opacity:.3}}@keyframes holiHalo{0%{opacity:.9}66%{opacity:0}}@keyframes holiGlow{0%,100%{opacity:.45}50%{opacity:1}}@keyframes holiTinsel{to{stroke-dashoffset:-3.6}}'
     + '.holi .fwr{stroke-dasharray:22 200;stroke-dashoffset:22;opacity:0;animation:holiRocket 3s ease-out infinite}.holi .fwb{transform-origin:0 0;opacity:0;animation:holiBurst 3s ease-out infinite}'
     + '.holi .k2{animation-delay:1s}.holi .k3{animation-delay:2s}'
     + '@keyframes holiRocket{0%{stroke-dashoffset:22;opacity:1}24%{stroke-dashoffset:-78;opacity:1}27%,100%{stroke-dashoffset:-78;opacity:0}}'
     + '@keyframes holiBurst{0%,24%{transform:scale(.08);opacity:0}28%{opacity:1}55%{transform:scale(1);opacity:1}100%{transform:scale(1.12) translateY(2px);opacity:0}}'
-    + '@media (prefers-reduced-motion: reduce){.holi .orn,.holi .glow,.holi .tinsel{animation:none}.holi .fwr{display:none}.holi .fwb{animation:none;opacity:1}}</style>';
+    + '@media (prefers-reduced-motion: reduce){.holi .orn,.holi .glow,.holi .tinsel{animation:none}.holi .halo{animation:none;opacity:.6}.holi .fwr{display:none}.holi .fwb{animation:none;opacity:1}}</style>';
   const rep = '<template data-sc="if" value="{{logoNormal}}">' + m[0] + '</template><template data-sc="if" value="{{logoXmas}}">' + tree + '</template><template data-sc="if" value="{{logoNY}}">' + fw + '</template>';
   t = t.replace(m[0], rep);
   const h = t.indexOf('<header style=');
