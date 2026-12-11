@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your order | STAT-RN</title>
+<meta name="description" content="Download your STAT-RN study guides.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://statrneducation.com/order-complete/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAT-RN">
+<meta property="og:title" content="Your order | STAT-RN">
+<meta property="og:description" content="Download your STAT-RN study guides.">
+<meta property="og:url" content="https://statrneducation.com/order-complete/">
+<meta property="og:image" content="https://statrneducation.com/media/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="../js/analytics.js"></script>
+</head>
+<body>
+<main style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; max-width: 720px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start">
+<p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">STAT-RN order</p>
+<h1 id="o-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Getting your downloads…</h1>
+<p id="o-msg" role="status" style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">One moment while we confirm your payment.</p>
+<ul id="o-list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%"></ul>
+<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Bookmark this page. Your download links keep working for 30 days. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
+<a href="../shop/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; font-weight: 600; text-decoration: none; background: #C8102E; color: #FFFFFF">Back to the shop</a>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), sid = q.get('session_id') || '';
+  var T = document.getElementById('o-title'), M = document.getElementById('o-msg'), L = document.getElementById('o-list'), N = document.getElementById('o-note');
+  function fail(t, m) { T.textContent = t; M.textContent = m; }
+  if (!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)) return fail('No order found', 'This page needs the link from your checkout. If you just paid, check your email for the Stripe receipt.');
+  var fn = '/.netlify/functions/order?session_id=' + encodeURIComponent(sid);
+  fetch(fn, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
+    if (x.s === 402) return fail('Payment still processing', 'Stripe hasn’t confirmed your payment yet. Refresh this page in a minute.');
+    if (x.s !== 200) return fail('We couldn’t load your order', (x.d && x.d.error) || 'Please try again, or contact us from the About page.');
+    T.textContent = 'Thanks! Your downloads are ready.';
+    M.textContent = x.d.email ? 'A receipt is on its way to ' + x.d.email + '.' : 'Your receipt is on its way.';
+    x.d.items.forEach(function (it) {
+      var li = document.createElement('li');
+      li.style.cssText = 'display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #DDE2E8; border-radius: 12px; background: #FFFFFF';
+      var n = document.createElement('span'); n.textContent = it.name; n.style.cssText = 'font-size: 17px; font-weight: 600';
+      var a = document.createElement('a'); a.href = fn + '&id=' + encodeURIComponent(it.id); a.setAttribute('download', '');
+      a.textContent = 'Download PDF'; a.setAttribute('aria-label', 'Download ' + it.name + ' (PDF)'); a.style.cssText = 'display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; font-weight: 600; text-decoration: none; background: #0F1B2D; color: #FFFFFF';
+      li.appendChild(n); li.appendChild(a); L.appendChild(li);
+    });
+    N.hidden = false;
+    try {
+      var bought = x.d.paidIds || [], c = JSON.parse(localStorage.getItem('statrn-cart') || '[]');
+      localStorage.setItem('statrn-cart', JSON.stringify(c.filter(function (id) { return bought.indexOf(id) === -1; })));
+    } catch (e) {}
+  }).catch(function () { fail('We couldn’t load your order', 'Check your connection and refresh this page.'); });
+})();
+</script>
+</body>
+</html>

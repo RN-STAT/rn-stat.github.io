@@ -16,7 +16,7 @@ node build.js <code-pack>/STAT-RN-site ../statrn-site ../statrn-functions
 
 The shop is hidden by default: no Shop button, no home-page shop section, no /shop/, /cart/ or order pages, and no checkout functions. Old shop addresses redirect to the home page.
 
-- Current live build: `node build.js <src> <out> <fnDir>` (shop and donations hidden).
+- Current live build: `SHOP=1 node build.js <src> <out> <fnDir>`, deployed with the fnDir (shop on, donations hidden).
 - Hidden (default): `node build.js <src> <out> <fnDir>`, then `node deploy.js <out> <siteId>` (no functions).
 - Shop on: `SHOP=1 node build.js <src> <out> <fnDir>`, then `node deploy.js <out> <siteId> <fnDir>`.
 - Donate on: add `DONATE=1` before `node build.js` (set your donation link in design/Donate.dc.html first).
