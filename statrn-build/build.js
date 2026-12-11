@@ -86,7 +86,7 @@ if (AP_ONLY) {
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
 <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">COMING SOON</span>
 <h2 id="soon-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">More guides are on the way. Please hold for report.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Pharm, Med-Surg, OB, Peds, and NCLEX® guides are still being written between clinicals, care plans, and a medically concerning amount of coffee. Like your patient’s 0400 labs, they’re pending.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Pharm, Med-Surg, OB, Peds, and NCLEX® guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Want first dibs? Join the waitlist and we’ll tell you the second they drop. No call light needed.</p>
 <a href="Main.dc.html#waitlist" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #0F1B2D; color: #FFFFFF; font-weight: 600; text-decoration: none">Join the waitlist</a>
 </div>

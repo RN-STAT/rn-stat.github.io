@@ -27,3 +27,20 @@
   .ch-left .ch-files > div > div:last-child { flex-direction: column; flex-wrap: nowrap !important; }
   .ch-left .ch-files a { width: 100%; box-sizing: border-box; padding: 0 14px !important; font-size: 14px !important; }
 }
+/* One page margin everywhere: content lines up with the logo (1200px column, 32px sides; 16px on phones). */
+[style*="max-width: 1000px"][style*="32px"], [style*="max-width: 1100px"][style*="32px"] { max-width: 1200px !important; }
+[style*="max-width: 860px"][style*="padding: 56px 32px"] { max-width: 1200px !important; }
+[style*="max-width: 860px"][style*="padding: 56px 32px"] > * { max-width: 820px; }
+@media (min-width: 761px) {
+  [style*="max-width: 1240px"] { max-width: 1200px !important; padding: 0 32px !important; }
+  [style*="max-width: 1240px"] > .ch-left { padding-left: 0 !important; }
+}
+@media (max-width: 760px) {
+  [style*="max-width: 1200px"][style*="32px"], [style*="max-width: 1000px"][style*="32px"],
+  [style*="max-width: 860px"][style*="32px"], [style*="max-width: 880px"][style*="32px"], [style*="max-width: 1100px"][style*="32px"] { padding-left: 16px !important; padding-right: 16px !important; }
+}
+
+/* Same file order everywhere: slides, notes, worksheet. */
+a[download][href*="/slides/"] { order: 1; }
+a[download][href*="/notes/"] { order: 2; }
+a[download][href*="/worksheets/"] { order: 3; }

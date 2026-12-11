@@ -67,7 +67,7 @@ FUN = [
     "Reassess in 24 hours, just like pain scores.",
     "If you can teach it back, you know it. Your roommate, your dog, or a very patient houseplant all count.",
     "Studying at 2 a.m. again? Same. Hydrate, then do one more page.",
-    "Got them all? Celebrate with coffee. Not the break-room kind.",
+    "Got them all? Celebrate with an energy drink. Just one. We have seen your heart rate.",
     "Wrong answers today are free. Wrong answers at the practical cost points.",
     "Say the answers out loud. Your classmates already think you talk to bones.",
     "Can't remember it? Write it, say it, point to it. Three routes beat one.",
