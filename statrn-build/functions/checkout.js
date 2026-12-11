@@ -12,7 +12,9 @@ exports.handler = async (event) => {
     try {
       const ids = S.allIds().filter(S.sellable);
       const prices = await S.pricesFor(ids);
-      return S.json(200, { ready: ids.filter((id) => prices[id]) }, { 'Cache-Control': 'public, max-age=60' });
+      const ready = ids.filter((id) => prices[id]);
+      console.log('ready check: sellable=' + ids.join(',') + ' | found=' + ready.map((id) => id + ':' + prices[id].id + (prices[id].lookup_key ? '(lookup)' : '(product ' + prices[id].product + ')')).join(',') + ' | missing=' + ids.filter((id) => !prices[id]).join(','));
+      return S.json(200, { ready }, { 'Cache-Control': 'public, max-age=60' });
     } catch (e) {
       console.error('ready check failed:', e.message);
       return S.json(200, { ready: [] });

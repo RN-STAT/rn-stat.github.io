@@ -173,7 +173,7 @@ const EXTRA = {
   v.checkoutAll = () => pay(lines.map((x) => x.id));
   const someReady = S && S.ready && S.ready.length && notReady.length < lines.length;
   v.checkoutNote = ready ? 'You pay once for everything on Stripe’s secure checkout page. Your download links appear as soon as you pay.'
-    : someReady ? 'Not on sale yet: ' + notReady.map((x) => x.name).join(', ') + '. Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest, or join the waitlist below.'
+    : (S && S.ready && S.ready.length) ? 'Not on sale yet: ' + notReady.map((x) => x.name).join(', ') + '. ' + (someReady ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest, or join the waitlist below.' : 'Join the waitlist below and we will email you when it opens.')
     : 'Checkout opens when the STAT-RN store launches. Join the waitlist and we will email you.';
   v.wlProduct = (notReady.length ? notReady : lines).map((x) => x.name).join(', ');${WL}
   return v; }; })(DC.registry('Cart'));
@@ -186,8 +186,8 @@ const EXTRA = {
   const ready = ids.length > 0 && notReady.length === 0;
   v.coLabel = st.paying ? 'Opening secure checkout…' : 'Check out · ' + v.totalText;
   v.checkout = ready ? () => pay(ids) : () => this.setState({ coNote: true });
-  v.coNoteText = (S && S.ready && S.ready.length && notReady.length < ids.length)
-    ? 'Not on sale yet: ' + notReady.join(', ') + '. Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.'
+  v.coNoteText = (S && S.ready && S.ready.length)
+    ? 'Not on sale yet: ' + notReady.join(', ') + '. ' + (notReady.length < ids.length ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest.' : 'Right now you can buy the A&P lab booklets, cards, workbook and bundle.')
     : 'Checkout opens when the STAT-RN store launches. Your crash cart is saved on this device.';
   return v; }; })(DC.registry('Shop'));
 ` + LISTEN('Shop')

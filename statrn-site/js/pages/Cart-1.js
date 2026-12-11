@@ -74,7 +74,7 @@ DC.define('Cart', class Component extends DCLogic {
   v.checkoutAll = () => pay(lines.map((x) => x.id));
   const someReady = S && S.ready && S.ready.length && notReady.length < lines.length;
   v.checkoutNote = ready ? 'You pay once for everything on Stripe’s secure checkout page. Your download links appear as soon as you pay.'
-    : someReady ? 'Not on sale yet: ' + notReady.map((x) => x.name).join(', ') + '. Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest, or join the waitlist below.'
+    : (S && S.ready && S.ready.length) ? 'Not on sale yet: ' + notReady.map((x) => x.name).join(', ') + '. ' + (someReady ? 'Remove ' + (notReady.length > 1 ? 'them' : 'it') + ' to check out the rest, or join the waitlist below.' : 'Join the waitlist below and we will email you when it opens.')
     : 'Checkout opens when the STAT-RN store launches. Join the waitlist and we will email you.';
   v.wlProduct = (notReady.length ? notReady : lines).map((x) => x.name).join(', ');
   v.wlOpen = !st.wlDone; v.wlDone = !!st.wlDone;
