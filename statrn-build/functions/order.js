@@ -24,7 +24,7 @@ exports.handler = async (event) => {
     return S.json(e.status === 404 ? 404 : 502, { error: e.status === 404 ? 'We couldn’t find that order.' : 'We couldn’t reach the payment service. Refresh in a minute.' });
   }
   if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return S.json(402, { error: 'Payment not confirmed yet.' });
-  if (Date.now() / 1000 - session.created > DAYS * 86400) return S.json(410, { error: 'These download links expired 14 days after your purchase. Email statrneducation@gmail.com with your receipt if you need help.' });
+  if (Date.now() / 1000 - session.created > DAYS * 86400) return S.json(410, { error: 'These download links expired 14 days after your purchase. Email help@statrneducation.com with your receipt if you need help.' });
 
   // What was bought: the ids our checkout function stored on the session (set server-side),
   // else each paid line's price lookup key or its "statrn_<id>" product.
