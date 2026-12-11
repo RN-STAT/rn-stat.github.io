@@ -8,16 +8,16 @@ const S = require('./_stripe');
 
 exports.handler = async (event) => {
   if (event.httpMethod === 'GET') {
-    if (!S.configured()) { console.log('ready check: STRIPE_SECRET_KEY not usable (' + S.keyInfo() + '); expected sk_live_/rk_live_'); return S.json(200, { ready: [] }); }
+    if (!S.configured()) { console.log('ready check: STRIPE_SECRET_KEY not usable (' + S.keyInfo() + '); expected sk_live_/rk_live_'); return S.json(200, { ready: [], status: 'key not usable', key: S.keyInfo() }); }
     try {
       const ids = S.allIds().filter(S.sellable);
       const prices = await S.pricesFor(ids);
       const ready = ids.filter((id) => prices[id]);
       console.log('ready check: sellable=' + ids.join(',') + ' | found=' + ready.map((id) => id + ':' + prices[id].id + (prices[id].lookup_key ? '(lookup)' : '(product ' + prices[id].product + ')')).join(',') + ' | missing=' + ids.filter((id) => !prices[id]).join(','));
-      return S.json(200, { ready }, { 'Cache-Control': 'public, max-age=60' });
+      return S.json(200, { ready, status: 'ok', key: S.keyInfo(), missing: ids.filter((id) => !prices[id]) }, { 'Cache-Control': 'public, max-age=60' });
     } catch (e) {
       console.log('ready check failed (key ' + S.keyInfo() + '): ' + e.message);
-      return S.json(200, { ready: [] });
+      return S.json(200, { ready: [], status: 'stripe error', key: S.keyInfo(), error: String(e.message || '').replace(/(sk|rk|pk)_(live|test)_[A-Za-z0-9*]+/g, '[key]').slice(0, 200) });
     }
   }
   if (event.httpMethod !== 'POST') return S.json(405, { error: 'Method not allowed' });
