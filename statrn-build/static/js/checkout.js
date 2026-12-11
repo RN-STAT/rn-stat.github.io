@@ -31,11 +31,18 @@
       .catch(function () { done([]); });
   };
 
-  /* Resolves only on error (with a message); on success the page leaves for Stripe. */
+  /* Resolves only on error (with a message); on success the page moves to /checkout/
+     (Stripe's payment form inside this site) or, as a fallback, to Stripe's own page. */
   shop.start = function (ids) {
-    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids }) })
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids, embedded: true }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
       .then(function (d) {
+        if (d && d.clientSecret) {
+          try { sessionStorage.setItem('statrn-pay', JSON.stringify({ t: Date.now(), cs: d.clientSecret, pk: d.pk, ids: d.ids || ids })); } catch (e) {}
+          var root = (document.querySelector('script[src$="js/checkout.js"]') || {}).getAttribute ? document.querySelector('script[src$="js/checkout.js"]').getAttribute('src').replace(/js\/checkout\.js$/, '') : '/';
+          window.location.href = root + 'checkout/';
+          return new Promise(function () {});
+        }
         if (d && d.url) { window.location.href = d.url; return new Promise(function () {}); }
         try { sessionStorage.removeItem(KEY); } catch (e) {}
         return (d && d.error) || 'Checkout could not start. Please try again in a minute.';

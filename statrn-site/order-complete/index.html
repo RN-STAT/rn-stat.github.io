@@ -30,8 +30,10 @@
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">STAT-RN order</p>
 <h1 id="o-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Getting your downloads…</h1>
 <p id="o-msg" role="status" style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">One moment while we confirm your payment.</p>
+<p id="o-heart" hidden style="margin: 0; font-size: 18px; line-height: 1.6; color: #0F1B2D">From one tired nursing student to another: thank you. Every guide you buy helps keep STAT-RN free for the next student studying at 2 a.m. You’re going to be an amazing nurse.</p>
+<p id="o-pun" hidden style="margin: 0; padding: 14px 16px; border-left: 4px solid #E0B800; background: #FFF8D6; border-radius: 8px; font-size: 16px; line-height: 1.6; color: #3A4657"><b>Directions:</b> Take one PDF PRN for exam anxiety. Side effects may include confidence, highlighted notes, and saying “I know this one!” out loud. No prior authorization needed.</p>
 <ul id="o-list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%"></ul>
-<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Bookmark this page. Your download links keep working for 30 days. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
+<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
 <a href="../shop/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; font-weight: 600; text-decoration: none; background: #C8102E; color: #FFFFFF">Back to the shop</a>
 </main>
 <script>
@@ -44,8 +46,10 @@
   fetch(fn, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
     if (x.s === 402) return fail('Payment still processing', 'Stripe hasn’t confirmed your payment yet. Refresh this page in a minute.');
     if (x.s !== 200) return fail('We couldn’t load your order', (x.d && x.d.error) || 'Please try again, or contact us from the About page.');
-    T.textContent = 'Thanks! Your downloads are ready.';
+    T.textContent = 'You did it! Your downloads are ready.';
+    document.getElementById('o-heart').hidden = false; document.getElementById('o-pun').hidden = false;
     M.textContent = x.d.email ? 'A receipt is on its way to ' + x.d.email + '.' : 'Your receipt is on its way.';
+    if (x.d.expiresAt) { var u = new Date(x.d.expiresAt); if (!isNaN(u)) document.getElementById('o-until').textContent = ' (until ' + u.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) + ')'; }
     x.d.items.forEach(function (it) {
       var li = document.createElement('li');
       li.style.cssText = 'display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #DDE2E8; border-radius: 12px; background: #FFFFFF';

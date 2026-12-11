@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | STAT-RN</title>
+<meta name="description" content="Pay securely for your STAT-RN study guides.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://statrneducation.com/checkout/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAT-RN">
+<meta property="og:title" content="Checkout | STAT-RN">
+<meta property="og:description" content="Pay securely for your STAT-RN study guides.">
+<meta property="og:url" content="https://statrneducation.com/checkout/">
+<meta property="og:image" content="https://statrneducation.com/media/hero-poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#C8102E">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script defer src="../js/analytics.js"></script>
+</head>
+<body>
+<main style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; max-width: 1080px; margin: 0 auto; padding: 48px 16px 96px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<a href="../" style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #0F1B2D; text-decoration: none">STAT-RN</a>
+<a href="../cart/" style="font-size: 16px; font-weight: 600; color: #B3192E">← Back to cart</a>
+</div>
+<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">Secure checkout</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15">Almost there. Your future self says thanks.</h1>
+<p id="c-msg" role="status" style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Loading the secure payment form…</p>
+<div id="pay" style="width: 100%; min-height: 420px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 8px 0"></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6577">Payments are processed by Stripe. Your card details go straight to Stripe and are never stored on STAT-RN. Digital downloads, delivered right after payment.</p>
+</main>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+(function () {
+  var FN = '/.netlify/functions/checkout', M = document.getElementById('c-msg');
+  function fail(m) { M.textContent = m; M.style.color = '#B3192E'; }
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('statrn-pay') || 'null'); } catch (e) {}
+  var ids = (saved && saved.ids) || [];
+  if (!ids.length) { try { ids = JSON.parse(localStorage.getItem('statrn-cart') || '[]'); } catch (e) {} }
+  if (!ids.length) return fail('Your cart is empty. Head back to the shop to pick a study guide.');
+  function fresh() {
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids, embedded: true }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.clientSecret) return d;
+        if (d && d.url) { window.location.href = d.url; return new Promise(function () {}); }
+        throw new Error((d && d.error) || 'Checkout could not start. Please try again in a minute.');
+      });
+  }
+  // Use the session the cart just made (if it is a few minutes old at most); otherwise start a new one.
+  var first = saved && saved.cs && Date.now() - saved.t < 5 * 60 * 1000 ? Promise.resolve({ clientSecret: saved.cs, pk: saved.pk }) : fresh();
+  // Keep the item list (so a refresh can start a new form) but never reuse a session that was already shown.
+  try { if (saved) sessionStorage.setItem('statrn-pay', JSON.stringify({ t: 0, ids: ids })); } catch (e) {}
+  first.then(function (d) {
+    if (!window.Stripe) throw new Error('The payment form could not load. Check your connection, then refresh.');
+    return Stripe(d.pk).initEmbeddedCheckout({ fetchClientSecret: function () { return Promise.resolve(d.clientSecret); } });
+  }).then(function (c) { c.mount('#pay'); M.textContent = 'Pay below. You’ll get your downloads on the next page.'; })
+    .catch(function (e) { fail(e.message || 'Checkout could not start. Please try again in a minute.'); });
+})();
+</script>
+</body>
+</html>

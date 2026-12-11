@@ -476,7 +476,7 @@ function main() {
 
   // thank-you page (no-JS form fallback)
   writeThanks();
-  if (SHOP) writeOrderPage();
+  if (SHOP) { writeOrderPage(); writeCheckoutPage(); }
   writeMeta();
   writeFunctions();
   console.log('pages', pages.length, SHOP ? '(shop on)' : '(shop hidden)', DONATE ? '(donate on)' : '(donate hidden)');
@@ -509,8 +509,10 @@ function writeOrderPage() {
 <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">STAT-RN order</p>
 <h1 id="o-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 44px; line-height: 1.1">Getting your downloads…</h1>
 <p id="o-msg" role="status" style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">One moment while we confirm your payment.</p>
+<p id="o-heart" hidden style="margin: 0; font-size: 18px; line-height: 1.6; color: #0F1B2D">From one tired nursing student to another: thank you. Every guide you buy helps keep STAT-RN free for the next student studying at 2 a.m. You’re going to be an amazing nurse.</p>
+<p id="o-pun" hidden style="margin: 0; padding: 14px 16px; border-left: 4px solid #E0B800; background: #FFF8D6; border-radius: 8px; font-size: 16px; line-height: 1.6; color: #3A4657"><b>Directions:</b> Take one PDF PRN for exam anxiety. Side effects may include confidence, highlighted notes, and saying “I know this one!” out loud. No prior authorization needed.</p>
 <ul id="o-list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%"></ul>
-<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Bookmark this page. Your download links keep working for 30 days. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
+<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Trouble downloading? Reply to that receipt or use the feedback form on the <a href="../about/" style="color: #B3192E">About page</a>.</p>
 <a href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
 </main>
 <script>
@@ -523,8 +525,10 @@ function writeOrderPage() {
   fetch(fn, { headers: { Accept: 'application/json' } }).then(function (r) { return r.json().then(function (d) { return { s: r.status, d: d }; }); }).then(function (x) {
     if (x.s === 402) return fail('Payment still processing', 'Stripe hasn’t confirmed your payment yet. Refresh this page in a minute.');
     if (x.s !== 200) return fail('We couldn’t load your order', (x.d && x.d.error) || 'Please try again, or contact us from the About page.');
-    T.textContent = 'Thanks! Your downloads are ready.';
+    T.textContent = 'You did it! Your downloads are ready.';
+    document.getElementById('o-heart').hidden = false; document.getElementById('o-pun').hidden = false;
     M.textContent = x.d.email ? 'A receipt is on its way to ' + x.d.email + '.' : 'Your receipt is on its way.';
+    if (x.d.expiresAt) { var u = new Date(x.d.expiresAt); if (!isNaN(u)) document.getElementById('o-until').textContent = ' (until ' + u.toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' }) + ')'; }
     x.d.items.forEach(function (it) {
       var li = document.createElement('li');
       li.style.cssText = 'display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid #DDE2E8; border-radius: 12px; background: #FFFFFF';
@@ -548,6 +552,58 @@ function writeOrderPage() {
   fs.writeFileSync(path.join(OUT, 'order-complete', 'index.html'), html);
 }
 
+/* /checkout/: Stripe's secure payment form (Embedded Checkout) shown inside this site.
+   Card details go only to Stripe's frame; this page never sees them. */
+function writeCheckoutPage() {
+  const p = { path: 'checkout/', root: '../', title: 'Checkout | STAT-RN', desc: 'Pay securely for your STAT-RN study guides.', noindex: true, design: '' };
+  const html = headHtml(p).replace(/<script>window.DC_PAGE[^\n]*\n/, '') + `<main style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; max-width: 1080px; margin: 0 auto; padding: 48px 16px 96px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+<a href="../" style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #0F1B2D; text-decoration: none">STAT-RN</a>
+<a href="../cart/" style="font-size: 16px; font-weight: 600; color: #B3192E">← Back to cart</a>
+</div>
+<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">Secure checkout</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.15">Almost there. Your future self says thanks.</h1>
+<p id="c-msg" role="status" style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Loading the secure payment form…</p>
+<div id="pay" style="width: 100%; min-height: 420px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 14px; padding: 8px 0"></div>
+<p style="margin: 0; font-size: 14px; line-height: 1.6; color: #5A6577">Payments are processed by Stripe. Your card details go straight to Stripe and are never stored on STAT-RN. Digital downloads, delivered right after payment.</p>
+</main>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+(function () {
+  var FN = '/.netlify/functions/checkout', M = document.getElementById('c-msg');
+  function fail(m) { M.textContent = m; M.style.color = '#B3192E'; }
+  var saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem('statrn-pay') || 'null'); } catch (e) {}
+  var ids = (saved && saved.ids) || [];
+  if (!ids.length) { try { ids = JSON.parse(localStorage.getItem('statrn-cart') || '[]'); } catch (e) {} }
+  if (!ids.length) return fail('Your cart is empty. Head back to the shop to pick a study guide.');
+  function fresh() {
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: ids, embedded: true }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) {
+        if (d && d.clientSecret) return d;
+        if (d && d.url) { window.location.href = d.url; return new Promise(function () {}); }
+        throw new Error((d && d.error) || 'Checkout could not start. Please try again in a minute.');
+      });
+  }
+  // Use the session the cart just made (if it is a few minutes old at most); otherwise start a new one.
+  var first = saved && saved.cs && Date.now() - saved.t < 5 * 60 * 1000 ? Promise.resolve({ clientSecret: saved.cs, pk: saved.pk }) : fresh();
+  // Keep the item list (so a refresh can start a new form) but never reuse a session that was already shown.
+  try { if (saved) sessionStorage.setItem('statrn-pay', JSON.stringify({ t: 0, ids: ids })); } catch (e) {}
+  first.then(function (d) {
+    if (!window.Stripe) throw new Error('The payment form could not load. Check your connection, then refresh.');
+    return Stripe(d.pk).initEmbeddedCheckout({ fetchClientSecret: function () { return Promise.resolve(d.clientSecret); } });
+  }).then(function (c) { c.mount('#pay'); M.textContent = 'Pay below. You’ll get your downloads on the next page.'; })
+    .catch(function (e) { fail(e.message || 'Checkout could not start. Please try again in a minute.'); });
+})();
+</script>
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(OUT, 'checkout'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'checkout', 'index.html'), html);
+}
+
 /* Netlify Functions (deployed separately from the drag-and-drop folder). */
 function writeFunctions() {
   if (!FN) return;
@@ -569,7 +625,7 @@ function writeMeta() {
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
-  fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n'));
+  fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n'));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
   // media and files that are present

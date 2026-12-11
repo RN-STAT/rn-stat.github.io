@@ -2,6 +2,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), url = require('url');
 const [SITE, FN, PORT] = [process.argv[2], process.argv[3], +process.argv[4]];
 process.env.STRIPE_SECRET_KEY = 'sk_test_fake';
+if (!process.env.NO_PK) process.env.STRIPE_PUBLISHABLE_KEY = 'pk_test_fake';
 process.env.URL = 'http://localhost:' + PORT;
 
 // fake Stripe: prices exist for ap1, ap2, apcards, b-aplab, and also 'disease' (no PDF -> must stay off)
@@ -30,6 +31,7 @@ global.fetch = async (u, o = {}) => {
     const id = 'cs_test_' + Math.random().toString(36).slice(2);
     const items = [...body].filter(([k]) => /line_items\[\d+\]\[price\]/.test(k)).map(([, v]) => v);
     sessions[id] = { id, items, metadata: { ids: body.get('metadata[ids]') || '' }, created: Math.floor(Date.now() / 1000), payment_status: 'paid', customer_details: { email: 'buyer@example.com' }, success_url: body.get('success_url') };
+    if (body.get('ui_mode') === 'embedded') { sessions[id].embedded = true; return res(200, { id, client_secret: id + '_secret_fake' }); }
     return res(200, { id, url: 'http://localhost:' + PORT + '/__fake_stripe/' + id });
   }
   let m;

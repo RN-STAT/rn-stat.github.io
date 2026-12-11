@@ -7,7 +7,8 @@ const fs = require('fs');
 const path = require('path');
 const S = require('./_stripe');
 
-const DAYS = 30;
+/* Download links work for 14 days after purchase, the same as the refund window. */
+const DAYS = 14;
 
 exports.handler = async (event) => {
   const q = event.queryStringParameters || {};
@@ -23,7 +24,7 @@ exports.handler = async (event) => {
     return S.json(e.status === 404 ? 404 : 502, { error: e.status === 404 ? 'We couldn’t find that order.' : 'We couldn’t reach the payment service. Refresh in a minute.' });
   }
   if (session.payment_status !== 'paid' && session.payment_status !== 'no_payment_required') return S.json(402, { error: 'Payment not confirmed yet.' });
-  if (Date.now() / 1000 - session.created > DAYS * 86400) return S.json(410, { error: 'These download links have expired. Contact us from the About page with your receipt and we’ll send new ones.' });
+  if (Date.now() / 1000 - session.created > DAYS * 86400) return S.json(410, { error: 'These download links expired 14 days after your purchase. Email statrneducation@gmail.com with your receipt if you need help.' });
 
   // What was bought: the ids our checkout function stored on the session (set server-side),
   // else each paid line's price lookup key or its "statrn_<id>" product.
@@ -54,6 +55,7 @@ exports.handler = async (event) => {
   return S.json(200, {
     email: (session.customer_details && session.customer_details.email) || '',
     items: ids.map((id) => ({ id, name: S.data.products[id].name })),
-    paidIds
+    paidIds,
+    expiresAt: new Date((session.created + DAYS * 86400) * 1000).toISOString()
   });
 };

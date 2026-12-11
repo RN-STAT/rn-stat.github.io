@@ -32,8 +32,8 @@ exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') return S.json(405, { error: 'Method not allowed' });
   if (!S.configured()) return S.json(503, { error: 'Checkout isn’t open yet. Join the waitlist and we’ll email you.' });
 
-  let ids;
-  try { ids = JSON.parse(event.body || '{}').ids; } catch (e) { ids = null; }
+  let ids, embedded = false;
+  try { const b = JSON.parse(event.body || '{}'); ids = b.ids; embedded = b.embedded === true; } catch (e) { ids = null; }
   if (!Array.isArray(ids) || !ids.length || ids.length > 30 || !ids.every((x) => typeof x === 'string')) return S.json(400, { error: 'Your cart is empty.' });
   ids = [...new Set(ids)];
   const unknown = ids.filter((id) => !S.data.products[id] && !S.data.bundles[id]);
@@ -50,20 +50,27 @@ exports.handler = async (event) => {
     const missing = ids.filter((id) => !prices[id]);
     if (missing.length) return S.json(409, { error: 'Not on sale yet: ' + missing.map(S.nameOf).join(', ') + '. Remove ' + (missing.length > 1 ? 'them' : 'it') + ' to check out the rest.' });
     const base = S.siteUrl();
-    const session = await S.stripe('POST', '/checkout/sessions', {
+    const pk = (process.env.STRIPE_PUBLISHABLE_KEY || '').trim();
+    const onSite = embedded && /^pk_(live|test)_/.test(pk);
+    const params = {
       mode: 'payment',
       line_items: ids.map((id) => ({ price: prices[id].id, quantity: 1 })),
-      success_url: base + '/order-complete/?session_id={CHECKOUT_SESSION_ID}',
-      cancel_url: base + '/cart/',
       allow_promotion_codes: 'true',
       payment_intent_data: { description: ('STAT-RN: ' + ids.map(S.nameOf).join(', ')).slice(0, 1000) },
       metadata: { ids: ids.join(',').slice(0, 500) }
-    });
-    return S.json(200, { url: session.url });
+    };
+    if (onSite) {
+      // Embedded Checkout: Stripe's secure payment form inside statrneducation.com/checkout/.
+      params.ui_mode = 'embedded';
+      params.return_url = base + '/order-complete/?session_id={CHECKOUT_SESSION_ID}';
+    } else {
+      params.success_url = base + '/order-complete/?session_id={CHECKOUT_SESSION_ID}';
+      params.cancel_url = base + '/cart/';
+    }
+    const session = await S.stripe('POST', '/checkout/sessions', params);
+    return S.json(200, onSite ? { clientSecret: session.client_secret, pk, ids } : { url: session.url });
   } catch (e) {
     console.error('checkout failed:', e.message);
     return S.json(502, { error: 'Checkout could not start. Please try again in a minute.' });
   }
 };
-// deployed 2026-12-11T05:15:21Z
-// deployed 2026-12-11T06:05:30Z
