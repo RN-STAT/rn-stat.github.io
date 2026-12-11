@@ -12,7 +12,9 @@ exports.handler = async (event) => {
     try {
       const ids = S.allIds().filter(S.sellable);
       const prices = await S.pricesFor(ids);
-      const ready = ids.filter((id) => prices[id]);
+      const mismatch = ids.filter((id) => prices[id] && prices[id].unit_amount !== Math.round(Number(S.priceOf(id)) * 100));
+      const ready = ids.filter((id) => prices[id] && !mismatch.includes(id));
+      if (mismatch.length) console.log('price mismatch (not selling): ' + mismatch.map((id) => id + ' stripe ' + prices[id].unit_amount + ' store ' + Math.round(Number(S.priceOf(id)) * 100)).join(', '));
       console.log('ready check: sellable=' + ids.join(',') + ' | found=' + ready.map((id) => id + ':' + prices[id].id + (prices[id].lookup_key ? '(lookup)' : '(product ' + prices[id].product + ')')).join(',') + ' | missing=' + ids.filter((id) => !prices[id]).join(','));
       const missing = ids.filter((id) => !prices[id]);
       let inStripe;
@@ -23,7 +25,8 @@ exports.handler = async (event) => {
           inStripe = pr.data.map((x) => x.name + ' = ' + (x.default_price && x.default_price.unit_amount != null ? '$' + (x.default_price.unit_amount / 100).toFixed(2) + ' ' + String(x.default_price.currency).toUpperCase() + (x.default_price.type === 'recurring' ? ' (recurring)' : '') : 'no default price'));
         } catch (e) { inStripe = 'could not list: ' + String(e.message || '').slice(0, 120); }
       }
-      return S.json(200, { ready, status: 'ok', key: S.keyInfo(), missing, inStripe, mode: /_test_/.test(process.env.STRIPE_SECRET_KEY || '') ? 'test' : 'live' }, { 'Cache-Control': 'public, max-age=60' });
+      const amounts = {}; for (const id of ready.concat(mismatch)) amounts[id] = { stripe: prices[id].unit_amount / 100, store: Number(S.priceOf ? S.priceOf(id) : NaN) };
+      return S.json(200, { ready, amounts, mismatch, status: 'ok', key: S.keyInfo(), missing, inStripe, mode: /_test_/.test(process.env.STRIPE_SECRET_KEY || '') ? 'test' : 'live' }, { 'Cache-Control': 'public, max-age=60' });
     } catch (e) {
       console.log('ready check failed (key ' + S.keyInfo() + '): ' + e.message);
       return S.json(200, { ready: [], status: 'stripe error', key: S.keyInfo(), error: String(e.message || '').replace(/(sk|rk|pk)_(live|test)_[A-Za-z0-9*]+/g, '[key]').slice(0, 200) });
@@ -47,6 +50,8 @@ exports.handler = async (event) => {
 
   try {
     const prices = await S.pricesFor(ids.filter(S.sellable));
+    const wrong = ids.filter((id) => prices[id] && prices[id].unit_amount !== Math.round(Number(S.priceOf(id)) * 100));
+    if (wrong.length) { console.log('checkout blocked, price mismatch: ' + wrong.join(',')); return S.json(409, { error: 'We’re updating prices right now. Please try again in a few minutes.' }); }
     const missing = ids.filter((id) => !prices[id]);
     if (missing.length) return S.json(409, { error: 'Not on sale yet: ' + missing.map(S.nameOf).join(', ') + '. Remove ' + (missing.length > 1 ? 'them' : 'it') + ' to check out the rest.' });
     const base = S.siteUrl();
@@ -74,3 +79,4 @@ exports.handler = async (event) => {
     return S.json(502, { error: 'Checkout could not start. Please try again in a minute.' });
   }
 };
+// deployed 2026-12-11T08:59:01.343283

@@ -93,7 +93,7 @@ if (AP_ONLY) {
 </section>
 `;
   let s = D.Shop.body;
-  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save $13 with the A&amp;P Lab Bundle');
+  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save $10.97 with the A&amp;P Lab Bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'Printable A&amp;P lab booklets, practical cards, and a workbook made by a nursing student who works nights in a PICU. Every structure you need for the lab practical, with the traps and memory hooks that stick.');
   s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>4</span><span style="font-size: 13px; color: #D5DBE3">printable products');
@@ -124,12 +124,12 @@ if (AP_ONLY) {
   m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 print-and-cut cards to quiz yourself before the lab practical.');
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
   m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
-  m = must('Main', m, 'From $17 →', '$14 →');
+  m = must('Main', m, 'From $17 →', '$9.99 →');
   m = must('Main', m, '>Clinical tools</h3>', '>Coming soon</h3>');
   m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'Pharm, Med-Surg, OB, Peds, and NCLEX® guides. Still charting. Please hold for report.');
   m = must('Main', m, 'From $10 →', 'Join the waitlist →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
-  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $39 for all four (you save $13).');
+  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $24.99 for all four (you save $10.97).');
   m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>Coming soon<\/h3>)/, (x, r) => '<a href="#waitlist"' + r);
   if (!/<a href="#waitlist"[^>]*><h3[^>]*>Coming soon<\/h3>/.test(m)) throw new Error('Main: coming-soon card link not set');
   D.Main.body = m;

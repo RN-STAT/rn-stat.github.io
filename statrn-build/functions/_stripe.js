@@ -99,4 +99,4 @@ const json = (status, obj, headers) => ({
 
 const siteUrl = () => (process.env.URL || 'https://statrneducation.com').replace(/\/$/, '');
 
-module.exports = { data, stripe, configured, keyInfo, sellable, allIds, nameOf, pricesFor, entitled, json, siteUrl };
+module.exports = { data, stripe, configured, keyInfo, sellable, allIds, nameOf, priceOf, pricesFor, entitled, json, siteUrl };

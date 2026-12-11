@@ -2,29 +2,29 @@
   "products": {
     "ap1": {
       "name": "A&P I Lab Booklet",
-      "price": 12,
+      "price": 8.99,
       "file": "STAT-RN A&P I Lab Booklet.pdf"
     },
     "ap2": {
       "name": "A&P II Lab Booklet",
-      "price": 12,
+      "price": 8.99,
       "file": "STAT-RN A&P II Lab Booklet.pdf"
     },
     "apcards": {
       "name": "A&P Lab Practical Cards",
-      "price": 14,
+      "price": 7.99,
       "file": "STAT-RN A&P Lab Practical Cards.pdf"
     },
     "apwork": {
       "name": "A&P Lab Workbook",
-      "price": 14,
+      "price": 9.99,
       "file": "STAT-RN A&P Lab Workbook.pdf"
     }
   },
   "bundles": {
     "b-aplab": {
       "name": "A&P Lab Bundle",
-      "price": 39,
+      "price": 24.99,
       "items": [
         "ap1",
         "ap2",
