@@ -64,10 +64,10 @@ table.mk tr:nth-child(even) td { background: #F7F8FA }
 FUN = [
     "Missed one? Star it. Future you, standing at station 7, says thanks.",
     "Fewer than half? That's not a fail. That's a baseline assessment.",
-    "Reassess in 24 hours, just like pain scores.",
+    "Reassess tomorrow. Unlike pain scores, this one can wait 24 hours.",
     "If you can teach it back, you know it. Your roommate, your dog, or a very patient houseplant all count.",
     "Studying at 2 a.m. again? Same. Hydrate, then do one more page.",
-    "Got them all? Celebrate with an energy drink. Just one. We have seen your heart rate.",
+    "Got them all? Celebrate with water and a real snack. Your heart rate will thank you.",
     "Wrong answers today are free. Wrong answers at the practical cost points.",
     "Say the answers out loud. Your classmates already think you talk to bones.",
     "Can't remember it? Write it, say it, point to it. Three routes beat one.",
@@ -156,7 +156,7 @@ def workbook(start_page):
                 + ''.join(f'<div class="row"><span class="n">{j+1}.</span><span class="q">{E(r[2])}</span><span class="ln"></span></div>' for j, (lab, r) in enumerate(items))
                 + f'<div class="score"><div class="box">Your score<b>____ / 20</b></div><div class="note">{E(FUN[3 if key == "ap1" else 9])}</div></div>')
         pages.append(page(f'{eb} · {course}', f'{"A&P I" if key == "ap1" else "A&P II"} mixed review',
-                          f'Twenty structures from all of {course} lab ({"Labs 01 to 12" if key == "ap1" else "Labs 13 to 24"}). Try it without the booklet first.', body, n))
+                          f'Twenty structures from every {course} lab ({"Labs 01 to 12" if key == "ap1" else "Labs 13 to 24"}). Try it without the booklet first.', body, n))
         keys.append((course, items)); n += 1
     kb = ''.join(f'<div class="part">{c} mixed review</div><table class="mk"><tr><th>#</th><th>ANSWER</th><th>LAB</th></tr>'
                  + ''.join(f'<tr><td>{j+1}</td><td><b>{E(r[0])}</b></td><td>{lab["num"]:02d}</td></tr>' for j, (lab, r) in enumerate(it)) + '</table>'

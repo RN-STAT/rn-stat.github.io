@@ -55,7 +55,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -93,7 +93,10 @@ if (AP_ONLY) {
 </section>
 `;
   let s = D.Shop.body;
-  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save $10.97 with the A&amp;P Lab Bundle');
+  s = must('Shop', s, '>One topic, one page</h3>', '>One lab, one page</h3>');
+  s = must('Shop', s, '>The big idea, the numbers, what the nurse does first, and red flags.</p>', '>What to find, how to spot it, and what it does, all on one page.</p>');
+  s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
+  s = must('Shop', s, 'Save up to $184 with a bundle', 'Launch prices: save $10.97 with the A&amp;P Lab Bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'Printable A&amp;P lab booklets, practical cards, and a workbook made by a nursing student who works nights in a PICU. Every structure you need for the lab practical, with the traps and memory hooks that stick.');
   s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>4</span><span style="font-size: 13px; color: #D5DBE3">printable products');
@@ -121,7 +124,7 @@ if (AP_ONLY) {
   m = must('Main', m, '>Survival guides</h3>', '>Lab booklets</h3>');
   m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Every station for the A&amp;P I and A&amp;P II lab practicals, one page per lab.');
   m = must('Main', m, '>Flashcards</h3>', '>Practical cards</h3>');
-  m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 print-and-cut cards to quiz yourself before the lab practical.');
+  m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 flashcards, one 3 × 5 card per page. Quiz yourself before the practical.');
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
   m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
   m = must('Main', m, 'From $17 →', '$9.99 →');
@@ -156,7 +159,7 @@ function mainForms(t) {
   let i = 0;
   t = t.replace(/<form style="([^"]*)">/g, (m, style) => {
     const which = ['hero', 'cta'][i++];
-    return `<form name="waitlist" method="POST" action="thanks/" data-netlify="true" netlify-honeypot="bot-field" data-nf-form style="${style}">${WAITLIST_FIELDS}<input type="hidden" name="source" value="${which}">`;
+    return `<form name="waitlist" method="POST" action="welcome/" data-netlify="true" netlify-honeypot="bot-field" data-nf-form style="${style}">${WAITLIST_FIELDS}<input type="hidden" name="source" value="${which}">`;
   });
   if (i !== 2) throw new Error('expected 2 waitlist forms, got ' + i);
   t = t.replace(/<input id="(hero|cta)-email" type="email"/g, '<input id="$1-email" name="email" type="email" required autocomplete="email"');
@@ -359,7 +362,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta property="og:title" content="${esc(p.title)}">
 <meta property="og:description" content="${esc(p.desc)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${SITE}/media/hero-poster.jpg">
+<meta property="og:image" content="${SITE}/media/hero-poster2.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
@@ -515,6 +518,8 @@ function main() {
     'STAT-RN is always free for nursing students. A small one-time or monthly donation covers hosting and the statrneducation.com domain.'));
   writePage(page('Legal', 'policies/', 'Policies | Privacy, terms and refunds | STAT-RN',
     'How STAT-RN handles your data, the terms for using the site and shop, and the refund policy for digital study guides.'));
+  writePage(page('FutureRN', 'future-rn/', 'Future RN | From nursing student to new grad nurse | STAT-RN',
+    'Future RN: the road from nursing student to new grad nurse, from the maker of STAT-RN.'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
@@ -571,10 +576,49 @@ function main() {
 
   // thank-you page (no-JS form fallback)
   writeThanks();
+  writeWelcome();
   if (SHOP) { writeOrderPage(); writeCheckoutPage(); }
   writeMeta();
   writeFunctions();
   console.log('pages', pages.length, SHOP ? '(shop on)' : '(shop hidden)', DONATE ? '(donate on)' : '(donate hidden)');
+}
+
+function writeWelcome() {
+  const p = { path: 'welcome/', root: '../', title: 'Welcome to the team | STAT-RN', desc: 'Your free STAT-RN sticker pack.', noindex: true, design: '' };
+  const src = path.join(HERE, 'static', 'stickers');
+  fs.mkdirSync(path.join(OUT, 'stickers'), { recursive: true });
+  for (const f of fs.readdirSync(src)) fs.copyFileSync(path.join(src, f), path.join(OUT, 'stickers', f));
+  const btn = 'display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 8px; font-weight: 600; text-decoration: none';
+  const html = headHtml(p).replace(/<script>window.DC_PAGE[^\n]*\n/, '') + `<main style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; background: #F4F6F9; min-height: 100vh; padding: 64px 20px; box-sizing: border-box">
+<article style="max-width: 760px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E1E5EB; border-top: 6px solid #C8102E; border-radius: 16px; padding: clamp(24px, 5vw, 48px); box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #B3192E">STAT-RN · Offer of placement</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 5vw, 46px); line-height: 1.1">Welcome to the team!</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">Congratulations. Your application has been accepted, and we're thrilled to offer you a spot on the STAT-RN team.</p>
+<dl style="margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 8px 18px; padding: 18px 20px; background: #F7F9FC; border: 1px solid #E1E5EB; border-radius: 12px; font-size: 16px">
+<dt style="font-weight: 700">Position</dt><dd style="margin: 0">Future RN</dd>
+<dt style="font-weight: 700">Unit</dt><dd style="margin: 0">STAT-RN study floor</dd>
+<dt style="font-weight: 700">Shift</dt><dd style="margin: 0">Whenever you study (yes, even 0300)</dd>
+<dt style="font-weight: 700">Start date</dt><dd style="margin: 0">Today</dd>
+<dt style="font-weight: 700">Orientation</dt><dd style="margin: 0">A free NCLEX-style question in your inbox every week</dd>
+</dl>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">Every new hire gets a welcome kit. Yours is 12 free stickers for your laptop, water bottle, or digital planner.</p>
+<img src="../stickers/preview.jpg" alt="The 12 STAT-RN stickers, including the STAT-RN logo, Please hold for report, ABCs first, and a smiling heart that says You've got this" width="1400" height="817" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid #E1E5EB">
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="../stickers/STAT-RN-sticker-pack.zip" download style="${btn}; background: #C8102E; color: #FFFFFF">Download all stickers (ZIP)</a>
+<a href="../stickers/STAT-RN-sticker-pack-print.pdf" download style="${btn}; background: #0F1B2D; color: #FFFFFF">Printable sheet (PDF)</a>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6676">The ZIP has a clear-background PNG of each sticker for GoodNotes or Notability. Print the PDF at 100% on letter-size sticker paper. Free for personal use.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">We can't wait to see you grow. Hydrate, chart everything, and remember: ABCs first.</p>
+<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; color: #0F1B2D">Kris</p>
+<p style="margin: -14px 0 0; font-size: 14px; color: #5B6676">Founder, STAT-RN</p>
+<a href="../" style="${btn}; align-self: flex-start; border: 1px solid #C5CCD6; color: #0F1B2D">Back to STAT-RN</a>
+</article>
+</main>
+</body>
+</html>
+`;
+  fs.mkdirSync(path.join(OUT, 'welcome'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'welcome', 'index.html'), html);
 }
 
 function writeThanks() {

@@ -1,0 +1,1493 @@
+{
+ "ap1": [
+  {
+   "num": 1,
+   "title": "The microscope and body orientation",
+   "sub": "Get set up before the first practical",
+   "rows": [
+    [
+     "Ocular lens",
+     "The eyepiece you look through; usually 10x",
+     "Magnifies the image a second time"
+    ],
+    [
+     "Objective lenses",
+     "Rotating nosepiece: 4x, 10x, 40x, 100x (oil)",
+     "First magnification; total = ocular x objective"
+    ],
+    [
+     "Coarse adjustment knob",
+     "Large knob on the arm",
+     "Big focus moves; use only on low power"
+    ],
+    [
+     "Fine adjustment knob",
+     "Small knob inside the coarse knob",
+     "Sharpens focus on high power"
+    ],
+    [
+     "Iris diaphragm",
+     "Lever under the stage",
+     "Controls how much light reaches the slide"
+    ],
+    [
+     "Anatomical position",
+     "Standing, facing forward, palms forward",
+     "Reference point for every direction term"
+    ],
+    [
+     "Sagittal plane",
+     "Cuts the body into left and right",
+     "Midsagittal cuts it into equal halves"
+    ],
+    [
+     "Frontal (coronal) plane",
+     "Cuts the body into front and back",
+     "Used for most chest and abdomen views"
+    ],
+    [
+     "Transverse plane",
+     "Horizontal cut into top and bottom",
+     "How CT scans show the body"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nNever use the coarse knob on high\nAlways start on the lowest power\npower. You can crack the slide and\nand center the specimen first.\nCarry the microscope with one the lens. Low power first, fine focus\nhand on the arm and one under\nlast.\nthe base.\nTotal magnification is a favorite\nquick question: 10x ocular times\n40x objective = 400x.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 3"
+  },
+  {
+   "num": 2,
+   "title": "Cells and cell division",
+   "sub": "Organelles and the stages of mitosis",
+   "rows": [
+    [
+     "Nucleus",
+     "Large dark round body; often one per cell",
+     "Holds DNA; controls the cell"
+    ],
+    [
+     "Nucleolus",
+     "Darker dot inside the nucleus",
+     "Makes ribosomes"
+    ],
+    [
+     "Plasma membrane",
+     "Thin outer border of the cell",
+     "Controls what enters and leaves"
+    ],
+    [
+     "Mitochondria",
+     "Bean shapes with folded inner walls (models)",
+     "Make ATP"
+    ],
+    [
+     "Prophase",
+     "Chromosomes visible; nuclear envelope breaking down",
+     "Cell gets ready to divide"
+    ],
+    [
+     "Metaphase",
+     "Chromosomes lined up in the middle",
+     "Sets up an equal split of chromosomes"
+    ],
+    [
+     "Anaphase",
+     "Chromosome sets pulled to opposite poles",
+     "Sister chromatids separate"
+    ],
+    [
+     "Telophase",
+     "Two nuclei forming; cell pinching in",
+     "Division almost done; cytokinesis follows"
+    ],
+    [
+     "Interphase",
+     "Nucleus intact; no visible chromosomes",
+     "Cell grows and copies its DNA"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nAnaphase vs. telophase: in\nWhitefish blastula slides show\nanaphase the chromosomes are still\nevery stage of mitosis in one\nmoving apart; in telophase two\nfield.\nnuclei are reforming. IPMAT. Metaphase = middle.\nCount the cells in each stage if\nasked which stage is longest Anaphase = apart.\n(interphase wins).\nKnow the order cold: interphase,\nprophase, metaphase, anaphase,\ntelophase.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 4"
+  },
+  {
+   "num": 3,
+   "title": "Tissues",
+   "sub": "Epithelium, connective, muscle and nervous tissue slides",
+   "rows": [
+    [
+     "Simple squamous epithelium",
+     "One layer of flat cells with bulging nuclei",
+     "Fast diffusion: alveoli, capillaries"
+    ],
+    [
+     "Simple cuboidal epithelium",
+     "One layer of square cells with round central nuclei",
+     "Secretion and absorption: kidney tubules"
+    ],
+    [
+     "Simple columnar epithelium",
+     "One layer of tall cells; may have goblet cells",
+     "Secretion and absorption: stomach and intestines"
+    ],
+    [
+     "Pseudostratified columnar",
+     "Looks layered; nuclei at different heights; cilia",
+     "Moves mucus: trachea"
+    ],
+    [
+     "Stratified squamous",
+     "Many layers; flat cells on top",
+     "Protection: skin, mouth, esophagus"
+    ],
+    [
+     "Transitional epithelium",
+     "Layered; dome-shaped top cells",
+     "Stretches: bladder"
+    ],
+    [
+     "Areolar tissue",
+     "Loose web of pink and dark fibers",
+     "Cushions and holds organs in place"
+    ],
+    [
+     "Adipose tissue",
+     "Large empty-looking rings (signet rings)",
+     "Stores fat; insulates"
+    ],
+    [
+     "Dense regular tissue",
+     "Wavy parallel fibers; nuclei in rows",
+     "Tendons and ligaments"
+    ],
+    [
+     "Hyaline cartilage",
+     "Glassy background; cells in lacunae",
+     "Covers joint ends; trachea rings"
+    ],
+    [
+     "Compact bone",
+     "Circles (osteons) with a central canal",
+     "Strength and support"
+    ],
+    [
+     "Blood",
+     "Many red cells with scattered purple white cells",
+     "Transport and defense"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nPseudostratified looks layered but\nFirst ask: how many layers?\nevery cell touches the basement\nThen: what shape is the top Squamous = squashed.\nmembrane. It is still one layer.\nlayer?\nCuboidal = cube. Columnar =\nName epithelium by its top layer,\nnot the bottom. column.\nCartilage and bone both have\nlacunae; bone has rings, cartilage\nlooks glassy.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 5"
+  },
+  {
+   "num": 4,
+   "title": "Integumentary system",
+   "sub": "Skin layers, hair and glands",
+   "rows": [
+    [
+     "Epidermis",
+     "Top layer of stratified squamous cells; no blood vessels",
+     "Protective barrier"
+    ],
+    [
+     "Stratum corneum",
+     "Top band of dead, flat cells",
+     "Waterproof outer shield"
+    ],
+    [
+     "Stratum basale",
+     "Bottom single row of dividing cells",
+     "Makes new skin cells; has melanocytes"
+    ],
+    [
+     "Dermis",
+     "Thick layer under the epidermis with vessels and nerves",
+     "Strength, blood supply, sensation"
+    ],
+    [
+     "Papillary layer",
+     "Wavy upper dermis forming ridges",
+     "Fingerprints; touch receptors"
+    ],
+    [
+     "Reticular layer",
+     "Deeper dense irregular dermis",
+     "Strength and stretch"
+    ],
+    [
+     "Hypodermis",
+     "Fat layer under the dermis",
+     "Insulation; subcut injection site"
+    ],
+    [
+     "Hair follicle",
+     "Tube in the dermis around the hair root",
+     "Grows hair"
+    ],
+    [
+     "Sebaceous gland",
+     "Gland opening into a hair follicle",
+     "Makes oil (sebum)"
+    ],
+    [
+     "Sweat gland",
+     "Coiled tube deep in the dermis",
+     "Cools the body"
+    ],
+    [
+     "Arrector pili",
+     "Small muscle attached to the follicle",
+     "Goosebumps"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe epidermis has no blood\nThick skin (palms, soles) has an Come, Let's Get Sun Burned\nvessels. Bleeding means the cut\nextra layer: stratum lucidum.\n(corneum, lucidum,\nreached the dermis.\nLayers top to bottom: corneum,\nlucidum, granulosum, spinosum, granulosum, spinosum,\nbasale. basale).\nThe hypodermis is not part of the\nskin, but it is tested with it.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 6"
+  },
+  {
+   "num": 5,
+   "title": "Bone tissue and bone structure",
+   "sub": "Long bone parts and microscopic bone",
+   "rows": [
+    [
+     "Diaphysis",
+     "Long shaft of the bone",
+     "Leverage and support"
+    ],
+    [
+     "Epiphysis",
+     "Wider end of the bone",
+     "Forms joints; holds red marrow"
+    ],
+    [
+     "Epiphyseal line or plate",
+     "Thin line or band near the end",
+     "Plate = growing; line = growth finished"
+    ],
+    [
+     "Medullary cavity",
+     "Hollow space inside the shaft",
+     "Holds yellow marrow"
+    ],
+    [
+     "Periosteum",
+     "Tough outer covering",
+     "Bone growth in width; attachment for tendons"
+    ],
+    [
+     "Articular cartilage",
+     "Smooth white cap on the joint end",
+     "Cuts friction at the joint"
+    ],
+    [
+     "Spongy bone",
+     "Lattice of thin plates (trabeculae)",
+     "Light strength; holds red marrow"
+    ],
+    [
+     "Osteon",
+     "Ring pattern in compact bone",
+     "Basic unit of compact bone"
+    ],
+    [
+     "Central canal",
+     "Hole in the middle of an osteon",
+     "Carries vessels and nerves"
+    ],
+    [
+     "Lacunae",
+     "Small spaces between rings",
+     "Hold osteocytes"
+    ],
+    [
+     "Canaliculi",
+     "Tiny lines linking lacunae",
+     "Let osteocytes share nutrients"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nRed marrow is in spongy bone in\nA visible epiphyseal plate means\nadults, not in the shaft. The adult\na child or teen; a line means an\nshaft holds yellow marrow. Osteoclasts Carve,\nadult.\nBe ready to point to each part on osteoBlasts Build.\na cut long bone model.\nOsteoblasts build, osteoclasts\nchew, osteocytes maintain.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 7"
+  },
+  {
+   "num": 6,
+   "title": "Skull",
+   "sub": "Cranial bones, facial bones and key markings",
+   "rows": [
+    [
+     "Frontal bone",
+     "Forehead and roof of the eye sockets",
+     "Protects the front of the brain"
+    ],
+    [
+     "Parietal bones",
+     "Paired bones on the top and sides",
+     "Form most of the cranial roof"
+    ],
+    [
+     "Temporal bones",
+     "Sides near the ears; has the ear canal",
+     "House the hearing structures"
+    ],
+    [
+     "Occipital bone",
+     "Back and base; has the foramen magnum",
+     "Spinal cord passes through"
+    ],
+    [
+     "Sphenoid bone",
+     "Butterfly-shaped bone across the middle of the base",
+     "Holds the pituitary (sella turcica)"
+    ],
+    [
+     "Ethmoid bone",
+     "Between the eyes; cribriform plate",
+     "Smell nerves pass through"
+    ],
+    [
+     "Maxilla",
+     "Upper jaw",
+     "Holds upper teeth; forms hard palate"
+    ],
+    [
+     "Mandible",
+     "Lower jaw; the only movable skull bone",
+     "Chewing and speech"
+    ],
+    [
+     "Zygomatic bone",
+     "Cheekbone",
+     "Forms the cheek and orbit"
+    ],
+    [
+     "Mastoid process",
+     "Bump behind the ear",
+     "Neck muscle attachment"
+    ],
+    [
+     "Foramen magnum",
+     "Large hole in the occipital bone",
+     "Brainstem meets spinal cord"
+    ],
+    [
+     "Sutures",
+     "Wavy lines between cranial bones",
+     "Immovable joints"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe sphenoid and ethmoid are\nLearn the four main sutures:\ncranial bones, even though you see PEST OF 6: Parietal,\ncoronal, sagittal, lambdoid,\nthem from the face.\nsquamous. Ethmoid, Sphenoid, Temporal,\nUse a pencil, not your finger, to\nOccipital, Frontal.\npoint on real skulls.\nKnow which bones form the orbit;\nit is a common station.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 8"
+  },
+  {
+   "num": 7,
+   "title": "Vertebral column and thorax",
+   "sub": "Vertebrae, ribs and sternum",
+   "rows": [
+    [
+     "Cervical vertebrae",
+     "7; small body; transverse foramina",
+     "Neck; vertebral arteries pass through"
+    ],
+    [
+     "Atlas (C1)",
+     "Ring with no body",
+     "Holds the skull; nodding \"yes\""
+    ],
+    [
+     "Axis (C2)",
+     "Has the dens (tooth)",
+     "Rotation; shaking \"no\""
+    ],
+    [
+     "Thoracic vertebrae",
+     "12; long spinous process pointing down; rib facets",
+     "Attach to ribs"
+    ],
+    [
+     "Lumbar vertebrae",
+     "5; large thick bodies",
+     "Carry the most weight"
+    ],
+    [
+     "Sacrum",
+     "5 fused vertebrae in a triangle",
+     "Joins the hip bones"
+    ],
+    [
+     "Coccyx",
+     "Small tailbone",
+     "Muscle attachment"
+    ],
+    [
+     "Intervertebral disc",
+     "Pad between vertebral bodies",
+     "Shock absorber"
+    ],
+    [
+     "True ribs",
+     "Ribs 1\u20137; attach straight to the sternum",
+     "Protect the chest"
+    ],
+    [
+     "False and floating ribs",
+     "8\u201310 attach indirectly; 11\u201312 float",
+     "Flexibility of the lower chest"
+    ],
+    [
+     "Manubrium, body, xiphoid",
+     "Three parts of the sternum top to bottom",
+     "Anchor ribs; CPR landmark"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nCount the facets. Only thoracic\nQuick ID: transverse foramina =\nvertebrae have facets for ribs.\ncervical; rib facets = thoracic; big\nbody = lumbar. C1 holds the globe (Atlas). C2\nBreakfast at 7, lunch at 12, dinner\nlets it turn (Axis).\nat 5 (cervical, thoracic, lumbar\ncounts).\nThe sternal angle is at the level of\nthe 2nd rib.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 9"
+  },
+  {
+   "num": 8,
+   "title": "Appendicular skeleton",
+   "sub": "Girdles, arms and legs",
+   "rows": [
+    [
+     "Clavicle",
+     "S-shaped collarbone",
+     "Holds the arm away from the body"
+    ],
+    [
+     "Scapula",
+     "Triangle-shaped shoulder blade",
+     "Forms the shoulder socket (glenoid)"
+    ],
+    [
+     "Humerus",
+     "Upper arm bone",
+     "Shoulder and elbow movement"
+    ],
+    [
+     "Radius",
+     "Forearm bone on the thumb side",
+     "Rotates for palm up and down"
+    ],
+    [
+     "Ulna",
+     "Forearm bone on the pinky side; has the olecranon",
+     "Forms the elbow hinge"
+    ],
+    [
+     "Carpals",
+     "8 small wrist bones",
+     "Wrist movement"
+    ],
+    [
+     "Os coxae (hip bone)",
+     "Ilium, ischium and pubis fused",
+     "Holds the leg; protects pelvic organs"
+    ],
+    [
+     "Femur",
+     "Longest, strongest bone",
+     "Weight bearing"
+    ],
+    [
+     "Patella",
+     "Kneecap in the quadriceps tendon",
+     "Protects the knee; improves leverage"
+    ],
+    [
+     "Tibia",
+     "Larger lower leg bone (shin)",
+     "Bears weight in the lower leg"
+    ],
+    [
+     "Fibula",
+     "Thin lateral lower leg bone",
+     "Muscle attachment; ankle stability"
+    ],
+    [
+     "Tarsals",
+     "7 ankle bones; talus and calcaneus are biggest",
+     "Weight transfer to the foot"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe fibula does not carry weight.\nSide the bones: radius is lateral\nThe tibia does.\n(thumb side) in anatomical\nRadius rotates around the\nposition.\nFemale pelvis: wider, rounder ulna; follow the thumb.\ninlet and wider pubic arch.\nIlium = the hip crest you put your\nhands on.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 10"
+  },
+  {
+   "num": 9,
+   "title": "Joints",
+   "sub": "Joint types and synovial joint parts",
+   "rows": [
+    [
+     "Suture",
+     "Wavy fibrous joint in the skull",
+     "Immovable"
+    ],
+    [
+     "Pubic symphysis",
+     "Fibrocartilage pad between pubic bones",
+     "Slight movement; widens in pregnancy"
+    ],
+    [
+     "Synovial joint",
+     "Joint with a fluid-filled capsule",
+     "Freely movable"
+    ],
+    [
+     "Articular capsule",
+     "Tough sleeve around the joint",
+     "Holds bones together"
+    ],
+    [
+     "Synovial membrane",
+     "Inner lining of the capsule",
+     "Makes synovial fluid"
+    ],
+    [
+     "Meniscus",
+     "C-shaped cartilage pads in the knee",
+     "Shock absorption and fit"
+    ],
+    [
+     "ACL",
+     "Ligament crossing inside the knee, front of the tibia",
+     "Stops the tibia sliding forward"
+    ],
+    [
+     "Ball-and-socket joint",
+     "Round head in a cup: shoulder, hip",
+     "Moves in all directions"
+    ],
+    [
+     "Hinge joint",
+     "Spool in a groove: elbow, knee",
+     "Bends and straightens"
+    ],
+    [
+     "Pivot joint",
+     "Ring around a peg: atlas on axis",
+     "Rotation"
+    ],
+    [
+     "Saddle joint",
+     "Two saddle shapes: thumb base",
+     "Thumb opposition"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nAbduction moves AWAY from the\nClassify by structure (fibrous,\nmidline; adduction ADDs it back.\ncartilaginous, synovial) and\nfunction (movable or not).\nBall-and-socket does it all.\nAct out the movements: flexion,\nextension, abduction, rotation.\nOn the knee model, find both\nmenisci and both cruciate\nligaments.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 11"
+  },
+  {
+   "num": 10,
+   "title": "Muscle tissue",
+   "sub": "Muscle types, the sarcomere and the neuromuscular junction",
+   "rows": [
+    [
+     "Skeletal muscle",
+     "Long striated fibers with many nuclei at the edge",
+     "Voluntary movement"
+    ],
+    [
+     "Cardiac muscle",
+     "Branched striated cells with intercalated discs",
+     "Heartbeat"
+    ],
+    [
+     "Smooth muscle",
+     "Spindle-shaped cells, one central nucleus, no stripes",
+     "Moves food, narrows vessels"
+    ],
+    [
+     "Sarcomere",
+     "Section between two Z discs",
+     "Contracting unit of muscle"
+    ],
+    [
+     "A band",
+     "Dark band; length of the thick filaments",
+     "Stays the same length"
+    ],
+    [
+     "I band",
+     "Light band of thin filaments only",
+     "Shortens in contraction"
+    ],
+    [
+     "Endomysium, perimysium, epimysium",
+     "Wraps around a fiber, a fascicle, the whole muscle",
+     "Bundle and protect muscle"
+    ],
+    [
+     "Neuromuscular junction",
+     "Nerve ending touching a muscle fiber",
+     "Releases acetylcholine to start contraction"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nSmooth muscle has no striations,\nStriations + many nuclei at the\nbut it still contracts with actin and\nedge = skeletal.\nmyosin. dArk = A band. lIght = I\nIntercalated discs are the\ngiveaway for cardiac muscle. band.\nWhen asked what shortens: the I\nband and H zone, never the A\nband.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 12"
+  },
+  {
+   "num": 11,
+   "title": "Muscles of the head, neck and trunk",
+   "sub": "Axial muscles you will point to",
+   "rows": [
+    [
+     "Frontalis",
+     "Over the forehead",
+     "Raises eyebrows"
+    ],
+    [
+     "Orbicularis oculi",
+     "Circle around the eye",
+     "Closes the eye"
+    ],
+    [
+     "Orbicularis oris",
+     "Circle around the mouth",
+     "Closes and puckers lips"
+    ],
+    [
+     "Masseter",
+     "Over the jaw angle",
+     "Closes the jaw (chewing)"
+    ],
+    [
+     "Sternocleidomastoid",
+     "Diagonal from behind the ear to the sternum",
+     "Turns and flexes the head"
+    ],
+    [
+     "Trapezius",
+     "Diamond shape on the upper back",
+     "Moves and holds the scapula"
+    ],
+    [
+     "Pectoralis major",
+     "Large fan on the chest",
+     "Flexes and pulls the arm in"
+    ],
+    [
+     "Rectus abdominis",
+     "Six-pack strap muscle",
+     "Flexes the trunk"
+    ],
+    [
+     "External oblique",
+     "Side of the abdomen; fibers like hands in pockets",
+     "Twists and compresses the abdomen"
+    ],
+    [
+     "Diaphragm",
+     "Dome under the lungs",
+     "Main breathing muscle"
+    ],
+    [
+     "Latissimus dorsi",
+     "Broad muscle of the lower back",
+     "Pulls the arm down and back"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe diaphragm is skeletal muscle. It\nMuscle names give clues:\nis voluntary even though it usually\nlocation, shape, size, fiber\nworks automatically.\ndirection, action. Hands in pockets = external\nThe SCM is a common accessory\noblique fiber direction.\nbreathing muscle in respiratory\ndistress.\nPractice on your own body while\nyou study the model.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 13"
+  },
+  {
+   "num": 12,
+   "title": "Muscles of the arms and legs",
+   "sub": "Appendicular muscles and injection sites",
+   "rows": [
+    [
+     "Deltoid",
+     "Cap over the shoulder",
+     "Abducts the arm; small IM site"
+    ],
+    [
+     "Biceps brachii",
+     "Front of the upper arm",
+     "Flexes elbow; turns palm up"
+    ],
+    [
+     "Triceps brachii",
+     "Back of the upper arm",
+     "Extends the elbow"
+    ],
+    [
+     "Gluteus maximus",
+     "Large buttock muscle",
+     "Extends the hip"
+    ],
+    [
+     "Gluteus medius",
+     "Upper outer buttock",
+     "Abducts the hip; ventrogluteal site"
+    ],
+    [
+     "Quadriceps femoris",
+     "Four muscles on the front of the thigh",
+     "Extends the knee"
+    ],
+    [
+     "Vastus lateralis",
+     "Outer part of the quadriceps",
+     "Infant IM injection site"
+    ],
+    [
+     "Hamstrings",
+     "Back of the thigh",
+     "Flex the knee; extend the hip"
+    ],
+    [
+     "Sartorius",
+     "Long strap crossing the thigh",
+     "Crosses the legs"
+    ],
+    [
+     "Gastrocnemius",
+     "Calf muscle with two heads",
+     "Points the toes (plantar flexion)"
+    ],
+    [
+     "Tibialis anterior",
+     "Front of the shin",
+     "Lifts the foot (dorsiflexion)"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe dorsogluteal site is avoided\nKnow the IM sites: deltoid,\nbecause of the sciatic nerve.\nventrogluteal, vastus lateralis. Biceps = bring the cup to your\nVentrogluteal is preferred.\nQuadriceps = rectus femoris +\nmouth.\nthree vastus muscles.\nCalcaneal (Achilles) tendon\nattaches the calf to the heel.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 14"
+  }
+ ],
+ "ap2": [
+  {
+   "num": 13,
+   "title": "Nervous tissue",
+   "sub": "Neurons, glia and the synapse",
+   "rows": [
+    [
+     "Cell body (soma)",
+     "Large round part with the nucleus",
+     "Control center of the neuron"
+    ],
+    [
+     "Dendrites",
+     "Short branches off the cell body",
+     "Receive signals"
+    ],
+    [
+     "Axon",
+     "Single long fiber",
+     "Carries the signal away"
+    ],
+    [
+     "Axon hillock",
+     "Cone where the axon leaves the body",
+     "Where the action potential starts"
+    ],
+    [
+     "Myelin sheath",
+     "Segmented white wrapping",
+     "Speeds conduction"
+    ],
+    [
+     "Node of Ranvier",
+     "Gap between myelin segments",
+     "Signal jumps here"
+    ],
+    [
+     "Synaptic knob",
+     "Swollen axon ending",
+     "Releases neurotransmitter"
+    ],
+    [
+     "Schwann cell",
+     "Wraps axons in nerves (PNS)",
+     "Makes PNS myelin"
+    ],
+    [
+     "Oligodendrocyte",
+     "Many arms wrapping axons (CNS)",
+     "Makes CNS myelin"
+    ],
+    [
+     "Astrocyte",
+     "Star-shaped glial cell",
+     "Supports neurons; blood-brain barrier"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nMultiple sclerosis damages CNS\nSignal path: dendrite, cell body,\nmyelin (oligodendrocytes), not\naxon hillock, axon, synaptic knob. Dendrites Detect; Axons\nSchwann cells.\nPNS myelin = Schwann cells;\nAway.\nCNS myelin = oligodendrocytes.\nLook for the nucleus to find the\ncell body on slides.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 3"
+  },
+  {
+   "num": 14,
+   "title": "Spinal cord and spinal nerves",
+   "sub": "Cross-section, meninges and plexuses",
+   "rows": [
+    [
+     "Gray matter",
+     "Butterfly or H shape in the center",
+     "Cell bodies; processing"
+    ],
+    [
+     "White matter",
+     "Outer area around the gray",
+     "Myelinated tracts carry signals up and down"
+    ],
+    [
+     "Dorsal horn",
+     "Back wings of the gray matter",
+     "Receives sensory input"
+    ],
+    [
+     "Ventral horn",
+     "Front wings of the gray matter",
+     "Sends motor output"
+    ],
+    [
+     "Dorsal root ganglion",
+     "Swelling on the dorsal root",
+     "Holds sensory cell bodies"
+    ],
+    [
+     "Central canal",
+     "Tiny hole in the center",
+     "Contains CSF"
+    ],
+    [
+     "Dura mater",
+     "Tough outer covering",
+     "Protects the brain and spinal cord"
+    ],
+    [
+     "Arachnoid mater",
+     "Web-like middle layer",
+     "CSF flows beneath it"
+    ],
+    [
+     "Pia mater",
+     "Thin layer on the cord surface",
+     "Carries blood vessels"
+    ],
+    [
+     "Conus medullaris",
+     "Tapered end near L1\u2013L2",
+     "Cord ends; lumbar puncture is below it"
+    ],
+    [
+     "Brachial plexus",
+     "Nerve network to the arm (C5\u2013T1)",
+     "Supplies the arm and hand"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nIn the spinal cord, gray matter is SAME DAVE: Sensory\nIn the adult, the cord ends around\ninside. In the brain cortex, gray\nL1\u2013L2; LPs go lower (L3\u2013L5). Afferent, Motor Efferent;\nmatter is outside.\nMeninges outside in: dura,\nDorsal Afferent, Ventral\narachnoid, pia (DAP).\nEfferent.\nSensory in the back, motor in the\nfront.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 4"
+  },
+  {
+   "num": 15,
+   "title": "Brain and cranial nerves",
+   "sub": "Brain regions, ventricles and the 12 nerves",
+   "rows": [
+    [
+     "Frontal lobe",
+     "Front of the cerebrum",
+     "Thinking, personality, voluntary movement"
+    ],
+    [
+     "Parietal lobe",
+     "Top middle of the cerebrum",
+     "Touch, pain, body position"
+    ],
+    [
+     "Temporal lobe",
+     "Side, near the ear",
+     "Hearing and memory"
+    ],
+    [
+     "Occipital lobe",
+     "Back of the cerebrum",
+     "Vision"
+    ],
+    [
+     "Cerebellum",
+     "Small wrinkled part under the back",
+     "Balance and coordination"
+    ],
+    [
+     "Brainstem",
+     "Midbrain, pons and medulla",
+     "Breathing, heart rate, reflexes"
+    ],
+    [
+     "Corpus callosum",
+     "White arch joining the hemispheres",
+     "Connects left and right brain"
+    ],
+    [
+     "Thalamus",
+     "Egg shapes in the center",
+     "Relay station for sensation"
+    ],
+    [
+     "Hypothalamus",
+     "Below the thalamus, above the pituitary",
+     "Temperature, hunger, hormones"
+    ],
+    [
+     "Lateral ventricles",
+     "C-shaped spaces in each hemisphere",
+     "Make and hold CSF"
+    ],
+    [
+     "CN II optic",
+     "Partly crosses at the optic chiasm",
+     "Vision"
+    ],
+    [
+     "CN X vagus",
+     "Long nerve to chest and abdomen",
+     "Slows heart; digestion"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe medulla controls breathing and\nLearn the 12 cranial nerves in\nheart rate. A herniation that presses\norder with their sensory, motor or Oh Oh Oh To Touch And Feel\nit can be fatal.\nboth type.\nVery Good Velvet, AH (CN I\u2013\nOn sheep brains, the cerebellum\nlooks like a tree inside (arbor XII).\nvitae).\nPrecentral gyrus = motor;\npostcentral gyrus = sensory.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 5"
+  },
+  {
+   "num": 16,
+   "title": "Eye and ear",
+   "sub": "Special senses models and dissection",
+   "rows": [
+    [
+     "Cornea",
+     "Clear front window",
+     "Bends light; most focusing power"
+    ],
+    [
+     "Sclera",
+     "White outer layer",
+     "Protects the eye"
+    ],
+    [
+     "Iris",
+     "Colored ring",
+     "Controls pupil size"
+    ],
+    [
+     "Lens",
+     "Clear disc behind the iris",
+     "Fine focusing"
+    ],
+    [
+     "Retina",
+     "Inner layer at the back",
+     "Holds rods and cones"
+    ],
+    [
+     "Optic disc",
+     "Spot where the optic nerve leaves",
+     "Blind spot"
+    ],
+    [
+     "Tympanic membrane",
+     "Eardrum at the end of the canal",
+     "Vibrates with sound"
+    ],
+    [
+     "Ossicles",
+     "Malleus, incus, stapes",
+     "Carry sound to the inner ear"
+    ],
+    [
+     "Cochlea",
+     "Snail-shaped coil",
+     "Hearing"
+    ],
+    [
+     "Semicircular canals",
+     "Three loops at right angles",
+     "Balance for head rotation"
+    ],
+    [
+     "Eustachian tube",
+     "Tube to the throat",
+     "Equalizes ear pressure"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nThe optic disc has no rods or cones.\nIn the cow eye, the tapetum\nThat is why it is the blind spot.\nlucidum is the shiny layer behind\nthe retina. Ossicles in order: My Ice\nSound path: canal, eardrum, Skates (malleus, incus,\nmalleus, incus, stapes, oval\nstapes).\nwindow, cochlea.\nChildren's Eustachian tubes are\nshort and flat: more ear\ninfections.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 6"
+  },
+  {
+   "num": 17,
+   "title": "Endocrine glands",
+   "sub": "Glands, locations and key hormones",
+   "rows": [
+    [
+     "Pituitary",
+     "Pea-sized gland under the brain",
+     "Master gland: GH, TSH, ACTH, ADH, oxytocin"
+    ],
+    [
+     "Thyroid",
+     "Butterfly gland in front of the trachea",
+     "T3 and T4 set metabolism; calcitonin"
+    ],
+    [
+     "Parathyroids",
+     "Four dots on the back of the thyroid",
+     "PTH raises blood calcium"
+    ],
+    [
+     "Adrenal cortex",
+     "Outer adrenal layer",
+     "Cortisol, aldosterone"
+    ],
+    [
+     "Adrenal medulla",
+     "Inner adrenal layer",
+     "Epinephrine, norepinephrine"
+    ],
+    [
+     "Pancreatic islets",
+     "Pale clusters in the pancreas slide",
+     "Insulin (beta) and glucagon (alpha)"
+    ],
+    [
+     "Pineal gland",
+     "Small gland deep in the brain",
+     "Melatonin"
+    ],
+    [
+     "Thymus",
+     "Behind the sternum; large in children",
+     "T-cell maturation"
+    ],
+    [
+     "Ovaries and testes",
+     "Gonads",
+     "Estrogen, progesterone, testosterone"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nADH and oxytocin are made in the\nThyroid slides: round follicles\nAdrenal layers outside in: salt,\nhypothalamus and released from\nfilled with pink colloid.\nthe posterior pituitary. sugar, sex, then stress\nPancreas slides: islets are pale\nislands among dark acini. (medulla).\nLink each gland to its disorder:\ntoo much vs. too little.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 7"
+  },
+  {
+   "num": 18,
+   "title": "Blood",
+   "sub": "Blood cells and blood typing",
+   "rows": [
+    [
+     "Erythrocyte",
+     "Pink disc, no nucleus, pale center",
+     "Carries oxygen"
+    ],
+    [
+     "Neutrophil",
+     "Nucleus with 3\u20135 lobes; pale granules",
+     "Most common WBC; bacteria"
+    ],
+    [
+     "Lymphocyte",
+     "Round nucleus fills the cell; thin rim of blue",
+     "Immunity (B and T cells)"
+    ],
+    [
+     "Monocyte",
+     "Largest WBC; kidney-shaped nucleus",
+     "Becomes a macrophage"
+    ],
+    [
+     "Eosinophil",
+     "Two-lobed nucleus; red-orange granules",
+     "Allergies and parasites"
+    ],
+    [
+     "Basophil",
+     "Dark purple granules hide the nucleus",
+     "Histamine release"
+    ],
+    [
+     "Platelets",
+     "Tiny purple fragments",
+     "Clotting"
+    ],
+    [
+     "Blood type A",
+     "Clumps with anti-A only",
+     "Has A antigens"
+    ],
+    [
+     "Blood type O",
+     "No clumping with anti-A or anti-B",
+     "O neg: universal red cell donor"
+    ],
+    [
+     "Rh positive",
+     "Clumps with anti-D serum",
+     "Has the D antigen"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nClumping with anti-A means type A, Never Let Monkeys Eat\nMost to least common WBCs:\nnot anti-A antibodies in the person's\nNever Let Monkeys Eat Bananas. Bananas (neutrophil,\nblood.\nAgglutination (clumping) means\nlymphocyte, monocyte,\nthat antigen is present.\neosinophil, basophil).\nAB positive is the universal\nrecipient for red cells.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 8"
+  },
+  {
+   "num": 19,
+   "title": "The heart",
+   "sub": "Chambers, valves and blood flow",
+   "rows": [
+    [
+     "Right atrium",
+     "Upper right chamber",
+     "Receives blood from the body"
+    ],
+    [
+     "Right ventricle",
+     "Lower right chamber with a thinner wall",
+     "Pumps blood to the lungs"
+    ],
+    [
+     "Left atrium",
+     "Upper left chamber",
+     "Receives blood from the lungs"
+    ],
+    [
+     "Left ventricle",
+     "Lower left chamber with the thickest wall",
+     "Pumps blood to the body"
+    ],
+    [
+     "Tricuspid valve",
+     "Three flaps between RA and RV",
+     "Stops backflow into the RA"
+    ],
+    [
+     "Mitral (bicuspid) valve",
+     "Two flaps between LA and LV",
+     "Stops backflow into the LA"
+    ],
+    [
+     "Pulmonary valve",
+     "Half-moon valve at the pulmonary trunk",
+     "Stops backflow into the RV"
+    ],
+    [
+     "Aortic valve",
+     "Half-moon valve at the aorta",
+     "Stops backflow into the LV"
+    ],
+    [
+     "Chordae tendineae",
+     "White strings on the AV valve flaps",
+     "Keep valves from flipping"
+    ],
+    [
+     "Papillary muscles",
+     "Muscle bumps in the ventricles",
+     "Pull on the chordae"
+    ],
+    [
+     "SA node",
+     "Wall of the right atrium",
+     "Natural pacemaker"
+    ],
+    [
+     "Coronary arteries",
+     "Vessels on the heart surface",
+     "Feed the heart muscle"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nArteries carry blood AWAY from the\nFind the left ventricle by its thick\nheart, even when that blood is low\nwall on the sheep heart. Try Pulling My Aorta\nin oxygen.\nBlood flow: RA, tricuspid, RV,\n(tricuspid, pulmonary, mitral,\npulmonary valve, lungs, LA,\nmitral, LV, aortic valve. aortic).\nPulmonary arteries carry low-\noxygen blood; pulmonary veins\ncarry oxygen-rich blood.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 9"
+  },
+  {
+   "num": 20,
+   "title": "Blood vessels and circulation",
+   "sub": "Vessel walls and major arteries and veins",
+   "rows": [
+    [
+     "Tunica intima",
+     "Thin inner lining",
+     "Smooth surface for blood flow"
+    ],
+    [
+     "Tunica media",
+     "Middle muscle layer; thick in arteries",
+     "Controls vessel diameter"
+    ],
+    [
+     "Tunica externa",
+     "Outer connective tissue layer",
+     "Anchors the vessel"
+    ],
+    [
+     "Artery on a slide",
+     "Round, thick wall, small lumen",
+     "High pressure"
+    ],
+    [
+     "Vein on a slide",
+     "Flattened, thin wall, large lumen",
+     "Low pressure; holds most blood"
+    ],
+    [
+     "Capillary",
+     "One cell thick",
+     "Exchange of gases and nutrients"
+    ],
+    [
+     "Aorta",
+     "Largest artery leaving the left ventricle",
+     "Carries blood to the body"
+    ],
+    [
+     "Carotid arteries",
+     "Sides of the neck",
+     "Blood to the head; pulse site"
+    ],
+    [
+     "Femoral artery",
+     "Groin",
+     "Pulse site; access for catheters"
+    ],
+    [
+     "Jugular veins",
+     "Sides of the neck",
+     "Drain the head; JVD sign"
+    ],
+    [
+     "Great saphenous vein",
+     "Inner leg, longest vein",
+     "Used for bypass grafts"
+    ],
+    [
+     "Hepatic portal vein",
+     "From gut to liver",
+     "Carries absorbed nutrients to the liver"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nDistended neck veins (JVD) point to\nArteries look round and thick;\nright-sided heart failure or fluid\nveins look collapsed and thin.\noverload. Arteries are thick-walled and\nKnow the pulse sites: radial,\nbrachial, carotid, femoral, Away from the heart.\npopliteal, dorsalis pedis.\nVeins have valves; arteries don't\n(except at the heart).\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 10"
+  },
+  {
+   "num": 21,
+   "title": "Lymphatic and respiratory systems",
+   "sub": "Lymph organs, airway and lungs",
+   "rows": [
+    [
+     "Lymph node",
+     "Bean-shaped organ along lymph vessels",
+     "Filters lymph"
+    ],
+    [
+     "Spleen",
+     "Left upper abdomen",
+     "Filters blood; removes old RBCs"
+    ],
+    [
+     "Tonsils",
+     "Back of the throat",
+     "Trap germs entering the mouth"
+    ],
+    [
+     "Larynx",
+     "Voice box with the thyroid cartilage",
+     "Voice; protects the airway"
+    ],
+    [
+     "Epiglottis",
+     "Flap above the larynx",
+     "Covers the airway when swallowing"
+    ],
+    [
+     "Trachea",
+     "C-shaped cartilage rings",
+     "Air path to the bronchi"
+    ],
+    [
+     "Carina",
+     "Split of the trachea",
+     "Cough reflex; tube placement landmark"
+    ],
+    [
+     "Right main bronchus",
+     "Wider, shorter, more vertical",
+     "Aspirated objects go here"
+    ],
+    [
+     "Right lung",
+     "Three lobes",
+     "Gas exchange"
+    ],
+    [
+     "Left lung",
+     "Two lobes; cardiac notch",
+     "Gas exchange"
+    ],
+    [
+     "Alveoli",
+     "Grape-like air sacs",
+     "Gas exchange with capillaries"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nAspirated food and tubes go to the\nLung slides: thin-walled open\nRight lung has 3 lobes; left\nright main bronchus because it is\nspaces = alveoli.\nstraighter. has 2 to make room for the\nThe C-shaped rings let the\nesophagus expand behind the heart.\ntrachea.\nCount lobes: right 3, left 2.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 11"
+  },
+  {
+   "num": 22,
+   "title": "Digestive system",
+   "sub": "GI tract, accessory organs and histology",
+   "rows": [
+    [
+     "Esophagus",
+     "Tube behind the trachea",
+     "Moves food to the stomach"
+    ],
+    [
+     "Stomach",
+     "J-shaped sac with rugae",
+     "Churns food; acid and pepsin"
+    ],
+    [
+     "Pyloric sphincter",
+     "Ring at the stomach exit",
+     "Controls emptying"
+    ],
+    [
+     "Duodenum",
+     "First part of the small intestine",
+     "Bile and pancreatic juice enter"
+    ],
+    [
+     "Jejunum and ileum",
+     "Rest of the small intestine",
+     "Most nutrient absorption"
+    ],
+    [
+     "Villi",
+     "Finger-like projections of the intestinal lining",
+     "Increase surface area"
+    ],
+    [
+     "Cecum and appendix",
+     "Start of the large intestine, lower right",
+     "Appendix is lymphatic tissue"
+    ],
+    [
+     "Colon",
+     "Ascending, transverse, descending, sigmoid",
+     "Absorbs water"
+    ],
+    [
+     "Liver",
+     "Large organ in the right upper abdomen",
+     "Makes bile; detox; proteins"
+    ],
+    [
+     "Gallbladder",
+     "Green sac under the liver",
+     "Stores bile"
+    ],
+    [
+     "Pancreas",
+     "Behind the stomach",
+     "Digestive enzymes and insulin"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nMost absorption happens in the\nGI wall layers: mucosa,\nsmall intestine, not the stomach.\nsubmucosa, muscularis, serosa.\nDow Jones Industrial\nSmall intestine slides: villi; large\nintestine: no villi, many goblet (duodenum, jejunum, ileum).\ncells.\nIleum ends at the ileocecal valve;\nB12 is absorbed in the ileum.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 12"
+  },
+  {
+   "num": 23,
+   "title": "Urinary system",
+   "sub": "Kidney anatomy and the nephron",
+   "rows": [
+    [
+     "Renal cortex",
+     "Outer layer of the kidney",
+     "Holds glomeruli"
+    ],
+    [
+     "Renal medulla",
+     "Inner layer with pyramids",
+     "Concentrates urine"
+    ],
+    [
+     "Renal pelvis",
+     "Funnel in the middle",
+     "Collects urine into the ureter"
+    ],
+    [
+     "Glomerulus",
+     "Ball of capillaries",
+     "Filters blood"
+    ],
+    [
+     "Bowman's capsule",
+     "Cup around the glomerulus",
+     "Catches filtrate"
+    ],
+    [
+     "Proximal convoluted tubule",
+     "First twisty tubule",
+     "Reabsorbs most water and nutrients"
+    ],
+    [
+     "Loop of Henle",
+     "U-shaped tube into the medulla",
+     "Concentrates urine"
+    ],
+    [
+     "Collecting duct",
+     "Tube draining many nephrons",
+     "ADH acts here"
+    ],
+    [
+     "Ureter",
+     "Tube from kidney to bladder",
+     "Carries urine"
+    ],
+    [
+     "Urinary bladder",
+     "Muscular sac with transitional epithelium",
+     "Stores urine"
+    ],
+    [
+     "Urethra",
+     "Tube out of the body",
+     "Shorter in females (more UTIs)"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nFemales get more UTIs because the\nFiltrate path: glomerulus,\nurethra is short, not because of the Pee goes Glomerulus,\nBowman's capsule, PCT, loop,\nbladder.\nDCT, collecting duct. Bowman's, PCT, Loop, DCT,\nKidney slides: glomeruli look like\nCollecting duct.\nround tufts in the cortex.\nNormal urine output is at least 0.5\nmL/kg/hr in adults.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 13"
+  },
+  {
+   "num": 24,
+   "title": "Reproductive system",
+   "sub": "Male and female anatomy and gametes",
+   "rows": [
+    [
+     "Testis",
+     "Oval gland in the scrotum",
+     "Makes sperm and testosterone"
+    ],
+    [
+     "Seminiferous tubules",
+     "Coiled tubes inside the testis",
+     "Where sperm form"
+    ],
+    [
+     "Epididymis",
+     "Comma-shaped coil on the testis",
+     "Sperm mature and are stored"
+    ],
+    [
+     "Vas deferens",
+     "Tube from epididymis up into the pelvis",
+     "Carries sperm; cut in vasectomy"
+    ],
+    [
+     "Prostate gland",
+     "Below the bladder around the urethra",
+     "Adds fluid to semen; BPH blocks urine"
+    ],
+    [
+     "Ovary",
+     "Almond-shaped gland",
+     "Makes eggs, estrogen, progesterone"
+    ],
+    [
+     "Ovarian follicle",
+     "Round fluid sac in the ovary",
+     "Holds the developing egg"
+    ],
+    [
+     "Corpus luteum",
+     "Yellow body after ovulation",
+     "Makes progesterone"
+    ],
+    [
+     "Uterine tube",
+     "Tube from the ovary to the uterus",
+     "Usual site of fertilization"
+    ],
+    [
+     "Uterus",
+     "Pear-shaped muscular organ",
+     "Holds the pregnancy"
+    ],
+    [
+     "Endometrium",
+     "Inner lining of the uterus",
+     "Sheds in menstruation; implantation site"
+    ]
+   ],
+   "tail": "Practical tips LAB PRACTICAL TRAP\nFertilization normally happens in the\nOvary slides: follicles at different\nuterine tube, not the uterus.\nstages; the biggest is the mature SEVEN UP (seminiferous\nfollicle.\ntubules, epididymis, vas\nSperm path: seminiferous\ntubules, epididymis, vas deferens, ejaculatory duct,\ndeferens, ejaculatory duct, nothing, urethra, penis).\nurethra.\nAn ectopic pregnancy usually\nimplants in the uterine tube.\nPictures: Servier Medical Art, CC BY 4.0. Check every ID against your lab manual and instructor.\nSTAT RN\u2122 Study Till Absolutely Tired. 14"
+  }
+ ]
+}

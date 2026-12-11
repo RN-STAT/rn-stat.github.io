@@ -35,6 +35,7 @@ DC.define('Product', class Component extends DCLogic {
       p,
       hasBadge: !!p.badge,
       priceText: '$' + p.price,
+      printText: /cards/.test(p.format || '') && p.id === 'apcards' ? 'One card per page, fits 3 × 5 index cards' : 'Letter size, prints double-sided',
       mainImg: img === 'sample' ? p.sample : img === 'devices' ? p.devices : img === 'contents' ? p.contents : img === 'more' ? p.more : p.cover,
       mainAlt: p.name + (img === 'sample' ? ', sample page' : img === 'devices' ? ', shown on a laptop and a phone' : img === 'contents' ? ', ' + p.contentsLabel : img === 'more' ? ', ' + p.moreLabel : ', cover'),
       thumbs: [['cover', p.cover, 'Show cover'], ['devices', p.devices, 'Show it on a laptop and phone'], ['sample', p.sample, 'Show a sample page'], ['contents', p.contents, 'Show the ' + p.contentsLabel], ['more', p.more, 'Show the ' + p.moreLabel]].map(([k, src, label]) => ({ src, label, pressed: img === k ? 'true' : 'false', style: thumbStyle(img === k), pick: () => this.setState({ img: k }) })),

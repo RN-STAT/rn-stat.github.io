@@ -19,6 +19,7 @@
       body: new URLSearchParams(new FormData(form)).toString()
     }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
+      if (form.getAttribute('name') === 'waitlist') { window.location.href = new URL(form.getAttribute('action'), window.location.href).href; return; }
       btn.disabled = false;
       var done = btn.__dcOn && btn.__dcOn.click;
       if (done) done({ target: btn, currentTarget: btn, preventDefault: function () {}, stopPropagation: function () {} });
