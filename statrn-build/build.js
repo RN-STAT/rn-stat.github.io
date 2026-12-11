@@ -526,7 +526,7 @@ function main() {
   writePage(page('FutureRN', 'future-rn/', 'Future RN | From nursing student to new grad nurse | STAT-RN',
     'Future RN: the road from nursing student to new grad nurse, from the maker of STAT-RN.'));
   writePage(page('Pathopharm', 'pathopharm/', 'Pathopharm in motion | Free 1-minute patho and pharm videos | STAT-RN',
-    'Free 1-minute animations of NCLEX favorites: DKA, HHS, SIADH, DI, heart failure, shock, and increased ICP, each with key drugs and a test trap.'));
+    'Free 1-minute animations of NCLEX favorites: DKA, HHS, SIADH, DI, heart failure, shock, ICP, stroke, sepsis, COPD vs asthma, AKI, and cirrhosis, each with key drugs and a test trap.'));
   copyDir(path.join(HERE, 'static', 'pathopharm', 'media'), path.join(OUT, 'pathopharm', 'media'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));

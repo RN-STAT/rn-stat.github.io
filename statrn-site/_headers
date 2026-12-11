@@ -92,6 +92,18 @@
 /media/*
   Cache-Control: public, max-age=604800
 
+/pathopharm/media/aki.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/cirrhosis.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/copd-vs-asthma.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/dka-vs-hhs.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
@@ -108,11 +120,19 @@
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
+/pathopharm/media/sepsis.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/shock.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
 /pathopharm/media/siadh-vs-di.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/stroke.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
