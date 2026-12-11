@@ -2,8 +2,6 @@
 /donate /  302
 /donate/* /  302
 # Only the A&P products are listed for now.
-/shop/ob /shop/  302
-/shop/ob/* /shop/  302
 /shop/peds /shop/  302
 /shop/peds/* /shop/  302
 /shop/pocket /shop/  302
