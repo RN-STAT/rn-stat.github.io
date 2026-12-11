@@ -52,6 +52,7 @@ DC.define('Header', class Component extends DCLogic {
       toggleMenu: () => this.setState({ menu: !st.menu }),
       homeStyle: current === 'home' ? active : idle,
       aboutStyle: current === 'about' ? active : idle,
+      futureStyle: current === 'futurern' ? active : idle,
       shopStyle: current === 'shop' ? active : idle,
       shopCurrent: current === 'shop' ? 'page' : 'false',
       hasCart: !!st.cartN,
