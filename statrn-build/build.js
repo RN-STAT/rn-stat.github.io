@@ -238,7 +238,8 @@ const SHOP_LIVE = `
 const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
   if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
 const EXTRA = {
-  Header: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
+  Header: `document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
+(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
   v.launchOn = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
   v.launchNY = n >= Date.parse('2027-01-01T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00'); v.launchXmas = v.launchOn && !v.launchNY;
@@ -507,9 +508,34 @@ function holidayLogo(t) {
   const h = t.indexOf('<header style=');
   return t.slice(0, h) + '<template data-sc="if" value="{{logoHoliday}}">' + css + '</template>\n' + t.slice(h);
 }
+/* Header "Pathopharm" tab: the letters roll like an ocean wave on hover, focus or tap (Pathopharm in Motion). */
+function ppWave(t) {
+  const old = 'style="{{ppStyle}}">Pathopharm</a>';
+  if (t.split(old).length !== 2) throw new Error('ppWave: Pathopharm link not found');
+  const letters = [...'Pathopharm'].map((c, i) => `<span class="ppw-l" style="--i:${i}">${c}</span>`).join('');
+  const wave = '<svg class="ppw-u" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 Q7.5 0 15 4 T30 4 T45 4 T60 4 T75 4 T90 4 T105 4 T120 4 T135 4 T150 4 T165 4 T180 4 T195 4 T210 4 T225 4 T240 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  t = t.replace(old, `style="{{ppStyle}}" class="ppw" aria-label="Pathopharm in Motion" title="Pathopharm in Motion"><span class="ppw-w" aria-hidden="true">${letters}${wave}</span></a>`);
+  const css = `<style>
+.ppw{position:relative}
+.ppw-w{position:relative;display:inline-flex;white-space:nowrap}
+.ppw-l{display:inline-block;transform-origin:50% 100%;will-change:transform}
+.ppw-u{position:absolute;left:0;right:0;bottom:-7px;width:100%;height:6px;overflow:hidden;opacity:0;color:#C8102E;transition:opacity .2s}
+.ppw-u path{transform:translateX(0)}
+.ppw:hover .ppw-l,.ppw:focus-visible .ppw-l,.ppw.ppw-go .ppw-l{animation:ppwRoll 1.2s cubic-bezier(.45,.05,.35,1) infinite;animation-delay:calc(var(--i) * 70ms)}
+.ppw.ppw-go:not(:hover) .ppw-l{animation-iteration-count:1}
+.ppw:hover .ppw-u,.ppw:focus-visible .ppw-u,.ppw.ppw-go .ppw-u{opacity:1}
+.ppw:hover .ppw-u path,.ppw:focus-visible .ppw-u path,.ppw.ppw-go .ppw-u path{animation:ppwSea 1.2s linear infinite}
+@keyframes ppwRoll{0%,100%{transform:translateY(0) rotate(0);color:inherit}20%{transform:translateY(-5px) rotate(-6deg);color:#1C7FB8}40%{transform:translateY(1.5px) rotate(4deg);color:#C8102E}60%{transform:translateY(0) rotate(0);color:inherit}}
+@keyframes ppwSea{to{transform:translateX(-30px)}}
+@media (prefers-reduced-motion: reduce){.ppw .ppw-l,.ppw .ppw-u path{animation:none!important}}
+</style>`;
+  const i = t.indexOf('<header');
+  if (i < 0) throw new Error('ppWave: <header> not found');
+  return t.slice(0, i) + css + t.slice(i);
+}
 const TEMPLATE_FIX = {
   Main: (t) => launchTop(mainForms(t)),
-  Header: (t) => holidayLogo(launchBar(t)),
+  Header: (t) => ppWave(holidayLogo(launchBar(t))),
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),

@@ -87,6 +87,7 @@ DC.define('Header', class Component extends DCLogic {
     };
   }
 });
+document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
   v.launchOn = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
