@@ -228,8 +228,7 @@ function scriptFor(name, root) {
   if (CHAPTER_NAMES.has(name)) {
     const q = 'const qs = note ? note.questions : [];';
     if (out.split(q).length !== 2) throw new Error(name + ': quiz data line not found once');
-    out = out.replace(q, q + " try { if (!window.__statrnPartner || window.__statrnPartner.course !== course || window.__statrnPartner.curNum !== cur.num) window.__statrnPartner = { course: course, curNum: cur.num, chapters: flat.map((x) => { const n = NOTES[course + '|' + x.num]; return { num: x.num, title: x.title, qs: (n && n.questions) || [], cards: n && n.notebook ? (FLASH[x.id || x.num] || []) : [] }; }) }; } catch (e) {}");
-    out += PARTNER + '\n';
+    out = out.replace(q, q + " try { window.__statrnPartner = { course: course, curNum: cur.num }; } catch (e) {}");
   }
   return out;
 }
@@ -642,15 +641,20 @@ function ppWave(t) {
   if (i < 0) throw new Error('ppWave: <header> not found');
   return t.slice(0, i) + css + t.slice(i);
 }
-/* Quiz each other: on phones and tablets the game button sits in the header next to the menu button.
-   It only shows on chapter pages (partner.js adds html.pq-on there). */
+/* Quiz game: on phones and tablets an icon button sits in the header next to the menu button;
+   on a computer a labeled pill sits in the nav. partner.js is loaded on every page. */
 function headerGame(t) {
   const m = '<button type="button" class="hdr-menu"';
   if (t.split(m).length !== 2) throw new Error('Header: menu button not found once');
   const svg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"></path><path d="M15 12h.01M18 10h.01"></path><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.9 7.88A2.5 2.5 0 0 0 4.28 19c.84 0 1.6-.45 2.03-1.17L7.5 16h9l1.19 1.83c.43.72 1.19 1.17 2.03 1.17a2.5 2.5 0 0 0 2.48-2.53l-.9-7.88A4 4 0 0 0 17.32 5z"></path></svg>';
   const b = '<button type="button" class="hdr-game" data-partner="1" aria-haspopup="dialog" aria-label="Quiz each other" title="Quiz each other" style="align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: auto; margin-right: 10px; border: 1.5px solid #C8102E; border-radius: 10px; background: #FDECEE; color: #8A1023; cursor: pointer">' + svg + '</button>';
-  const css = '<style>.hdr-game{display:none!important}@media (max-width: 1100px){html.pq-on .hdr-game{display:inline-flex!important}html.pq-on .pq-btn{display:none!important}}</style>';
-  return css + t.replace(m, b + m);
+  /* On a computer the menu button is hidden, so the game gets a labeled pill in the nav, before Future RN. */
+  const f = '<a class="hdr-pill" href="FutureRN.dc.html"';
+  if (t.split(f).length !== 2) throw new Error('Header: Future RN link not found once');
+  const svgS = svg.replace('width="24" height="24"', 'width="20" height="20"');
+  const d = '<button type="button" class="hdr-game-d hdr-pill" data-partner="1" aria-haspopup="dialog" style="align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid #C8102E; border-radius: 8px; background: #FDECEE; color: #8A1023; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-sizing: border-box">' + svgS + 'Quiz game</button>';
+  const css = '<style>.hdr-game{display:inline-flex!important;flex:0 0 auto}.hdr-game-d{display:none!important}@media (min-width: 1101px){.hdr-game{display:none!important}.hdr-game-d{display:inline-flex!important}}@media (max-width: 1100px){.pq-btn{display:none!important}}</style>';
+  return css + t.replace(m, b + m).replace(f, d + f);
 }
 const TEMPLATE_FIX = {
   Main: (t) => launchTop(mainForms(t)),
@@ -759,6 +763,7 @@ ${p.extraBody || ''}<script defer src="${p.root}js/dc-runtime.js"></script>
 ${p.catalog ? `<script defer src="${p.root}js/catalog.js"></script>\n<script defer src="${p.root}js/checkout.js"></script>\n` : ''}<script defer src="${p.root}js/pages/${hdrName}"></script>
 <script defer src="${p.root}js/pages/${jsName}"></script>
 <script defer src="${p.root}js/forms.js"></script>
+<script defer src="${p.root}js/partner.js"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 </body>
 </html>
@@ -1100,8 +1105,36 @@ function writeMeta() {
   }
   fs.writeFileSync(path.join(HERE, 'missing-files.txt'), missing.join('\n') + '\n');
   console.log('assets copied', copied, 'missing', missing.length);
+  buildQuizBank();
   versionAssets();
 }
+/* Quiz each other: one question bank for every course, read from the built chapter scripts,
+   so the game works on any page. partner.js loads it only when someone opens the game. */
+function buildQuizBank() {
+  const vm = require('vm'), crypto = require('crypto'), pj = path.join(OUT, 'js', 'pages'), bank = {};
+  for (const f of fs.readdirSync(pj)) {
+    if (!/Chapter(-\d+)?\.js$/.test(f)) continue;
+    const L = fs.readFileSync(path.join(pj, f), 'utf8').split('\n');
+    const s = L.findIndex((l) => /^    const ch = /.test(l)), e = L.findIndex((l) => /^    const courses = /.test(l)), fl = L.findIndex((l) => /^    const FLASH = /.test(l));
+    if (s < 0 || e < 0 || fl < 0) throw new Error('quiz bank: data not found in ' + f);
+    const r = vm.runInNewContext('(function(){' + L.slice(s, e).join('\n') + '\n' + L[fl] + '\nreturn {CHAPTERS,NOTES,FLASH};})()', { window: {} });
+    for (const c of Object.keys(r.CHAPTERS)) {
+      if (bank[c]) continue;
+      const chs = [];
+      r.CHAPTERS[c].forEach((p) => p.chapters.forEach((x) => { const n = r.NOTES[c + '|' + x.num];
+        chs.push({ num: x.num, title: x.title, qs: (n && n.questions) || [], cards: n && n.notebook ? (r.FLASH[x.id || x.num] || []).map((k) => [k[0], k[1]]) : [] }); }));
+      bank[c] = chs;
+    }
+  }
+  const ordered = {}; for (const c of COURSES) { if (!bank[c]) throw new Error('quiz bank: missing ' + c); ordered[c] = bank[c]; }
+  const json = JSON.stringify(ordered); fs.writeFileSync(path.join(OUT, 'js', 'quizbank.json'), json);
+  const h = crypto.createHash('md5').update(json).digest('hex').slice(0, 10);
+  const js = PARTNER.split('__BANK_URL__').join('/js/quizbank.json?v=' + h).split('__COURSE_SLUG__').join(JSON.stringify(COURSE_SLUG));
+  fs.writeFileSync(path.join(OUT, 'js', 'partner.js'), js);
+  let q = 0, k = 0; for (const c in ordered) ordered[c].forEach((x) => { q += x.qs.length; k += x.cards.length; });
+  console.log('quiz bank', Object.keys(ordered).length, 'courses', q, 'questions', k, 'cards', Math.round(json.length / 1024) + ' KB');
+}
+
 /* Cache-busting: every page asks for its scripts and styles with a content hash (?v=), so a
    browser or the offline helper never mixes a new page with an old saved script. */
 function versionAssets() {
