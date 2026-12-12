@@ -179,6 +179,16 @@
 /pathopharm/media/*
   Cache-Control: public, max-age=2592000
 
+/js/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /

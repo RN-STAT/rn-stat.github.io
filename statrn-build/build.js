@@ -238,6 +238,71 @@ const SHOP_LIVE = `
 const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
   if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
 const EXTRA = {
+  Pathopharm: `(function () {
+  var mq = window.matchMedia('(min-width: 900px)'), dlg = null, opener = null;
+  function build() {
+    var st = document.createElement('style');
+    st.textContent = '.ppm{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,27,45,.8);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);animation:ppmIn .18s ease-out}.ppm[hidden]{display:none}'
+      + '.ppm-box{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px}'
+      + '.ppm-v video{display:block;height:min(80vh,880px);width:auto;max-width:86vw;aspect-ratio:9/16;object-fit:contain;background:#000;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45)}'
+      + '.ppm-t{margin:0;color:#fff;font:600 17px Inter,system-ui,sans-serif;text-align:center}'
+      + '.ppm-x{position:absolute;top:0;right:-60px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0F1B2D;font:700 22px/44px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}'
+      + '.ppm-x:hover{background:#FDECEE;color:#B3192E}.ppm-x:focus-visible{outline:3px solid #FF5A6E;outline-offset:3px}'
+      + 'html.statrn-dark .ppm{filter:invert(1) hue-rotate(180deg)}html.statrn-dark .ppm video{filter:none}'
+      + '@keyframes ppmIn{from{opacity:0}to{opacity:1}}@media (prefers-reduced-motion:reduce){.ppm{animation:none}}';
+    document.head.appendChild(st);
+    dlg = document.createElement('div');
+    dlg.className = 'ppm'; dlg.hidden = true;
+    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+    dlg.innerHTML = '<div class="ppm-box"><button type="button" class="ppm-x" aria-label="Close video" title="Close (Esc)">\\u2715</button><div class="ppm-v"></div><p class="ppm-t"></p></div>';
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.querySelector('.ppm-x').addEventListener('click', close);
+  }
+  function open(v) {
+    if (!dlg) build();
+    opener = v;
+    var c = v.cloneNode(true);
+    c.removeAttribute('preload'); c.setAttribute('autoplay', ''); c.autoplay = true; c.setAttribute('playsinline', '');
+    var box = dlg.querySelector('.ppm-v'); box.innerHTML = ''; box.appendChild(c);
+    var card = v.closest('.pp-card'), h = card && card.querySelector('h2, h3');
+    dlg.querySelector('.ppm-t').textContent = h ? h.textContent : '';
+    dlg.setAttribute('aria-label', v.getAttribute('aria-label') || 'Video');
+    dlg.hidden = false; document.documentElement.style.overflow = 'hidden';
+    dlg.querySelector('.ppm-x').focus();
+    var pr = c.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  function close() {
+    if (!dlg || dlg.hidden) return;
+    var c = dlg.querySelector('video'); if (c) c.pause();
+    dlg.querySelector('.ppm-v').innerHTML = '';
+    dlg.hidden = true; document.documentElement.style.overflow = '';
+    if (opener && opener.focus) opener.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var v = e.target;
+    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card')) return;
+    e.preventDefault(); e.stopPropagation(); v.pause(); open(v);
+  }, true);
+  document.addEventListener('play', function (e) {
+    var v = e.target;
+    if (v && v.tagName === 'VIDEO') {
+      var all = document.querySelectorAll('video');
+      for (var i = 0; i < all.length; i++) if (all[i] !== v && !all[i].paused && !all[i].loop) all[i].pause();
+    }
+    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card')) return;
+    v.pause(); open(v);
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (!dlg || dlg.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      var x = dlg.querySelector('.ppm-x'), v = dlg.querySelector('video');
+      if (e.shiftKey && document.activeElement === x) { e.preventDefault(); v.focus(); }
+      else if (!e.shiftKey && document.activeElement === v) { e.preventDefault(); x.focus(); }
+    }
+  });
+})();`,
   Header: `document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
@@ -373,7 +438,8 @@ function collectHead() {
 }
 const HEAD = collectHead();
 fs.mkdirSync(path.join(OUT, 'css'), { recursive: true });
-fs.writeFileSync(path.join(OUT, 'css', 'site.css'), '/* STAT-RN styles, collected from the design pages. */\n' + HEAD.css + '\n' + fs.readFileSync(path.join(HERE, 'static', 'extra.css'), 'utf8'));
+copyDir(path.join(HERE, 'static', 'fonts'), path.join(OUT, 'fonts'));
+fs.writeFileSync(path.join(OUT, 'css', 'site.css'), '/* STAT-RN styles, collected from the design pages. Fonts are self-hosted (SIL Open Font License). */\n' + fs.readFileSync(path.join(HERE, 'static', 'fonts.css'), 'utf8') + '\n' + HEAD.css + '\n' + fs.readFileSync(path.join(HERE, 'static', 'extra.css'), 'utf8'));
 
 function headHtml(p) {
   const url = SITE + '/' + p.path;
@@ -403,9 +469,8 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta name="apple-mobile-web-app-title" content="STAT-RN">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${HEAD.fonts}" rel="stylesheet">
+${p.design === 'Main' ? `<link rel="preload" href="${p.root}media/hero-poster2.jpg" as="image" fetchpriority="high">\n` : ''}<link rel="preload" href="${p.root}fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${p.root}fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${p.root}css/site.css">
 <script>window.DC_PAGE=${JSON.stringify({ page: p.design, root: p.root, identity: p.identity || null })};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}${FN_DATA ? `try{var k=JSON.parse(localStorage.getItem('statrn-cart')||'[]'),ok=${JSON.stringify(Object.keys(FN_DATA.products).concat(Object.keys(FN_DATA.bundles)))};k=Array.isArray(k)?k:[];var n=k.filter(function(x,i){return ok.indexOf(x)>-1&&k.indexOf(x)===i});if(n.length!==k.length)localStorage.setItem('statrn-cart',JSON.stringify(n))}catch(e){}` : ''}</script>
 <script defer src="${p.root}js/analytics.js"></script>
@@ -622,7 +687,8 @@ function writePage(p) {
   const vals = root.comp.renderVals();
   if (p.after) p.after(vals);
   // links the page code built on the live origin -> relative, so previews and local copies stay self-contained
-  const rendered = w.document.getElementById('dc-root').innerHTML.split(SITE + '/').join(p.root || './');
+  const rendered = w.document.getElementById('dc-root').innerHTML.split(SITE + '/').join(p.root || './')
+    .replace(/<img (src="[^"]*ap-lab\/ap1-devices\.jpg")/g, '<img $1 width="960" height="720" loading="lazy" decoding="async"');
   // page script, once per design and depth
   const jsName = `${p.design}${p.root ? '-' + (p.root.length / 3) : ''}.js`;
   if (!written[jsName]) { fs.writeFileSync(path.join(OUT, 'js', 'pages', jsName), scriptFor(p.design, p.root)); written[jsName] = 1; }
@@ -630,11 +696,11 @@ function writePage(p) {
   if (!written[hdrName]) { fs.writeFileSync(path.join(OUT, 'js', 'pages', hdrName), scriptFor('Header', p.root)); written[hdrName] = 1; }
   const html = headHtml(p) + `<div id="dc-root">${rendered}</div>
 ${templatesHtml}
-${p.extraBody || ''}<script src="${p.root}js/dc-runtime.js"></script>
-${p.catalog ? `<script src="${p.root}js/catalog.js"></script>\n<script src="${p.root}js/checkout.js"></script>\n` : ''}<script src="${p.root}js/pages/${hdrName}"></script>
-<script src="${p.root}js/pages/${jsName}"></script>
-<script src="${p.root}js/forms.js"></script>
-<script>DC.start();</script>
+${p.extraBody || ''}<script defer src="${p.root}js/dc-runtime.js"></script>
+${p.catalog ? `<script defer src="${p.root}js/catalog.js"></script>\n<script defer src="${p.root}js/checkout.js"></script>\n` : ''}<script defer src="${p.root}js/pages/${hdrName}"></script>
+<script defer src="${p.root}js/pages/${jsName}"></script>
+<script defer src="${p.root}js/forms.js"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 </body>
 </html>
 `;
@@ -926,6 +992,8 @@ function writeMeta() {
   lines.push('/files/*', '  Cache-Control: public, max-age=604800', '', '/media/*', '  Cache-Control: public, max-age=604800', '',
     ...fs.readdirSync(path.join(HERE, 'static', 'pathopharm', 'media')).filter((f) => f.endsWith('.mp4')).flatMap((f) => ['/pathopharm/media/' + f, '  Content-Type: video/mp4', '  Cache-Control: public, max-age=2592000', '']),
     '/pathopharm/media/*', '  Cache-Control: public, max-age=2592000', '',
+    '/js/*', '  Cache-Control: public, max-age=31536000, immutable', '', '/css/*', '  Cache-Control: public, max-age=31536000, immutable', '',
+    '/fonts/*', '  Cache-Control: public, max-age=31536000, immutable', '  Access-Control-Allow-Origin: *', '',
     '/sw.js', '  Cache-Control: no-cache', '  Service-Worker-Allowed: /', '', '/site.webmanifest', '  Content-Type: application/manifest+json', '  Cache-Control: public, max-age=3600', '',
     '/*', '  X-Content-Type-Options: nosniff', '  Referrer-Policy: strict-origin-when-cross-origin', '');
   fs.writeFileSync(path.join(OUT, '_headers'), lines.join('\n'));

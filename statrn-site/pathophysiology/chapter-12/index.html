@@ -24,10 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="STAT-RN™">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/site.css?v=ac0f73dd69">
+<link rel="preload" href="../../fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/site.css?v=d2eb0d6cfd">
 <script>window.DC_PAGE={"page":"PathoChapter","root":"../../","identity":{"statrn-course":"Pathophysiology","statrn-chapter":"Chapter 12"}};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}try{var k=JSON.parse(localStorage.getItem('statrn-cart')||'[]'),ok=["disease","pharmguide","ap1","ap2","apcards","apwork","ob","peds","priority","textbook","b-aplab"];k=Array.isArray(k)?k:[];var n=k.filter(function(x,i){return ok.indexOf(x)>-1&&k.indexOf(x)===i});if(n.length!==k.length)localStorage.setItem('statrn-cart',JSON.stringify(n))}catch(e){}</script>
 <script defer src="../../js/analytics.js?v=0d0f461d2f"></script>
 <style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}</style></head>
@@ -475,7 +474,7 @@
 <tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Heparin</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Protamine sulfate</strong></td></tr>
 <tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Warfarin</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Vitamin K</strong> (+ prothrombin complex concentrate or plasma for serious bleeding)</td></tr>
 <tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Dabigatran</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Idarucizumab</strong></td></tr>
-<tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Rivaroxaban, apixaban</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Andexanet alfa</strong> (or PCC)</td></tr>
+<tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Rivaroxaban, apixaban</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong>4-factor PCC</strong> (andexanet alfa left the US market in 2025)</td></tr>
 </tbody>
 </table>
 </div>
@@ -592,8 +591,8 @@
 <button type="button" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer">Start over</button>
 </div>
 
-<button type="button" aria-label="Term: Platelets. Tap to show the meaning." style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 240px; padding: 32px 24px; box-sizing: border-box; border-radius: 16px; cursor: pointer; font: inherit; text-align: center; color: #0F1B2D; box-shadow: 0 10px 28px rgba(15,27,45,0.10); border: 2px solid #E0B800; background: #FFF2A8;">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8A6A00">Term</span>
+<button type="button" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 240px; padding: 32px 24px; box-sizing: border-box; border-radius: 16px; cursor: pointer; font: inherit; text-align: center; color: #0F1B2D; box-shadow: 0 10px 28px rgba(15,27,45,0.10); border: 2px solid #E0B800; background: #FFF2A8;">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6B5200">Term</span>
 <span style="font-family: 'Caveat', cursive; font-size: clamp(34px, 3.2vw, 46px); font-weight: 700; line-height: 1.15">Platelets</span>
 <span style="font-size: 13px; color: #5B6676">Tap to flip</span>
 </button>
@@ -1177,7 +1176,7 @@
 <tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Heparin</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Protamine sulfate</strong></td></tr>
 <tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Warfarin</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Vitamin K</strong> (+ prothrombin complex concentrate or plasma for serious bleeding)</td></tr>
 <tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Dabigatran</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Idarucizumab</strong></td></tr>
-<tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Rivaroxaban, apixaban</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Andexanet alfa</strong> (or PCC)</td></tr>
+<tr><td data-label="Drug" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Rivaroxaban, apixaban</strong></td><td data-label="Antidote" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong>4-factor PCC</strong> (andexanet alfa left the US market in 2025)</td></tr>
 </tbody>
 </table>
 </div>
@@ -1368,8 +1367,8 @@
 <button type="button" onclick="{{fcReset}}" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer">Start over</button>
 </div>
 <template data-sc="if" value="{{fcHasCard}}">
-<button type="button" onclick="{{fcFlip}}" aria-label="{{fcAria}}" style="{{fcCardStyle}}">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8A6A00">{{fcSide}}</span>
+<button type="button" onclick="{{fcFlip}}" style="{{fcCardStyle}}">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6B5200">{{fcSide}}</span>
 <span style="{{fcTextStyle}}">{{fcText}}</span>
 <span style="font-size: 13px; color: #5B6676">{{fcHint}}</span>
 </button>
@@ -1450,10 +1449,10 @@
 
 </div>
 </template>
-<script src="../../js/dc-runtime.js?v=9297057a9b"></script>
-<script src="../../js/pages/Header-2.js?v=ecf956d6a6"></script>
-<script src="../../js/pages/PathoChapter-2.js?v=997cc175a8"></script>
-<script src="../../js/forms.js?v=c5bf4f46a0"></script>
-<script>DC.start();</script>
+<script defer src="../../js/dc-runtime.js?v=9297057a9b"></script>
+<script defer src="../../js/pages/Header-2.js?v=ecf956d6a6"></script>
+<script defer src="../../js/pages/PathoChapter-2.js?v=b1112ad7f7"></script>
+<script defer src="../../js/forms.js?v=c5bf4f46a0"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>
 </html>

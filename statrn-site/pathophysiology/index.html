@@ -24,10 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="STAT-RN™">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=ac0f73dd69">
+<link rel="preload" href="../fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=d2eb0d6cfd">
 <script>window.DC_PAGE={"page":"Course","root":"../","identity":{"statrn-course":"Pathophysiology"}};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}try{var k=JSON.parse(localStorage.getItem('statrn-cart')||'[]'),ok=["disease","pharmguide","ap1","ap2","apcards","apwork","ob","peds","priority","textbook","b-aplab"];k=Array.isArray(k)?k:[];var n=k.filter(function(x,i){return ok.indexOf(x)>-1&&k.indexOf(x)===i});if(n.length!==k.length)localStorage.setItem('statrn-cart',JSON.stringify(n))}catch(e){}</script>
 <script defer src="../js/analytics.js?v=0d0f461d2f"></script>
 <style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}</style></head>
@@ -558,10 +557,10 @@
 
 </div>
 </template>
-<script src="../js/dc-runtime.js?v=9297057a9b"></script>
-<script src="../js/pages/Header-1.js?v=ecf956d6a6"></script>
-<script src="../js/pages/Course-1.js?v=6ecd36eb53"></script>
-<script src="../js/forms.js?v=c5bf4f46a0"></script>
-<script>DC.start();</script>
+<script defer src="../js/dc-runtime.js?v=9297057a9b"></script>
+<script defer src="../js/pages/Header-1.js?v=ecf956d6a6"></script>
+<script defer src="../js/pages/Course-1.js?v=6ecd36eb53"></script>
+<script defer src="../js/forms.js?v=c5bf4f46a0"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>
 </html>

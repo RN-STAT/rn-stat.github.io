@@ -24,10 +24,9 @@
 <meta name="apple-mobile-web-app-title" content="STAT-RN™">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/site.css?v=ac0f73dd69">
+<link rel="preload" href="../fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=d2eb0d6cfd">
 <script>window.DC_PAGE={"page":"Pathopharm","root":"../","identity":null};try{if(localStorage.getItem('statrn-dark')==='1')document.documentElement.classList.add('statrn-dark')}catch(e){}try{var k=JSON.parse(localStorage.getItem('statrn-cart')||'[]'),ok=["disease","pharmguide","ap1","ap2","apcards","apwork","ob","peds","priority","textbook","b-aplab"];k=Array.isArray(k)?k:[];var n=k.filter(function(x,i){return ok.indexOf(x)>-1&&k.indexOf(x)===i});if(n.length!==k.length)localStorage.setItem('statrn-cart',JSON.stringify(n))}catch(e){}</script>
 <script defer src="../js/analytics.js?v=0d0f461d2f"></script>
 <style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}</style></head>
@@ -130,13 +129,13 @@
 </div>
 </article>
 <article class="pp-card">
-<video controls="" playsinline="" preload="none" poster="media/dka-vs-hhs.jpg?v=49798e8376" aria-label="DKA vs HHS animation"><source src="media/dka-vs-hhs.mp4?v=bfa3273cad" type="video/mp4"></video>
+<video controls="" playsinline="" preload="none" poster="media/dka-vs-hhs.jpg?v=49798e8376" aria-label="DKA vs HHS animation"><source src="media/dka-vs-hhs.mp4?v=879c9a2f74" type="video/mp4"></video>
 <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">DKA vs HHS</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Same high sugar, different patients, different danger.</p>
 <details><summary>Read the steps</summary><ol>
-<li>DKA: type 1, fast onset, glucose 250 or higher (ADA 2024: 200 or higher), ketones, pH under 7.30.</li>
+<li>DKA: type 1, fast onset, glucose 200 or higher (or known diabetes), ketones, pH under 7.30.</li>
 <li>HHS: type 2, slow onset, glucose over 600, few or no ketones, extreme dehydration.</li>
 <li>In HHS, a little insulin still works, so fat isn't broken down.</li>
 <li>Treat: fluids first (HHS needs the most), then insulin IV, watch K⁺ and neuro status.</li>
@@ -146,7 +145,7 @@
 </div>
 </article>
 <article class="pp-card">
-<video controls="" playsinline="" preload="none" poster="media/siadh-vs-di.jpg?v=71b670f4ea" aria-label="SIADH vs DI animation"><source src="media/siadh-vs-di.mp4?v=2101a7910b" type="video/mp4"></video>
+<video controls="" playsinline="" preload="none" poster="media/siadh-vs-di.jpg?v=71b670f4ea" aria-label="SIADH vs DI animation"><source src="media/siadh-vs-di.mp4?v=260cafc4ce" type="video/mp4"></video>
 <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">SIADH vs DI</h2>
@@ -226,7 +225,7 @@
 </div>
 </article>
 <article class="pp-card">
-<video controls="" playsinline="" preload="none" poster="media/sepsis.jpg?v=5f2001f150" aria-label="Sepsis animation"><source src="media/sepsis.mp4?v=0476fbcb95" type="video/mp4"></video>
+<video controls="" playsinline="" preload="none" poster="media/sepsis.jpg?v=5f2001f150" aria-label="Sepsis animation"><source src="media/sepsis.mp4?v=ac01e201f7" type="video/mp4"></video>
 <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Critical care</span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Sepsis</h2>
@@ -586,13 +585,13 @@
 </div>
 </article>
 <article class="pp-card">
-<video controls playsinline preload="none" poster="media/dka-vs-hhs.jpg?v=49798e8376" aria-label="DKA vs HHS animation"><source src="media/dka-vs-hhs.mp4?v=bfa3273cad" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="media/dka-vs-hhs.jpg?v=49798e8376" aria-label="DKA vs HHS animation"><source src="media/dka-vs-hhs.mp4?v=879c9a2f74" type="video/mp4"></video>
 <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">DKA vs HHS</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Same high sugar, different patients, different danger.</p>
 <details><summary>Read the steps</summary><ol>
-<li>DKA: type 1, fast onset, glucose 250 or higher (ADA 2024: 200 or higher), ketones, pH under 7.30.</li>
+<li>DKA: type 1, fast onset, glucose 200 or higher (or known diabetes), ketones, pH under 7.30.</li>
 <li>HHS: type 2, slow onset, glucose over 600, few or no ketones, extreme dehydration.</li>
 <li>In HHS, a little insulin still works, so fat isn't broken down.</li>
 <li>Treat: fluids first (HHS needs the most), then insulin IV, watch K⁺ and neuro status.</li>
@@ -602,7 +601,7 @@
 </div>
 </article>
 <article class="pp-card">
-<video controls playsinline preload="none" poster="media/siadh-vs-di.jpg?v=71b670f4ea" aria-label="SIADH vs DI animation"><source src="media/siadh-vs-di.mp4?v=2101a7910b" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="media/siadh-vs-di.jpg?v=71b670f4ea" aria-label="SIADH vs DI animation"><source src="media/siadh-vs-di.mp4?v=260cafc4ce" type="video/mp4"></video>
 <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Endocrine</span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">SIADH vs DI</h2>
@@ -682,7 +681,7 @@
 </div>
 </article>
 <article class="pp-card">
-<video controls playsinline preload="none" poster="media/sepsis.jpg?v=5f2001f150" aria-label="Sepsis animation"><source src="media/sepsis.mp4?v=0476fbcb95" type="video/mp4"></video>
+<video controls playsinline preload="none" poster="media/sepsis.jpg?v=5f2001f150" aria-label="Sepsis animation"><source src="media/sepsis.mp4?v=ac01e201f7" type="video/mp4"></video>
 <div style="padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1">
 <span style="align-self: flex-start; font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E; background: #FDE3E6; border-radius: 999px; padding: 4px 10px">Critical care</span>
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.5px">Sepsis</h2>
@@ -937,10 +936,10 @@
 
 </div>
 </template>
-<script src="../js/dc-runtime.js?v=9297057a9b"></script>
-<script src="../js/pages/Header-1.js?v=ecf956d6a6"></script>
-<script src="../js/pages/Pathopharm-1.js?v=46509615f5"></script>
-<script src="../js/forms.js?v=c5bf4f46a0"></script>
-<script>DC.start();</script>
+<script defer src="../js/dc-runtime.js?v=9297057a9b"></script>
+<script defer src="../js/pages/Header-1.js?v=ecf956d6a6"></script>
+<script defer src="../js/pages/Pathopharm-1.js?v=52b9b0fb0f"></script>
+<script defer src="../js/forms.js?v=c5bf4f46a0"></script>
+<script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>
 </html>
