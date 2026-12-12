@@ -91,7 +91,8 @@ DC.define('Header', class Component extends DCLogic {
 document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
-  v.launchOn = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
-  v.launchNY = n >= Date.parse('2027-01-01T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00'); v.launchXmas = v.launchOn && !v.launchNY;
-  v.logoXmas = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2026-12-26T00:00:00-05:00'); v.logoNY = v.launchNY; v.logoHoliday = v.logoXmas || v.logoNY; v.logoNormal = !v.logoHoliday;
+  /* Textbook launch postponed until after May 2028 graduation: no sale bars. Holiday logos still show. */
+  v.launchOn = false; v.launchNY = false; v.launchXmas = false;
+  const ny = n >= Date.parse('2027-01-01T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
+  v.logoXmas = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2026-12-26T00:00:00-05:00'); v.logoNY = ny; v.logoHoliday = v.logoXmas || v.logoNY; v.logoNormal = !v.logoHoliday;
   return v; }; })(DC.registry('Header'));

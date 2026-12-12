@@ -105,7 +105,7 @@ DC.define('Main', class Component extends DCLogic {
   }
 });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
-  const v = base.call(this); const n = Date.now(), a = Date.parse('2026-12-25T00:00:00-05:00'), e = Date.parse('2027-01-02T00:00:00-05:00');
+  const v = base.call(this); const n = Date.now(), a = Date.parse('2099-01-01T00:00:00-05:00'), e = a; /* textbook launch: set the real date in May 2028 */
   v.tbpSoon = n < a; v.tbpSale = n >= a && n < e; v.tbpNotSale = !v.tbpSale; v.tbpAfter = n >= e; v.tbpSub = 'Preview it in the shop';
      v.tbpBadge = n < a ? 'NEW BOOK' : n < e ? 'CHRISTMAS SALE' : 'NEW';
      v.tbpLine = n < a ? 'Coming soon to the STAT-RN shop.' : n < e ? 'On sale now: 25% off with code DEC25 through Jan 1.' : 'Instant PDF download, $47.99.';
