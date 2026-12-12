@@ -225,6 +225,12 @@ function scriptFor(name, root) {
   c = fixBlobs(c, root);
   let out = `/* ${name} page logic, from design/${name}.dc.html */\nDC.define('${name}', ${c});\n`;
   if (EXTRA[name]) out += EXTRA[name] + '\n';
+  if (CHAPTER_NAMES.has(name)) {
+    const q = 'const qs = note ? note.questions : [];';
+    if (out.split(q).length !== 2) throw new Error(name + ': quiz data line not found once');
+    out = out.replace(q, q + " try { if (!window.__statrnPartner || window.__statrnPartner.course !== course || window.__statrnPartner.curNum !== cur.num) window.__statrnPartner = { course: course, curNum: cur.num, chapters: flat.map((x) => { const n = NOTES[course + '|' + x.num]; return { num: x.num, title: x.title, qs: (n && n.questions) || [], cards: n && n.notebook ? (FLASH[x.id || x.num] || []) : [] }; }) }; } catch (e) {}");
+    out += PARTNER + '\n';
+  }
   return out;
 }
 /* Additions to the design logic, kept outside the design code. */
@@ -319,6 +325,7 @@ const VIDEO_POPUP = `(function () {
     io.observe(v);
   }, true);
 })();`;
+const PARTNER = fs.readFileSync(path.join(__dirname, 'partner.js'), 'utf8');
 const EXTRA = {
   Pathopharm: `(function () {
   function go() {
@@ -635,9 +642,19 @@ function ppWave(t) {
   if (i < 0) throw new Error('ppWave: <header> not found');
   return t.slice(0, i) + css + t.slice(i);
 }
+/* Quiz each other: on phones and tablets the game button sits in the header next to the menu button.
+   It only shows on chapter pages (partner.js adds html.pq-on there). */
+function headerGame(t) {
+  const m = '<button type="button" class="hdr-menu"';
+  if (t.split(m).length !== 2) throw new Error('Header: menu button not found once');
+  const svg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"></path><path d="M15 12h.01M18 10h.01"></path><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59l-.9 7.88A2.5 2.5 0 0 0 4.28 19c.84 0 1.6-.45 2.03-1.17L7.5 16h9l1.19 1.83c.43.72 1.19 1.17 2.03 1.17a2.5 2.5 0 0 0 2.48-2.53l-.9-7.88A4 4 0 0 0 17.32 5z"></path></svg>';
+  const b = '<button type="button" class="hdr-game" data-partner="1" aria-haspopup="dialog" aria-label="Quiz each other" title="Quiz each other" style="align-items: center; justify-content: center; width: 48px; height: 48px; margin-left: auto; margin-right: 10px; border: 1.5px solid #C8102E; border-radius: 10px; background: #FDECEE; color: #8A1023; cursor: pointer">' + svg + '</button>';
+  const css = '<style>.hdr-game{display:none!important}@media (max-width: 1100px){html.pq-on .hdr-game{display:inline-flex!important}html.pq-on .pq-btn{display:none!important}}</style>';
+  return css + t.replace(m, b + m);
+}
 const TEMPLATE_FIX = {
   Main: (t) => launchTop(mainForms(t)),
-  Header: (t) => ppWave(holidayLogo(t)), /* launchBar(t) off: textbook launch postponed */
+  Header: (t) => headerGame(ppWave(holidayLogo(t))), /* launchBar(t) off: textbook launch postponed */
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),
@@ -677,6 +694,12 @@ function designTemplate(name, root) {
   let t = toTemplate(plainDownloads(D[name].body));
   if (TEMPLATE_FIX[name]) t = TEMPLATE_FIX[name](t);
   if (CHAPTER_NAMES.has(name)) t = chapterFilesUnderMenu(name, t);
+  if (CHAPTER_NAMES.has(name)) {
+    /* Quiz each other: a partner-mode button next to the quiz's Try again button. */
+    const tg = 'font-weight: 600; color: #0F1B2D; cursor: pointer">Try again</button>';
+    if (t.split(tg).length !== 2) throw new Error(name + ': quiz Try again button not found once');
+    t = t.replace(tg, tg + '<button type="button" data-partner="1" class="pq-btn" aria-haspopup="dialog" style="min-height: 44px; padding: 0 18px; border: 1.5px solid #C8102E; border-radius: 8px; background: #FDECEE; color: #8A1023; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer">Quiz each other</button>');
+  }
   if (!SHOP) t = hideShop(name, t);
   if (!DONATE && name === 'Header') {
     const m = /<a href="Donate\.dc\.html"[\s\S]*?<\/a>/.exec(t);

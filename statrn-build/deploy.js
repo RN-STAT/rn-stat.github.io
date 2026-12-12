@@ -37,7 +37,7 @@ async function api(method, url, body, headers = {}) {
   const functions = {}, fnZip = {};
   if (FNDIR) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fn-'));
-    for (const name of ['checkout', 'order', 'dltest'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js')))) {
+    for (const name of ['checkout', 'order', 'dltest', 'room'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js')))) {
       const dir = path.join(tmp, name); fs.mkdirSync(dir);
       for (const f of [name + '.js', '_stripe.js', 'products.json']) fs.copyFileSync(path.join(FNDIR, f), path.join(dir, f));
       if (name === 'order') fs.cpSync(path.join(FNDIR, 'private'), path.join(dir, 'private'), { recursive: true });
