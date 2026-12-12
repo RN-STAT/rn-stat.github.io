@@ -7,6 +7,8 @@ DC.define('FutureRN', class Component extends DCLogic {
     const shown = name.trim();
     return {
       badgeName: shown,
+      hasName: shown.length > 0,
+      printBadge: () => { try { window.print(); } catch (e) {} },
       nameValue: name,
       nameSize: shown.length > 16 ? '17px' : shown.length > 10 ? '21px' : '26px',
       badgeAlt: shown ? 'A hospital ID badge that reads ' + shown + ', RN BSN' : 'A hospital ID badge with a blank name line and RN BSN in red',

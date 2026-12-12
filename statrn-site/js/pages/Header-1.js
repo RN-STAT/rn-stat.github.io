@@ -68,7 +68,8 @@ DC.define('Header', class Component extends DCLogic {
       darkLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',
       darkText: dark ? 'Light' : 'Dark',
       toggleDark: () => { const next = !dark; try { window.localStorage.setItem('statrn-dark', next ? '1' : '0'); document.documentElement.classList.toggle('statrn-dark', next); } catch (e) {} this.setState({ dark: next }); },
-      coursesLabel: isCourse && course ? 'Courses: ' + course : 'Courses',
+      coursesLabel: isCourse && course ? 'Courses: ' + ({ 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II', 'Pathophysiology': 'Patho', 'Pharmacology': 'Pharm', 'OB / Maternal-Newborn': 'OB', 'Pediatrics': 'Peds', 'Critical Care': 'Crit Care' }[course] || course) : 'Courses',
+      coursesAria: isCourse && course ? 'Courses: ' + ({ 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II', 'Pathophysiology': 'Patho', 'Pharmacology': 'Pharm', 'OB / Maternal-Newborn': 'OB', 'Pediatrics': 'Peds', 'Critical Care': 'Crit Care' }[course] || course) + ' (' + course + ')' : 'Courses',
       coursesStyle: 'display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: transparent; font: inherit; font-size: 15px; cursor: pointer; ' + (isCourse ? 'color: #B3192E; font-weight: 600' : 'color: #0F1B2D; font-weight: 500'),
       courses: names.map((name) => {
         const here = isCourse && name === course;

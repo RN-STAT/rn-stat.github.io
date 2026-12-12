@@ -516,6 +516,7 @@ function ppWave(t) {
   const wave = '<svg class="ppw-u" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 Q7.5 0 15 4 T30 4 T45 4 T60 4 T75 4 T90 4 T105 4 T120 4 T135 4 T150 4 T165 4 T180 4 T195 4 T210 4 T225 4 T240 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   t = t.replace(old, `style="{{ppStyle}}" class="ppw" aria-label="Pathopharm in Motion" title="Pathopharm in Motion"><span class="ppw-w" aria-hidden="true">${letters}${wave}</span></a>`);
   const css = `<style>
+@media (min-width: 761px) and (max-width: 1100px){.hdr-menu{display:inline-flex!important}.hdr-nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding-top:8px}.hdr-nav.open{display:flex!important}.hdr-nav ul{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important}}
 .ppw{position:relative}
 .ppw-w{position:relative;display:inline-flex;white-space:nowrap}
 .ppw-l{display:inline-block;transform-origin:50% 100%;will-change:transform}
