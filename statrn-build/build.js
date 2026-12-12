@@ -980,9 +980,16 @@ function versionAssets() {
       if (!fs.existsSync(abs)) throw new Error('versionAssets: missing ' + url + ' in ' + f);
       refs++; return pre + url + '?v=' + hashOf(abs) + '"';
     });
-    if (out !== h) { fs.writeFileSync(f, out); pages++; }
+    /* Pathopharm videos and posters keep their names, so a hash makes browsers fetch new renders (media is cached 30 days). */
+    const out2 = out.replace(/(\b(?:src|poster)=")([^"?#:]*pathopharm\/media\/[^"?#]+\.(?:mp4|jpg)|media\/[^"?#\/]+\.(?:mp4|jpg))"/g, (m, pre, url) => {
+      const abs = url.startsWith('/') ? path.join(OUT, url) : path.resolve(path.dirname(f), url);
+      if (!abs.includes(path.sep + 'pathopharm' + path.sep + 'media' + path.sep) || !fs.existsSync(abs)) return m;
+      media++; return pre + url + '?v=' + hashOf(abs) + '"';
+    });
+    if (out2 !== h) { fs.writeFileSync(f, out2); pages++; }
   };
-  walk(OUT); console.log('versioned', refs, 'script/style refs in', pages, 'pages');
+  let media = 0;
+  walk(OUT); console.log('versioned', refs, 'script/style refs and', media, 'video/poster refs in', pages, 'pages');
 }
 
 main();
