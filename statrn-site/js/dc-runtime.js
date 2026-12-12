@@ -29,7 +29,7 @@
   };
   var FIXED_COURSE = { PathoChapter: 'Pathophysiology', PharmChapter: 'Pharmacology', PedsChapter: 'Pediatrics',
     OBChapter: 'OB / Maternal-Newborn', MS1Chapter: 'Med-Surg I', MS2Chapter: 'Med-Surg II', CCChapter: 'Critical Care' };
-  var STATIC = { Main: '', About: 'about/', Donate: 'donate/', Downloads: 'downloads/', StudyTools: 'study-tools/', Shop: 'shop/', Cart: 'cart/', Legal: 'policies/', FutureRN: 'future-rn/', Pathopharm: 'pathopharm/', PedsDose: 'study-tools/peds-dose/' };
+  var STATIC = { Main: '', About: 'about/', Donate: 'donate/', Downloads: 'downloads/', StudyTools: 'study-tools/', Shop: 'shop/', Cart: 'cart/', Legal: 'policies/', FutureRN: 'future-rn/', Pathopharm: 'videos/', PedsDose: 'study-tools/peds-dose/' };
 
   function ls(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }
   function chapterSlug(num) {

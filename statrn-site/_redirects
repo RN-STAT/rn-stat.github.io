@@ -1,3 +1,7 @@
+# Pathopharm in motion is now Videos (all courses). Media files stay under /pathopharm/media/.
+/pathopharm /videos/  301
+/pathopharm/ /videos/  301
+/pathopharm/index.html /videos/  301
 # Donations hidden for now.
 /donate /  302
 /donate/* /  302

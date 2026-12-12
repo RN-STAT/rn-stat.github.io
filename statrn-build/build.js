@@ -340,6 +340,23 @@ const EXTRA = {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('hashchange', go);
+  // Weekly Friday releases: a card with data-rel shows its drop date until then (same schedule as Study tools).
+  function gate() {
+    var cs = document.querySelectorAll('.pp-card[data-rel]'); if (!cs.length) return false;
+    cs.forEach(function (c) {
+      var t = Date.parse(c.getAttribute('data-rel')); if (!(t > Date.now()) || c.getAttribute('data-gated')) return;
+      c.setAttribute('data-gated', '1');
+      var v = c.querySelector('video'), d = new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+      if (v) { var b = document.createElement('div'); var p = v.getAttribute('poster');
+        b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Video coming ' + d);
+        b.style.cssText = 'aspect-ratio:9/16;max-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;background:#0F1B2D' + (p ? ' url(' + p + ') center/cover' : '') + ';background-blend-mode:multiply;font-family:Space Grotesk,sans-serif';
+        b.innerHTML = '<span style="background:#C8102E;border-radius:999px;padding:6px 14px;font-weight:700;letter-spacing:1px;font-size:13px;text-transform:uppercase">New video drops</span><span style="font-size:24px;font-weight:700;background:rgba(15,27,45,.8);padding:2px 10px;border-radius:8px">' + d + ' · 12 pm ET</span>';
+        v.replaceWith(b); }
+      c.querySelectorAll('details').forEach(function (x) { x.style.display = 'none'; });
+    });
+    return true;
+  }
+  var gn = 0, gt = setInterval(function () { if (gate() || ++gn > 60) clearInterval(gt); }, 100);
 })();
 
 ` + VIDEO_POPUP,
@@ -615,13 +632,13 @@ function holidayLogo(t) {
   const h = t.indexOf('<header style=');
   return t.slice(0, h) + '<template data-sc="if" value="{{logoHoliday}}">' + css + '</template>\n' + t.slice(h);
 }
-/* Header "Pathopharm" tab: the letters roll like an ocean wave on hover, focus or tap (Pathopharm in Motion). */
+/* Header "Videos" tab: the letters roll like an ocean wave on hover, focus or tap (STAT-RN in motion). */
 function ppWave(t) {
-  const old = 'style="{{ppStyle}}">Pathopharm</a>';
-  if (t.split(old).length !== 2) throw new Error('ppWave: Pathopharm link not found');
-  const letters = [...'Pathopharm'].map((c, i) => `<span class="ppw-l" style="--i:${i}">${c}</span>`).join('');
+  const old = 'style="{{ppStyle}}">Videos</a>';
+  if (t.split(old).length !== 2) throw new Error('ppWave: Videos link not found');
+  const letters = [...'Videos'].map((c, i) => `<span class="ppw-l" style="--i:${i}">${c}</span>`).join('');
   const wave = '<svg class="ppw-u" viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 4 Q7.5 0 15 4 T30 4 T45 4 T60 4 T75 4 T90 4 T105 4 T120 4 T135 4 T150 4 T165 4 T180 4 T195 4 T210 4 T225 4 T240 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  t = t.replace(old, `style="{{ppStyle}}" class="ppw" aria-label="Pathopharm in Motion" title="Pathopharm in Motion"><span class="ppw-w" aria-hidden="true">${letters}${wave}</span></a>`);
+  t = t.replace(old, `style="{{ppStyle}}" class="ppw" aria-label="Videos: STAT-RN in motion" title="STAT-RN in motion videos"><span class="ppw-w" aria-hidden="true">${letters}${wave}</span></a>`);
   const css = `<style>
 @media (max-width: 760px){.hdr-nav.open{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important}.hdr-nav.open>*:not(.hdr-pill){flex:1 1 100%}.hdr-nav.open>.hdr-pill{flex:0 0 auto!important;width:auto!important;margin:8px 0 0!important}}@media (min-width: 761px) and (max-width: 1100px){.hdr-menu{display:inline-flex!important}.hdr-nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding-top:8px}.hdr-nav.open{display:flex!important}.hdr-nav ul{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important}.hdr-nav.open{flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important}.hdr-nav.open>*:not(.hdr-pill){flex:1 1 100%}.hdr-nav.open>.hdr-pill{flex:0 0 auto!important;width:auto!important;margin:8px 0 0!important}}
 .ppw{position:relative}
@@ -807,8 +824,8 @@ function main() {
     'How STAT-RN handles your data, the terms for using the site and shop, and the refund policy for digital study guides.'));
   writePage(page('FutureRN', 'future-rn/', 'Future RN | From nursing student to new grad nurse | STAT-RN',
     'Future RN: the road from nursing student to new grad nurse, from the maker of STAT-RN.'));
-  writePage(page('Pathopharm', 'pathopharm/', 'Pathopharm in motion | Free 1-minute patho and pharm videos | STAT-RN',
-    'Free 1-minute animations of NCLEX favorites: DKA, HHS, SIADH, DI, heart failure, shock, ICP, stroke, sepsis, COPD vs asthma, AKI, and cirrhosis, each with key drugs and a test trap.'));
+  writePage(page('Pathopharm', 'videos/', 'Videos | STAT-RN in motion: free 1-minute nursing animations | STAT-RN',
+    'Free 1-minute nursing animations for every course: how each body organ works, NCLEX favorite diseases like DKA, shock, stroke and sepsis, and key drug classes, each with a test trap.'));
   copyDir(path.join(HERE, 'static', 'pathopharm', 'media'), path.join(OUT, 'pathopharm', 'media'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
@@ -1088,11 +1105,11 @@ function writeMeta() {
   }
   // Short video links for the QR codes in the PDF guides: /v/<id>/ -> the video card on Pathopharm in Motion
   [...new Set([...fs.readFileSync(path.join(SRC, 'design', 'Pathopharm.dc.html'), 'utf8').matchAll(/id="v-([a-z0-9-]+)"/g)].map((m) => m[1]))].forEach((id) => {
-    const to = '/pathopharm/#v-' + id, dir = path.join(OUT, 'v', id);
+    const to = '/videos/#v-' + id, dir = path.join(OUT, 'v', id);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening the video…</title><link rel="canonical" href="https://www.statrneducation.com/pathopharm/"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">Open the video</a></p></body></html>`);
   });
-  fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
+  fs.writeFileSync(path.join(OUT, '_redirects'), '# Pathopharm in motion is now Videos (all courses). Media files stay under /pathopharm/media/.\n/pathopharm /videos/  301\n/pathopharm/ /videos/  301\n/pathopharm/index.html /videos/  301\n' + (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
   // media and files that are present
