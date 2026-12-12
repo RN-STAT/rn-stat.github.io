@@ -21,6 +21,7 @@ DC.define('Pathopharm', class Component extends DCLogic {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('hashchange', go);
 })();
+
 (function () {
   var mq = window.matchMedia('(min-width: 900px)'), dlg = null, opener = null;
   function build() {
@@ -49,7 +50,7 @@ DC.define('Pathopharm', class Component extends DCLogic {
     c.removeAttribute('preload'); c.setAttribute('autoplay', ''); c.autoplay = true; c.setAttribute('playsinline', '');
     var box = dlg.querySelector('.ppm-v'); box.innerHTML = ''; box.appendChild(c);
     var card = v.closest('.pp-card'), h = card && card.querySelector('h2, h3');
-    dlg.querySelector('.ppm-t').textContent = h ? h.textContent : '';
+    dlg.querySelector('.ppm-t').textContent = h ? h.textContent : (v.getAttribute('data-title') || '');
     dlg.setAttribute('aria-label', v.getAttribute('aria-label') || 'Video');
     dlg.hidden = false; document.documentElement.style.overflow = 'hidden';
     dlg.querySelector('.ppm-x').focus();
@@ -64,7 +65,7 @@ DC.define('Pathopharm', class Component extends DCLogic {
   }
   document.addEventListener('click', function (e) {
     var v = e.target;
-    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card')) return;
+    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card, .pp-vid')) return;
     e.preventDefault(); e.stopPropagation(); v.pause(); open(v);
   }, true);
   document.addEventListener('play', function (e) {
@@ -73,7 +74,7 @@ DC.define('Pathopharm', class Component extends DCLogic {
       var all = document.querySelectorAll('video');
       for (var i = 0; i < all.length; i++) if (all[i] !== v && !all[i].paused && !all[i].loop) all[i].pause();
     }
-    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card')) return;
+    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card, .pp-vid')) return;
     v.pause(); open(v);
   }, true);
   document.addEventListener('keydown', function (e) {

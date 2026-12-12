@@ -710,6 +710,9 @@
 <div style="display: flex; flex-direction: column; gap: 16px; padding: 28px; border-radius: 14px; background: #FFFFFF; border: 1px solid #E1E5EB; border-top: 4px solid #C8102E">
 <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">{{hardTitle}}</h2>
 <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657"><strong>Why it feels hard:</strong> {{hardWhy}}</p>
+<template data-sc="if" value="{{hardHasVid}}">
+<div class="pp-vid" style="display: flex; flex-direction: column; align-items: flex-start; gap: 6px"><video controls playsinline preload="none" poster="{{hardPoster}}" src="{{hardVid}}" aria-label="{{hardVidLabel}}" data-title="{{hardTitle}}" style="display: block; width: min(100%, 320px); aspect-ratio: 9 / 16; background: #0F1B2D; border-radius: 14px"></video><span style="font-size: 14px; color: #5B6676">Read-along video, about 1 minute.</span></div>
+</template>
 <ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
 <template data-sc="for" list="{{hardSteps}}" as="s">
 <li style="font-size: 17px; line-height: 1.55">{{s.t}}</li>
@@ -1028,7 +1031,7 @@
 </template>
 <script defer src="../js/dc-runtime.js?v=9297057a9b"></script>
 <script defer src="../js/pages/Header-1.js?v=ecf956d6a6"></script>
-<script defer src="../js/pages/StudyTools-1.js?v=1c96c5ceaa"></script>
+<script defer src="../js/pages/StudyTools-1.js?v=7816257257"></script>
 <script defer src="../js/forms.js?v=c5bf4f46a0"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>

@@ -237,23 +237,8 @@ const SHOP_LIVE = `
   const pay = (ids) => { if (!S || st.paying) return; this.setState({ paying: true, payErr: '' }); S.start(ids).then((msg) => this.setState({ paying: false, payErr: msg })); };`;
 const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMount; C.prototype.componentDidMount = function () {
   if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
-const EXTRA = {
-  Pathopharm: `(function () {
-  function go() {
-    var h = location.hash; if (!/^#v-[a-z0-9-]+$/.test(h)) return;
-    var n = 0, t = setInterval(function () {
-      var el = document.getElementById(h.slice(1));
-      if (el || ++n > 40) { clearInterval(t); if (!el) return;
-        el.style.scrollMarginTop = '110px';
-        el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-        el.style.transition = 'box-shadow .4s'; el.style.boxShadow = '0 0 0 4px #FF5A6E';
-        setTimeout(function () { el.style.boxShadow = ''; }, 2600); }
-    }, 100);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
-  window.addEventListener('hashchange', go);
-})();
-(function () {
+/* Wide screens: tapping a lesson video opens it in a pop-up over the page; only one video plays at a time. */
+const VIDEO_POPUP = `(function () {
   var mq = window.matchMedia('(min-width: 900px)'), dlg = null, opener = null;
   function build() {
     var st = document.createElement('style');
@@ -281,7 +266,7 @@ const EXTRA = {
     c.removeAttribute('preload'); c.setAttribute('autoplay', ''); c.autoplay = true; c.setAttribute('playsinline', '');
     var box = dlg.querySelector('.ppm-v'); box.innerHTML = ''; box.appendChild(c);
     var card = v.closest('.pp-card'), h = card && card.querySelector('h2, h3');
-    dlg.querySelector('.ppm-t').textContent = h ? h.textContent : '';
+    dlg.querySelector('.ppm-t').textContent = h ? h.textContent : (v.getAttribute('data-title') || '');
     dlg.setAttribute('aria-label', v.getAttribute('aria-label') || 'Video');
     dlg.hidden = false; document.documentElement.style.overflow = 'hidden';
     dlg.querySelector('.ppm-x').focus();
@@ -296,7 +281,7 @@ const EXTRA = {
   }
   document.addEventListener('click', function (e) {
     var v = e.target;
-    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card')) return;
+    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card, .pp-vid')) return;
     e.preventDefault(); e.stopPropagation(); v.pause(); open(v);
   }, true);
   document.addEventListener('play', function (e) {
@@ -305,7 +290,7 @@ const EXTRA = {
       var all = document.querySelectorAll('video');
       for (var i = 0; i < all.length; i++) if (all[i] !== v && !all[i].paused && !all[i].loop) all[i].pause();
     }
-    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card')) return;
+    if (!mq.matches || !v || v.tagName !== 'VIDEO' || !v.closest || !v.closest('.pp-card, .pp-vid')) return;
     v.pause(); open(v);
   }, true);
   document.addEventListener('keydown', function (e) {
@@ -317,7 +302,26 @@ const EXTRA = {
       else if (!e.shiftKey && document.activeElement === v) { e.preventDefault(); x.focus(); }
     }
   });
-})();`,
+})();`;
+const EXTRA = {
+  Pathopharm: `(function () {
+  function go() {
+    var h = location.hash; if (!/^#v-[a-z0-9-]+$/.test(h)) return;
+    var n = 0, t = setInterval(function () {
+      var el = document.getElementById(h.slice(1));
+      if (el || ++n > 40) { clearInterval(t); if (!el) return;
+        el.style.scrollMarginTop = '110px';
+        el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        el.style.transition = 'box-shadow .4s'; el.style.boxShadow = '0 0 0 4px #FF5A6E';
+        setTimeout(function () { el.style.boxShadow = ''; }, 2600); }
+    }, 100);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('hashchange', go);
+})();
+
+` + VIDEO_POPUP,
+  StudyTools: VIDEO_POPUP,
   Header: `document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
@@ -1038,8 +1042,8 @@ function writeMeta() {
     walkB(OUT); console.log('brand mark pages', nb);
   }
   // Short video links for the QR codes in the PDF guides: /v/<id>/ -> the video card on Pathopharm in Motion
-  fs.readdirSync(path.join(__dirname, 'static/pathopharm/media')).filter((f) => f.endsWith('.mp4')).forEach((f) => {
-    const id = f.slice(0, -4), to = '/pathopharm/#v-' + id, dir = path.join(OUT, 'v', id);
+  [...new Set([...fs.readFileSync(path.join(SRC, 'design', 'Pathopharm.dc.html'), 'utf8').matchAll(/id="v-([a-z0-9-]+)"/g)].map((m) => m[1]))].forEach((id) => {
+    const to = '/pathopharm/#v-' + id, dir = path.join(OUT, 'v', id);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening the video…</title><link rel="canonical" href="https://www.statrneducation.com/pathopharm/"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">Open the video</a></p></body></html>`);
   });
@@ -1078,9 +1082,15 @@ function versionAssets() {
       if (!abs.includes(path.sep + 'pathopharm' + path.sep + 'media' + path.sep) || !fs.existsSync(abs)) return m;
       media++; return pre + url + '?v=' + hashOf(abs) + '"';
     });
-    if (out2 !== h) { fs.writeFileSync(f, out2); pages++; }
+    const out3 = out2.replace(/(["'])(\/pathopharm\/media\/[^"'?#]+\.(?:mp4|jpg))\1/g, (m, q, url) => { const abs = path.join(OUT, url); if (!fs.existsSync(abs)) return m; media++; return q + url + '?v=' + hashOf(abs) + q; });
+    if (out3 !== h) { fs.writeFileSync(f, out3); pages++; }
   };
   let media = 0;
+  /* Page scripts can hold media URLs too (Study tools hard-topic videos): version those first, before script hashes are taken. */
+  const pj = path.join(OUT, 'js', 'pages');
+  if (fs.existsSync(pj)) for (const n of fs.readdirSync(pj)) { if (!n.endsWith('.js')) continue; const f = path.join(pj, n), h = fs.readFileSync(f, 'utf8');
+    const o = h.replace(/(["'])(\/pathopharm\/media\/[^"'?#]+\.(?:mp4|jpg))\1/g, (m, q, url) => { const abs = path.join(OUT, url); if (!fs.existsSync(abs)) return m; media++; return q + url + '?v=' + hashOf(abs) + q; });
+    if (o !== h) fs.writeFileSync(f, o); }
   walk(OUT); console.log('versioned', refs, 'script/style refs and', media, 'video/poster refs in', pages, 'pages');
 }
 

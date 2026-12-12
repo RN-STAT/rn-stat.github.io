@@ -92,7 +92,19 @@
 /media/*
   Cache-Control: public, max-age=604800
 
+/pathopharm/media/abg-steps.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/ace-inhibitors.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/acid-base.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/action-potentials.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
@@ -128,7 +140,27 @@
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
+/pathopharm/media/ecg-basics.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/edema.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/heart-blood-flow.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/heart-failure.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/hemostasis.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/hypersensitivity.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
@@ -152,7 +184,55 @@
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
+/pathopharm/media/negative-feedback.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/nephron.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/opioids.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/oxygen-transport.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-abuse-red-flags.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-burns.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-dehydration.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-dka.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-heart-defects.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-respiratory-distress.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/peds-seizures.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/potassium-calcium.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/raas.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
@@ -169,6 +249,10 @@
   Cache-Control: public, max-age=2592000
 
 /pathopharm/media/stroke.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/sympathetic-vs-parasympathetic.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
