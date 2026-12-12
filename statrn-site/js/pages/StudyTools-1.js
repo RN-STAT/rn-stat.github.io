@@ -487,3 +487,19 @@ DC.define('StudyTools', class Component extends DCLogic {
     }
   });
 })();
+/* Pause a playing video once it scrolls mostly off the screen (inline videos only, not the pop-up or looping ones). */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      var v = en.target;
+      if (en.intersectionRatio < 0.25 && !v.paused) v.pause();
+      if (v.paused) io.unobserve(v);
+    });
+  }, { threshold: [0, 0.25] });
+  document.addEventListener('play', function (e) {
+    var v = e.target;
+    if (!v || v.tagName !== 'VIDEO' || v.loop || (v.closest && v.closest('.ppm'))) return;
+    io.observe(v);
+  }, true);
+})();
