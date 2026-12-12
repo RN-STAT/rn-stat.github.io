@@ -38,14 +38,18 @@ DC.define('StudyTools', class Component extends DCLogic {
       const L = st.letter || 'A';
       results = all.filter((r) => !r.isSec && r.term.toUpperCase().replace(/[^A-Z]/g, '').startsWith(L)).sort((a, b) => a.term.localeCompare(b.term));
     }
-    const shown = results.slice(0, 60);
+    const glossLim = st.glossLim || 20;
+    const shown = results.slice(0, glossLim);
     const present = new Set(all.filter((r) => !r.isSec).map((r) => r.term.toUpperCase().replace(/[^A-Z]/g, '')[0]));
     Object.assign(out, {
       q: st.q || '',
-      setQ: (e) => this.setState({ q: e && e.target ? e.target.value : '' }),
+      setQ: (e) => this.setState({ q: e && e.target ? e.target.value : '', glossLim: 20 }),
       noQ: !q,
-      letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((ch) => { const on = (st.letter || 'A') === ch; const off = !present.has(ch); return { ch, on: on ? 'true' : 'false', off, pick: () => this.setState({ letter: ch }), style: 'min-width: 40px; min-height: 40px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: ' + (off ? 'default' : 'pointer') + '; ' + (on ? 'border: 1px solid #0F1B2D; background: #0F1B2D; color: #FFFFFF' : off ? 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #A3ACB9' : 'border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D') }; }),
-      resultLabel: q ? (results.length ? results.length + ' result' + (results.length === 1 ? '' : 's') + (results.length > 60 ? ' · showing the first 60' : '') : 'No matches. Try a shorter word.') : results.length + ' terms under ' + (st.letter || 'A'),
+      letters: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map((ch) => { const on = (st.letter || 'A') === ch; const off = !present.has(ch); return { ch, on: on ? 'true' : 'false', off, pick: () => this.setState({ letter: ch, glossLim: 20 }), style: 'min-width: 40px; min-height: 40px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: ' + (off ? 'default' : 'pointer') + '; ' + (on ? 'border: 1px solid #0F1B2D; background: #0F1B2D; color: #FFFFFF' : off ? 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #A3ACB9' : 'border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D') }; }),
+      resultLabel: q ? (results.length ? results.length + ' result' + (results.length === 1 ? '' : 's') + '' : 'No matches. Try a shorter word.') : results.length + ' terms under ' + (st.letter || 'A'),
+      glossMore: results.length > shown.length,
+      glossMoreLabel: 'Load more (' + shown.length + ' of ' + results.length + ')',
+      glossShowMore: () => this.setState({ glossLim: glossLim + 20 }),
       results: shown.map((r) => ({ term: r.term, def: r.def, where: r.where, href: hrefOf(r.num), open: openAt(r.num, r.sec) }))
     });
 
@@ -394,15 +398,23 @@ DC.define('StudyTools', class Component extends DCLogic {
     // tie-ins / hooks
     const isTies = tab === 'ties';
     const chF = st.chF || 'all';
+    const listKey = tab + '|' + chF, listLim = st.listKey === listKey ? st.listLim : 20;
+    let listLeft = listLim, listTotal = 0;
     Object.assign(out, {
       listIntro: isTies ? 'Every clinical tie-in from your notes: where anatomy meets the bedside. Great for NCLEX-style thinking.' : 'Every memory hook and test trap from your notes, chapter by chapter.',
-      chFilters: [['all', 'All chapters']].concat(CH.map((c) => [c.num, c.num.replace('Chapter ', 'Ch. ')])).map(([id, label]) => ({ label, on: id === chF ? 'true' : 'false', style: id === chF ? pillOn : pillOff, pick: () => this.setState({ chF: id }) })),
+      chFilters: [['all', 'All chapters']].concat(CH.map((c) => [c.num, c.num.replace('Chapter ', 'A&P Ch. ') + ' · ' + c.title])).map(([id, label]) => ({ id, label, sel: id === chF })),
+      setChF: (e) => this.setState({ chF: e && e.target ? e.target.value : 'all' }),
       groups: CH.filter((c) => chF === 'all' || c.num === chF).map((c) => {
         const items = isTies
           ? c.ties.map(([t, sec]) => ({ kind: 'Clinical tie-in', color: '#1F7A4D', bg: '#FFFFFF', bd: '#B7DCC7', t, sec }))
           : c.hooks.map(([t, sec]) => ({ kind: 'Memory hook', color: '#6D28D9', bg: '#FFFBEA', bd: '#F2D46B', t, sec })).concat(c.traps.map(([t, sec]) => ({ kind: 'Test trap', color: '#B3192E', bg: '#FFFFFF', bd: '#F7B6C0', t, sec })));
         return { title: c.num + ' · ' + c.title, items: items.map((x) => ({ kind: x.kind, color: x.color, text: x.t, style: 'display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 12px; background: ' + x.bg + '; border: 1px solid ' + x.bd, where: 'Open in notes: ' + (c.secs[x.sec] || c.title), href: hrefOf(c.num), open: openAt(c.num, x.sec) })) };
-      }).filter((g) => g.items.length)
+      }).filter((g) => g.items.length).map((g) => { listTotal += g.items.length; const items = g.items.slice(0, Math.max(0, listLeft)); listLeft -= items.length; return { title: g.title, items }; }).filter((g) => g.items.length)
+    });
+    Object.assign(out, {
+      listMore: listTotal > listLim,
+      listMoreLabel: 'Load more (' + Math.min(listLim, listTotal) + ' of ' + listTotal + ')',
+      listShowMore: () => this.setState({ listKey, listLim: listLim + 20 })
     });
     return out;
   }
