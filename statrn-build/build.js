@@ -239,6 +239,21 @@ const LISTEN = (name) => `(function (C) { const dm = C.prototype.componentDidMou
   if (dm) dm.call(this); this._shop = () => this.forceUpdate(); window.addEventListener('statrn-shop', this._shop); }; })(DC.registry('${name}'));`;
 const EXTRA = {
   Pathopharm: `(function () {
+  function go() {
+    var h = location.hash; if (!/^#v-[a-z0-9-]+$/.test(h)) return;
+    var n = 0, t = setInterval(function () {
+      var el = document.getElementById(h.slice(1));
+      if (el || ++n > 40) { clearInterval(t); if (!el) return;
+        el.style.scrollMarginTop = '110px';
+        el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        el.style.transition = 'box-shadow .4s'; el.style.boxShadow = '0 0 0 4px #FF5A6E';
+        setTimeout(function () { el.style.boxShadow = ''; }, 2600); }
+    }, 100);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('hashchange', go);
+})();
+(function () {
   var mq = window.matchMedia('(min-width: 900px)'), dlg = null, opener = null;
   function build() {
     var st = document.createElement('style');
@@ -1022,6 +1037,12 @@ function writeMeta() {
       fs.writeFileSync(q, h); nb++; } } };
     walkB(OUT); console.log('brand mark pages', nb);
   }
+  // Short video links for the QR codes in the PDF guides: /v/<id>/ -> the video card on Pathopharm in Motion
+  fs.readdirSync(path.join(__dirname, 'static/pathopharm/media')).filter((f) => f.endsWith('.mp4')).forEach((f) => {
+    const id = f.slice(0, -4), to = '/pathopharm/#v-' + id, dir = path.join(OUT, 'v', id);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening the video…</title><link rel="canonical" href="https://www.statrneducation.com/pathopharm/"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">Open the video</a></p></body></html>`);
+  });
   fs.writeFileSync(path.join(OUT, '_redirects'), (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));

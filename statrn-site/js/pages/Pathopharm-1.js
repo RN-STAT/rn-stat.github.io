@@ -7,6 +7,21 @@ DC.define('Pathopharm', class Component extends DCLogic {
   }
 });
 (function () {
+  function go() {
+    var h = location.hash; if (!/^#v-[a-z0-9-]+$/.test(h)) return;
+    var n = 0, t = setInterval(function () {
+      var el = document.getElementById(h.slice(1));
+      if (el || ++n > 40) { clearInterval(t); if (!el) return;
+        el.style.scrollMarginTop = '110px';
+        el.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        el.style.transition = 'box-shadow .4s'; el.style.boxShadow = '0 0 0 4px #FF5A6E';
+        setTimeout(function () { el.style.boxShadow = ''; }, 2600); }
+    }, 100);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('hashchange', go);
+})();
+(function () {
   var mq = window.matchMedia('(min-width: 900px)'), dlg = null, opener = null;
   function build() {
     var st = document.createElement('style');
