@@ -55,7 +55,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -683,6 +683,8 @@ function main() {
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
     'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.'));
+  writePage(page('PedsDose', 'study-tools/peds-dose/', 'Pediatric mg/kg safe-dose calculator | Peds med math | STAT-RN',
+    'Free pediatric safe-dose calculator for nursing students: convert lb to kg, find the mg/kg safe range, compare the order, check the max dose and volume, with read-along steps and safety checks.'));
   if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
     'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
   if (SHOP) writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
