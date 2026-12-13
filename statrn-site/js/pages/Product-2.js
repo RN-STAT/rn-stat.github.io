@@ -34,6 +34,11 @@ DC.define('Product', class Component extends DCLogic {
     return {
       p,
       hasBadge: !!p.badge,
+      hasPitch: !!p.pitch,
+      showTopPrice: !p.pitch,
+      lead: p.story || p.what,
+      points: p.pagePoints || p.points,
+      hasMission: !!p.mission,
       priceText: '$' + p.price,
       printText: /cards/.test(p.format || '') && p.id === 'apcards' ? 'One card per page, fits 3 × 5 index cards' : 'Letter size, prints double-sided',
       mainImg: img === 'sample' ? p.sample : img === 'devices' ? p.devices : img === 'contents' ? p.contents : img === 'more' ? p.more : p.cover,
