@@ -12,3 +12,7 @@ Shared look for the five guide generators (Disease, Pharm, OB, Peds, Priority). 
 Order: `apply.py` → `build.sh` → check the drafts → `ship.py` → refresh the shop preview images → site build → deploy.
 
 Live since 2026-12-13.
+
+## A&P lab booklets and workbook
+
+`aplab.py` edits those PDFs in place: the "Lab practical trap" box becomes brand red and the side tabs move inside a 0.25 in printer margin. It compares every page before and after and reports any change outside those areas. `mockups.py` refreshes the laptop-and-phone shop images for any product whose sample page changed.
