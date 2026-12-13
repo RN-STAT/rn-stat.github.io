@@ -54,3 +54,7 @@ a[download][href*="/worksheets/"] { order: 3; }
 footer > div { align-items: center; text-align: center; }
 footer > div > div { justify-content: center !important; }
 footer > div > div > div { justify-content: center; }
+/* Smooth page-to-page transitions (browsers that support cross-page view transitions; others load normally). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: ease-out; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }

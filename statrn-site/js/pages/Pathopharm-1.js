@@ -28,7 +28,7 @@ DC.define('Pathopharm', class Component extends DCLogic {
       c.setAttribute('data-gated', '1');
       var v = c.querySelector('video'), d = new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
       if (v) { var b = document.createElement('div'); var p = v.getAttribute('poster');
-        b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Video coming ' + d);
+        b.className = 'pp-soon';
         b.style.cssText = 'aspect-ratio:9/16;max-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;background:#0F1B2D' + (p ? ' url(' + p + ') center/cover' : '') + ';background-blend-mode:multiply;font-family:Space Grotesk,sans-serif';
         b.innerHTML = '<span style="background:#C8102E;border-radius:999px;padding:6px 14px;font-weight:700;letter-spacing:1px;font-size:13px;text-transform:uppercase">New video drops</span><span style="font-size:24px;font-weight:700;background:rgba(15,27,45,.8);padding:2px 10px;border-radius:8px">' + d + ' · 12 pm ET</span>';
         v.replaceWith(b); }

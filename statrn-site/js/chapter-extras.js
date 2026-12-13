@@ -13,7 +13,7 @@
     '.chx button.chx-open,.chx a.chx-files{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#B3192E;text-decoration:underline;cursor:pointer}' +
     '.chx a.chx-files{display:none}' +
     '@media (max-width:1023px){.chx a.chx-files{display:inline-flex}}' +
-    '.chx-form{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E1E5EB;border-left:5px solid #C8102E;border-radius:12px;background:#fff}' +
+    '.chx{scroll-margin-top:100px}.chx-form{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E1E5EB;border-left:5px solid #C8102E;border-radius:12px;background:#fff}' +
     '.chx-form label{font-size:15px;font-weight:600;color:#0F1B2D}' +
     '.chx-form p{margin:0;font-size:14px;line-height:1.5;color:#4A5566}' +
     '.chx-form textarea{min-height:110px;padding:10px 12px;border:1.5px solid #C5CCD6;border-radius:8px;font:inherit;font-size:16px;color:#0F1B2D;background:#fff;resize:vertical;box-sizing:border-box;width:100%}' +
@@ -80,6 +80,15 @@
     if (h1.nextElementSibling !== box) h1.parentNode.insertBefore(box, h1.nextSibling);
   }
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
+  /* The "Spot an error? Report it" link at the end of the chapter opens this same form. */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('article a[href*="#feedback"]');
+    if (!a || !box) return;
+    e.preventDefault(); e.stopPropagation();
+    var f = box.querySelector('form'), o = box.querySelector('.chx-open');
+    box.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    if (f.hidden) o.click(); else box.querySelector('textarea').focus({ preventScroll: true });
+  }, true);
   function start() {
     place();
     var root = document.getElementById('dc-root') || document.body, busy = false;

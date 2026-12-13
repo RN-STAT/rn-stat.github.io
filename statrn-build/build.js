@@ -370,7 +370,7 @@ const EXTRA = {
       c.setAttribute('data-gated', '1');
       var v = c.querySelector('video'), d = new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
       if (v) { var b = document.createElement('div'); var p = v.getAttribute('poster');
-        b.setAttribute('role', 'img'); b.setAttribute('aria-label', 'Video coming ' + d);
+        b.className = 'pp-soon';
         b.style.cssText = 'aspect-ratio:9/16;max-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;background:#0F1B2D' + (p ? ' url(' + p + ') center/cover' : '') + ';background-blend-mode:multiply;font-family:Space Grotesk,sans-serif';
         b.innerHTML = '<span style="background:#C8102E;border-radius:999px;padding:6px 14px;font-weight:700;letter-spacing:1px;font-size:13px;text-transform:uppercase">New video drops</span><span style="font-size:24px;font-weight:700;background:rgba(15,27,45,.8);padding:2px 10px;border-radius:8px">' + d + ' · 12 pm ET</span>';
         v.replaceWith(b); }
@@ -748,6 +748,11 @@ function designTemplate(name, root) {
   if (TEMPLATE_FIX[name]) t = TEMPLATE_FIX[name](t);
   if (CHAPTER_NAMES.has(name)) t = chapterFilesUnderMenu(name, t);
   if (CHAPTER_NAMES.has(name)) {
+    /* A white "About" link sat on the light page background at the end of each chapter (invisible). About is in the footer. */
+    const ab = /<a href="About\.dc\.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">About<\/a>/g;
+    const k = (t.match(ab) || []).length; if (k > 1) throw new Error(name + ': more than one hidden About link'); t = t.replace(ab, '');
+  }
+  if (CHAPTER_NAMES.has(name)) {
     /* Quiz each other: a partner-mode button next to the quiz's Try again button. */
     const tg = 'font-weight: 600; color: #0F1B2D; cursor: pointer">Try again</button>';
     if (t.split(tg).length !== 2) throw new Error(name + ': quiz Try again button not found once');
@@ -863,7 +868,7 @@ function main() {
   const { cat } = writeCatalog();
 
   writePage(page('Main', '', 'STAT-RN | Slides to answers, STAT. Free nursing study notes',
-    'Free nursing study notes for A&P, pathophysiology, pharmacology and pediatrics, with NCLEX-style quizzes, flashcards and a question of the day. Built by a nursing student.', { extraBody: NETLIFY_FORMS }));
+    'Free nursing study notes for 11 courses, from A&P and pharmacology to med-surg, peds and mental health, with NCLEX-style quizzes, flashcards and Next Gen case studies. No account needed.', { extraBody: NETLIFY_FORMS }));
   writePage(page('About', 'about/', 'About STAT-RN | Built by a nursing student, for nursing students',
     'Who makes STAT-RN, why it is free, and how to send feedback or report a mistake in the notes.'));
   if (DONATE) writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
