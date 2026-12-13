@@ -495,6 +495,250 @@
     }
   ]);
 
+  /* round 4: Pharm and Critical Care cases */
+  CASES = CASES.concat([
+    {
+      id: 'opioid-overdose', course: 'Pharmacology', title: 'Too sleepy on a PCA pump', video: 'opioids', links: [['pharmacology', 3], ['med-surg-1', 3]],
+      who: 'A 58-year-old client, day 1 after a total knee replacement, on a morphine PCA pump. Has obstructive sleep apnea. Surgical unit, 0200.',
+      chart: {
+        notes: [
+          { at: 0, time: '0200', text: 'Hard to wake; falls asleep mid-sentence. Snoring with long pauses. Spouse says, "I pressed the button so the pain wouldn\'t wake them." Uses CPAP at home but did not bring it. Knee dressing dry and intact. Pain 3/10 when awake.' },
+          { at: 4, time: '0345', text: 'Woke up after naloxone 0.12 mg total at 0230; breathing improved and pain 7/10. Now drowsy again and hard to wake. PCA remains off.' },
+          { at: 5, time: 'Next day', text: 'Awake and talking. CPAP brought from home and used overnight. PCA restarted at a lower dose with no basal rate. Spouse says, "It\'s fine for me to press the pain button when they\'re asleep."' }
+        ],
+        vitals: [
+          { at: 0, time: '0200', rows: [['Respirations', '8/min, shallow'], ['SpO₂', '86% on 2 L nasal cannula'], ['Heart rate', '64/min'], ['Blood pressure', '102/60 mm Hg'], ['Sedation scale (POSS)', '4: somnolent, minimal or no response'], ['Pupils', '2 mm (pinpoint), equal']] },
+          { at: 4, time: '0345', rows: [['Respirations', '9/min'], ['SpO₂', '89% on 2 L'], ['Sedation scale (POSS)', '3: frequently drowsy, drifts off mid-sentence']] },
+          { at: 5, time: 'Next day', rows: [['Respirations', '16/min'], ['SpO₂', '95% on room air'], ['Sedation scale (POSS)', '2: slightly drowsy, easily aroused'], ['Pain', '4/10']] }
+        ],
+        labs: [
+          { at: 0, time: '0200', rows: [['End-tidal CO₂ (capnography)', '58 mm Hg (35–45)']] }
+        ],
+        orders: [
+          { at: 3, text: 'Stop the PCA. Naloxone 0.4 mg diluted in 10 mL saline: give 0.04 mg (1 mL) IV every 2 minutes until respirations are 10/min or more and the client is arousable. Oxygen to keep SpO₂ 92% or higher. Continuous pulse oximetry and capnography. Hold all other sedating medicines.' },
+          { at: 4, text: 'Repeat naloxone per protocol for re-sedation. Consider naloxone infusion. Acetaminophen 1 g IV every 6 hours. Ice to the knee.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 0200 note. Highlight the findings that need immediate follow-up.',
+          parts: [['Hard to wake', 1], '; ', ['falls asleep mid-sentence', 1], '. ', ['Snoring with long pauses', 1], '. Spouse says, ', ['"I pressed the button so the pain wouldn\'t wake them."', 1], ' ', ['Uses CPAP at home but did not bring it', 1], '. ', ['Knee dressing dry and intact', 0], '. ', ['Pain 3/10 when awake', 0], '.'],
+          why: 'Sedation comes before respiratory depression, so increasing sleepiness is the early warning. Snoring with pauses means a blocked airway. A family member pressing the button ("PCA by proxy") removes the built-in safety: a client who is too sleepy can\'t press it. Untreated sleep apnea raises the risk.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it is a sign of opioid toxicity.',
+          cols: ['Sign of opioid toxicity', 'Not a sign'],
+          rows: [['Respirations 8/min, shallow', 0], ['Pinpoint pupils', 0], ['Sedation scale 4', 0], ['End-tidal CO₂ 58 mm Hg', 0], ['Dry, intact knee dressing', 1]],
+          why: 'The opioid triad is pinpoint pupils, depressed breathing and a decreased level of consciousness. A rising end-tidal CO₂ shows the client is not breathing off CO₂, and it changes before SpO₂ drops.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The client is most likely experiencing {0}, and the nurse\'s first action is to {1}.',
+          blanks: [[['opioid-induced respiratory depression', 'a pulmonary embolism', 'an allergic reaction to morphine', 'normal sleep after surgery'], 0], [['stop the PCA and try to wake the client', 'recheck the vital signs in 1 hour', 'give the next PCA dose for pain', 'turn up the oxygen and leave the room'], 0]],
+          why: 'Stop the drug first, then stimulate the client (call their name, rub the sternum) and support breathing. Give naloxone if they still don\'t breathe adequately.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Stop the PCA', 1], ['Give naloxone 0.04 mg IV every 2 minutes until respirations are 10/min or more', 1], ['Stay with the client and keep trying to wake them', 1], ['Keep continuous pulse oximetry and capnography on', 1], ['Give naloxone 0.4 mg undiluted IV push all at once', 0], ['Let the client sleep because the pain is controlled', 0], ['Give the scheduled oral oxycodone', 0]],
+          why: 'Small, repeated naloxone doses reverse breathing problems while keeping some pain relief. A full fast dose can cause sudden severe pain, withdrawal, high BP, fast heart rate and even pulmonary edema.' },
+        { kind: 'matrix', prompt: 'It is 0345. Review the new note and vitals. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Repeat naloxone per protocol', 0], ['Keep monitoring breathing and sedation closely', 0], ['Use non-opioid pain relief such as acetaminophen and ice', 0], ['Restart the PCA at the same settings', 1], ['Leave the room so the client can rest', 1]],
+          why: 'Naloxone lasts about 30–90 minutes, shorter than many opioids, so the client can become sedated again. Expect repeat doses or an infusion. Treat pain with non-opioid options while the opioid wears off.' },
+        { kind: 'matrix', prompt: 'It is the next day. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['Respirations 16/min', 0], ['SpO₂ 95% on room air', 0], ['Sedation scale 2', 0], ['Using CPAP overnight', 0], ['Spouse: "It\'s fine for me to press the pain button when they\'re asleep."', 1]],
+          why: 'Breathing and alertness have recovered. Only the client may press the PCA button. Re-teach the spouse and document it.' }
+      ]
+    },
+    {
+      id: 'warfarin', course: 'Pharmacology', title: 'Bruises and a high INR on warfarin', video: 'anticoagulants', links: [['pharmacology', 6]],
+      who: 'A 72-year-old client with atrial fibrillation who takes warfarin 5 mg daily. Started sulfamethoxazole-trimethoprim for a urinary tract infection 5 days ago. Emergency department, 1100.',
+      chart: {
+        notes: [
+          { at: 0, time: '1100', text: 'Large bruises on both forearms. Gums bleed when brushing. Pink urine since yesterday. Has been eating less, with no salads, since getting sick. Wears hearing aids. Walks 2 miles most days.' },
+          { at: 4, time: '1600', text: 'Called to the room. Client says, "This is the worst headache of my life." Vomited once. Confused about where they are. Right hand grip weaker than left.' },
+          { at: 5, time: 'Day 3', text: 'Head CT shows a small bleed that has not grown. Alert and oriented. No new bruising. Client says, "When I go home, I\'ll eat a big spinach salad every day to keep my blood from getting too thin."' }
+        ],
+        vitals: [
+          { at: 0, time: '1100', rows: [['Heart rate', '96/min, irregular'], ['Blood pressure', '118/72 mm Hg'], ['Respirations', '18/min'], ['Temperature', '37.0 °C (98.6 °F)']] },
+          { at: 4, time: '1600', rows: [['Blood pressure', '178/96 mm Hg'], ['Heart rate', '58/min'], ['Glasgow Coma Scale', '13 (was 15)']] },
+          { at: 5, time: 'Day 3', rows: [['Blood pressure', '134/80 mm Hg'], ['Heart rate', '78/min, irregular'], ['Glasgow Coma Scale', '15']] }
+        ],
+        labs: [
+          { at: 0, time: '1030', rows: [['INR', '6.8 (goal 2–3)'], ['Hemoglobin', '10.9 g/dL (baseline 12.8)'], ['Platelets', '210,000/mm³'], ['Creatinine', '1.0 mg/dL']] },
+          { at: 5, time: 'Day 3', rows: [['INR', '1.6'], ['Hemoglobin', '11.2 g/dL']] }
+        ],
+        orders: [
+          { at: 3, text: 'Hold warfarin. Vitamin K (phytonadione) 2.5 mg by mouth now. Repeat INR in 24 hours. CBC in the morning. Bleeding precautions. Pharmacy to review the antibiotic for an interaction.' },
+          { at: 4, text: 'STAT head CT. Vitamin K 10 mg IV by slow infusion. 4-factor prothrombin complex concentrate (PCC) per weight. Neuro checks every 15 minutes.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 1100 note and the client summary. Highlight the findings that need immediate follow-up.',
+          parts: [['Started sulfamethoxazole-trimethoprim 5 days ago', 1], '. ', ['Large bruises on both forearms', 1], '. ', ['Gums bleed when brushing', 1], '. ', ['Pink urine since yesterday', 1], '. ', ['Wears hearing aids', 0], '. ', ['Walks 2 miles most days', 0], '.'],
+          why: 'New bruising, bleeding gums and blood in the urine are signs of bleeding from too much anticoagulation. Many antibiotics, including sulfamethoxazole-trimethoprim, boost warfarin\'s effect and raise the INR.' },
+        { kind: 'matrix', prompt: 'For each change, choose whether it can raise the INR in a client taking warfarin.',
+          cols: ['Can raise the INR', 'Does not raise it'],
+          rows: [['Starting sulfamethoxazole-trimethoprim', 0], ['Eating fewer leafy green vegetables', 0], ['Eating a large spinach salad every day', 1], ['Missing 2 warfarin doses', 1], ['Taking vitamin K', 1]],
+          why: 'Vitamin K reverses warfarin. Eating less of it (fewer greens) makes warfarin stronger, and eating much more makes it weaker. Missed doses lower the INR.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The bleeding is most likely from {0}, and the antidote is {1}.',
+          blanks: [[['a warfarin effect that is too strong', 'low platelets', 'a kidney stone', 'vitamin C deficiency'], 0], [['vitamin K (phytonadione)', 'protamine sulfate', 'naloxone', 'digoxin immune fab'], 0]],
+          why: 'The usual INR goal for atrial fibrillation is 2–3. An INR of 6.8 means the blood takes much longer to clot. Protamine reverses heparin, not warfarin.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Hold the warfarin', 1], ['Give vitamin K 2.5 mg by mouth as ordered', 1], ['Use a soft toothbrush and an electric razor', 1], ['Check urine and stool for blood', 1], ['Give the vitamin K as an IM injection', 0], ['Give aspirin for the knee pain', 0], ['Teach the client to report a headache or dizziness right away', 1]],
+          why: 'Avoid IM injections in a client with a high INR because they can cause a large hematoma. Aspirin and NSAIDs add to the bleeding risk. A headache can be the first sign of bleeding in the brain.' },
+        { kind: 'matrix', prompt: 'It is 1600. Review the new note and vitals. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Call the rapid response team', 0], ['Prepare the client for a STAT head CT', 0], ['Give IV vitamin K and 4-factor PCC as ordered', 0], ['Give protamine sulfate', 1], ['Give acetaminophen and let the client sleep it off', 1]],
+          why: 'A sudden severe headache, vomiting, confusion and one-sided weakness suggest bleeding in the brain, a life-threatening warfarin complication. Rising BP with a falling heart rate is a late sign of rising intracranial pressure. PCC works within minutes; IV vitamin K takes hours but keeps the INR down.' },
+        { kind: 'matrix', prompt: 'It is day 3. For each finding, choose whether the client has improved or not improved.',
+          cols: ['Improved', 'Not improved'],
+          rows: [['INR 1.6', 0], ['Glasgow Coma Scale 15', 0], ['No new bruising', 0], ['Hemoglobin 11.2 g/dL', 0], ['"I\'ll eat a big spinach salad every day to keep my blood from getting too thin."', 1]],
+          why: 'The bleeding has stopped and the INR is reversed. Teach the client to keep vitamin K intake about the same every day, not to make big changes. They should also check with the provider before any new medicine, including antibiotics, and keep regular INR checks.' }
+      ]
+    },
+    {
+      id: 'pulmonary-embolism', course: 'Med-Surg I', title: 'Sudden shortness of breath after hip surgery', video: 'ms1-pulmonary-embolism', links: [['med-surg-1', 5], ['pharmacology', 6]],
+      who: 'A 64-year-old client, day 2 after a total hip replacement. Takes oral estrogen. Orthopedic unit, 1400.',
+      chart: {
+        notes: [
+          { at: 0, time: '1400', text: 'Sitting in the chair. Suddenly short of breath with sharp chest pain that is worse when breathing in. Anxious: "Something is wrong." Right calf swollen, warm and tender. Refused enoxaparin injections yesterday: "I hate needles." Hip incision clean and dry. Ate most of lunch.' },
+          { at: 4, time: '1600', text: 'CT confirms pulmonary emboli in both lungs. Heparin infusing. Client now restless and gray. Neck veins distended.' },
+          { at: 5, time: '2 days later', text: 'No chest pain. Calf swelling decreasing. Walking in the hall. Switching to apixaban for home. Client says, "I\'ll keep taking ibuprofen for my hip, since it\'s just a pain pill."' }
+        ],
+        vitals: [
+          { at: 0, time: '1400', rows: [['Heart rate', '124/min'], ['Respirations', '30/min'], ['SpO₂', '87% on room air'], ['Blood pressure', '108/68 mm Hg'], ['Temperature', '37.6 °C (99.7 °F)']] },
+          { at: 4, time: '1600', rows: [['Heart rate', '138/min'], ['Blood pressure', '84/50 mm Hg'], ['SpO₂', '84% on 6 L nasal cannula'], ['Respirations', '34/min']] },
+          { at: 5, time: '2 days later', rows: [['Heart rate', '88/min'], ['Respirations', '18/min'], ['SpO₂', '95% on 2 L'], ['Blood pressure', '126/78 mm Hg']] }
+        ],
+        labs: [
+          { at: 0, time: '1415', rows: [['D-dimer', 'High'], ['ABG pH', '7.49 (7.35–7.45)'], ['PaCO₂', '30 mm Hg (35–45)'], ['PaO₂', '58 mm Hg (80–100)']] },
+          { at: 4, time: '1530', rows: [['CT pulmonary angiogram', 'Emboli in both pulmonary arteries'], ['Troponin', 'Mildly elevated']] }
+        ],
+        orders: [
+          { at: 3, text: 'Oxygen to keep SpO₂ 92% or higher. STAT CT pulmonary angiogram. Heparin 80 units/kg IV bolus, then 18 units/kg/h by weight-based protocol. aPTT or anti-Xa level every 6 hours. Bed rest until the CT is read.' },
+          { at: 4, text: 'Rapid response team. Nonrebreather mask. Prepare for alteplase or catheter-directed clot removal per the provider.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 1400 note. Highlight the findings that need immediate follow-up.',
+          parts: [['Suddenly short of breath', 1], ' with ', ['sharp chest pain that is worse when breathing in', 1], '. ', ['Anxious: "Something is wrong."', 1], ' ', ['Right calf swollen, warm and tender', 1], '. ', ['Refused enoxaparin injections yesterday', 1], '. ', ['Hip incision clean and dry', 0], '. ', ['Ate most of lunch', 0], '.'],
+          why: 'Sudden shortness of breath, pleuritic chest pain and a sense of doom after surgery suggest a pulmonary embolism. A swollen, warm calf points to a deep vein thrombosis as the source. Missed clot prevention is a key cue.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it is a risk factor for a pulmonary embolism.',
+          cols: ['Risk factor', 'Not a risk factor'],
+          rows: [['Hip replacement 2 days ago', 0], ['Refused enoxaparin', 0], ['Takes oral estrogen', 0], ['Less moving after surgery', 0], ['Hip incision clean and dry', 1]],
+          why: 'Virchow\'s triad: slow blood flow (immobility), vessel injury (surgery, especially hip and knee) and blood that clots easily (estrogen, cancer, pregnancy). Missed anticoagulant doses remove the protection.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The client is most likely developing {0}, shown by {1}.',
+          blanks: [[['a pulmonary embolism', 'pneumonia', 'a heart attack', 'an anxiety attack'], 0], [['sudden shortness of breath, low SpO₂ and a swollen calf', 'a productive cough with a high fever', 'crushing chest pain spreading down the left arm', 'tingling hands with a normal SpO₂'], 0]],
+          why: 'Low PaO₂ with a low PaCO₂ (fast breathing) and a high D-dimer fit a PE. The CT pulmonary angiogram confirms it.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Raise the head of the bed', 1], ['Apply oxygen to keep SpO₂ 92% or higher', 1], ['Start heparin by weight-based protocol on an infusion pump', 1], ['Check the aPTT or anti-Xa level as ordered', 1], ['Massage the calf to ease the pain', 0], ['Walk the client in the hall to improve circulation', 0], ['Give vitamin K', 0]],
+          why: 'Heparin stops the clot from growing while the body breaks it down. Never massage a leg with a suspected DVT: it can send more clot to the lungs. Vitamin K reverses warfarin, not heparin.' },
+        { kind: 'matrix', prompt: 'It is 1600. Review the new note and vitals. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Call the rapid response team', 0], ['Switch to a nonrebreather mask', 0], ['Prepare for alteplase or clot removal as ordered', 0], ['Lay the client flat and walk them to the chair', 1], ['Stop the heparin', 1]],
+          why: 'Low BP, a rising heart rate, distended neck veins and worsening hypoxia mean a large PE is blocking blood flow (obstructive shock). The client may need a clot-busting drug or a procedure. Keep the heparin running unless the provider changes it.' },
+        { kind: 'matrix', prompt: 'It is 2 days later. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['Heart rate 88/min', 0], ['SpO₂ 95% on 2 L', 0], ['No chest pain', 0], ['Calf swelling decreasing', 0], ['"I\'ll keep taking ibuprofen for my hip, since it\'s just a pain pill."', 1]],
+          why: 'Breathing and perfusion have improved. NSAIDs like ibuprofen raise the bleeding risk with apixaban. Teach the client to check with the provider before taking any over-the-counter pain medicine, and to watch for bleeding.' }
+      ]
+    },
+    {
+      id: 'tbi', course: 'Critical Care', title: 'Head injury with rising pressure', video: 'increased-icp', links: [['med-surg-2', 3], ['critical-care', 8]],
+      who: 'A 24-year-old client admitted 6 hours ago after a motorcycle crash. CT shows a left subdural hematoma. ICU, 0200.',
+      chart: {
+        notes: [
+          { at: 0, time: '0200', text: 'Harder to wake: opens eyes only to pain. Left pupil 6 mm and slow to react; right 3 mm and brisk. Vomited once. Clear fluid dripping from the nose. Bruising behind both ears. Scrape on the left elbow. Parent at the bedside.' },
+          { at: 4, time: '0330', text: 'Temperature up. Both arms now extend stiffly when the nail bed is pressed. Neurosurgery on the way.' },
+          { at: 5, time: 'Post-op day 2', text: 'Hematoma removed. Opens eyes to voice and follows commands. Pupils 3 mm, equal and reactive. Urine output 300 mL/h for the last 3 hours; very thirsty.' }
+        ],
+        vitals: [
+          { at: 0, time: '0200', rows: [['Blood pressure', '172/58 mm Hg'], ['Heart rate', '52/min'], ['Respirations', '10/min, irregular'], ['Temperature', '37.8 °C (100 °F)'], ['SpO₂', '96% on 2 L'], ['Glasgow Coma Scale', '9 (was 14 on admission)'], ['ICP', '28 mm Hg (5–15)']] },
+          { at: 4, time: '0330', rows: [['Temperature', '39.1 °C (102.4 °F)'], ['ICP', '32 mm Hg'], ['Glasgow Coma Scale', '6']] },
+          { at: 5, time: 'Post-op day 2', rows: [['Blood pressure', '128/76 mm Hg'], ['Heart rate', '84/min'], ['Temperature', '37.2 °C'], ['ICP', '12 mm Hg'], ['Glasgow Coma Scale', '13']] }
+        ],
+        labs: [
+          { at: 0, time: '0200', rows: [['Sodium', '139 mEq/L (135–145)'], ['Glucose', '128 mg/dL'], ['Nasal drainage glucose', 'Positive']] },
+          { at: 5, time: 'Post-op day 2', rows: [['Sodium', '152 mEq/L (135–145)'], ['Urine specific gravity', '1.002 (1.005–1.030)']] }
+        ],
+        orders: [
+          { at: 3, text: 'Head of bed 30 degrees, head midline. Mannitol 1 g/kg IV, or 3% saline per protocol. Keep PaCO₂ 35–40 mm Hg. Levetiracetam for seizure prevention. No nasal tubes or nasal suctioning. Neuro checks every hour. Prepare for surgery.' },
+          { at: 4, text: 'Acetaminophen 1 g IV. Cooling blanket to normal temperature. Notify neurosurgery of any further change.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 0200 note. Highlight the findings that need immediate follow-up.',
+          parts: [['Harder to wake: opens eyes only to pain', 1], '. ', ['Left pupil 6 mm and slow to react', 1], '; right 3 mm and brisk. ', ['Vomited once', 1], '. ', ['Clear fluid dripping from the nose', 1], '. ', ['Bruising behind both ears', 1], '. ', ['Scrape on the left elbow', 0], '. ', ['Parent at the bedside', 0], '.'],
+          why: 'A falling level of consciousness is the earliest sign of rising ICP. A dilated, sluggish pupil on the side of the clot warns of brain herniation. Clear nasal drainage and bruising behind the ears (Battle\'s sign) point to a basilar skull fracture.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it is part of Cushing\'s triad.',
+          cols: ['Part of Cushing\'s triad', 'Not part of it'],
+          rows: [['BP 172/58 mm Hg (wide pulse pressure)', 0], ['Heart rate 52/min', 0], ['Irregular respirations', 0], ['Temperature 37.8 °C', 1], ['SpO₂ 96%', 1]],
+          why: 'Cushing\'s triad is high systolic BP with a widening pulse pressure, a slow heart rate and irregular breathing. It is a late sign that the brain is being squeezed. Act right away.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The clear nasal fluid is most likely {0}, so the nurse should {1}.',
+          blanks: [[['cerebrospinal fluid', 'normal mucus', 'saline from a nasal spray', 'drainage from a sinus infection'], 0], [['avoid nasal suctioning and nasal tubes and report it', 'have the client blow the nose', 'pack the nose with gauze', 'insert a nasal airway'], 0]],
+          why: 'Fluid that tests positive for glucose or makes a "halo" on gauze is likely CSF. Anything in the nose could enter the brain through the fracture and cause meningitis. Let it drain freely onto a loose pad.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Keep the head of the bed at 30 degrees with the head midline', 1], ['Give mannitol and watch urine output and serum osmolality', 1], ['Space out care and keep the room quiet and dim', 1], ['Keep PaCO₂ 35–40 mm Hg', 1], ['Suction the airway often and for long periods', 0], ['Insert a nasogastric tube', 0], ['Place the client in Trendelenburg', 0]],
+          why: 'A midline head and raised bed help blood drain from the brain. Mannitol pulls fluid out of brain tissue. Suctioning, clustering many tasks together, coughing and head-down positions all raise ICP. High CO₂ widens brain vessels and raises ICP.' },
+        { kind: 'matrix', prompt: 'It is 0330. Review the new note and vitals. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Notify neurosurgery right away', 0], ['Give acetaminophen and use the cooling blanket as ordered', 0], ['Prepare the client for surgery', 0], ['Assist with a lumbar puncture', 1], ['Lower the head of the bed flat for comfort', 1]],
+          why: 'Rising ICP, extension posturing (decerebrate) and a falling GCS mean herniation is close. Fever raises the brain\'s oxygen demand and ICP. A lumbar puncture with high ICP can cause herniation.' },
+        { kind: 'matrix', prompt: 'It is post-op day 2. For each finding, choose whether the client has improved or not improved.',
+          cols: ['Improved', 'Not improved'],
+          rows: [['ICP 12 mm Hg', 0], ['Glasgow Coma Scale 13', 0], ['Pupils equal and reactive', 0], ['Temperature 37.2 °C', 0], ['Urine output 300 mL/h with sodium 152 mEq/L', 1]],
+          why: 'ICP and neuro status have improved. Large amounts of dilute urine with high sodium after a head injury suggest diabetes insipidus. Report it; the client may need fluids and desmopressin.' }
+      ]
+    },
+    {
+      id: 'varices', course: 'Critical Care', title: 'Vomiting blood with cirrhosis', video: 'cirrhosis', links: [['med-surg-1', 10], ['critical-care', 10]],
+      who: 'A 55-year-old client with cirrhosis from long-term alcohol use. Emergency department, 2100.',
+      chart: {
+        notes: [
+          { at: 0, time: '2100', text: 'Vomited about 500 mL of bright red blood. Black, tarry stool today. Confused about the date. Hands flap when held out. Last drink 2 days ago. Abdomen large with fluid; skin and eyes yellow (known). Spider veins on the chest. Wears glasses.' },
+          { at: 4, time: 'Next day 0800', text: 'Varices banded overnight; no new bleeding. More confused and sleepy. No bowel movement since admission.' },
+          { at: 5, time: 'Day 4', text: 'Oriented to person, place and time. No hand flapping. 3 soft stools a day. Client says, "A beer now and then won\'t hurt my liver."' }
+        ],
+        vitals: [
+          { at: 0, time: '2100', rows: [['Heart rate', '122/min'], ['Blood pressure', '86/50 mm Hg'], ['Respirations', '24/min'], ['SpO₂', '94% on room air'], ['Temperature', '36.8 °C']] },
+          { at: 4, time: 'Next day', rows: [['Heart rate', '96/min'], ['Blood pressure', '112/64 mm Hg']] },
+          { at: 5, time: 'Day 4', rows: [['Heart rate', '84/min'], ['Blood pressure', '118/70 mm Hg']] }
+        ],
+        labs: [
+          { at: 0, time: '2105', rows: [['Hemoglobin', '7.2 g/dL (12–16)'], ['Platelets', '62,000/mm³ (150,000–400,000)'], ['INR', '2.1'], ['Ammonia', '98 mcg/dL (15–45)'], ['Albumin', '2.4 g/dL (3.5–5.0)'], ['Bilirubin', '4.8 mg/dL (0.3–1.2)']] },
+          { at: 4, time: 'Next day', rows: [['Hemoglobin', '8.1 g/dL'], ['Ammonia', '140 mcg/dL']] },
+          { at: 5, time: 'Day 4', rows: [['Hemoglobin', '8.4 g/dL'], ['Ammonia', '42 mcg/dL']] }
+        ],
+        orders: [
+          { at: 3, text: 'Two large-bore IVs. Type and crossmatch; transfuse packed red blood cells for hemoglobin below 7–8 g/dL. Octreotide IV bolus, then infusion. Pantoprazole IV. Ceftriaxone IV. NPO. Urgent endoscopy with band ligation. Thiamine IV. Alcohol withdrawal monitoring.' },
+          { at: 4, text: 'Lactulose 30 mL every 2 hours until a bowel movement, then adjust to 2–3 soft stools a day. Rifaximin 550 mg twice a day.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 2100 note. Highlight the findings that need immediate follow-up.',
+          parts: [['Vomited about 500 mL of bright red blood', 1], '. ', ['Black, tarry stool today', 1], '. ', ['Confused about the date', 1], '. ', ['Hands flap when held out', 1], '. ', ['Last drink 2 days ago', 1], '. ', ['Skin and eyes yellow (known)', 0], '. ', ['Spider veins on the chest', 0], '. ', ['Wears glasses', 0], '.'],
+          why: 'Vomiting blood and tarry stools mean an upper GI bleed, likely from varices. Confusion and hand flapping (asterixis) point to hepatic encephalopathy. A last drink 2 days ago puts the client in the window for alcohol withdrawal. Known jaundice and spider veins are long-term cirrhosis findings.' },
+        { kind: 'matrix', prompt: 'For each finding, choose its main cause.',
+          cols: ['Portal hypertension', 'Liver not making or clearing substances'],
+          rows: [['Esophageal varices', 0], ['Enlarged spleen with low platelets', 0], ['INR 2.1', 1], ['Ammonia 98 with confusion', 1], ['Bilirubin 4.8 with jaundice', 1]],
+          why: 'Scarring backs blood up in the portal vein, so it finds detours (varices) and pools in the spleen, which traps platelets. A failing liver makes fewer clotting factors and can\'t clear ammonia or bilirubin.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The priority problem is {0}, so the nurse should first {1}.',
+          blanks: [[['hypovolemic shock from bleeding varices', 'hepatic encephalopathy', 'alcohol withdrawal', 'fluid in the abdomen'], 0], [['protect the airway and start 2 large-bore IVs', 'give lactulose', 'measure the abdominal girth', 'restrict fluids'], 0]],
+          why: 'A heart rate of 122, a BP of 86/50 and a hemoglobin of 7.2 show shock from blood loss. Airway and circulation come first: a confused client vomiting blood can aspirate.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Start 2 large-bore IVs and give blood as ordered', 1], ['Start the octreotide infusion', 1], ['Keep the client NPO and prepare for endoscopy', 1], ['Turn the client to the side with suction ready', 1], ['Give propranolol now to slow the heart rate', 0], ['Give ibuprofen for abdominal pain', 0], ['Give thiamine as ordered', 1]],
+          why: 'Octreotide lowers blood flow to the varices. Banding stops the bleeding. Beta blockers prevent future bleeds but are not given during shock. NSAIDs worsen bleeding and kidney injury in cirrhosis. Thiamine prevents Wernicke\'s encephalopathy.' },
+        { kind: 'matrix', prompt: 'It is the next day at 0800. Review the new note and labs. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Give lactulose as ordered, aiming for 2–3 soft stools a day', 0], ['Give rifaximin as ordered', 0], ['Do neuro checks and use fall precautions', 0], ['Give a sedative to help the client sleep', 1], ['Stop all protein in the diet', 1]],
+          why: 'Rising ammonia and no stool mean worsening encephalopathy. Lactulose pulls ammonia into the stool, and rifaximin reduces gut bacteria that make it. Sedatives can deepen the confusion. Clients still need normal protein to prevent muscle loss.' },
+        { kind: 'matrix', prompt: 'It is day 4. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['Hemoglobin 8.4 g/dL', 0], ['Oriented to person, place and time', 0], ['No hand flapping', 0], ['3 soft stools a day', 0], ['"A beer now and then won\'t hurt my liver."', 1]],
+          why: 'Bleeding has stopped and ammonia is down. Any alcohol harms a cirrhotic liver. Teach complete abstinence, offer support resources, and teach the client to keep taking lactulose at home.' }
+      ]
+    }
+  ]);
+
   /* existing cases: where they link in the courses */
   var LINKS = { sepsis: [['med-surg-1', 5], ['med-surg-2', 10]], preeclampsia: [['ob-maternal-newborn', 4]], bronchiolitis: [['pediatrics', 21]], dka: [['med-surg-2', 1]] };
   CASES.forEach(function (c) { if (!c.links) c.links = LINKS[c.id] || []; });
