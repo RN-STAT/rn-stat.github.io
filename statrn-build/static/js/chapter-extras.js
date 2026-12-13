@@ -97,3 +97,37 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Notebook paper: pictures, tables and sticky notes end on a ruled line so the writing after them stays on the lines. */
+(function () {
+  var G = 34, SEL = '.svf, div[style*="overflow-x"], svg, div[style*="dashed"], div[style*="flex-wrap: wrap; gap: 24px"], section[style*="flex-wrap"]', busy = false, BASE = window.WeakMap ? new WeakMap() : null;
+  function post(el, out) { for (var c = el.firstElementChild; c; c = c.nextElementSibling) { if (c.tagName !== 'TABLE' && c.tagName !== 'svg') post(c, out); if (c.matches(SEL) && !(c.parentElement.closest('.svf, svg, table, div[style*="dashed"], div[style*="FFF2A8"]'))) out.push(c); } return out; }
+  function bottom(c, nb) { var y = c.offsetHeight, e = c; while (e && e !== nb) { y += e.offsetTop; e = e.offsetParent; } return y; }
+  function snap(nb) {
+    if (!BASE || !nb.offsetHeight) return;
+    var cards = post(nb, []), i, c, cs, base, y, pad, need, now;
+    pad = parseFloat(getComputedStyle(nb).paddingTop) || 0;
+    for (i = 0; i < cards.length; i++) {
+      c = cards[i];
+      if (!BASE.has(c)) { if (c.style.marginBottom) c.style.marginBottom = ''; BASE.set(c, parseFloat(getComputedStyle(c).marginBottom) || 0); }
+      base = BASE.get(c); cs = getComputedStyle(c); now = parseFloat(cs.marginBottom) || 0;
+      if (c.tagName !== 'svg' && typeof c.offsetHeight === 'number' && cs.transform !== 'none') y = bottom(c, nb) - pad;
+      else y = c.getBoundingClientRect().bottom - nb.getBoundingClientRect().top - pad;
+      if (!(y > 0)) continue;
+      need = base + ((G - ((y + base) % G)) % G);
+      if (Math.abs(need - now) > 0.05) c.style.marginBottom = need.toFixed(2) + 'px';
+    }
+  }
+  function run() {
+    if (busy) return; busy = true;
+    requestAnimationFrame(function () { busy = false; var n = document.querySelectorAll('.nb'); for (var i = 0; i < n.length; i++) snap(n[i]); });
+  }
+  window.STATRN_nbSnap = run;
+  if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
+  addEventListener('load', run); addEventListener('resize', run);
+  document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG' && e.target.closest && e.target.closest('.nb')) run(); }, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  if (window.MutationObserver) new MutationObserver(function (ms) {
+    for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && (t.classList.contains('nb') || t.closest('.nb') || (ms[i].type === 'childList' && t.querySelector && t.querySelector('.nb')))) { run(); return; } }
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+})();

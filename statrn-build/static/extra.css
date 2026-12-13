@@ -58,3 +58,28 @@ footer > div > div > div { justify-content: center; }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: ease-out; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Notebook paper: every line of handwriting sits on a rule (34px grid). */
+.nb{--nbg:34px;gap:34px!important;line-height:34px!important;
+  background-image:linear-gradient(to right,transparent 64px,#F2A7B0 64px,#F2A7B0 66px,transparent 66px),linear-gradient(to bottom,transparent calc(20px + .36em),#C3D7EE calc(20px + .36em),#C3D7EE calc(21px + .36em),transparent calc(21px + .36em))!important;
+  background-size:100% 100%,100% 34px!important;background-repeat:no-repeat,repeat!important;background-position:0 0,0 48px!important}
+.nb>div[style*="gap: 22px"]{gap:34px!important}
+.nb>div[style*="justify-content: space-between"]{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start!important;gap:0!important}
+.nb section,.nb [style*="gap: 4px"]{row-gap:0!important}
+.nb p{margin:0!important;line-height:34px!important}
+.nb div[style*="FFF2A8"] p,.nb div[style*="dashed"] p{line-height:1.35!important}
+.nb div[style*="FFF2A8"] p:first-child{margin-bottom:8px!important}
+.nb section>p:not([style*="padding-left"]){padding-left:.9em;text-indent:-.9em}
+.nb h2,.nb h3,.nb>div[style*="justify-content: space-between"]>span{margin:0!important;border-bottom:0!important;position:relative;display:block}
+.nb h2{line-height:68px!important;top:calc(17px + .36 * var(--nbfs,21px) - .33em)}
+.nb h2[style*="border-bottom"]{text-decoration:underline;text-decoration-color:#C8102E;text-decoration-thickness:3px;text-underline-offset:7px;text-decoration-skip-ink:none}
+.nb h3,.nb>div[style*="justify-content: space-between"]>span{line-height:34px!important;top:calc(.36 * var(--nbfs,21px) - .33em)}
+.nb p>span[style*="Caveat"]{line-height:0!important}
+.nb strong[style*="FFE58A"]{background:linear-gradient(transparent 38%,rgba(255,224,110,.55) 38%)!important}
+.nb table{background:#FFFEF7!important}
+.nb div[style*="overflow-x"],.nb .svf,.nb section>svg,.nb div[style*="dashed"]{margin-top:8px!important}
+@media (max-width:760px){
+  .nb{--nbfs:18px;background-image:linear-gradient(to right,transparent 30px,#F2A7B0 30px,#F2A7B0 32px,transparent 32px),linear-gradient(to bottom,transparent calc(20px + .36em),#C3D7EE calc(20px + .36em),#C3D7EE calc(21px + .36em),transparent calc(21px + .36em))!important;background-position:0 0,0 28px!important}
+  .nb h2{line-height:34px!important;top:calc(.36 * var(--nbfs,18px) - .33em)}
+  .nb h2[style*="border-bottom"]{text-decoration-thickness:2px;text-underline-offset:5px}
+}

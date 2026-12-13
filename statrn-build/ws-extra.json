@@ -1,0 +1,632 @@
+{
+ "Critical Care": {
+  "Chapter 3": [
+   [
+    "ARDS",
+    "Severe lung injury where fluid leaks into the alveoli and the lungs become stiff and cannot oxygenate."
+   ],
+   [
+    "P/F ratio",
+    "PaO2 divided by FiO2; under 300 supports an ARDS diagnosis and under 100 means severe."
+   ],
+   [
+    "Refractory hypoxemia",
+    "Low oxygen level that does not improve even when more oxygen is given."
+   ],
+   [
+    "Lung-protective ventilation",
+    "Strategy of low tidal volume (6 mL/kg), plateau pressure 30 cm H2O or less, and higher PEEP."
+   ],
+   [
+    "Prone positioning",
+    "Used for moderate to severe ARDS, often 16 hours or more a day, to open the back of the lungs."
+   ],
+   [
+    "Neuromuscular blockers",
+    "Drugs that leave the client unable to move or breathe but still able to feel and hear; always give with sedation."
+   ],
+   [
+    "Needle decompression",
+    "Emergency first step for a tension pneumothorax, followed by a chest tube."
+   ]
+  ],
+  "Chapter 5": [
+   [
+    "Cardiogenic shock",
+    "The heart cannot pump enough blood, most often after a large MI; big fluid boluses can make it worse."
+   ],
+   [
+    "Intra-aortic balloon pump",
+    "Device that inflates in diastole to send more blood to the coronaries and deflates in systole."
+   ],
+   [
+    "Beck's triad",
+    "Named group of three tamponade signs: low BP, distended neck veins and muffled heart sounds."
+   ],
+   [
+    "Pulsus paradoxus",
+    "Systolic pressure drop of more than 10 mmHg on inspiration, seen with tamponade."
+   ],
+   [
+    "Aortic dissection",
+    "Sudden, severe tearing or ripping chest or back pain with a BP difference between the arms."
+   ]
+  ],
+  "Chapter 8": [
+   [
+    "Cerebral perfusion pressure",
+    "Calculated as MAP minus ICP, with a goal of 60 to 70 mmHg."
+   ],
+   [
+    "External ventricular drain",
+    "Device that measures ICP and removes CSF; clamp it before moving or suctioning the client."
+   ],
+   [
+    "Tragus",
+    "Landmark used to level an EVD because it approximates the foramen of Monro."
+   ],
+   [
+    "Hyperventilation",
+    "Short-term measure only for signs of herniation; lowers ICP by narrowing vessels but can cut blood flow."
+   ],
+   [
+    "Decompressive craniectomy",
+    "Surgery for refractory ICP; afterward protect the side without bone with a helmet."
+   ],
+   [
+    "Status epilepticus",
+    "Seizure lasting over 5 minutes or repeated seizures without waking."
+   ],
+   [
+    "Apnea test",
+    "Positive when no breathing occurs as CO2 rises; one of the brain death findings."
+   ],
+   [
+    "Organ procurement organization",
+    "Called for every death or imminent death; talks with the family about donation instead of the bedside nurse."
+   ]
+  ],
+  "Chapter 9": [
+   [
+    "Tranexamic acid",
+    "Drug given early, within 3 hours of injury, as ordered in major bleeding."
+   ],
+   [
+    "Lethal triad",
+    "Hypothermia, acidosis and coagulopathy together; warm all fluids and blood to help avoid it."
+   ],
+   [
+    "Permissive hypotension",
+    "A lower BP target until bleeding is controlled; not used in head injury."
+   ],
+   [
+    "DIC",
+    "Tiny clots form everywhere, clotting factors get used up, and then the client bleeds."
+   ],
+   [
+    "MODS",
+    "Failure of two or more body systems after a big insult such as sepsis, trauma, shock or burns."
+   ],
+   [
+    "Seat belt sign",
+    "Finding across the belly that raises concern for bowel and spine injury."
+   ]
+  ],
+  "Chapter 10": [
+   [
+    "CRRT",
+    "Kidney support that runs slowly 24 hours a day, so it is gentler on low BP than regular dialysis."
+   ],
+   [
+    "AEIOU",
+    "Memory aid for emergency dialysis reasons: acidosis, electrolytes, intoxication, overload, uremia."
+   ],
+   [
+    "Cerebral edema",
+    "A leading cause of death in acute liver failure; watch neuro status and avoid things that raise ICP."
+   ],
+   [
+    "Acetylcysteine",
+    "Drug given for acetaminophen overdose and sometimes other causes of liver failure."
+   ],
+   [
+    "Lactulose",
+    "Drug given for high ammonia in liver failure."
+   ],
+   [
+    "Pantoprazole",
+    "IV PPI given for upper GI bleeding from ulcers."
+   ],
+   [
+    "Octreotide",
+    "Drip given for bleeding esophageal varices, along with antibiotics and endoscopic banding."
+   ],
+   [
+    "Balloon tamponade tube",
+    "Device for uncontrolled variceal bleeding; keep scissors at the bedside in case it moves up and blocks the airway."
+   ],
+   [
+    "Acute pancreatitis",
+    "Severe pain to the back with high lipase; give goal-directed IV fluids and watch for low calcium."
+   ]
+  ],
+  "Chapter 11": [
+   [
+    "Health care power of attorney",
+    "The person who makes decisions for the client when the client cannot."
+   ],
+   [
+    "Palliative care",
+    "Focus on comfort and quality of life that can happen alongside cure-focused treatment."
+   ],
+   [
+    "Hospice",
+    "For a life expectancy of about 6 months or less, when cure is no longer the goal."
+   ],
+   [
+    "Principle of double effect",
+    "Giving enough medicine for comfort is ethical even if it may shorten life a little."
+   ],
+   [
+    "Opioids",
+    "Drug class, often morphine, used to treat pain and air hunger at the end of life."
+   ],
+   [
+    "OPO",
+    "Notified of every death or imminent death; approaches the family about donation so the nurse does not raise it alone."
+   ],
+   [
+    "Moral distress",
+    "Knowing the right thing to do but being unable to do it."
+   ]
+  ]
+ },
+ "Med-Surg I": {
+  "Chapter 2": [
+   [
+    "PaCO2",
+    "Blood gas value normally 35 to 45 mmHg; described as the acid of the lungs."
+   ],
+   [
+    "HCO3",
+    "Blood gas value normally 22 to 26 mEq/L; described as the base of the kidneys."
+   ],
+   [
+    "Kussmaul breathing",
+    "Deep, fast respirations seen in metabolic acidosis as the lungs blow off CO2."
+   ],
+   [
+    "Allen test",
+    "Check done first, before an arterial blood gas sample is drawn from the radial artery."
+   ],
+   [
+    "Fully compensated",
+    "ABG status in which the pH is back in the normal range, usually at the low or high end."
+   ]
+  ],
+  "Chapter 4": [
+   [
+    "Stridor",
+    "Sound heard when the upper airway is blocked; treated as an emergency."
+   ],
+   [
+    "Silent chest",
+    "A wheezing asthma client suddenly goes quiet with no wheezes; may be close to respiratory failure."
+   ],
+   [
+    "Cyanosis",
+    "Late sign of low oxygen; restlessness, anxiety and confusion appear earlier."
+   ],
+   [
+    "Long-acting beta-agonists",
+    "Asthma control drug class that must never be used alone in asthma."
+   ]
+  ],
+  "Chapter 5": [
+   [
+    "Sputum culture",
+    "Specimen collected before the first antibiotic dose in a client with pneumonia."
+   ],
+   [
+    "Tuberculosis",
+    "Infection spread by airborne droplets: cough over 3 weeks, night sweats, weight loss, blood in sputum."
+   ],
+   [
+    "Rifampin",
+    "Drug in the RIPE regimen that turns body fluids orange."
+   ],
+   [
+    "Isoniazid",
+    "Drug in the RIPE regimen that can cause liver damage and nerve problems; give vitamin B6."
+   ],
+   [
+    "Pulmonary embolism",
+    "A clot, usually from a leg DVT, blocks a lung artery and causes sudden shortness of breath."
+   ],
+   [
+    "Needle decompression",
+    "Emergency first step when pressure in the chest pushes the heart and trachea; a chest tube follows."
+   ],
+   [
+    "Tidaling",
+    "Water rising and falling with breaths in the water-seal chamber; a normal finding."
+   ],
+   [
+    "Air leak",
+    "Problem shown by continuous bubbling in the water-seal chamber; check the connections."
+   ],
+   [
+    "ARDS",
+    "Widespread lung injury with low oxygen that does not improve with more oxygen; white-out on chest X-ray."
+   ]
+  ],
+  "Chapter 6": [
+   [
+    "Troponin",
+    "Blood test that rises within hours of a heart attack and is repeated."
+   ],
+   [
+    "Aspirin",
+    "Drug that is chewed and comes first in the immediate care of a heart attack."
+   ],
+   [
+    "PCI",
+    "Cath lab procedure for a heart attack, with a door to balloon goal of within 90 minutes."
+   ],
+   [
+    "BNP",
+    "Lab value that goes up in a client with heart failure."
+   ],
+   [
+    "Orthopnea",
+    "Needing to sleep on three pillows to breathe; a sign of worsening left-sided failure."
+   ],
+   [
+    "Right-sided heart failure",
+    "Pump problem that backs up into the body: edema, JVD, weight gain, big liver, ascites."
+   ],
+   [
+    "Digoxin",
+    "Check the apical pulse for 1 full minute and hold if under 60; toxicity causes yellow-green halos."
+   ]
+  ],
+  "Chapter 8": [
+   [
+    "Acute kidney injury",
+    "Sudden loss of renal function over hours to days, with urine output under 0.5 mL/kg/hr."
+   ],
+   [
+    "Chronic kidney disease",
+    "Slow, permanent loss of renal function; main causes are diabetes and hypertension."
+   ],
+   [
+    "Thrill",
+    "Finding the nurse feels when checking an AV fistula or graft."
+   ],
+   [
+    "Peritonitis",
+    "Complication signaled by cloudy outflow during dialysis done through the belly; report it."
+   ],
+   [
+    "Continuous bladder irrigation",
+    "Treatment after TURP that keeps clots out; urine should be light pink."
+   ]
+  ],
+  "Chapter 9": [
+   [
+    "GERD",
+    "Stomach acid flows back into the esophagus: heartburn, sour taste, cough, worse lying down."
+   ],
+   [
+    "Gastric ulcer",
+    "Peptic sore with pain soon after eating; food makes it worse; weight loss."
+   ],
+   [
+    "Duodenal ulcer",
+    "Peptic sore with pain 2 to 3 hours after eating and at night; food relieves it."
+   ],
+   [
+    "Perforation",
+    "Sudden severe belly pain with a rigid board-like abdomen and shock; a surgical emergency."
+   ],
+   [
+    "Melena",
+    "Name for the black tarry stools seen when blood is lost from the upper digestive tract."
+   ]
+  ]
+ },
+ "Med-Surg II": {
+  "Chapter 1": [
+   [
+    "DKA",
+    "Type 1 emergency with ketones and acid: pH under 7.3, low HCO3, Kussmaul breathing, fruity breath."
+   ],
+   [
+    "HHS",
+    "Type 2 emergency, often in older adults: glucose often over 600, severe dehydration, little or no ketones."
+   ],
+   [
+    "Hypoglycemia",
+    "Glucose under 70 mg/dL with shaky, sweaty, anxious, hungry signs; most likely at an insulin's peak time."
+   ],
+   [
+    "Glucagon",
+    "Given IM, subcut, or nasal for low blood sugar when the client is unconscious or cannot swallow."
+   ],
+   [
+    "Metformin",
+    "Type 2 drug held for eGFR under 30, AKI, arterial contrast, or surgery because of lactic acidosis risk."
+   ]
+  ],
+  "Chapter 2": [
+   [
+    "Myxedema coma",
+    "Hypothyroid crisis with low temperature, low BP, and slow breathing."
+   ],
+   [
+    "Thyroid storm",
+    "Crisis of Graves disease with fever, very fast heart rate, and agitation."
+   ],
+   [
+    "PTU",
+    "Antithyroid drug for Graves disease that can harm the liver; also watch for sore throat and fever."
+   ],
+   [
+    "Addison disease",
+    "Too little cortisol: weakness, weight loss, low BP, low sodium, high potassium, and bronze skin."
+   ],
+   [
+    "Cushing syndrome",
+    "Too much cortisol: moon face, buffalo hump, trunk weight gain, thin skin, high glucose, and high BP."
+   ],
+   [
+    "Diabetes insipidus",
+    "Too little ADH: huge amounts of very dilute urine with low specific gravity and high sodium."
+   ],
+   [
+    "SIADH",
+    "Too much ADH: little, concentrated urine and low sodium; treated with fluid restriction."
+   ],
+   [
+    "Calcium gluconate",
+    "IV drug kept ready after thyroid surgery in case parathyroid injury causes tingling around the mouth."
+   ]
+  ],
+  "Chapter 3": [
+   [
+    "Level of consciousness",
+    "Earliest and most sensitive sign of neuro change; a change here is the first clue to rising ICP."
+   ],
+   [
+    "Cushing triad",
+    "Late ICP sign: high systolic BP with a wide pulse pressure, slow heart rate, and irregular breathing."
+   ],
+   [
+    "Decorticate posturing",
+    "Abnormal position with arms flexed toward the core; less severe than the kind with arms extended."
+   ],
+   [
+    "Mannitol",
+    "Osmotic therapy drug given as ordered for increased ICP; hypertonic saline is the other option."
+   ]
+  ],
+  "Chapter 4": [
+   [
+    "Hemorrhagic stroke",
+    "A vessel bursts from high BP, an aneurysm, or blood thinners; the client reports the worst headache ever."
+   ],
+   [
+    "Alteplase",
+    "Clot-buster drug for ischemic stroke, given within about 4.5 hours of last known well if no bleeding."
+   ],
+   [
+    "Thrombectomy",
+    "Clot removal procedure for a large vessel blockage, often up to 24 hours in selected clients."
+   ],
+   [
+    "Swallow screen",
+    "Must be done before the client gets anything by mouth, including pills."
+   ],
+   [
+    "Receptive (Wernicke) aphasia",
+    "Cannot understand what is said; speaks fluently but the words make no sense."
+   ],
+   [
+    "Status epilepticus",
+    "Seizure lasting over 5 minutes or back-to-back without waking; emergency treated with IV lorazepam."
+   ],
+   [
+    "Phenytoin",
+    "Anti-seizure drug that causes gum overgrowth; check blood levels for a range of 10 to 20 mcg/mL."
+   ]
+  ],
+  "Chapter 5": [
+   [
+    "Autonomic dysreflexia",
+    "Emergency with injury at T6 or higher: a full bladder triggers very high BP, pounding headache, slow pulse."
+   ],
+   [
+    "Multiple sclerosis",
+    "Immune attack on myelin in the brain and spinal cord, with relapses and remissions; teach to avoid heat."
+   ],
+   [
+    "Myasthenia gravis",
+    "Antibodies block acetylcholine receptors; weakness worsens with activity and improves with rest."
+   ],
+   [
+    "Cholinergic crisis",
+    "Severe weakness and breathing failure from too much drug, with drooling, sweating, cramps, and diarrhea."
+   ],
+   [
+    "Pyridostigmine",
+    "The one named drug for myasthenia gravis; meds are given on time, 30 to 60 minutes before meals."
+   ],
+   [
+    "Carbidopa-levodopa",
+    "Parkinson drug taken on schedule; high-protein meals can reduce its absorption."
+   ],
+   [
+    "Log roll",
+    "Technique used with a collar and flat board to keep the spine still until injury is ruled out."
+   ]
+  ],
+  "Chapter 7": [
+   [
+    "Epinephrine",
+    "First drug for a sudden whole-body allergic reaction: IM in the thigh, 0.3 to 0.5 mg for adults."
+   ],
+   [
+    "AIDS",
+    "Stage of HIV infection defined by a CD4 count under 200 or a specific defining illness."
+   ],
+   [
+    "PEP",
+    "HIV prevention that must start within 72 hours of an exposure; sooner is better."
+   ],
+   [
+    "Lupus (SLE)",
+    "Autoimmune disease with a butterfly rash on the cheeks and nose, joint pain, fatigue, and sun sensitivity."
+   ],
+   [
+    "Hydroxychloroquine",
+    "Lupus treatment drug; the client needs yearly eye exams while taking it."
+   ]
+  ]
+ },
+ "OB / Maternal-Newborn": {
+  "Chapter 3": [
+   [
+    "Supine hypotension",
+    "Lying flat lets the uterus press on the vena cava, causing dizziness; turn her to her left side."
+   ],
+   [
+    "Physiologic anemia",
+    "Hemoglobin dips a little because blood volume rises with more plasma than red cells."
+   ],
+   [
+    "Hyperemesis gravidarum",
+    "Vomiting so much she cannot keep fluids down, with weight loss and ketones; needs IV fluids."
+   ],
+   [
+    "Folic acid",
+    "Nutrient that should be taken at 400 mcg a day during pregnancy."
+   ],
+   [
+    "Iron supplements",
+    "Commonly taken in pregnancy; give with vitamin C, not with milk."
+   ]
+  ],
+  "Chapter 4": [
+   [
+    "Magnesium sulfate",
+    "Infusion that prevents seizures but does not lower blood pressure; absent reflexes signal toxicity."
+   ],
+   [
+    "Calcium gluconate",
+    "IV antidote given after stopping the infusion when magnesium toxicity appears."
+   ],
+   [
+    "Low-dose aspirin",
+    "Medicine recommended starting at 12 weeks for women at high risk of hypertensive disorders."
+   ],
+   [
+    "Gestational diabetes",
+    "Insulin resistance caused by placental hormones in the second half of pregnancy; diet and exercise first."
+   ]
+  ],
+  "Chapter 8": [
+   [
+    "Epidural",
+    "Pain relief whose biggest side effect is low blood pressure; check her BP first afterward."
+   ],
+   [
+    "Bishop score",
+    "Rates how ready the cervix is for induction; 8 or more means induction is likely to work."
+   ],
+   [
+    "Oxytocin",
+    "High-alert drug for induction given IV piggyback on a pump; stop it for tachysystole."
+   ],
+   [
+    "McRoberts maneuver",
+    "Position with the thighs pulled to the belly, used with suprapubic pressure for stuck shoulders."
+   ]
+  ],
+  "Chapter 9": [
+   [
+    "REEDA",
+    "Checks an episiotomy or incision for redness, edema, ecchymosis, discharge and approximation."
+   ],
+   [
+    "Boggy fundus",
+    "Soft uterus after birth; massage it first with one hand supporting the lower uterus."
+   ],
+   [
+    "Full bladder",
+    "Uterus sits high and is pushed to one side, usually the right; have her void first."
+   ],
+   [
+    "Laceration",
+    "Steady bright red bleeding even though the uterus is firm; massage will not fix it, notify the provider."
+   ],
+   [
+    "Afterpains",
+    "Felt more strongly during breast feeds (oxytocin) and in women who have had babies before."
+   ]
+  ],
+  "Chapter 12": [
+   [
+    "Hypoglycemia",
+    "Jitteriness, weak cry and low tone in a baby of a diabetic mother; first-day target is 40 to 45 mg/dL or higher."
+   ],
+   [
+    "Dextrose gel",
+    "Placed in the cheek along with a feed when a glucose check is low; recheck afterward."
+   ],
+   [
+    "Surfactant",
+    "Lung substance that preterm babies lack in RDS; also given as part of treatment."
+   ],
+   [
+    "Preterm baby",
+    "Born before 37 weeks; thin skin, little fat and a weak suck; needs warmth and cluster care."
+   ],
+   [
+    "Newborn sepsis",
+    "Often shows as a low temperature, not a fever; blood culture first, then IV antibiotics."
+   ],
+   [
+    "Neonatal opioid withdrawal",
+    "High-pitched cry, tremors, sneezing, yawning and loose stools starting in the first 1 to 3 days."
+   ],
+   [
+    "Eat, Sleep, Console",
+    "Approach many units use to care for babies exposed to opioids in pregnancy; medicine only if needed."
+   ]
+  ]
+ },
+ "Pediatrics": {
+  "Chapter 13": [
+   [
+    "Activated charcoal",
+    "Adsorbs many drugs if given within about 1 hour; does not work for iron, lithium or corrosives."
+   ],
+   [
+    "Deferoxamine",
+    "IV chelation for severe iron toxicity; turns the urine a reddish-orange color."
+   ],
+   [
+    "Salicylates",
+    "Poisoning with ringing in the ears, fast breathing, sweating and fever; treated with sodium bicarbonate."
+   ],
+   [
+    "Succimer",
+    "Oral chelation drug for blood lead levels of about 45 mcg/dL or higher."
+   ],
+   [
+    "Abusive head trauma",
+    "Violent shaking of an infant causing subdural and retinal hemorrhages, often with no visible injury."
+   ]
+  ]
+ }
+}
