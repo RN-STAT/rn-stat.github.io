@@ -494,6 +494,8 @@ html.statrn-dark { color-scheme: only dark; }
   .ch-left .ch-files > div > div:last-child { flex-direction: column; flex-wrap: nowrap !important; }
   .ch-left .ch-files a { width: 100%; box-sizing: border-box; padding: 0 14px !important; font-size: 14px !important; }
 }
+/* Phones and tablets: chapter files move below the chapter, so reading comes first. */
+@media (max-width: 1023px) { .ch-left { display: contents; } .ch-left > .ch-toggle, .ch-left > .ch-aside { flex: 1 1 100%; } .ch-left > .ch-files { order: 5; padding-bottom: 24px; scroll-margin-top: 96px; } }
 /* One page margin everywhere: content lines up with the logo (1200px column, 32px sides; 16px on phones). */
 [style*="max-width: 1000px"][style*="32px"], [style*="max-width: 1100px"][style*="32px"] { max-width: 1200px !important; }
 [style*="max-width: 860px"][style*="padding: 56px 32px"] { max-width: 1200px !important; }

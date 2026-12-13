@@ -1,0 +1,90 @@
+/* STAT-RN chapter pages: "Last updated" date and a "Report an error" form under the chapter title.
+ * Reports go to Netlify Forms (form "error-report"); no email address is shown on the site.
+ * The UPDATED map is filled in at build time: { course-slug: "Month YYYY" }. */
+(function () {
+  'use strict';
+  var UPDATED = {"*":"December 2026"};
+  var m = /^\/([a-z0-9-]+)\/chapter-(\d+)\/$/.exec(location.pathname);
+  if (!m) return;
+  var when = UPDATED[m[1]] || UPDATED['*'];
+  var CSS = '.chx{display:flex;flex-direction:column;gap:10px}' +
+    '.chx-line{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:14px;color:#4A5566}' +
+    '.chx-line b{font-weight:600;color:#2A3546}' +
+    '.chx button.chx-open,.chx a.chx-files{display:inline-flex;align-items:center;min-height:40px;padding:0 4px;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#B3192E;text-decoration:underline;cursor:pointer}' +
+    '.chx a.chx-files{display:none}' +
+    '@media (max-width:1023px){.chx a.chx-files{display:inline-flex}}' +
+    '.chx-form{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid #E1E5EB;border-left:5px solid #C8102E;border-radius:12px;background:#fff}' +
+    '.chx-form label{font-size:15px;font-weight:600;color:#0F1B2D}' +
+    '.chx-form p{margin:0;font-size:14px;line-height:1.5;color:#4A5566}' +
+    '.chx-form textarea{min-height:110px;padding:10px 12px;border:1.5px solid #C5CCD6;border-radius:8px;font:inherit;font-size:16px;color:#0F1B2D;background:#fff;resize:vertical;box-sizing:border-box;width:100%}' +
+    '.chx-row{display:flex;flex-wrap:wrap;gap:10px}' +
+    '.chx-form button{min-height:44px;padding:0 18px;border-radius:8px;font:inherit;font-size:15px;font-weight:600;cursor:pointer}' +
+    '.chx-send{border:0;background:#C8102E;color:#fff}' +
+    '.chx-cancel{border:1.5px solid #C5CCD6;background:#fff;color:#0F1B2D}' +
+    '.chx-msg{font-size:15px;font-weight:600;color:#1E6B3A}' +
+    '.chx-msg.err{color:#B3192E}' +
+    '.chx button:focus-visible,.chx a:focus-visible,.chx textarea:focus-visible{outline:3px solid #C8102E;outline-offset:2px}';
+
+
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  var box = null;
+
+  function build() {
+    var b = el('div', 'chx'); b.id = 'chx';
+    var line = el('div', 'chx-line');
+    var d = el('span'); d.appendChild(document.createTextNode('Last updated: ')); d.appendChild(el('b', null, when)); line.appendChild(d);
+    var fl = el('a', 'chx-files', 'Chapter files ↓'); fl.href = '#chx-files'; line.appendChild(fl);
+    var open = el('button', 'chx-open', 'Report an error'); open.type = 'button';
+    open.setAttribute('aria-expanded', 'false'); open.setAttribute('aria-controls', 'chx-form');
+    line.appendChild(open); b.appendChild(line);
+
+    var f = el('form', 'chx-form'); f.id = 'chx-form'; f.hidden = true; f.setAttribute('name', 'error-report'); f.noValidate = true;
+    var lab = el('label', null, 'What looks wrong?'); lab.htmlFor = 'chx-what'; f.appendChild(lab);
+    f.appendChild(el('p', null, 'Tell us the section and what should change. A source helps (textbook, drug guide). Please don\'t include patient details or personal information.'));
+    var ta = el('textarea'); ta.id = 'chx-what'; ta.name = 'what'; ta.maxLength = 1500; ta.required = true; f.appendChild(ta);
+    var msg = el('div', 'chx-msg'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
+    var row = el('div', 'chx-row');
+    var send = el('button', 'chx-send', 'Send report'); send.type = 'submit';
+    var cancel = el('button', 'chx-cancel', 'Cancel'); cancel.type = 'button';
+    row.appendChild(send); row.appendChild(cancel); f.appendChild(row); f.appendChild(msg);
+    b.appendChild(f);
+
+    function toggle(show) { f.hidden = !show; open.setAttribute('aria-expanded', String(show)); if (show) { msg.textContent = ''; msg.className = 'chx-msg'; ta.focus(); } }
+    open.addEventListener('click', function () { toggle(f.hidden); });
+    cancel.addEventListener('click', function () { toggle(false); open.focus(); });
+    fl.addEventListener('click', function (e) {
+      var t = document.querySelector('.ch-files'); if (!t) return;
+      e.preventDefault(); t.id = 'chx-files'; t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var text = ta.value.trim();
+      if (text.length < 5) { msg.className = 'chx-msg err'; msg.textContent = 'Please describe the error in a few words.'; ta.focus(); return; }
+      var cur = document.querySelector('button[aria-current="step"]');
+      var h1 = document.querySelector('h1');
+      var data = { 'form-name': 'error-report', 'bot-field': '', page: location.pathname, chapter: h1 ? h1.textContent.trim() : '', section: cur ? cur.textContent.trim() : '', what: text };
+      var body = Object.keys(data).map(function (k) { return encodeURIComponent(k) + '=' + encodeURIComponent(data[k]); }).join('&');
+      send.disabled = true; msg.className = 'chx-msg'; msg.textContent = 'Sending…';
+      fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); ta.value = ''; msg.textContent = 'Thank you! We\'ll check it and fix it if needed.'; })
+        .catch(function () { msg.className = 'chx-msg err'; msg.textContent = 'That didn\'t send. Check your connection and try again.'; })
+        .then(function () { send.disabled = false; });
+    });
+    return b;
+  }
+
+  function place() {
+    var h1 = document.querySelector('#dc-root h1') || document.querySelector('h1');
+    if (!h1) return;
+    if (!box) box = build();
+    if (h1.nextElementSibling !== box) h1.parentNode.insertBefore(box, h1.nextSibling);
+  }
+  var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
+  function start() {
+    place();
+    var root = document.getElementById('dc-root') || document.body, busy = false;
+    new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { busy = false; if (!document.getElementById('chx')) place(); }, 50); })
+      .observe(root, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

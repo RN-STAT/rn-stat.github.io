@@ -543,6 +543,8 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#C8102E">
 <link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${p.root}favicon-48.png" sizes="48x48" type="image/png">
+<link rel="icon" href="${p.root}favicon-96.png" sizes="96x96" type="image/png">
 <link rel="icon" href="${p.root}favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${p.root}apple-touch-icon.png">
 <link rel="manifest" href="${p.root}site.webmanifest">
@@ -778,6 +780,11 @@ fs.copyFileSync(path.join(HERE, 'static', 'js', 'backup.js'), path.join(OUT, 'js
   fs.writeFileSync(path.join(OUT, 'js', 'ngn-links.js'), fs.readFileSync(path.join(HERE, 'static', 'js', 'ngn-links.js'), 'utf8').replace('__NGN_LINKS__', JSON.stringify(list)));
 }
 const NGN_LINKS = '<script defer src="/js/ngn-links.js"></script>\n';
+/* Chapter pages: "Last updated" line and a "Report an error" form (Netlify Forms, form "error-report").
+   The hidden static form lets Netlify detect the form at deploy time. */
+const UPDATED = { '*': 'December 2026' };
+fs.writeFileSync(path.join(OUT, 'js', 'chapter-extras.js'), fs.readFileSync(path.join(HERE, 'static', 'js', 'chapter-extras.js'), 'utf8').replace('__UPDATED__', JSON.stringify(UPDATED)));
+const CHAPTER_EXTRAS = '<form name="error-report" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="page"><input name="chapter"><input name="section"><textarea name="what"></textarea><input name="bot-field"></form>\n<script defer src="/js/chapter-extras.js"></script>\n';
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'checkout.js'), path.join(OUT, 'js', 'checkout.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'analytics.js'), path.join(OUT, 'js', 'analytics.js'));
 
@@ -954,7 +961,7 @@ function main() {
       writePage(page(design, pth, `${ch.num}: ${ch.title} | ${course} | STAT-RN`,
         ready ? `Free ${short} ${ch.num} notes on ${ch.title}: notebook-style notes by section, slides, downloads, flashcards and an NCLEX-style quiz with rationales.`
           : `${short} ${ch.num}, ${ch.title}: free STAT-RN study notes and an NCLEX-style quiz are coming soon.`,
-        { identity, template: box.innerHTML, extraBody: NGN_LINKS }));
+        { identity, template: box.innerHTML, extraBody: NGN_LINKS + (ready ? CHAPTER_EXTRAS : '') }));
     }
     console.log(course, flat.length, 'chapters');
   }
