@@ -22,3 +22,13 @@ The shop is hidden by default: no Shop button, no home-page shop section, no /sh
 - Donate on: add `DONATE=1` before `node build.js` (set your donation link in design/Donate.dc.html first).
 
 The site's auto-publish is locked, so publish each deploy with `POST /sites/<siteId>/deploys/<deployId>/restore`.
+
+## Video QR pages ("Watch it move")
+
+`notespdf.js` and `worksheets.js` write plain PDFs. After you regenerate notes or worksheets, run the stamp step, or the video QR pages are lost:
+
+```
+python3 qr/stamp.py <built Pathopharm page html> $(python3 -c "import json;print(' '.join(repr(x) for x in json.load(open('qr/chapter-rels.json'))))")
+```
+
+`qr/map.json` lists which videos go on which chapter; `qr/chapter-rels.json` lists the 166 notes and worksheets that carry a video page. The stamp always starts from the plain copy, so it is safe to run twice.
