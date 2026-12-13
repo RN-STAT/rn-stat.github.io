@@ -14,6 +14,7 @@ const DESIGN = path.join(SRC, 'design');
 const SITE = 'https://www.statrneducation.com';
 const FN = process.argv[4] ? path.resolve(process.argv[4]) : null;
 const PAID = new Set();
+const HIDDEN_PAID = new Set(); /* paid files of hidden products: kept off the public site and out of the functions */
 /* The shop is hidden unless the build runs with SHOP=1. Its pages, links and checkout functions stay in this build, ready to turn on. */
 const SHOP = process.env.SHOP === '1';
 /* The Donate button and page are hidden unless the build runs with DONATE=1. */
@@ -63,8 +64,11 @@ for (const n of NAMES) D[n] = readDesign(n);
  * Only the A&P lab products and the A&P Lab Bundle are listed. The other
  * products stay in the design so they can come back by setting ALL_PRODUCTS=1. */
 const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
-const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'textbook', 'ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
+/* Cleanup (Dec 2026): the NCLEX textbook is hidden until it is close to launch (after May 2028). */
+const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
 const HIDDEN_PRODUCTS = [];
+/* Files of products hidden from the shop: still paid, so they must never be copied to the public site. */
+const HIDDEN_FILES = [];
 function must(name, t, a, b) {
   const n = t.split(a).length - 1;
   if (n !== 1) throw new Error(name + ': expected once, found ' + n + ': ' + a.slice(0, 60));
@@ -74,19 +78,19 @@ if (AP_ONLY) {
   for (const n of ['Shop', 'Product', 'Cart']) {
     let c = D[n].code;
     c = c.replace(/^    const CATALOG = (\[.*\]);$/m, (m, j) => {
-      const all = JSON.parse(j); if (n === 'Shop') all.forEach((x) => { if (!AP_IDS.includes(x.id)) HIDDEN_PRODUCTS.push(x.id); });
+      const all = JSON.parse(j); if (n === 'Shop') all.forEach((x) => { if (!AP_IDS.includes(x.id)) { HIDDEN_PRODUCTS.push(x.id); if (x.file) HIDDEN_FILES.push(x.file); } });
       return '    const CATALOG = ' + JSON.stringify(all.filter((x) => AP_IDS.includes(x.id))) + ';';
     });
     c = c.replace(/^    const BUNDLES = (\[.*\]);$/m, (m, j) => '    const BUNDLES = ' + JSON.stringify(JSON.parse(j).filter((x) => AP_BUNDLES.includes(x.id))) + ';');
     if (n === 'Shop') c = c.replace(/const STAGES = \[[^\n]*\];/, 'const STAGES = [];');
     D[n].code = c;
   }
-  if (HIDDEN_PRODUCTS.length !== 7) throw new Error('A&P-only shop: expected 7 hidden products, got ' + HIDDEN_PRODUCTS.length);
+  if (HIDDEN_PRODUCTS.length !== 8) throw new Error('A&P-only shop: expected 8 hidden products, got ' + HIDDEN_PRODUCTS.length);
   const SOON = `<section id="coming-soon" aria-labelledby="soon-h" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
 <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">INCOMING SHIFT</span>
 <h2 id="soon-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">More guides are on the way. Please hold for report.</h2>
-<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">The NCLEX-RN® Prep Textbook is done and on the incoming shift. The rest of the guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">More guides are still being written between clinicals, care plans, and a medically concerning number of energy drinks. Like your patient’s 0400 labs, they’re pending.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Want first dibs? Join the waitlist and we’ll tell you the second they drop. No call light needed.</p>
 <a href="Main.dc.html#waitlist" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #0F1B2D; color: #FFFFFF; font-weight: 600; text-decoration: none">Join the waitlist</a>
 </div>
@@ -98,11 +102,11 @@ if (AP_ONLY) {
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
   s = must('Shop', s, 'Save up to $184 with a bundle', 'Launch prices: save $10.97 with the A&amp;P Lab Bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
-    'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide and Prep Textbook for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
-  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>10</span><span style="font-size: 13px; color: #D5DBE3">printable products');
+    'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
+  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>9</span><span style="font-size: 13px; color: #D5DBE3">printable products');
   s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
   s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>74</span><span style="font-size: 13px; color: #D5DBE3">diseases covered');
-  s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide and Prep Textbook for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
+  s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
   s = must('Shop', s, 'Everything for one semester, or everything at once.', 'All four A&amp;P lab guides in one download.');
   const b0 = s.indexOf('<section id="bundles"'), b1 = s.indexOf('</section>', b0);
   let sec = s.slice(b0, b1);
@@ -127,15 +131,33 @@ if (AP_ONLY) {
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
   m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
   m = must('Main', m, 'From $17 →', '$9.99 →');
-  m = must('Main', m, '>Clinical tools</h3>', '>NCLEX prep book</h3>');
-  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'The NCLEX-RN® Prep Textbook: 96 topics, 160 questions, and 6 Next Gen case studies.');
-  m = must('Main', m, 'From $10 →', 'See the book →');
+  m = must('Main', m, '>Clinical tools</h3>', '>A&amp;P Lab Bundle</h3>');
+  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'All four A&amp;P lab guides in one download. Save $10.97.');
+  m = must('Main', m, 'From $10 →', '$24.99 →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
   m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $24.99 for all four (you save $10.97).');
-  m = must('Main', m, '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"', "<section id=\"textbook-promo\" aria-labelledby=\"tbp-h\" style=\"max-width: 1200px; margin: 0 auto; padding: 24px 32px 8px; box-sizing: border-box\">\n<div style=\"display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 28px; border-radius: 20px; background: #0F1B2D; color: #FFFFFF\">\n<a href=\"/shop/textbook/\" style=\"flex: 0 0 auto; display: block\"><img src=\"/_blob/9a560f3e07a694227813daf9229daea6\" alt=\"Cover of the NCLEX-RN Prep Textbook\" width=\"180\" height=\"233\" loading=\"lazy\" style=\"display: block; width: 180px; height: auto; border-radius: 6px; box-shadow: 0 14px 30px rgba(0,0,0,.45)\"></a>\n<div style=\"flex: 1 1 320px; display: flex; flex-direction: column; gap: 12px\">\n<span id=\"tbp-badge\" style=\"align-self: flex-start; padding: 4px 12px; border-radius: 999px; background: #FFE58A; color: #0F1B2D; font-size: 12px; font-weight: 700; letter-spacing: 1px\">{{tbpBadge}}</span>\n<h2 id=\"tbp-h\" style=\"margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.1\">NCLEX-RN\u00ae Prep Textbook</h2>\n<p style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #D5DBE3\">96 review topics, 160 practice questions, and 6 Next Gen case studies, with a rationale for every answer. Built on the 2026 NCLEX-RN\u00ae test plan.</p>\n<p id=\"tbp-line\" style=\"margin: 0; font-size: 17px; line-height: 1.6; color: #FFE58A; font-weight: 600\">{{tbpLine}}</p>\n<style>.tbp-cta{position:relative;align-self:flex-start;display:inline-flex;align-items:stretch;min-height:64px;margin-top:6px;border-radius:12px;background:#FFE58A;color:#0F1B2D;text-decoration:none;transform:rotate(-2deg);box-shadow:0 6px 0 #E0B800,0 14px 28px rgba(0,0,0,.35);transition:transform .2s ease;overflow:hidden}.tbp-cta:hover,.tbp-cta:focus-visible{transform:rotate(0) translateY(-2px)}.tbp-cta:focus-visible{outline:3px solid #FFFFFF;outline-offset:4px}.tbp-cta .stub{display:flex;align-items:center;padding:0 14px 0 16px;border-right:2px dashed rgba(15,27,45,.35)}.tbp-cta .body{display:flex;flex-direction:column;justify-content:center;padding:8px 14px 8px 16px;line-height:1.1}.tbp-cta b{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;letter-spacing:2px}.tbp-cta small{margin-top:4px;font-size:13px;font-weight:600;letter-spacing:.3px;color:#3B4A5E}.tbp-cta .go{display:flex;align-items:center;padding:0 18px;background:#0F1B2D;color:#FFE58A;font-size:22px;font-weight:700}.tbp-cta:before,.tbp-cta:after{content:\"\";position:absolute;left:58px;width:16px;height:16px;border-radius:50%;background:#0F1B2D}.tbp-cta:before{top:-8px}.tbp-cta:after{bottom:-8px}.tbp-cta .shine{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.65) 50%,transparent 60%);transform:translateX(-120%);animation:tbpShine 3.2s ease-in-out infinite;pointer-events:none}@keyframes tbpShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}.tbp-cta.sale{background:#C8102E;color:#FFFFFF;box-shadow:0 6px 0 #8E0B20,0 14px 28px rgba(0,0,0,.35)}.tbp-cta.sale small{color:#FFE0E5}.tbp-cta.sale .stub{border-right-color:rgba(255,255,255,.45)}@media (prefers-reduced-motion: reduce){.tbp-cta .shine{animation:none;display:none}.tbp-cta{transition:none}}</style>\n<template data-sc=\"if\" value=\"{{tbpSoon}}\"><a class=\"tbp-cta\" href=\"/shop/textbook/\" aria-label=\"Incoming shift. Preview the textbook in the shop.\"><span class=\"stub\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"24\" height=\"15\" rx=\"2\" fill=\"#0F1B2D\"></rect><rect x=\"2.5\" y=\"9\" width=\"27\" height=\"6\" rx=\"1.6\" fill=\"#22344F\"></rect><rect x=\"14\" y=\"9\" width=\"4\" height=\"19\" fill=\"#C8102E\"></rect><path d=\"M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2.6\" stroke-linejoin=\"round\"></path></svg></span><span class=\"body\"><b>INCOMING SHIFT 2028</b><small>{{tbpSub}}</small></span><span class=\"go\" aria-hidden=\"true\">\u2192</span><span class=\"shine\" aria-hidden=\"true\"></span></a></template>\n<template data-sc=\"if\" value=\"{{tbpSale}}\"><a class=\"tbp-cta sale\" href=\"/shop/textbook/\" aria-label=\"Christmas sale: shop the textbook, 25 percent off with code DEC25.\"><span class=\"stub\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"24\" height=\"15\" rx=\"2\" fill=\"#0F1B2D\"></rect><rect x=\"2.5\" y=\"9\" width=\"27\" height=\"6\" rx=\"1.6\" fill=\"#22344F\"></rect><rect x=\"14\" y=\"9\" width=\"4\" height=\"19\" fill=\"#C8102E\"></rect><path d=\"M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2.6\" stroke-linejoin=\"round\"></path></svg></span><span class=\"body\"><b>SHOP THE SALE</b><small>25% off with code DEC25</small></span><span class=\"go\" aria-hidden=\"true\">\u2192</span><span class=\"shine\" aria-hidden=\"true\"></span></a></template>\n<template data-sc=\"if\" value=\"{{tbpAfter}}\"><a class=\"tbp-cta sale\" href=\"/shop/textbook/\" aria-label=\"Get the NCLEX-RN Prep Textbook in the shop.\"><span class=\"stub\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><rect x=\"4\" y=\"13\" width=\"24\" height=\"15\" rx=\"2\" fill=\"#0F1B2D\"></rect><rect x=\"2.5\" y=\"9\" width=\"27\" height=\"6\" rx=\"1.6\" fill=\"#22344F\"></rect><rect x=\"14\" y=\"9\" width=\"4\" height=\"19\" fill=\"#C8102E\"></rect><path d=\"M16 9c-2-5-8-6-8-2.5S13 9 16 9zm0 0c2-5 8-6 8-2.5S19 9 16 9z\" fill=\"none\" stroke=\"#C8102E\" stroke-width=\"2.6\" stroke-linejoin=\"round\"></path></svg></span><span class=\"body\"><b>GET THE BOOK</b><small>Instant PDF download</small></span><span class=\"go\" aria-hidden=\"true\">\u2192</span><span class=\"shine\" aria-hidden=\"true\"></span></a></template>\n</div></div>\n\n</section>\n" + '<sc-if value="{{dashOn}}" hint-placeholder-val="{{ false }}">\n<section id="my-study"');
-  m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>NCLEX prep book<\/h3>)/, (x, r) => '<a href="/shop/textbook/"' + r);
-  if (!/<a href="\/shop\/textbook\/"[^>]*><h3[^>]*>NCLEX prep book<\/h3>/.test(m)) throw new Error('Main: coming-soon card link not set');
+  /* textbook promo (INCOMING SHIFT 2028) removed in the Dec 2026 cleanup; restore from bk/build.pre-cleanup.js line 135 near launch */
+  m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>)/, (x, r) => '<a href="Shop.dc.html#bundles"' + r);
+  if (!/<a href="Shop\.dc\.html#bundles"[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>/.test(m)) throw new Error('Main: bundle card link not set');
   D.Main.body = m;
+}
+
+/* Cleanup (Dec 2026): bundles lead the shop, single guides follow, and the merch teaser is gone. */
+{
+  let s = D.Shop.body;
+  const mi = s.indexOf('<section id="merch"'), me = s.indexOf('</section>', mi) + '</section>'.length;
+  if (mi < 0 || s.slice(mi + 8, me).includes('<section')) throw new Error('Shop: merch section not found cleanly');
+  s = s.slice(0, mi) + s.slice(me).replace(/^\n+/, '\n');
+  const bi = s.indexOf('<section id="bundles"'), be = s.indexOf('</section>', bi) + '</section>'.length;
+  if (bi < 0 || s.slice(bi + 8, be).includes('<section')) throw new Error('Shop: bundles section not found cleanly');
+  const bun = s.slice(bi, be);
+  s = s.slice(0, bi) + s.slice(be);
+  const pi = s.indexOf('<section id="products"');
+  if (pi < 0) throw new Error('Shop: products section not found');
+  s = s.slice(0, pi) + bun.replace('border-top: 1px solid #E1E5EB; ', '') + '\n' + s.slice(pi);
+  s = s.replace('>Find what you need right now</h2>', '>Or pick a single guide</h2>');
+  if (/id="merch"|COMING SOON/.test(s)) throw new Error('Shop: merch left');
+  D.Shop.body = s;
 }
 
 /* ------------------------------------------------------------ template transforms */
@@ -437,6 +459,7 @@ function writeCatalog() {
     fnProducts[o.id] = Object.assign({ name: o.name, price: o.price, file: has ? path.basename(rel) : null }, o.sale ? { sale: o.sale } : {}, o.available ? { available: o.available } : {});
     const r = strip(o); delete r.file; r.deliverable = has; return r;
   });
+  for (const f of HIDDEN_FILES) { const rel = decodeURIComponent(fixBlobs(f, '')); if (rel) HIDDEN_PAID.add(rel); }
   const B = bun.map((o) => {
     fnBundles[o.id] = { name: o.name, price: o.price, items: o.items };
     const r = strip(o); r.deliverable = o.items.every((id) => fnProducts[id] && fnProducts[id].file); return r;
@@ -674,12 +697,12 @@ function headerGame(t) {
   return css + t.replace(m, b + m).replace(f, d + f);
 }
 const TEMPLATE_FIX = {
-  Main: (t) => launchTop(mainForms(t)),
+  Main: (t) => mainForms(t), /* launchTop off: textbook hidden */
   Header: (t) => headerGame(ppWave(holidayLogo(t))), /* launchBar(t) off: textbook launch postponed */
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),
-  Shop: (t) => shopCheckout(shopMerch(t))
+  Shop: (t) => shopCheckout(t) /* shopMerch off: merch teaser removed */
 };
 function hideShop(name, t) {
   if (name === 'Header') {
@@ -1116,12 +1139,20 @@ function writeMeta() {
   let copied = 0, missing = [];
   for (const rel of new Set(Object.values(ASSETS))) {
     const src = path.join(SRC, rel);
-    if (PAID.has(rel)) continue;
+    if (PAID.has(rel) || HIDDEN_PAID.has(rel)) continue;
     if (fs.existsSync(src)) { fs.mkdirSync(path.dirname(path.join(OUT, rel)), { recursive: true }); fs.copyFileSync(src, path.join(OUT, rel)); copied++; }
     else missing.push(rel);
   }
   fs.writeFileSync(path.join(HERE, 'missing-files.txt'), missing.join('\n') + '\n');
   console.log('assets copied', copied, 'missing', missing.length);
+  /* Guard: no product PDF from any shop catalog (listed or hidden) may land on the public site. */
+  for (const n of ['Shop', 'Product', 'Cart']) {
+    const raw = fs.readFileSync(path.join(SRC, 'design', n + '.dc.html'), 'utf8');
+    for (const m of raw.matchAll(/"id": "([a-z0-9-]+)"[^{}]*?"file": "([^"]+)"/g)) {
+      const rel = decodeURIComponent(fixBlobs(m[2], ''));
+      if (rel && fs.existsSync(path.join(OUT, rel))) throw new Error('paid PDF on the public site: ' + m[1] + ' ' + rel);
+    }
+  }
   buildQuizBank();
   versionAssets();
 }

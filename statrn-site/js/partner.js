@@ -4,7 +4,7 @@
    Two-phone games sync through /.netlify/functions/room. */
 (function () {
   if (window.__statrnPQ) return; window.__statrnPQ = 1;
-  var API = '/.netlify/functions/room', BANK_URL = '/js/quizbank.json?v=6f4119928d', SLUG = {"Anatomy & Physiology I":"anatomy-physiology-1","Anatomy & Physiology II":"anatomy-physiology-2","Pathophysiology":"pathophysiology","Pharmacology":"pharmacology","OB / Maternal-Newborn":"ob-maternal-newborn","Med-Surg I":"med-surg-1","Med-Surg II":"med-surg-2","Critical Care":"critical-care","Pediatrics":"pediatrics"};
+  var API = '/.netlify/functions/room', BANK_URL = '/js/quizbank.json?v=ea9385eb28', SLUG = {"Anatomy & Physiology I":"anatomy-physiology-1","Anatomy & Physiology II":"anatomy-physiology-2","Pathophysiology":"pathophysiology","Pharmacology":"pharmacology","OB / Maternal-Newborn":"ob-maternal-newborn","Med-Surg I":"med-surg-1","Med-Surg II":"med-surg-2","Critical Care":"critical-care","Pediatrics":"pediatrics"};
   var COURSES = Object.keys(SLUG);
   var SHORT = { 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II', 'Pathophysiology': 'Patho', 'Pharmacology': 'Pharm',
     'OB / Maternal-Newborn': 'OB', 'Med-Surg I': 'Med-Surg I', 'Med-Surg II': 'Med-Surg II', 'Critical Care': 'Critical Care', 'Pediatrics': 'Peds' };
@@ -83,6 +83,7 @@
     '.pq-types button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:14px;border:1.5px solid #C5CCD6;background:#fff;color:#0F1B2D;font:inherit;text-align:left;cursor:pointer;min-height:84px}',
     '.pq-types button span{font-size:22px}.pq-types button strong{font-size:15px}.pq-types button small{font-size:13px;color:#5A6678;line-height:1.35}',
     '.pq-types button[aria-pressed=true]{border:2px solid #C8102E;background:#FDECEE}',
+    '.pq-more{margin-top:10px;font-size:14px}',
     '.pq-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.pq-badge{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:14px;background:#FFF8D6;border:1px solid #F1D77A;font-size:13px;line-height:1.35;color:#3A4657}',
     '.pq-badge strong{font-size:14px;color:#0F1B2D}.pq-badge span{font-size:26px}.pq-badge.off{background:#F1F3F6;border-color:#E1E5EB;filter:grayscale(1);opacity:.6}',
     '.pq-stars{font-size:34px;letter-spacing:4px;text-align:center}.pq-gain{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;background:#0F1B2D;color:#fff}.pq-gain p{color:#C9D2DE}',
@@ -127,7 +128,11 @@
     var x = ref[2] === 'q' ? ch.qs[ref[3]] : ch.cards[ref[3]]; if (!x) return null;
     return ref[2] === 'q' ? { t: 'q', course: c, ch: ch, q: x } : { t: 'c', course: c, ch: ch, card: x };
   }
-  function tag(it) { return (SHORT[it.course] || it.course) + ' · ' + it.ch.num + (it.t === 'c' ? ' · Flashcard' : isMulti(it.q) ? ' · Select all that apply' : ''); }
+  /* "A&P I · Ch. 4 Human Development · Clinical tie-in": the chapter name says why a nursing question sits in a science chapter. */
+  function chName(ch) { var t = String(ch.title || '').split(':')[0].trim(); if (t.length > 34) t = t.slice(0, 32).replace(/\s+\S*$/, '') + '…'; return String(ch.num).replace(/^Chapter\s+/, 'Ch. ') + (t ? ' ' + t : ''); }
+  var SCI = { 'Anatomy & Physiology I': 1, 'Anatomy & Physiology II': 1 };
+  function tieIn(it) { return it.t !== 'c' && SCI[it.course] && /\b(client|patient|nurse|newborn|infant|child|teen|pregnant)\b/i.test(it.q && it.q[0] || ''); }
+  function tag(it) { return (SHORT[it.course] || it.course) + ' · ' + chName(it.ch) + (it.t === 'c' ? ' · Flashcard' : isMulti(it.q) ? ' · Select all that apply' : tieIn(it) ? ' · Clinical tie-in' : ''); }
   function itemLabel(it) { return it.t === 'q' ? it.q[0] : 'Flashcard: ' + it.card[0]; }
   function name(s, i) { return ((s.names && s.names[i]) || '').trim() || (s.players === 1 ? 'You' : 'Player ' + (i + 1)); }
   function focusFirst(sel) { var b = root && root.querySelector(sel); if (b) b.focus(); }
@@ -143,6 +148,7 @@
   function matches(text, words) { if (!words.length) return true; text = text.toLowerCase(); return words.every(function (w) { return text.indexOf(w) >= 0; }); }
 
   /* ---------- game types, lifelines, levels, badges ---------- */
+  var moreTypes = false;
   var TYPES = [['classic', '🎯', 'Classic', 'Set your own count and timer.'], ['survival', '❤️', 'Survival', '3 lives. How far can you go?'],
     ['lightning', '⚡', 'Lightning', '90 seconds. Answer as many as you can.'], ['daily', '📅', 'Daily challenge', 'Same 10 for everyone today.']];
   var LIGHT_S = 90, LIVES = 3, DAILY_N = 10, BIG = 300, PROF_KEY = 'statrn-pq-profile';
@@ -316,13 +322,17 @@
     /* Game type */
     var sT = el('div', 'pq-sec'); sT.appendChild(el('h3', null, 'Game type'));
     var cT = el('div', 'pq-types'); cT.setAttribute('role', 'group'); cT.setAttribute('aria-label', 'Game type');
-    TYPES.forEach(function (o) {
+    /* Classic and Daily lead; Survival and Lightning sit under "More game types". */
+    var moreOpen = moreTypes || cfg.challenge === 'survival' || cfg.challenge === 'lightning';
+    [TYPES[0], TYPES[3]].concat(moreOpen ? [TYPES[1], TYPES[2]] : []).forEach(function (o) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', cfg.challenge === o[0] ? 'true' : 'false');
       b.appendChild(el('span', null, o[1])); b.appendChild(el('strong', null, o[2])); b.appendChild(el('small', null, o[3]));
       b.addEventListener('click', function () { cfg.challenge = o[0]; save(); setup(); var f = root.querySelector('[aria-label="Game type"] [aria-pressed=true]'); if (f) f.focus({ preventScroll: true }); });
       cT.appendChild(b);
     });
-    sT.appendChild(cT); w.appendChild(sT);
+    sT.appendChild(cT);
+    if (!moreOpen) { var mt = btn('More game types: Survival, Lightning', 'pq-line pq-more', function () { moreTypes = true; setup(); var f = root.querySelector('[aria-label="Game type"] button:nth-child(3)'); if (f) f.focus({ preventScroll: true }); }); mt.setAttribute('aria-expanded', 'false'); sT.appendChild(mt); }
+    w.appendChild(sT);
     if (cfg.challenge === 'daily') { dailySetup(w, errMsg); return; }
 
     /* Join with a code */
@@ -1043,7 +1053,7 @@
     show(from);
     var s = cur();
     if (G && s && s.status !== 'done') { if (G.net) startPoll(); return draw0(true); }
-    loading(setup); focusFirst('.pq-x');
+    loading(from && from.getAttribute && from.getAttribute('data-partner') === 'stats' ? statsScreen : setup); focusFirst('.pq-x');
   }
   document.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('[data-partner]') : null; if (t) { e.preventDefault(); open(t); } });
   function fromHash() {

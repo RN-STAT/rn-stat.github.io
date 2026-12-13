@@ -336,7 +336,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 <section style="display: flex; flex-direction: column; gap: 4px">
 <p style="margin: 0;">• ★ <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">VAP bundle</strong>:</p>
 <p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Head of bed 30–45 degrees</strong>.</p>
-<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Oral care with chlorhexidine</strong> and tooth brushing as ordered.</p>
+<p style="margin: 0;">• <strong>Daily tooth brushing</strong> as ordered (chlorhexidine mouth rinse is no longer recommended).</p>
 <p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Daily sedation vacation</strong> and spontaneous breathing trial.</p>
 <p style="margin: 0;">• DVT and stress-ulcer prevention.</p>
 <p style="margin: 0;">• Subglottic suction if available; keep the cuff inflated properly (20–30 cm H2O).</p>
@@ -1109,7 +1109,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 
 <section style="display: flex; flex-direction: column; gap: 4px">
 <p style="margin: 0;">• Severe pain to the back, high lipase.</p>
-<p style="margin: 0;">• Big fluid shifts: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">aggressive early IV fluids</strong> (often lactated Ringer's), but avoid overload.</p>
+<p style="margin: 0;">• Big fluid shifts: <strong>moderate, goal-directed early IV fluids</strong> (often lactated Ringer's); avoid overload.</p>
 <p style="margin: 0;">• Watch for <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">low calcium</strong> (tingling, Chvostek), low BP, ARDS, and high glucose.</p>
 <p style="margin: 0;">• Pain control and early feeding when possible (tube feeding beats TPN).</p>
 </section>
@@ -1247,7 +1247,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; font-size: 14px; color: #5B6676">
 <span>{{reviewedLabel}}</span>
-<a href="About.dc.html#feedback" onClick="{{reportErr}}" style="font-weight: 600; color: #B3192E">Spot an error? Report it →</a>
+<a href="About.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">About</a><a href="About.dc.html#feedback" onClick="{{reportErr}}" style="font-weight: 600; color: #B3192E">Spot an error? Report it →</a>
 </div>
 </sc-if>
 <sc-if value="{{hasPlainNotes}}" hint-placeholder-val="{{ false }}">
@@ -1297,8 +1297,8 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 <button type="button" onClick="{{fcReset}}" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer">Start over</button>
 </div>
 <sc-if value="{{fcHasCard}}" hint-placeholder-val="{{ true }}">
-<button type="button" onClick="{{fcFlip}}" aria-label="{{fcAria}}" style="{{fcCardStyle}}">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8A6A00">{{fcSide}}</span>
+<button type="button" onClick="{{fcFlip}}" style="{{fcCardStyle}}">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6B5200">{{fcSide}}</span>
 <span style="{{fcTextStyle}}">{{fcText}}</span>
 <span style="font-size: 13px; color: #5B6676">{{fcHint}}</span>
 </button>
