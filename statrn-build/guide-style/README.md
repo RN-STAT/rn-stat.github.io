@@ -9,6 +9,7 @@ Shared look for the five guide generators (Disease, Pharm, OB, Peds, Priority). 
 - `fitcheck.py`: reports the text size on each topic page.
 - `cover.py`: the front cover and the chapter (section) covers, in the A&P lab booklet cover style. `icons.json` holds the flat icons as path data.
 - `coverchk.py`: checks every front cover and chapter cover (text present, list clear of the anatomy card and the side tabs).
+- `sooncovers.py` and `soonmock.py`: the shop cover picture and laptop-and-phone mockup for products not on sale yet (no PDF yet).
 - `ship.py`: puts the drafts into the source tree and re-adds the "Watch it move" video pages. Run the site build after it.
 
 Order: `apply.py` → `build.sh` → `coverchk.py` → check the drafts → `ship.py` → refresh the shop preview images → `mockups.py` → site build → deploy.
@@ -28,3 +29,9 @@ The five guides share the A&P lab booklet cover: navy page, red circle with a fl
 - Shop images to refresh after a cover change: the product's `cover` image (page 1 at 640 x 828) and its `devices` mockup (`mockups.py` swaps the cover on the laptop and the phone).
 
 Live since 2026-12-13.
+
+### Products not on sale yet
+
+Clinical Pocket Guide, Clinical Templates, Dosage Calculations Workbook, and ECG Rhythm Workbook have no PDF yet, so only their shop pictures use the new cover. Their text and icon are in `COVER` in `cover.py` (the Pocket Guide uses the pocket-size page, `pocket=True`). `sooncovers.py` renders each cover into its shop `cover` image (same file name and size); `soonmock.py` then swaps it into the `devices` mockup. Both start from the saved originals, so they are safe to run again. When one of these products gets its PDF, use the same `COVER` entry for page 1.
+
+The flashcard products keep their card-style title image, like the A&P Lab Practical Cards. The prep textbook stays as is until its launch.

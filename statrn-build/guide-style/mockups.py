@@ -79,6 +79,7 @@ for x in c:
                 bez=np.median(mock[r0:bot,max(0,x0-5):x0-1].reshape(-1,3),axis=0)
                 src=mock[top:top+ph,x0:x0+pw].astype(int)
                 body=(np.abs(src-bez).max(axis=2)<=10).astype(np.uint8)
+                body=cv2.morphologyEx(body,cv2.MORPH_OPEN,np.ones((3,3),np.uint8))   # solid bezel only: drops scattered look-alike pixels in the cover
                 n_,lab,st,_=cv2.connectedComponentsWithStats(body,connectivity=8); keep=np.zeros_like(body)
                 for k in range(1,n_):
                     xx,yy,ww,hh2,ar=st[k]

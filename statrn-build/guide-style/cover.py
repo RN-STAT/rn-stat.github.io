@@ -37,6 +37,30 @@ COVER = {
             built='Built for senior BSN students getting ready for the NCLEX-RN®'),
 }
 
+# products not on sale yet: front cover only, used for the shop pictures (sooncovers.py) until each one is built
+COVER.update({
+ 'pocket': dict(title=['Clinical', 'Pocket Guide'], name='Clinical Pocket Guide', icon='stethoscope', pocket=True,
+            tag='Need-to-know bedside reference.',
+            tag2='For clinicals, simulation, and new grads.',
+            topics='Assessment · Pharm · Cardiac · Neuro · GI · GU · Fluids and lytes · Resp · Endo · Infection control · Skin · Spanish · Emergency',
+            built='Built for BSN students heading to clinical'),
+ 'templates': dict(title=['Clinical', 'Templates'], name='Clinical Templates', icon='clinical-fe',
+            tag='11 fill-in sheets for clinical days. Print what you need.',
+            tag2='Brain sheets, SBAR, head-to-toe, care plans.',
+            topics='Brain sheets · Timeline · Head-to-toe · SBAR · Care plan · Meds · Concept map · Peds · Mother-baby · Reflection',
+            built='Built for BSN students and the Next Generation NCLEX®'),
+ 'dose': dict(title=['Dosage', 'Calculations'], sub='Workbook', name='Dosage Calculations Workbook', icon='syringe',
+            tag='140 practice problems. Every step worked out.',
+            tag2='One method for oral, injections, IV rates, peds, and critical care drips.',
+            topics='Dimensional analysis · Worked answers · Final exam',
+            built='Built for BSN students facing the med math exam'),
+ 'ecg': dict(title=['ECG Rhythms'], sub='Workbook', name='ECG Rhythm Workbook', icon='heartbeat',
+            tag='81 practice strips. Every strip explained.',
+            tag2='One 5-step method. Sinus to ventricular, heart blocks, pacers, and what to do first.',
+            topics='Real paper timing · Nurse-first actions · Final exam',
+            built='Built for BSN students in med-surg, critical care, and NCLEX-RN® prep'),
+})
+
 # guide -> section name -> icon
 SECTION_ICON = {
  'dg': {'Cardiovascular': 'heart', 'Respiratory': 'lungs', 'Renal and fluids': 'kidneys', 'GI and liver': 'stomach', 'Endocrine': 'pancreas',
@@ -97,18 +121,40 @@ CSS = """
 .cv.ch .vh .cap { font-size: 8.8pt; line-height: 1.42 }
 .cv.ch .vh .cap b { font-size: 11.5pt; margin-bottom: 2pt }
 .cv.ch .vh .cap small { margin-top: 4pt; font-size: 7.2pt }
+/* pocket-size front cover: 2:3 page, 408 x 612 pt */
+.pg.cv.pk { width: 408pt; height: 612pt }
+.cv.pk .hd { left: 30pt; right: 30pt; top: 30pt; height: 22pt; font-size: 6.6pt; letter-spacing: 1.1pt }
+.cv.pk .hd .logo { font-size: 17pt }
+.cv.pk .hd .logo svg { width: 25.5pt; height: 12.75pt; margin: 0 1pt }
+.cv.pk .hd .logo sup { margin-top: 3pt }
+.cv.pk .ring { left: 258pt; top: 62pt; width: 120pt; height: 120pt; border-width: 1.2pt }
+.cv.pk .ring .dot { width: 82pt; height: 82pt }
+.cv.pk .ring svg { width: 66pt; height: 66pt }
+.cv.pk .ttl { left: 30pt; right: 30pt; top: 146pt }
+.cv.pk .ed { font-size: 7.4pt; letter-spacing: 0.9pt; padding: 3.1pt 5.2pt 2.9pt 6pt; border-radius: 2.4pt }
+.cv.pk .ser { margin-top: 8pt; font-size: 8.4pt; line-height: 10.4pt; letter-spacing: 1.2pt }
+.cv.pk .ser sup { font-size: 4.6pt; vertical-align: 3pt }
+.cv.pk h1 { font-size: 40pt; line-height: 40.4pt; margin-top: 5pt }
+.cv.pk .tag { margin-top: 8pt; font-size: 10.4pt; line-height: 12.8pt }
+.cv.pk .tag2 { margin-top: 2pt; font-size: 9.6pt; line-height: 13.2pt; max-width: 320pt }
+.cv.pk .band { top: 404pt }
+.cv.pk svg.ekg { width: 408pt; height: 612pt }
+.cv.pk .lower { left: 30pt; right: 30pt; bottom: 24pt }
+.cv.pk .lower b { font-size: 10.4pt; line-height: 13.6pt }
+.cv.pk .lower p { margin-top: 4.4pt; font-size: 6.8pt; line-height: 8.4pt }
 """
 
 def icon(name):
     return f'<svg viewBox="0 0 48 48" aria-hidden="true">{ICONS[name]}</svg>'
 
-def _ekg(base, x0=216.0, k=1.0):
-    """Yellow EKG line across the page. base = y of the flat line; x0 = where the spike starts; k = spike scale."""
+def _ekg(base, x0=216.0, k=1.0, w=612, h=792, sw=6.48):
+    """Yellow EKG line across the page. base = y of the flat line; x0 = where the spike starts; k = spike scale;
+    w, h = page size in pt; sw = line width."""
     pts = [(0, base), (x0, base), (x0 + 32.4 * k, base - 64.8 * k), (x0 + 72 * k, base + 28.8 * k),
-           (x0 + 100.8 * k, base - 36 * k), (x0 + 122.4 * k, base), (612, base)]
+           (x0 + 100.8 * k, base - 36 * k), (x0 + 122.4 * k, base), (w, base)]
     p = ' '.join(f'{x:.1f},{y:.1f}' for x, y in pts)
-    return (f'<svg class="ekg" viewBox="0 0 612 792" aria-hidden="true"><polyline points="{p}" fill="none" stroke="#FFE58A" '
-            f'stroke-width="6.48" stroke-linejoin="round" stroke-linecap="butt"/></svg>')
+    return (f'<svg class="ekg" viewBox="0 0 {w} {h}" aria-hidden="true"><polyline points="{p}" fill="none" stroke="#FFE58A" '
+            f'stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="butt"/></svg>')
 
 SER = 'THE STAT<i>-</i>RN<sup>™</sup> STUDY SERIES'
 
@@ -121,10 +167,12 @@ def cover(guide, total, logow):
     h1 = ''.join(f'<span>{E(x)}</span>' for x in c['title'])
     if c.get('sub'): h1 += f'<span class="sub">{E(c["sub"])}</span>'
     topics = ' · '.join(f'<span>{E(x)}</span>' for x in c['topics'].split(' · '))
-    return f'''<section class="pg cv">{_head(logow, c["icon"])}
+    pk = c.get('pocket')
+    ekg = _ekg(403.7, x0=144.0, k=0.667, w=408, h=612, sw=4.6) if pk else _ekg(522.4)
+    return f'''<section class="pg cv{" pk" if pk else ""}">{_head(logow, c["icon"])}
 <div class="ttl"><span class="ed">2027 EDITION</span><span class="ser">{SER}</span><h1>{h1}</h1>
 <div class="tag">{E(c["tag"].format(total=total))}</div><div class="tag2">{E(c["tag2"])}</div></div>
-<div class="band"></div>{_ekg(522.4)}
+<div class="band"></div>{ekg}
 <div class="lower"><b>{topics}</b><p>{E(c["built"])}</p></div></section>'''
 
 def divider(guide, i, name, intro, items, pages, vhbox, logow):
