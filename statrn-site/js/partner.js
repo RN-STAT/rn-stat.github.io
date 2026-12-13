@@ -4,10 +4,10 @@
    Two-phone games sync through /.netlify/functions/room. */
 (function () {
   if (window.__statrnPQ) return; window.__statrnPQ = 1;
-  var API = '/.netlify/functions/room', BANK_URL = '/js/quizbank.json?v=ea9385eb28', SLUG = {"Anatomy & Physiology I":"anatomy-physiology-1","Anatomy & Physiology II":"anatomy-physiology-2","Pathophysiology":"pathophysiology","Pharmacology":"pharmacology","OB / Maternal-Newborn":"ob-maternal-newborn","Med-Surg I":"med-surg-1","Med-Surg II":"med-surg-2","Critical Care":"critical-care","Pediatrics":"pediatrics"};
+  var API = '/.netlify/functions/room', BANK_URL = '/js/quizbank.json?v=04a18b6287', SLUG = {"Anatomy & Physiology I":"anatomy-physiology-1","Anatomy & Physiology II":"anatomy-physiology-2","Pathophysiology":"pathophysiology","Pharmacology":"pharmacology","OB / Maternal-Newborn":"ob-maternal-newborn","Med-Surg I":"med-surg-1","Med-Surg II":"med-surg-2","Critical Care":"critical-care","Pediatrics":"pediatrics","Fundamentals":"fundamentals"};
   var COURSES = Object.keys(SLUG);
   var SHORT = { 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II', 'Pathophysiology': 'Patho', 'Pharmacology': 'Pharm',
-    'OB / Maternal-Newborn': 'OB', 'Med-Surg I': 'Med-Surg I', 'Med-Surg II': 'Med-Surg II', 'Critical Care': 'Critical Care', 'Pediatrics': 'Peds' };
+    'OB / Maternal-Newborn': 'OB', 'Med-Surg I': 'Med-Surg I', 'Med-Surg II': 'Med-Surg II', 'Critical Care': 'Critical Care', 'Pediatrics': 'Peds', 'Fundamentals': 'Fundamentals' };
   var L = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
   var CODE_RE = /^[A-HJ-NP-Z2-9]{5}$/, NET_MAX = 100, SAVE_KEY = 'statrn-pq-setup';
   document.documentElement.classList.add('pq-on');

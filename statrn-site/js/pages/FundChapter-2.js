@@ -1,0 +1,394 @@
+/* FundChapter page logic, from design/FundChapter.dc.html */
+DC.define('FundChapter', class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      const v = window.localStorage.getItem('statrn-section');
+      if (v !== null) { window.localStorage.removeItem('statrn-section'); this.setState({ sec: parseInt(v, 10) || 0 }); }
+      const h = window.localStorage.getItem('statrn-jump');
+      if (h) { window.localStorage.removeItem('statrn-jump'); setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView({ block: 'start' }); }, 300); }
+    } catch (e) {}
+  }
+  renderVals() {
+    const st = this.state || {};
+    const ch = (num, title, id) => ({ num: num, title: title, id: id });
+    const CHAPTERS = {
+      "Fundamentals": [
+        { title: "Thinking like a nurse", chapters: [ch("Chapter 1", "Prioritization and clinical judgment", "FUN Ch. 1"), ch("Chapter 2", "Delegation and assignment", "FUN Ch. 2")] },
+        { title: "Keeping clients safe", chapters: [ch("Chapter 3", "Infection prevention and isolation", "FUN Ch. 3"), ch("Chapter 4", "Client safety and emergency response", "FUN Ch. 4")] },
+        { title: "Professional practice", chapters: [ch("Chapter 5", "Legal, ethical and professional practice", "FUN Ch. 5"), ch("Chapter 6", "Vital signs, pain and focused assessment", "FUN Ch. 6"), ch("Chapter 7", "Medication administration safety", "FUN Ch. 7")] },
+        { title: "Basic care", chapters: [ch("Chapter 8", "Oxygenation and airway basics", "FUN Ch. 8"), ch("Chapter 9", "Fluids, electrolytes and IV therapy basics", "FUN Ch. 9"), ch("Chapter 10", "Nutrition, enteral feeding and therapeutic diets", "FUN Ch. 10"), ch("Chapter 11", "Elimination and skin integrity", "FUN Ch. 11"), ch("Chapter 12", "Mobility, assistive devices and end-of-life care", "FUN Ch. 12")] }
+      ]
+    };
+    const NOTES = {
+      "Fundamentals|Chapter 1": {
+        notebook: true,
+        pdf: '',
+        sprite: '',
+        pptx: '',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["Which client should the nurse see first?",["A client with COPD and an SpO₂ of 90%","A client 1 day after surgery with pain of 4/10","A client with pneumonia who is newly confused and restless","A client with diabetes asking about foot care"],2,"New confusion and restlessness can mean low oxygen. It is new and unexpected."],["A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?",["Open the airway","Give 2 rescue breaths","Start chest compressions","Check the blood pressure"],2,"For cardiac arrest the order is CAB: compressions first."],["Which finding is expected in a client with long-term COPD?",["SpO₂ of 89% on room air","New confusion","Respiratory rate of 34","SpO₂ of 80%"],0,"An SpO₂ of 88–92% is the usual target in COPD."],["A client says, \"My stomach hurts.\" What does the nurse do first?",["Give the PRN pain medicine","Assess the pain","Call the provider","Offer a warm pack"],1,"With no data yet, assess first."],["Which client should the nurse see first after report?",["A client with a leg cast whose pain is not relieved by morphine","A client with a hip replacement who wants to walk","A client with type 2 diabetes awaiting discharge teaching","A client with heart failure who has 1+ ankle edema"],0,"Pain not relieved by opioids under a cast suggests compartment syndrome."],["Which statement best describes Maslow's hierarchy in nursing priorities?",["Self-esteem needs come before safety","Physiological needs come before psychosocial needs","Teaching always comes first","Family needs come before client needs"],1,"Body needs like oxygen and fluids come before emotional needs."],["Which clients need the nurse's attention first? Select all that apply.",["A client with a glucose of 48 who is sweating","A client with a potassium of 6.8 and ECG changes","A client asking when lunch will arrive","A client with stable chronic back pain","A client with sudden chest pain"],[0,1,4],"Low glucose, dangerous potassium and new chest pain are all unstable and acute."],["The nurse gave IV morphine for pain. When should the nurse recheck the pain?",["In 4 hours","In about 15–30 minutes","At the next shift","Only if the client asks"],1,"IV drugs act fast; evaluate in about 15–30 minutes."],["A client who is anxious says, \"I can't catch my breath.\" What is the priority?",["Teach relaxation breathing","Assess breathing and oxygen saturation","Give an antianxiety medicine","Ask about stressors at home"],1,"Breathing comes before anxiety. Restlessness can be a sign of hypoxia."],["Which actions follow priority rules? Select all that apply.",["Treat an airway problem before pain","See a client with a new change before a stable one","Do discharge teaching before treating low blood pressure","Give rapid-acting insulin with the meal on time","Handle an unexpected finding before an expected one"],[0,1,3,4],"Teaching comes after survival needs like low blood pressure."]]
+      },
+      "Fundamentals|Chapter 2": {
+        notebook: true,
+        pdf: '',
+        sprite: '',
+        pptx: '',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["Which task can the RN delegate to assistive personnel?",["Teaching a client to use an inhaler","Assessing a new admission","Helping a stable client walk to the bathroom","Evaluating a client's response to pain medicine"],2,"Walking a stable client is routine ADL care."],["Which client is best assigned to the LPN?",["A client just back from surgery","A client with stable diabetes who needs insulin before meals","A client with new chest pain","A client being admitted with sepsis"],1,"Stable and predictable fits LPN scope."],["Assistive personnel report a client's BP is 88/50. What does the RN do?",["Ask them to recheck it in an hour","Go assess the client","Document it and continue","Tell them to give fluids"],1,"The RN assesses abnormal findings."],["Which direction to assistive personnel is best?",["\"Take vitals when you can.\"","\"Check on Room 4.\"","\"Take Room 4's vitals at 1000 and tell me right away if the heart rate is over 110.\"","\"Let me know if anything looks off.\""],2,"Clear task, time and what to report."],["Which tasks can the RN delegate to assistive personnel? Select all that apply.",["Measuring intake and output","Bathing a stable client","Giving discharge instructions","Turning a client every 2 hours","Assessing a pressure injury"],[0,1,3],"Teaching and assessment stay with the RN."],["A float nurse from pediatrics comes to an adult medical unit. Which client is best to assign?",["A client on a heparin drip with changing labs","A stable client with pneumonia on oral antibiotics","A client being admitted from the ED","A client in alcohol withdrawal"],1,"Give a float nurse stable clients with common conditions."],["Which assignment needs to be changed?",["The same PCA cares for a neutropenic client and a client with C. diff","An LPN cares for 2 stable clients after surgery","An RN cares for a client with a new stroke","A PCA helps 3 clients with breakfast"],0,"Don't pair an immunocompromised client with an infected one."],["The nurse sees a coworker skip hand hygiene before a dressing change. What does the nurse do first?",["Report it to the manager","Stop the coworker before the dressing change","Write an incident report","Talk about it at the next staff meeting"],1,"Protect the client first, then talk privately."],["Who stays accountable for a task the RN delegates?",["The person who did the task","The charge nurse","The RN who delegated it","The provider"],2,"The RN stays accountable."],["A nurse smells alcohol on a coworker's breath during the shift. What should the nurse do?",["Ignore it unless an error happens","Report it to the charge nurse or manager","Confront the coworker in front of the team","Finish the coworker's tasks"],1,"Report possible impairment to protect clients."]]
+      },
+      "Fundamentals|Chapter 3": {
+        notebook: true,
+        pdf: '',
+        sprite: '',
+        pptx: '',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["Which precautions does a client with active TB need?",["Contact","Droplet","Airborne","Standard only"],2,"TB spreads through the air: N95 and a negative-pressure room."],["A client has C. diff. Which hand hygiene is correct after care?",["Alcohol rub","Soap and water","Gloves only","Hand lotion"],1,"Alcohol doesn't kill C. diff spores."],["Which PPE is needed for a client with influenza?",["N95 respirator","Surgical mask","Gown only","No PPE"],1,"Influenza uses droplet precautions."],["What is the correct order for putting on PPE?",["Gloves, gown, mask, goggles","Gown, mask, goggles, gloves","Mask, gloves, gown, goggles","Goggles, gloves, mask, gown"],1,"Gloves go on last, over the gown cuffs."],["Which item is removed first when taking off PPE?",["Gown","Mask","Gloves","Goggles"],2,"Gloves are the dirtiest; remove them first."],["Which infections need airborne precautions? Select all that apply.",["Measles","Chickenpox","MRSA wound","Tuberculosis","Pertussis"],[0,1,3],"MRSA is contact; pertussis is droplet."],["Which action is correct for a neutropenic client?",["Put fresh flowers in the room","Take rectal temperatures","Screen visitors for illness","Share equipment with other clients"],2,"Protect the client from germs; no rectal temps."],["A nurse gets a needlestick from a used needle. What is the first action?",["Squeeze the site and apply bleach","Wash the site with soap and water","Finish the shift, then report it","Recap the needle"],1,"Wash right away, then report."],["Which actions maintain a sterile field? Select all that apply.",["Keep sterile items above the waist","Turn your back to get supplies","Treat the outer 1-inch border as not sterile","Reach across the field","Keep the field in view at all times"],[0,2,4],"Never turn your back on or reach across a sterile field."],["Where does the nurse remove an N95 respirator?",["At the bedside","Inside the room by the door","After leaving the room and closing the door","It doesn't matter"],2,"Remove it outside the room."]]
+      },
+      "Fundamentals|Chapter 4": {
+        notebook: true,
+        pdf: '',
+        sprite: '',
+        pptx: '',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["Which action best prevents falls for a confused client?",["Raise all 4 side rails","Keep the bed in the lowest position with wheels locked","Apply wrist restraints","Keep the room dark at night"],1,"Low bed and locked wheels; 4 side rails can count as a restraint."],["A client starts having a tonic-clonic seizure. What does the nurse do first?",["Put a padded tongue blade in the mouth","Turn the client to the side","Hold the arms down","Give oral medicine"],1,"Side-lying protects the airway."],["Where does the nurse tie a wrist restraint?",["To the side rail","To the bed frame with a quick-release knot","To the headboard","Tightly with a square knot"],1,"Bed frame, quick-release knot."],["What does the nurse do first when finding a fire in a client's room?",["Pull the alarm","Rescue the client","Close the doors","Use the extinguisher"],1,"RACE: Rescue comes first."],["Which type of extinguisher is used for an electrical fire?",["Class A only","Class B only","Class C or ABC","Water"],2,"C is for electrical; ABC works on all."],["In a mass-casualty event, which client gets a red tag?",["A client with a sprained ankle who can walk","A client with respirations of 36 and no radial pulse","A client not breathing after the airway is opened","A client with a forearm fracture and good pulses"],1,"Fast breathing and poor perfusion need care now."],["Which are proper restraint practices? Select all that apply.",["Try less restrictive options first","Get a provider order","Use a PRN order","Release and reposition at least every 2 hours","Document alternatives tried"],[0,1,3,4],"Restraint orders are never PRN."],["A client fell in the bathroom. What is the nurse's first action?",["Help the client back to bed","Assess the client for injury","Write an incident report","Call the family"],1,"Assess before moving the client."],["Which charting statement about a fall is correct?",["\"Incident report filed.\"","\"Client found on floor at 0300; alert, no visible injury; provider notified.\"","\"Client fell because of poor staffing.\"","\"Client was careless.\""],1,"Chart objective facts. Don't mention the incident report."],["How long does a restraint order for violent behavior last for an adult?",["1 hour","4 hours","12 hours","24 hours"],1,"Adults 4 hours; ages 9–17 2 hours; under 9, 1 hour."]]
+      }
+    };
+    const courses = Object.keys(CHAPTERS);
+    let sCourse = null, sNum = null;
+    try { sCourse = window.localStorage.getItem('statrn-course'); sNum = window.localStorage.getItem('statrn-chapter'); } catch (e) {}
+    const course = "Fundamentals";
+    const flat = [];
+    CHAPTERS[course].forEach((p) => p.chapters.forEach((x) => flat.push({ num: x.num, title: x.title, id: x.id, part: p.title.split(' · ').pop() })));
+    let idx = st.idx;
+    if (idx === undefined) { idx = flat.findIndex((x) => x.num === sNum); if (idx < 0) idx = 0; }
+    const cur = flat[idx];
+    const key = course + '|' + cur.num;
+    const KEY = cur.id || cur.num;
+    const FNAME = "Fundamentals " + cur.num;
+    const note = NOTES[key];
+    const abs = (u) => { if (!u) return ''; try { return new URL(u, window.location.href).href; } catch (e) { return u; } };
+    const WS = {};
+    const saveFile = (url, filename) => async (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!url) return;
+      this.setState({ dlMsg: 'Getting ' + filename + '…' });
+      let dl = null;
+      dl = null;
+      if (!dl) { this.setState({ dlMsg: '' }); window.open(url, '_blank', 'noopener'); return; }
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('fetch');
+        const blob = await res.blob();
+        await dl.save({ filename, data: blob });
+        this.setState({ dlMsg: 'Saved ' + filename });
+      } catch (err) {
+        if (err && err.code === 'declined') { this.setState({ dlMsg: '' }); return; }
+        this.setState({ dlMsg: '' });
+        window.open(url, '_blank', 'noopener');
+      }
+    };
+    const SECS = {"FUN Ch. 1": ["ABCs and Maslow","Acute vs chronic, stable vs unstable","Assess first, or act?","Who do you see first?","★ Top 5 review"], "FUN Ch. 2": ["Who does what","The 5 rights of delegation","Making assignments","Supervising and speaking up","★ Top 5 review"], "FUN Ch. 3": ["Chain of infection and hand hygiene","Isolation precautions","Putting on and taking off PPE","Special situations","★ Top 5 review"], "FUN Ch. 4": ["Falls and seizure safety","Restraints","Fire and electrical safety","Disasters and triage","★ Top 5 review"]};
+    const secNames = note && note.notebook ? (SECS[KEY] || []) : [];
+    const sec = Math.min(st.sec || 0, Math.max(secNames.length - 1, 0));
+    const toTop = () => { setTimeout(() => { try { if (this._notesTop) this._notesTop.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30); };
+    const toQuiz = () => { setTimeout(() => { try { const q = document.getElementById('quiz'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30); };
+    const goSec = (k) => { try { window.speechSynthesis.cancel(); } catch (e) {} this.setState({ sec: k, speaking: false, termOpen: null, speakMsg: '' }); toTop(); };
+    const pill = 'min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; ';
+    const chip = 'min-height: 40px; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ';
+    const secBtn = 'min-height: 48px; padding: 0 20px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ';
+    const secVals = {};
+    for (let k = 0; k < 20; k++) secVals['sec' + k] = secNames.length ? sec === k : true;
+    const FLASH = {"FUN Ch. 1": [["ABCs","Airway, then breathing, then circulation: the first priority rule",0],["CAB","Compressions, airway, breathing: the order in cardiac arrest",0],["Maslow's hierarchy","Physiological needs, then safety, then love and belonging, esteem and self-actualization",0],["Acute vs chronic","A new, sudden problem comes before a long-term, expected one",1],["Unstable client","Findings are changing or outside the expected range; see first",1],["Expected finding","Normal for that condition (for example, SpO₂ 88–92% in COPD)",1],["ADPIE","Assess, diagnose (analyze), plan, implement, evaluate",2],["Recognize cues","First step of the clinical judgment model: notice what matters in the data",2],["Evaluate outcomes","Last step: check whether your action worked",2],["SBAR","Situation, Background, Assessment, Recommendation: a way to report changes",3],["Time-critical med","A drug that must be given on time, like mealtime insulin or a first sepsis antibiotic",3],["Survival, comfort, teaching","The order of needs when choosing what to do first",3]], "FUN Ch. 2": [["Delegation","Giving a task to another team member while keeping accountability",0],["EAT","Evaluate, Assess, Teach: tasks the RN can't delegate",0],["LPN/LVN scope","Stable, predictable clients; data collection; reinforces teaching",0],["Assistive personnel","UAP, CNA or PCA: ADLs, walking, I&O, vitals on stable clients",0],["Right task","Routine, predictable and low-risk",1],["Right circumstance","The client is stable",1],["Right directions","Clear steps plus what to report and when",1],["Accountability","The RN stays responsible for delegated care",1],["Float nurse","Gets clients like those on their usual unit",2],["Infection and assignments","Don't pair an immunocompromised client and an infected client with the same staff",2],["Chain of command","Charge nurse, then nurse manager, then up",3],["Client abandonment","Leaving after accepting an assignment without a handoff",3]], "FUN Ch. 3": [["Chain of infection","Agent, reservoir, portal of exit, transmission, portal of entry, susceptible host",0],["Standard precautions","Treat all blood and body fluids as infectious, for every client",0],["C. diff hand hygiene","Soap and water; alcohol doesn't kill spores",0],["Contact precautions","Gown and gloves; dedicated equipment (MRSA, C. diff, scabies)",1],["Droplet precautions","Surgical mask (influenza, pertussis, bacterial meningitis)",1],["Airborne precautions","N95 and a negative-pressure room (TB, measles, chickenpox)",1],["Negative-pressure room","Air flows in, not out; door stays closed",1],["Putting on PPE","Gown, mask or respirator, goggles, gloves",2],["Taking off PPE","Gloves, goggles, gown, mask: alphabetical order",2],["Neutropenic precautions","No fresh flowers, screen visitors, no rectal temps",3],["Needlestick","Wash with soap and water, report, follow post-exposure protocol",3],["Sterile field border","The outer 1 inch is not sterile",3]], "FUN Ch. 4": [["Fall risk factors","Age over 65, past fall, sedatives, confusion, urgency, dizziness on standing",0],["Fall prevention","Low bed, locked wheels, call light in reach, nonskid socks",0],["Seizure first aid","Turn to the side, don't restrain, nothing in the mouth, time it",0],["Status epilepticus","Seizure longer than 5 minutes: an emergency",0],["Restraint order","Needs a provider order; never PRN",1],["Restraint renewal (violent behavior)","Adults every 4 hours, ages 9–17 every 2 hours, under 9 every 1 hour",1],["Quick-release knot","Tie restraints to the bed frame, never the side rail",1],["RACE","Rescue, Alarm, Contain, Extinguish or evacuate",2],["PASS","Pull, Aim, Squeeze, Sweep",2],["Class C fire","Electrical fire",2],["Red tag","Immediate care: life-threatening but survivable",3],["Black tag","Expectant: unlikely to survive with available help",3]]};
+    const ls = (k, d) => { try { const v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+    const lsSet = (k, v) => { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const progAll = ls('statrn-progress', {});
+    const prog = progAll[KEY] || { secs: [], best: null, total: 0 };
+    if (secNames.length && !prog.secs.includes(sec)) { prog.secs = prog.secs.concat(sec); progAll[KEY] = prog; lsSet('statrn-progress', progAll); }
+    const knownAll = ls('statrn-known', {});
+    const known = knownAll[KEY] || [];
+    const deck0 = note && note.notebook ? (FLASH[KEY] || []) : [];
+    const order = st.fcOrder && st.fcOrder.length === deck0.length ? st.fcOrder : deck0.map((_, k) => k);
+    const fcMode = st.fcMode || 'all';
+    const deck = order.map((k) => deck0[k]).filter((c) => fcMode === 'all' || !known.includes(c[0]));
+    const fcI = deck.length ? Math.min(st.fcI || 0, deck.length - 1) : 0;
+    const card = deck[fcI];
+    const flipped = !!st.fcFlip;
+    const fcMove = (d) => this.setState({ fcI: deck.length ? (fcI + d + deck.length) % deck.length : 0, fcFlip: false });
+    const mark = (isKnown) => {
+      if (!card) return;
+      const k2 = ls('statrn-known', {}); const list = (k2[KEY] || []).filter((t) => t !== card[0]);
+      if (isKnown) list.push(card[0]);
+      if (!isKnown) { const s2 = ls('statrn-srs', {}); const key = KEY + '|' + card[0]; s2[key] = { step: 0, due: Date.now() + 86400000 }; lsSet('statrn-srs', s2); }
+      k2[KEY] = list; lsSet('statrn-known', k2);
+      if (fcMode === 'review' && isKnown) this.setState({ fcFlip: false, fcI: fcI }); else fcMove(1);
+    };
+    const pillOn = 'min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #0F1B2D; background: #0F1B2D; font: inherit; font-size: 14px; font-weight: 600; color: #FFFFFF; cursor: pointer';
+    const pillOff = 'min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer';
+    const PLAIN = {"FUN Ch. 1": [["Problems that threaten life come first: airway, then breathing, then circulation. After that, basic body needs come before emotional needs.","Most \"what do you do first\" questions are solved by asking which problem could kill or harm the client soonest."],["A new or sudden problem beats an old one. A client who is changing beats one who is steady. A finding you wouldn't expect beats one you would.","Many answer choices describe sick clients. The one who needs you first is the one whose problem is new, changing or unexpected."],["If you don't have enough information, gather it first. If the information already shows an emergency, act.","NCLEX often offers \"assess\" and \"act\" answers side by side. Knowing which one fits the data is the key."],["Look for the client who could be harmed soonest. Teaching and routine care can wait.","Choosing the right client first is tested in almost every priority and management-of-care question."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]], "FUN Ch. 2": [["The RN assesses, teaches and evaluates. The LPN cares for stable clients. Assistive personnel help with daily care.","Delegation questions ask you to match a task to the right team member. Picking wrong can put a client at risk."],["Before you hand off a task, check that it is the right task, situation, person, directions and follow-up.","You stay responsible for what you delegate. The 5 rights keep the client safe."],["Match each client to the staff member whose skills fit. The sickest clients go to the RN.","Assignment questions test safety: the right skill level, infection risks and staff limits."],["If someone does something unsafe, protect the client first, then talk about it privately. Use the chain of command if it continues.","The NCLEX tests what to do about unsafe practice, impaired coworkers and unsafe assignments."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]], "FUN Ch. 3": [["An infection needs a germ, a place to live, a way out, a way to travel, a way in and a person who can get sick. Break any link and it stops.","Hand hygiene and standard precautions prevent most infections you'll see in the hospital."],["Some germs spread by touch, some by large droplets and some through the air. Each needs different protection.","The NCLEX asks which precautions, PPE and room each infection needs."],["Put PPE on from the body outward and take it off so the dirtiest parts come off first, without touching the outside.","Most self-contamination happens while taking PPE off."],["Some clients need extra protection, and some tasks carry extra risk to you.","Neutropenia, sharps injuries, catheters and sterile technique are common test topics."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]], "FUN Ch. 4": [["Find out who is likely to fall and make their space safe. For seizures, protect the client from injury and keep the airway open.","Falls are one of the most common injuries in hospitals, and safety questions show up across the NCLEX."],["Restraints are a last resort. Try other options first, get an order and check the client often.","Restraint rules protect clients' rights and safety, and they are a favorite NCLEX topic."],["In a fire, get people out of danger, sound the alarm, close doors and then fight or escape the fire.","RACE and PASS are tested every year and you'll use them in every facility."],["In a disaster, you sort clients to save the most lives with the help you have.","Triage tag questions test whether you can spot who needs care now, who can wait and who can't be saved."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]]};
+    const plainNow = PLAIN[KEY] ? PLAIN[KEY][sec] : null;
+    const secCards = deck0.filter((c) => c[2] === sec);
+    const termOpen = st.termOpen && secCards.find((c) => c[0] === st.termOpen);
+    let cs = (sec + 1) * 7919 + idx * 104729; const crnd = () => { cs = (cs * 9301 + 49297) % 233280; return cs / 233280; };
+    const checkCards = secCards.slice().sort(() => crnd() - 0.5).slice(0, 2);
+    const chk = st.chk || {};
+    const chkKey = KEY + '|' + sec;
+    const chkAns = chk[chkKey] || {};
+    const chkOpt = 'min-height: 44px; padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 15px; text-align: left; cursor: pointer; color: #0F1B2D; ';
+    const checks = checkCards.map((c, ci) => {
+      const others = deck0.filter((d) => d[0] !== c[0]).sort(() => crnd() - 0.5).slice(0, 2).map((d) => d[0]);
+      const opts = [c[0]].concat(others).sort(() => crnd() - 0.5);
+      const a = chkAns[ci];
+      const answered = a !== undefined;
+      return {
+        prompt: (ci + 1) + '. Which term matches: "' + c[1] + '"?',
+        answered,
+        verdict: answered ? (opts[a] === c[0] ? 'Correct.' : 'Not quite: it\'s ' + c[0] + '.') : '',
+        verdictStyle: 'font-size: 15px; font-weight: 600; color: ' + (answered && opts[a] === c[0] ? '#1F7A4D' : '#B3192E'),
+        options: opts.map((o, oi) => {
+          let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
+          if (answered && o === c[0]) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
+          else if (answered && oi === a) look = 'border: 2px solid #B3192E; background: #FDECEE;';
+          return { label: o, on: answered && oi === a ? 'true' : 'false', style: chkOpt + look, pick: () => { if (!answered) this.setState({ chk: { ...chk, [chkKey]: { ...chkAns, [ci]: oi } } }); } };
+        }),
+        right: answered && opts[a] === c[0]
+      };
+    });
+    const speaking = !!st.speaking;
+    const stopSpeak = () => { try { window.speechSynthesis.cancel(); } catch (e) {} };
+    const go = (i) => {
+      try { window.localStorage.setItem('statrn-chapter', flat[i].num); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      this.setState({ course: course, idx: i, answers: {}, sel: {}, slide: 0, sec: 0, aside: false, speaking: false, termOpen: null, speakMsg: '', fcI: 0, fcFlip: false, fcOrder: null, shareMsg: '' });
+    };
+    const answers = st.answers || {};
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const optBase = 'width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; color: #0F1B2D; ';
+    let right = 0;
+    const qs = note ? note.questions : []; try { window.__statrnPartner = { course: course, curNum: cur.num }; } catch (e) {}
+    const sel = st.sel || {};
+    const questions = qs.map((q, qi) => {
+      const [prompt, opts, correct, rationale] = q;
+      const multi = Array.isArray(correct);
+      const pick = answers[qi];
+      const answered = pick !== undefined;
+      const isRight = answered && (multi
+        ? (pick.length === correct.length && pick.every((x) => correct.includes(x)))
+        : pick === correct);
+      if (isRight) right += 1;
+      const chosenNow = multi ? (answered ? pick : (sel[qi] || [])) : (answered ? [pick] : []);
+      const answerText = multi ? correct.map((i) => letters[i]).join(', ') : letters[correct];
+      return {
+        number: 'Question ' + (qi + 1) + ' of ' + qs.length + (multi ? ' · Select all that apply' : ''),
+        prompt, rationale, answered,
+        showCheck: multi && !answered,
+        check: () => { if (!answered && (sel[qi] || []).length) { const a = sel[qi].slice().sort(); if (!(a.length === correct.length && a.every((x) => correct.includes(x)))) { const mm = ls('statrn-missed', []); if (!mm.some((m) => m.n === KEY && m.p === prompt)) { mm.push({ n: KEY, p: prompt }); lsSet('statrn-missed', mm); } } this.setState({ answers: { ...answers, [qi]: a } }); } },
+        verdict: answered ? (isRight ? 'Correct.' : (multi ? 'Not quite. The answers are ' : 'Not quite. The answer is ') + answerText + '.') : '',
+        verdictStyle: isRight ? 'color: #1F7A4D' : 'color: #B3192E',
+        options: opts.map((text, i) => {
+          const isCorrect = multi ? correct.includes(i) : i === correct;
+          const chosen = chosenNow.includes(i);
+          let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
+          if (answered && isCorrect) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
+          else if (answered && chosen) look = 'border: 2px solid #B3192E; background: #FDECEE;';
+          else if (!answered && chosen) look = 'border: 2px solid #0F1B2D; background: #EEF1F5; font-weight: 600;';
+          return {
+            label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + letters[i] + '. ' + text,
+            chosen,
+            style: optBase + look,
+            pick: () => {
+              if (answered) return;
+              if (multi) {
+                const cur = sel[qi] || [];
+                const next = cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat(i);
+                this.setState({ sel: { ...sel, [qi]: next } });
+              } else {
+                if (i !== correct) { const mm = ls('statrn-missed', []); if (!mm.some((m) => m.n === KEY && m.p === prompt)) { mm.push({ n: KEY, p: prompt }); lsSet('statrn-missed', mm); } }
+                this.setState({ answers: { ...answers, [qi]: i } });
+              }
+            }
+          };
+        })
+      };
+    });
+    const done = Object.keys(answers).length;
+    if (qs.length && done === qs.length && (prog.best === null || prog.best === undefined || right > prog.best)) { prog.best = right; prog.total = qs.length; progAll[KEY] = prog; lsSet('statrn-progress', progAll); }
+    const navBase = 'min-height: 48px; padding: 0 20px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; ';
+    const navOn = navBase + 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D; cursor: pointer';
+    const navOff = navBase + 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #8A94A3; cursor: default';
+    const hasPrev = idx > 0, hasNext = idx < flat.length - 1;
+    const slides = note && note.slides ? note.slides : [];
+    const slideIdx = Math.min(st.slide || 0, Math.max(slides.length - 1, 0));
+    return {
+      course,
+      num: cur.num,
+      title: cur.title,
+      partTitle: cur.part,
+      hasNotes: !!note,
+      isNotebook: !!(note && note.notebook),
+      nbCh1: key === 'Anatomy & Physiology I|Chapter 1',
+      nbCh2: key === 'Anatomy & Physiology I|Chapter 2',
+      nbCh3: key === 'Anatomy & Physiology I|Chapter 3',
+      nbCh4: key === 'Anatomy & Physiology I|Chapter 4',
+      nbCh5: key === 'Anatomy & Physiology I|Chapter 5',
+      nbCh6: key === 'Anatomy & Physiology I|Chapter 6',
+      nbCh7: key === 'Anatomy & Physiology I|Chapter 7',
+      nbCh8: key === 'Anatomy & Physiology I|Chapter 8',
+      nbCh9: key === 'Anatomy & Physiology I|Chapter 9',
+      nbCh10: key === 'Anatomy & Physiology I|Chapter 10',
+      nbCh11: key === 'Anatomy & Physiology I|Chapter 11',
+      nbCh12: key === 'Anatomy & Physiology I|Chapter 12',
+      nbAtlas: key === 'Anatomy & Physiology I|Atlas A',
+      nbCh13: key === 'Anatomy & Physiology II|Chapter 13',
+      nbCh14: key === 'Anatomy & Physiology II|Chapter 14',
+      nbCh15: key === 'Anatomy & Physiology II|Chapter 15',
+      nbCh16: key === 'Anatomy & Physiology II|Chapter 16',
+      nbCh17: key === 'Anatomy & Physiology II|Chapter 17',
+      nbCh18: key === 'Anatomy & Physiology II|Chapter 18',
+      nbCh19: key === 'Anatomy & Physiology II|Chapter 19',
+      nbCh20: key === 'Anatomy & Physiology II|Chapter 20',
+      nbCh21: key === 'Anatomy & Physiology II|Chapter 21',
+      nbCh22: key === 'Anatomy & Physiology II|Chapter 22',
+      nbCh23: key === 'Anatomy & Physiology II|Chapter 23',
+      nbCh24: key === 'Anatomy & Physiology II|Chapter 24',
+      nbCh25: key === 'Anatomy & Physiology II|Chapter 25',
+      nbCh26: key === 'Anatomy & Physiology II|Chapter 26',
+      nbF1: key === "Fundamentals|Chapter 1",
+      nbF2: key === "Fundamentals|Chapter 2",
+      nbF3: key === "Fundamentals|Chapter 3",
+      nbF4: key === "Fundamentals|Chapter 4",
+      hasPdf: !!(note && note.pdf),
+      hasPptx: !!(note && note.pptx),
+      pptxUrl: note && note.pptx ? abs(note.pptx) : '',
+      hasSlides: slides.length > 0,
+      slideSrc: slides.length ? slides[slideIdx] : '',
+      hasSprite: !!(note && note.sprite), noSprite: !(note && note.sprite),
+      spriteStyle: note && note.sprite ? 'display: block; width: 100%; aspect-ratio: 1067 / 600; background-image: url(' + abs(note.sprite) + '); background-repeat: no-repeat; background-size: 100% ' + (slides.length * 100) + '%; background-position: 0 ' + (slides.length > 1 ? (slideIdx / (slides.length - 1) * 100) : 0) + '%' : '',
+      slideAlt: 'Lecture slide ' + (slideIdx + 1) + ' of ' + slides.length + ' for ' + cur.num,
+      slideLabel: 'Slide ' + (slideIdx + 1) + ' of ' + slides.length,
+      slideAtStart: slideIdx === 0,
+      slideAtEnd: slideIdx >= slides.length - 1,
+      slidePrevStyle: slideIdx === 0 ? navOff : navOn,
+      slideNextStyle: slideIdx >= slides.length - 1 ? navOff : navOn,
+      slidePrev: () => { if (slideIdx > 0) this.setState({ slide: slideIdx - 1 }); },
+      slideNext: () => { if (slideIdx < slides.length - 1) this.setState({ slide: slideIdx + 1 }); },
+      pdfUrl: note && note.pdf ? abs(note.pdf) : '',
+      savePdf: saveFile(note && note.pdf ? abs(note.pdf) : '', 'STAT-RN ' + FNAME + ' Student Notes.pdf'),
+      wsUrl: WS[KEY] ? abs(WS[KEY]) : '', hasWs: !!WS[KEY], saveWs: saveFile(WS[KEY] ? abs(WS[KEY]) : '', 'STAT-RN ' + FNAME + ' Worksheet.pdf'),
+      savePptx: saveFile(note && note.pptx ? abs(note.pptx) : '', 'STAT-RN ' + FNAME + ' Instructor Slides.pptx'),
+      dlMsg: st.dlMsg || '',
+      hasDlMsg: !!st.dlMsg,
+      asideOpen: !!st.aside,
+      asideClass: st.aside ? 'ch-aside open' : 'ch-aside',
+      asideLabel: (st.aside ? 'Hide chapters' : 'All chapters') + ' · ' + cur.num,
+      toggleAside: () => this.setState({ aside: !st.aside }),
+      ...secVals,
+      hasSecs: secNames.length > 1,
+      notesTop: (el) => { this._notesTop = el; },
+      secLabel: 'Section ' + (sec + 1) + ' of ' + secNames.length,
+      reviewedLabel: 'Last updated: Dec 2026 \u00b7 Written by a nursing student \u00b7 Double-check with your course materials',
+      reportErr: () => { try { window.localStorage.setItem('statrn-report', 'Error report: ' + cur.num + ', section ' + (sec + 1) + ' (' + (secNames[sec] || '') + '): '); } catch (e) {} },
+      secTabs: secNames.map((name, k) => ({
+        label: (prog.secs.includes(k) && k !== sec ? '✓ ' : '') + (k + 1) + '. ' + name,
+        current: k === sec ? 'step' : 'false',
+        style: pill + (k === sec ? 'border: 1px solid #0F1B2D; background: #0F1B2D; color: #FFFFFF; font-weight: 600' : 'border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D')
+      })).map((t, k) => ({ ...t, pick: () => goSec(k) })),
+      secAtStart: sec === 0,
+      secPrevLabel: sec > 0 ? secNames[sec - 1] : 'Previous',
+      secPrevStyle: secBtn + (sec === 0 ? 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #8A94A3; cursor: default' : 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D'),
+      secPrev: () => { if (sec > 0) goSec(sec - 1); },
+      secNextLabel: sec < secNames.length - 1 ? 'Next: ' + secNames[sec + 1] : 'Take the quiz',
+      secNextStyle: secBtn + 'border: 0; background: #C8102E; color: #FFFFFF',
+      secNext: () => { if (sec < secNames.length - 1) goSec(sec + 1); else toQuiz(); },
+      hasPlainNotes: !!(note && !note.notebook),
+      noNotes: !note,
+      sections: note ? note.sections : [],
+      trap: note ? note.trap : '',
+      tieIn: note ? note.tieIn : '',
+      hasQuiz: qs.length > 0,
+      questions,
+      hasPlain: !!plainNow,
+      plainText: plainNow ? plainNow[0] : '',
+      whyText: plainNow ? plainNow[1] : '',
+      hasTerms: secCards.length > 0,
+      terms: secCards.map((c) => { const on = !!termOpen && termOpen[0] === c[0]; return { term: c[0], on: on ? 'true' : 'false', style: chip + (on ? 'border: 2px solid #E0B800; background: #FFF2A8; font-weight: 600; color: #0F1B2D' : 'border: 1px solid #F2D46B; background: #FFFBEA; color: #0F1B2D'), pick: () => this.setState({ termOpen: on ? null : c[0] }) }; }),
+      hasTermOpen: !!termOpen,
+      termOpenName: termOpen ? termOpen[0] : '',
+      termOpenDef: termOpen ? termOpen[1] : '',
+      hasCheck: checks.length > 0,
+      checks,
+      checkScore: (() => { const n = checks.filter((c) => c.answered).length; return n ? checks.filter((c) => c.right).length + ' of ' + n + ' right' : checks.length + ' quick question' + (checks.length === 1 ? '' : 's'); })(),
+      speaking: speaking ? 'true' : 'false',
+      listenLabel: speaking ? 'Stop reading' : 'Listen to this section',
+      listenStyle: 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (speaking ? 'border: 0; background: #0F1B2D; color: #FFFFFF' : 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D'),
+      speakMsg: st.speakMsg || '', hasSpeakMsg: !!st.speakMsg,
+      listen: () => {
+        if (speaking) { stopSpeak(); this.setState({ speaking: false, speakMsg: '' }); return; }
+        let synth = null; try { synth = window.speechSynthesis; } catch (e) {}
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ speakMsg: 'Read-aloud isn\'t available in this browser.' }); return; }
+        let text = '';
+        try { const nb = document.querySelector('.nb'); text = nb ? nb.innerText : ''; } catch (e) {}
+        text = (plainNow ? 'In plain words. ' + plainNow[0] + ' ' : '') + text.replace(/[•→↳★✎⚠✚·]/g, ' ').replace(/\s+/g, ' ');
+        if (!text.trim()) return;
+        synth.cancel();
+        const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+        chunks.forEach((c, ci) => { const u = new SpeechSynthesisUtterance(c.trim()); u.rate = 0.95; if (ci === chunks.length - 1) u.onend = () => this.setState({ speaking: false }); synth.speak(u); });
+        this.setState({ speaking: true, speakMsg: '' });
+      },
+      hasCards: deck0.length > 0,
+      fcHasCard: !!card,
+      fcEmpty: deck0.length > 0 && !card,
+      fcLabel: deck0.length ? (card ? 'Card ' + (fcI + 1) + ' of ' + deck.length + ' · ' : '') + known.filter((t) => deck0.some((c) => c[0] === t)).length + ' of ' + deck0.length + ' known' : '',
+      fcSide: flipped ? 'Meaning' : 'Term',
+      fcText: card ? (flipped ? card[1] : card[0]) : '',
+      fcHint: card ? (flipped ? 'From: ' + (secNames[card[2]] || cur.title) : (known.includes(card[0]) ? '✓ Known · tap to flip' : 'Tap to flip')) : '',
+      fcAria: card ? (flipped ? 'Meaning: ' + card[1] + '. Tap to show the term.' : 'Term: ' + card[0] + '. Tap to show the meaning.') : '',
+      fcCardStyle: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 240px; padding: 32px 24px; box-sizing: border-box; border-radius: 16px; cursor: pointer; font: inherit; text-align: center; color: #0F1B2D; box-shadow: 0 10px 28px rgba(15,27,45,0.10); ' + (flipped ? 'border: 2px solid #0F1B2D; background: #FFFFFF;' : 'border: 2px solid #E0B800; background: #FFF2A8;'),
+      fcTextStyle: flipped ? 'font-size: 20px; line-height: 1.5; max-width: 620px' : "font-family: 'Caveat', cursive; font-size: clamp(34px, 3.2vw, 46px); font-weight: 700; line-height: 1.15",
+      fcFlip: () => this.setState({ fcFlip: !flipped }),
+      fcPrev: () => fcMove(-1),
+      fcNext: () => fcMove(1),
+      fcGot: () => mark(true),
+      fcAgain: () => mark(false),
+      goWeak: () => { try { window.localStorage.setItem('statrn-tools-tab', 'weak'); } catch (e) {} },
+      fcAllOn: fcMode === 'all', fcReviewOn: fcMode === 'review',
+      fcAllStyle: fcMode === 'all' ? pillOn : pillOff,
+      fcReviewStyle: fcMode === 'review' ? pillOn : pillOff,
+      fcAll: () => this.setState({ fcMode: 'all', fcI: 0, fcFlip: false }),
+      fcReview: () => this.setState({ fcMode: 'review', fcI: 0, fcFlip: false }),
+      fcShuffle: () => { const o = deck0.map((_, k) => k); for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this.setState({ fcOrder: o, fcI: 0, fcFlip: false }); },
+      fcReset: () => { const k2 = ls('statrn-known', {}); delete k2[KEY]; lsSet('statrn-known', k2); this.setState({ fcI: 0, fcFlip: false, fcOrder: null, fcMode: 'all' }); },
+      hasProgress: secNames.length > 0,
+      progressLabel: (() => { const n = prog.secs.filter((x) => x < secNames.length).length; return n + ' of ' + secNames.length + ' sections read' + (prog.best !== null && prog.best !== undefined ? ' · Best quiz score ' + prog.best + '/' + prog.total : ''); })(),
+      shareMsg: st.shareMsg || '',
+      hasShareMsg: !!st.shareMsg,
+      share: async () => {
+        const url = (() => { try { return window.location.href; } catch (e) { return ''; } })();
+        const text = 'STAT-RN notes: ' + cur.num + ', ' + cur.title;
+        try { if (navigator.share) { await navigator.share({ title: text, text: text, url: url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        try { await navigator.clipboard.writeText(text + ' ' + url); this.setState({ shareMsg: 'Link copied' }); } catch (e) { this.setState({ shareMsg: 'Copy this page\'s address to share it' }); }
+      },
+      scoreLabel: done === 0 ? '0 of ' + qs.length + ' answered' : right + ' of ' + done + ' correct',
+      resetQuiz: () => this.setState({ answers: {}, sel: {} }),
+      noPrev: !hasPrev, noNext: !hasNext,
+      prevLabel: hasPrev ? flat[idx - 1].num : 'Previous',
+      nextLabel: hasNext ? flat[idx + 1].num : 'Next',
+      prevStyle: hasPrev ? navOn : navOff,
+      nextStyle: hasNext ? navOn : navOff,
+      goPrev: () => { if (hasPrev) go(idx - 1); },
+      goNext: () => { if (hasNext) go(idx + 1); },
+      chapterParts: (() => { let n = 0; return CHAPTERS[course].map((p) => ({ title: p.title, chapters: p.chapters.map((x) => { const i = n++; const here = i === idx; const ready = !!NOTES[course + '|' + x.num]; return { num: x.num, title: x.title, current: here ? 'page' : 'false', tag: here ? 'Here' : (progAll[x.num] && progAll[x.num].best != null ? 'Quiz ' + progAll[x.num].best + '/' + progAll[x.num].total : ''), tagStyle: 'font-size: 11px; font-weight: 600; white-space: nowrap; color: ' + (here ? '#B3192E' : '#1F7A4D'), style: 'display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border: 0; font: inherit; font-size: 14px; line-height: 1.35; text-align: left; cursor: pointer; color: #0F1B2D; ' + (here ? 'background: #FDECEE; font-weight: 600;' : 'background: #FFFFFF;'), pick: () => { if (!here) { go(i); try { window.scrollTo(0, 0); } catch (e) {} } } }; }) })); })()
+    };
+  }
+});

@@ -22,14 +22,14 @@ const DONATE = process.env.DONATE === '1';
 let FN_DATA = null;
 const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
 
-const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
+const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
 const COURSE_SLUG = {
   'Anatomy & Physiology I': 'anatomy-physiology-1', 'Anatomy & Physiology II': 'anatomy-physiology-2',
   'Pathophysiology': 'pathophysiology', 'Pharmacology': 'pharmacology', 'OB / Maternal-Newborn': 'ob-maternal-newborn',
-  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Critical Care': 'critical-care', 'Pediatrics': 'pediatrics'
+  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Critical Care': 'critical-care', 'Pediatrics': 'pediatrics', 'Fundamentals': 'fundamentals'
 };
 const CHAPTER_DESIGN = { 'Anatomy & Physiology I': 'Chapter', 'Anatomy & Physiology II': 'Chapter', 'Pathophysiology': 'PathoChapter', 'Pharmacology': 'PharmChapter', 'Pediatrics': 'PedsChapter',
-  'OB / Maternal-Newborn': 'OBChapter', 'Med-Surg I': 'MS1Chapter', 'Med-Surg II': 'MS2Chapter', 'Critical Care': 'CCChapter' };
+  'OB / Maternal-Newborn': 'OBChapter', 'Med-Surg I': 'MS1Chapter', 'Med-Surg II': 'MS2Chapter', 'Critical Care': 'CCChapter', 'Fundamentals': 'FundChapter' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
@@ -56,7 +56,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'Compare', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'Compare', 'FundChapter', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -874,7 +874,7 @@ function main() {
   {
     const CMP = require('./compare-data.js');
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-maternal-newborn': 'OB', pediatrics: 'Peds', 'critical-care': 'Critical Care' };
+    const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-maternal-newborn': 'OB', pediatrics: 'Peds', 'critical-care': 'Critical Care', fundamentals: 'Fundamentals' };
     const CSS = '<style>#cmp-app{display:flex;flex-direction:column;gap:22px}.cmp-t{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E1E5EB;border-radius:14px;overflow:hidden;font-size:16px;line-height:1.5}.cmp-t th,.cmp-t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;text-align:left;vertical-align:top}.cmp-t thead th{background:#0F1B2D;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:18px}.cmp-t tbody th{width:22%;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:#5B6676}.cmp-t tbody tr:nth-child(even) td{background:#F7F8FA}.cmp-c{display:none}.cmp-row{border:1px solid #E1E5EB;border-radius:12px;background:#fff;overflow:hidden}.cmp-row h3{margin:0;padding:10px 14px;background:#EEF1F5;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3D4757}.cmp-row div{padding:10px 14px;font-size:16px;line-height:1.5}.cmp-row div+div{border-top:1px solid #EEF1F5}.cmp-row b{display:block;font-size:13px;color:#B3192E}@media (max-width:700px){.cmp-t{display:none}.cmp-c{display:flex;flex-direction:column;gap:12px}}.cmp-trap{padding:16px 18px;border-radius:12px;border-left:5px solid #C8102E;background:#FDECEE;font-size:16px;line-height:1.55}.cmp-q{padding:20px;border:1px solid #B9CBE6;border-radius:14px;background:#EAF0F8;display:flex;flex-direction:column;gap:10px}.cmp-q h2,.cmp-more h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:22px}.cmp-q ol{margin:0;padding-left:24px;list-style:upper-alpha;font-size:16px;line-height:1.7}.cmp-q summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:#0F1B2D}.cmp-q details p{margin:6px 0 0}.cmp-links{display:flex;flex-wrap:wrap;gap:10px}.cmp-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #C5CCD6;background:#fff;color:#0F1B2D;font-size:15px;font-weight:600;text-decoration:none}.cmp-links a.go{background:#C8102E;border-color:#C8102E;color:#fff}.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.cmp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid #E1E5EB;border-top:4px solid #C8102E;border-radius:12px;background:#fff;color:#0F1B2D;text-decoration:none}.cmp-card strong{font-family:"Space Grotesk",sans-serif;font-size:19px}.cmp-card span{font-size:14.5px;color:#3D4757;line-height:1.45}.cmp-card em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B3192E}.cmp-links a:focus-visible,.cmp-card:focus-visible,.cmp-q summary:focus-visible{outline:3px solid #C8102E;outline-offset:2px}</style>';
     const card = (c) => `<a class="cmp-card" href="/study-tools/compare/${c.slug}/"><em>${esc(c.course)}</em><strong>${esc(c.a)} vs ${esc(c.b)}</strong><span>${esc(c.intro)}</span></a>`;
     const fill = (root, h1, intro, body) => designTemplate('Compare', root).replace('CMP_H1', h1).replace('CMP_INTRO', intro).replace('CMP_BODY', CSS + body);

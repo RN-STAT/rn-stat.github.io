@@ -7,7 +7,7 @@
   var API = '/.netlify/functions/room', BANK_URL = '__BANK_URL__', SLUG = __COURSE_SLUG__;
   var COURSES = Object.keys(SLUG);
   var SHORT = { 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II', 'Pathophysiology': 'Patho', 'Pharmacology': 'Pharm',
-    'OB / Maternal-Newborn': 'OB', 'Med-Surg I': 'Med-Surg I', 'Med-Surg II': 'Med-Surg II', 'Critical Care': 'Critical Care', 'Pediatrics': 'Peds' };
+    'OB / Maternal-Newborn': 'OB', 'Med-Surg I': 'Med-Surg I', 'Med-Surg II': 'Med-Surg II', 'Critical Care': 'Critical Care', 'Pediatrics': 'Peds', 'Fundamentals': 'Fundamentals' };
   var L = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'];
   var CODE_RE = /^[A-HJ-NP-Z2-9]{5}$/, NET_MAX = 100, SAVE_KEY = 'statrn-pq-setup';
   document.documentElement.classList.add('pq-on');

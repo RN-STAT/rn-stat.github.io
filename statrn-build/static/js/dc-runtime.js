@@ -25,10 +25,11 @@
     'Med-Surg I': 'med-surg-1',
     'Med-Surg II': 'med-surg-2',
     'Critical Care': 'critical-care',
+    'Fundamentals': 'fundamentals',
     'Pediatrics': 'pediatrics'
   };
   var FIXED_COURSE = { PathoChapter: 'Pathophysiology', PharmChapter: 'Pharmacology', PedsChapter: 'Pediatrics',
-    OBChapter: 'OB / Maternal-Newborn', MS1Chapter: 'Med-Surg I', MS2Chapter: 'Med-Surg II', CCChapter: 'Critical Care' };
+    OBChapter: 'OB / Maternal-Newborn', MS1Chapter: 'Med-Surg I', MS2Chapter: 'Med-Surg II', CCChapter: 'Critical Care', FundChapter: 'Fundamentals' };
   var STATIC = { Main: '', About: 'about/', Donate: 'donate/', Downloads: 'downloads/', StudyTools: 'study-tools/', Shop: 'shop/', Cart: 'cart/', Legal: 'policies/', FutureRN: 'future-rn/', Pathopharm: 'videos/', PedsDose: 'study-tools/peds-dose/', NGN: 'study-tools/next-gen/', Compare: 'study-tools/compare/' };
 
   function ls(k) { try { return global.localStorage.getItem(k); } catch (e) { return null; } }

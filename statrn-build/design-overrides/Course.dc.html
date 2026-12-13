@@ -146,7 +146,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
+    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
     let stored = null;
     try { stored = window.localStorage.getItem('statrn-course'); } catch (e) {}
     const course = st.course ?? (names.includes(stored) ? stored : 'Anatomy & Physiology I');
@@ -179,6 +179,10 @@ class Component extends DCLogic {
       'Med-Surg II': [
         ['Which ECG change is classic for hyperkalemia?', ['Tall, peaked T waves', 'U waves', 'ST depression', 'Flattened T waves'], 0, 'Peaked T waves are an early sign of hyperkalemia. U waves and flattened T waves point to hypokalemia.'],
         ['A conscious client has a blood glucose of 58 mg/dL. What should the nurse do first?', ['Give regular insulin', 'Give 15 g of fast-acting carbohydrate', 'Give a protein snack', 'Recheck the glucose in 1 hour'], 1, 'Follow the rule of 15: give 15 g of fast-acting carbohydrate and recheck in 15 minutes.']
+      ],
+      'Fundamentals': [
+        ["A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?",["Open the airway","Give 2 rescue breaths","Start chest compressions","Check the blood pressure"],2,"For cardiac arrest the order is CAB: compressions first."],
+        ["Which precautions does a client with active TB need?",["Contact","Droplet","Airborne","Standard only"],2,"TB spreads through the air: N95 and a negative-pressure room."]
       ],
       'Critical Care': [
         ["Which ECMO type supports both the heart and the lungs?", ["VV", "VA", "Both equally", "Neither"], 1, "VA returns blood to an artery and supports the heart."],
@@ -251,6 +255,12 @@ class Component extends DCLogic {
         { title: "Bones and skin", chapters: [ch("Chapter 8", "Musculoskeletal care"), ch("Chapter 9", "Burns and skin care")] },
         { title: "Emergencies", chapters: [ch("Chapter 10", "Shock, sepsis and emergencies")] }
       ],
+      'Fundamentals': [
+        { title: "Thinking like a nurse", chapters: [ch("Chapter 1", "Prioritization and clinical judgment"), ch("Chapter 2", "Delegation and assignment")] },
+        { title: "Keeping clients safe", chapters: [ch("Chapter 3", "Infection prevention and isolation"), ch("Chapter 4", "Client safety and emergency response")] },
+        { title: "Professional practice", chapters: [ch("Chapter 5", "Legal, ethical and professional practice"), ch("Chapter 6", "Vital signs, pain and focused assessment"), ch("Chapter 7", "Medication administration safety")] },
+        { title: "Basic care", chapters: [ch("Chapter 8", "Oxygenation and airway basics"), ch("Chapter 9", "Fluids, electrolytes and IV therapy basics"), ch("Chapter 10", "Nutrition, enteral feeding and therapeutic diets"), ch("Chapter 11", "Elimination and skin integrity"), ch("Chapter 12", "Mobility, assistive devices and end-of-life care")] }
+      ],
       'Critical Care': [
         { title: "Monitoring and breathing", chapters: [ch("Chapter 1", "ICU basics and hemodynamic monitoring"), ch("Chapter 2", "Mechanical ventilation"), ch("Chapter 3", "ARDS and acute respiratory failure")] },
         { title: "Drips and the heart", chapters: [ch("Chapter 4", "ICU drips, sedation and delirium"), ch("Chapter 5", "Cardiac critical care"), ch("Chapter 6", "Codes, ACLS and rhythms")] },
@@ -269,7 +279,7 @@ class Component extends DCLogic {
     const parts = (CHAPTERS[course] || []).map((p) => ({
       title: p.title,
       chapters: p.chapters.map((x) => ({
-        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : course === 'OB / Maternal-Newborn' ? 'OBChapter.dc.html' : course === 'Med-Surg I' ? 'MS1Chapter.dc.html' : course === 'Med-Surg II' ? 'MS2Chapter.dc.html' : course === 'Critical Care' ? 'CCChapter.dc.html' : 'Chapter.dc.html',
+        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : course === 'OB / Maternal-Newborn' ? 'OBChapter.dc.html' : course === 'Med-Surg I' ? 'MS1Chapter.dc.html' : course === 'Med-Surg II' ? 'MS2Chapter.dc.html' : course === 'Critical Care' ? 'CCChapter.dc.html' : course === 'Fundamentals' ? 'FundChapter.dc.html' : 'Chapter.dc.html',
         pick: () => { try { window.localStorage.setItem('statrn-course', course); window.localStorage.setItem('statrn-chapter', x.num); } catch (e) {} }
       }))
     }));
