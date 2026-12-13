@@ -218,6 +218,10 @@
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
+/pathopharm/media/med-math.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/ms1-chest-tubes.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
