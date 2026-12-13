@@ -301,4 +301,6 @@ const CH = {
   }
 };
 
+Object.assign(CH, require('./fund-data2.js'));
+
 module.exports = { PARTS, CH, COURSE: 'Fundamentals', SLUG: 'fundamentals', PREFIX: 'FUN Ch. ', SHORT: 'Fund' };
