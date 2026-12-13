@@ -1004,7 +1004,7 @@ function writeWelcome() {
 <dt style="font-weight: 700">Unit</dt><dd style="margin: 0">STAT-RN study floor</dd>
 <dt style="font-weight: 700">Shift</dt><dd style="margin: 0">Whenever you study (yes, even 0300)</dd>
 <dt style="font-weight: 700">Start date</dt><dd style="margin: 0">Today</dd>
-<dt style="font-weight: 700">Orientation</dt><dd style="margin: 0">An email each time a new study video drops</dd>
+<dt style="font-weight: 700">Orientation</dt><dd style="margin: 0">New study videos on TikTok, Instagram and YouTube</dd>
 </dl>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #3A4657">Every new hire gets a welcome kit. Yours is 12 free stickers for your laptop, water bottle, or digital planner.</p>
 <img src="../stickers/preview.jpg" alt="The 12 STAT-RN stickers, including the STAT-RN logo, Please hold for report, ABCs first, and a smiling heart that says You've got this" width="1400" height="817" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid #E1E5EB">
