@@ -68,6 +68,9 @@
 /files/med-surg-2/notes/*
   Content-Disposition: attachment
 
+/files/mental-health/notes/*
+  Content-Disposition: attachment
+
 /files/ap2/worksheets/*
   Content-Disposition: attachment
 
@@ -90,9 +93,6 @@
   Content-Disposition: attachment
 
 /files/critical-care/notes/*
-  Content-Disposition: attachment
-
-/files/mental-health/notes/*
   Content-Disposition: attachment
 
 /files/fundamentals/worksheets/*

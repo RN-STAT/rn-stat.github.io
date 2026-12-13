@@ -317,4 +317,6 @@ const CH = {
   }
 };
 
+Object.assign(CH, require('./mh-data2.js'));
+
 module.exports = { PARTS, CH, COURSE: 'Mental Health', SLUG: 'mental-health', PREFIX: 'MH Ch. ', SHORT: 'MH' };
