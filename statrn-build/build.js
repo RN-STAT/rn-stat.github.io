@@ -22,14 +22,14 @@ const DONATE = process.env.DONATE === '1';
 let FN_DATA = null;
 const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
 
-const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
+const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics', 'Mental Health'];
 const COURSE_SLUG = {
   'Anatomy & Physiology I': 'anatomy-physiology-1', 'Anatomy & Physiology II': 'anatomy-physiology-2',
   'Pathophysiology': 'pathophysiology', 'Pharmacology': 'pharmacology', 'OB / Maternal-Newborn': 'ob-maternal-newborn',
-  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Critical Care': 'critical-care', 'Pediatrics': 'pediatrics', 'Fundamentals': 'fundamentals'
+  'Med-Surg I': 'med-surg-1', 'Med-Surg II': 'med-surg-2', 'Critical Care': 'critical-care', 'Pediatrics': 'pediatrics', 'Fundamentals': 'fundamentals', 'Mental Health': 'mental-health'
 };
 const CHAPTER_DESIGN = { 'Anatomy & Physiology I': 'Chapter', 'Anatomy & Physiology II': 'Chapter', 'Pathophysiology': 'PathoChapter', 'Pharmacology': 'PharmChapter', 'Pediatrics': 'PedsChapter',
-  'OB / Maternal-Newborn': 'OBChapter', 'Med-Surg I': 'MS1Chapter', 'Med-Surg II': 'MS2Chapter', 'Critical Care': 'CCChapter', 'Fundamentals': 'FundChapter' };
+  'OB / Maternal-Newborn': 'OBChapter', 'Med-Surg I': 'MS1Chapter', 'Med-Surg II': 'MS2Chapter', 'Critical Care': 'CCChapter', 'Fundamentals': 'FundChapter', 'Mental Health': 'MHChapter' };
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const encPath = (p) => p.split('/').map(encodeURIComponent).join('/');
@@ -56,7 +56,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'Compare', 'FundChapter', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'Compare', 'FundChapter', 'MHChapter', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -694,7 +694,14 @@ function headerGame(t) {
   const svgS = svg.replace('width="24" height="24"', 'width="20" height="20"');
   const d = '<button type="button" class="hdr-game-d hdr-pill" data-partner="1" aria-haspopup="dialog" style="align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1.5px solid #C8102E; border-radius: 8px; background: #FDECEE; color: #8A1023; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; box-sizing: border-box">' + svgS + 'Quiz game</button>';
   const css = '<style>.hdr-game{display:inline-flex!important;flex:0 0 auto}.hdr-game-d{display:none!important}@media (min-width: 1101px){.hdr-game{display:none!important}.hdr-game-d{display:inline-flex!important}}@media (max-width: 1100px){.pq-btn{display:none!important}}</style>';
-  return css + t.replace(m, b + m).replace(f, d + f);
+  /* Phones and tablets: a compact Future RN button sits between the light switch and the game. */
+  const fm = '<a class="hdr-future-m" href="FutureRN.dc.html" aria-label="Future RN" title="Future RN" style="flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: 52px; height: 48px; margin-left: auto; margin-right: 8px; border: 1.5px solid #C5CCD6; border-radius: 10px; background: #FFFFFF; color: #0F1B2D; text-decoration: none; box-sizing: border-box"><span style="font-size: 10px; font-weight: 700; line-height: 1">Future</span><span style="background: #C8102E; color: #FFFFFF; padding: 1px 5px; border-radius: 3px; font-family: Georgia, \'Times New Roman\', serif; font-size: 12px; font-weight: 700; letter-spacing: 0.5px; line-height: 1.3">RN</span></a>';
+  const bm = b.replace('margin-left: auto; margin-right: 10px;', 'margin-left: 0; margin-right: 10px;');
+  const css2 = '<style>.hdr-future-m{display:inline-flex!important;flex:0 0 auto}@media (min-width: 1101px){.hdr-future-m{display:none!important}}'
+    + '@media (max-width: 760px){header>div{column-gap:8px!important}.hdr-dark-m{margin-left:4px!important}.hdr-future-m{width:48px!important;height:44px!important;margin-right:0!important}.hdr-game,.hdr-menu{width:44px!important;height:44px!important}.hdr-game{margin-right:0!important}}'
+    + '@media (max-width: 380px){header [style*="font-size: 24px; letter-spacing: -0.5px"]{font-size:20px!important}.hdr-future-m{width:44px!important}.hdr-game,.hdr-menu{width:42px!important}}'
+    + '@media (max-width: 340px){header>div{column-gap:4px!important}.hdr-dark-m{margin-left:0!important}header [style*="font-size: 24px; letter-spacing: -0.5px"]{font-size:18px!important}}</style>';
+  return css + css2 + t.replace(m, fm + bm + m).replace(f, d + f);
 }
 const TEMPLATE_FIX = {
   Main: (t) => mainForms(t), /* launchTop off: textbook hidden */
@@ -873,15 +880,16 @@ function main() {
   /* Compare tables: a hub plus one static page per pair, so each table can be found by search. */
   {
     const CMP = require('./compare-data.js');
+    copyDir(path.join(HERE, 'static', 'cheat-sheets'), path.join(OUT, 'files', 'cheat-sheets'));
     const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-maternal-newborn': 'OB', pediatrics: 'Peds', 'critical-care': 'Critical Care', fundamentals: 'Fundamentals' };
+    const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-maternal-newborn': 'OB', pediatrics: 'Peds', 'critical-care': 'Critical Care', fundamentals: 'Fundamentals', 'mental-health': 'Mental Health' };
     const CSS = '<style>#cmp-app{display:flex;flex-direction:column;gap:22px}.cmp-t{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E1E5EB;border-radius:14px;overflow:hidden;font-size:16px;line-height:1.5}.cmp-t th,.cmp-t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;text-align:left;vertical-align:top}.cmp-t thead th{background:#0F1B2D;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:18px}.cmp-t tbody th{width:22%;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:#5B6676}.cmp-t tbody tr:nth-child(even) td{background:#F7F8FA}.cmp-c{display:none}.cmp-row{border:1px solid #E1E5EB;border-radius:12px;background:#fff;overflow:hidden}.cmp-row h3{margin:0;padding:10px 14px;background:#EEF1F5;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3D4757}.cmp-row div{padding:10px 14px;font-size:16px;line-height:1.5}.cmp-row div+div{border-top:1px solid #EEF1F5}.cmp-row b{display:block;font-size:13px;color:#B3192E}@media (max-width:700px){.cmp-t{display:none}.cmp-c{display:flex;flex-direction:column;gap:12px}}.cmp-trap{padding:16px 18px;border-radius:12px;border-left:5px solid #C8102E;background:#FDECEE;font-size:16px;line-height:1.55}.cmp-q{padding:20px;border:1px solid #B9CBE6;border-radius:14px;background:#EAF0F8;display:flex;flex-direction:column;gap:10px}.cmp-q h2,.cmp-more h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:22px}.cmp-q ol{margin:0;padding-left:24px;list-style:upper-alpha;font-size:16px;line-height:1.7}.cmp-q summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:#0F1B2D}.cmp-q details p{margin:6px 0 0}.cmp-links{display:flex;flex-wrap:wrap;gap:10px}.cmp-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #C5CCD6;background:#fff;color:#0F1B2D;font-size:15px;font-weight:600;text-decoration:none}.cmp-links a.go{background:#C8102E;border-color:#C8102E;color:#fff}.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.cmp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid #E1E5EB;border-top:4px solid #C8102E;border-radius:12px;background:#fff;color:#0F1B2D;text-decoration:none}.cmp-card strong{font-family:"Space Grotesk",sans-serif;font-size:19px}.cmp-card span{font-size:14.5px;color:#3D4757;line-height:1.45}.cmp-card em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B3192E}.cmp-links a:focus-visible,.cmp-card:focus-visible,.cmp-q summary:focus-visible{outline:3px solid #C8102E;outline-offset:2px}</style>';
     const card = (c) => `<a class="cmp-card" href="/study-tools/compare/${c.slug}/"><em>${esc(c.course)}</em><strong>${esc(c.a)} vs ${esc(c.b)}</strong><span>${esc(c.intro)}</span></a>`;
     const fill = (root, h1, intro, body) => designTemplate('Compare', root).replace('CMP_H1', h1).replace('CMP_INTRO', intro).replace('CMP_BODY', CSS + body);
     const hubRoot = depthRoot('study-tools/compare/');
     writePage(page('Compare', 'study-tools/compare/', 'Nursing compare tables | DKA vs HHS, SIADH vs DI and more | STAT-RN',
       'Free side-by-side nursing comparison tables for look-alike conditions: DKA vs HHS, SIADH vs DI, left vs right heart failure, previa vs abruption, croup vs epiglottitis and more.',
-      { template: fill(hubRoot, 'Compare tables', 'Side-by-side charts for conditions that look alike on the NCLEX. Each one has the key differences, a test trap and a quick check.', `<div class="cmp-grid">${CMP.map(card).join('')}</div>`) }));
+      { template: fill(hubRoot, 'Compare tables', 'Side-by-side charts for conditions that look alike on the NCLEX. Each one has the key differences, a test trap and a quick check.', `<div class="cmp-grid">${CMP.map(card).join('')}</div><section style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Printable cheat sheets</h2><p style="margin:0;font-size:15.5px;color:#3A4657">Each table on one page, with a test trap, a quick check and QR codes back to the site. Free to print and share.</p><div class="cmp-links">${CMP.map((c) => `<a href="/files/cheat-sheets/${c.slug}.pdf" download="STAT-RN ${esc(c.a)} vs ${esc(c.b)} cheat sheet.pdf">⤓ ${esc(c.a)} vs ${esc(c.b)}</a>`).join('')}</div></section>`) }));
     for (const c of CMP) {
       const pth = 'study-tools/compare/' + c.slug + '/';
       const thead = `<thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Feature</span></th><th scope="col">${esc(c.a)}</th><th scope="col">${esc(c.b)}</th></tr></thead>`;
@@ -890,6 +898,7 @@ function main() {
       const L = 'ABCD';
       const quiz = `<section class="cmp-q" aria-labelledby="cmp-qh"><h2 id="cmp-qh">Quick check</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(c.quiz.q)}</p><ol>${c.quiz.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[c.quiz.ans]}. ${esc(c.quiz.opts[c.quiz.ans])}</strong> ${esc(c.quiz.why)}</p></details></section>`;
       const links = [`<a class="go" href="/${c.ch[0]}/chapter-${String(c.ch[1]).padStart(2, '0')}/">Study it: ${esc(SHORTC[c.ch[0]] || c.course)} Ch. ${c.ch[1]} →</a>`];
+      links.push(`<a href="/files/cheat-sheets/${c.slug}.pdf" download="STAT-RN ${esc(c.a)} vs ${esc(c.b)} cheat sheet.pdf">⤓ Printable cheat sheet (PDF)</a>`);
       if (c.video) links.push(`<a href="/v/${c.video}/">Watch the 1-minute video</a>`);
       if (c.ngn) links.push(`<a href="/study-tools/next-gen/#case-${c.ngn}">Try the case study</a>`);
       const more = `<section class="cmp-more" style="display:flex;flex-direction:column;gap:12px"><h2>More compare tables</h2><div class="cmp-grid">${CMP.filter((x) => x !== c).map(card).join('')}</div></section>`;

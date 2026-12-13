@@ -633,7 +633,7 @@ DC.define('Chapter', class Component extends DCLogic {
       hasPdf: !!(note && note.pdf),
       hasPptx: !!(note && note.pptx),
       pptxUrl: note && note.pptx ? abs(note.pptx) : '',
-      hasSlides: slides.length > 0,
+      hasSlides: false,
       slideSrc: slides.length ? slides[slideIdx] : '',
       hasSprite: !!(note && note.sprite), noSprite: !(note && note.sprite),
       spriteStyle: note && note.sprite ? 'display: block; width: 100%; aspect-ratio: 1067 / 600; background-image: url(' + abs(note.sprite) + '); background-repeat: no-repeat; background-size: 100% ' + (slides.length * 100) + '%; background-position: 0 ' + (slides.length > 1 ? (slideIdx / (slides.length - 1) * 100) : 0) + '%' : '',

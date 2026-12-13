@@ -41,7 +41,7 @@ DC.define('Main', class Component extends DCLogic {
     const dPrep = ls('statrn-prep', { ch: [], date: '' });
     let dCourse = '', dChap = '';
     try { dCourse = window.localStorage.getItem('statrn-course') || ''; dChap = window.localStorage.getItem('statrn-chapter') || ''; } catch (e) {}
-    const dPage = /Patho/.test(dCourse) ? 'PathoChapter.dc.html' : /Pharm/.test(dCourse) ? 'PharmChapter.dc.html' : /^OB/.test(dCourse) ? 'OBChapter.dc.html' : dCourse === 'Med-Surg I' ? 'MS1Chapter.dc.html' : dCourse === 'Med-Surg II' ? 'MS2Chapter.dc.html' : dCourse === 'Critical Care' ? 'CCChapter.dc.html' : dCourse === 'Fundamentals' ? 'FundChapter.dc.html' : /Pediatric/.test(dCourse) ? 'PedsChapter.dc.html' : 'Chapter.dc.html';
+    const dPage = /Patho/.test(dCourse) ? 'PathoChapter.dc.html' : /Pharm/.test(dCourse) ? 'PharmChapter.dc.html' : /^OB/.test(dCourse) ? 'OBChapter.dc.html' : dCourse === 'Med-Surg I' ? 'MS1Chapter.dc.html' : dCourse === 'Med-Surg II' ? 'MS2Chapter.dc.html' : dCourse === 'Critical Care' ? 'CCChapter.dc.html' : dCourse === 'Fundamentals' ? 'FundChapter.dc.html' : /Pediatric/.test(dCourse) ? 'PedsChapter.dc.html' : dCourse === 'Mental Health' ? 'MHChapter.dc.html' : 'Chapter.dc.html';
     const dHasLast = !!(dChap && /Anatomy|Patho|Pharm|Pediatric|^OB|^Med-Surg I$/.test(dCourse));
     const dStudied = Object.keys(dProg).length;
     const dDays = (() => { if (!dPrep.date) return null; const t = new Date(dPrep.date + 'T00:00:00'); const n0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); return Math.round((t - n0) / 86400000); })();

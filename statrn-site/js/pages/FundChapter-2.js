@@ -22,9 +22,9 @@ DC.define('FundChapter', class Component extends DCLogic {
     const NOTES = {
       "Fundamentals|Chapter 1": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%201%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%201%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -33,9 +33,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 2": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%202%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%202%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -44,9 +44,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 3": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%203%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%203%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -55,9 +55,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 4": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%204%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%204%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -66,9 +66,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 5": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%205%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%205%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -77,9 +77,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 6": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%206%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%206%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -88,9 +88,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 7": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%207%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%207%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -99,9 +99,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 8": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%208%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%208%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -110,9 +110,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 9": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%209%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%209%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -121,9 +121,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 10": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%2010%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%2010%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -132,9 +132,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 11": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%2011%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%2011%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -143,9 +143,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 12": {
         notebook: true,
-        pdf: '',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%2012%20Notes.pdf',
         sprite: '',
-        pptx: '',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%2012%20Slides.pptx',
         slides: [],
         sections: [],
         trap: '',
@@ -167,7 +167,7 @@ DC.define('FundChapter', class Component extends DCLogic {
     const FNAME = "Fundamentals " + cur.num;
     const note = NOTES[key];
     const abs = (u) => { if (!u) return ''; try { return new URL(u, window.location.href).href; } catch (e) { return u; } };
-    const WS = {};
+    const WS = {"FUN Ch. 1": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%201%20Worksheet.pdf", "FUN Ch. 2": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%202%20Worksheet.pdf", "FUN Ch. 3": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%203%20Worksheet.pdf", "FUN Ch. 4": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%204%20Worksheet.pdf", "FUN Ch. 5": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%205%20Worksheet.pdf", "FUN Ch. 6": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%206%20Worksheet.pdf", "FUN Ch. 7": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%207%20Worksheet.pdf", "FUN Ch. 8": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%208%20Worksheet.pdf", "FUN Ch. 9": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%209%20Worksheet.pdf", "FUN Ch. 10": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2010%20Worksheet.pdf", "FUN Ch. 11": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2011%20Worksheet.pdf", "FUN Ch. 12": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2012%20Worksheet.pdf"};
     const saveFile = (url, filename) => async (e) => {
       if (e && e.preventDefault) e.preventDefault();
       if (!url) return;
@@ -367,7 +367,7 @@ DC.define('FundChapter', class Component extends DCLogic {
       hasPdf: !!(note && note.pdf),
       hasPptx: !!(note && note.pptx),
       pptxUrl: note && note.pptx ? abs(note.pptx) : '',
-      hasSlides: slides.length > 0,
+      hasSlides: false,
       slideSrc: slides.length ? slides[slideIdx] : '',
       hasSprite: !!(note && note.sprite), noSprite: !(note && note.sprite),
       spriteStyle: note && note.sprite ? 'display: block; width: 100%; aspect-ratio: 1067 / 600; background-image: url(' + abs(note.sprite) + '); background-repeat: no-repeat; background-size: 100% ' + (slides.length * 100) + '%; background-position: 0 ' + (slides.length > 1 ? (slideIdx / (slides.length - 1) * 100) : 0) + '%' : '',

@@ -151,7 +151,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F7B6C0; border-top: 4px solid #C8102E; border-radius: 12px; background: #FDECEE">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C8102E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
 <h3 style="margin: 0; font-size: 22px; font-family: 'Space Grotesk', sans-serif">Organized by course</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Free study materials for the courses nursing students find hardest: Fundamentals, A&amp;P, Pathophysiology, Pharmacology, Med-Surg, OB, Peds, and Critical Care.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Free study materials for the courses nursing students find hardest: Fundamentals, A&amp;P, Pathophysiology, Pharmacology, Med-Surg, OB, Peds, Critical Care, and Mental Health.</p>
 </div>
 <div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F2D46B; border-top: 4px solid #E0B800; border-radius: 12px; background: #FFFBEA">
 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#A07F00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path></svg>
@@ -281,7 +281,7 @@ class Component extends DCLogic {
     const dPrep = ls('statrn-prep', { ch: [], date: '' });
     let dCourse = '', dChap = '';
     try { dCourse = window.localStorage.getItem('statrn-course') || ''; dChap = window.localStorage.getItem('statrn-chapter') || ''; } catch (e) {}
-    const dPage = /Patho/.test(dCourse) ? 'PathoChapter.dc.html' : /Pharm/.test(dCourse) ? 'PharmChapter.dc.html' : /^OB/.test(dCourse) ? 'OBChapter.dc.html' : dCourse === 'Med-Surg I' ? 'MS1Chapter.dc.html' : dCourse === 'Med-Surg II' ? 'MS2Chapter.dc.html' : dCourse === 'Critical Care' ? 'CCChapter.dc.html' : dCourse === 'Fundamentals' ? 'FundChapter.dc.html' : /Pediatric/.test(dCourse) ? 'PedsChapter.dc.html' : 'Chapter.dc.html';
+    const dPage = /Patho/.test(dCourse) ? 'PathoChapter.dc.html' : /Pharm/.test(dCourse) ? 'PharmChapter.dc.html' : /^OB/.test(dCourse) ? 'OBChapter.dc.html' : dCourse === 'Med-Surg I' ? 'MS1Chapter.dc.html' : dCourse === 'Med-Surg II' ? 'MS2Chapter.dc.html' : dCourse === 'Critical Care' ? 'CCChapter.dc.html' : dCourse === 'Fundamentals' ? 'FundChapter.dc.html' : /Pediatric/.test(dCourse) ? 'PedsChapter.dc.html' : dCourse === 'Mental Health' ? 'MHChapter.dc.html' : 'Chapter.dc.html';
     const dHasLast = !!(dChap && /Anatomy|Patho|Pharm|Pediatric|^OB|^Med-Surg I$/.test(dCourse));
     const dStudied = Object.keys(dProg).length;
     const dDays = (() => { if (!dPrep.date) return null; const t = new Date(dPrep.date + 'T00:00:00'); const n0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); return Math.round((t - n0) / 86400000); })();

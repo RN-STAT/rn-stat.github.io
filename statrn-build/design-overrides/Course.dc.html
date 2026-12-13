@@ -146,7 +146,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 class Component extends DCLogic {
   renderVals() {
     const st = this.state || {};
-    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics'];
+    const names = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics', 'Mental Health'];
     let stored = null;
     try { stored = window.localStorage.getItem('statrn-course'); } catch (e) {}
     const course = st.course ?? (names.includes(stored) ? stored : 'Anatomy & Physiology I');
@@ -191,6 +191,10 @@ class Component extends DCLogic {
       'OB / Maternal-Newborn': [
         ['A client is receiving IV magnesium sulfate. Which finding suggests toxicity?', ['Respiratory rate of 10/min', 'Deep tendon reflexes 2+', 'Urine output 40 mL/hr', 'Blood pressure 150/96'], 0, 'Respirations below 12/min signal toxicity. Stop the infusion, notify the provider, and have calcium gluconate ready.'],
         ['What is the normal fetal heart rate baseline at term?', ['90 to 110 bpm', '110 to 160 bpm', '160 to 200 bpm', '60 to 100 bpm'], 1, 'A normal FHR baseline is 110 to 160 bpm. Below 110 is bradycardia and above 160 is tachycardia.']
+      ],
+      'Mental Health': [
+        ["A client says, \"I feel like nobody cares if I live or die.\" Which response is best?",["\"Your family visits you every day.\"","\"You feel like nobody cares about you?\"","\"Why would you think that?\"","\"Don't talk like that. Things will get better.\""],1,"Restating keeps the focus on the client's feelings and invites more talk."],
+        ["A client's lithium level is 1.9 mEq/L. Which finding does the nurse expect?",["Fine hand tremor only","Vomiting, diarrhea and coarse tremor","High blood pressure","Increased energy"],1,"Levels above 1.5 cause GI symptoms and a coarse tremor."]
       ],
       'Pediatrics': [
         ['Which finding is an early sign of respiratory distress in an infant?', ['Central cyanosis', 'Bradycardia', 'Nasal flaring', 'Decreased level of consciousness'], 2, 'Nasal flaring, tachypnea, and retractions are early signs. Cyanosis, bradycardia, and decreased LOC are late signs.'],
@@ -268,6 +272,13 @@ class Component extends DCLogic {
         { title: "Brain, trauma and organs", chapters: [ch("Chapter 8", "Neuro critical care"), ch("Chapter 9", "Trauma, DIC and multi-organ failure"), ch("Chapter 10", "Kidney, liver and GI crises")] },
         { title: "End of life", chapters: [ch("Chapter 11", "End of life, organ donation and family care")] }
       ],
+      'Mental Health': [
+        { title: "Foundations of psychiatric care", chapters: [ch("Chapter 1", "Therapeutic communication"), ch("Chapter 2", "Safety: suicide, aggression and legal rights")] },
+        { title: "Mood and psychotic disorders", chapters: [ch("Chapter 3", "Depression and bipolar disorder"), ch("Chapter 4", "Schizophrenia and antipsychotics")] },
+        { title: "Anxiety, trauma and substance use", chapters: [ch("Chapter 5", "Anxiety, OCD and PTSD"), ch("Chapter 6", "Substance use and withdrawal")] },
+        { title: "Other disorders across the lifespan", chapters: [ch("Chapter 7", "Personality disorders"), ch("Chapter 8", "Eating disorders"), ch("Chapter 9", "Delirium and dementia"), ch("Chapter 10", "Child and adolescent disorders")] },
+        { title: "Crisis and medication review", chapters: [ch("Chapter 11", "Abuse, violence and crisis intervention"), ch("Chapter 12", "Psychiatric medications review")] }
+      ],
       'Pediatrics': [
         { title: "Foundations of pediatric nursing", chapters: [ch("Chapter 1", "Perspectives of pediatric nursing"), ch("Chapter 2", "Social, cultural, religious, and family influences on child health promotion"), ch("Chapter 3", "Developmental and genetic influences on child health promotion"), ch("Chapter 4", "Communication and physical assessment of the child and family"), ch("Chapter 5", "Pain assessment and management in children"), ch("Chapter 6", "Childhood communicable and infectious diseases")] },
         { title: "Newborns and infants", chapters: [ch("Chapter 7", "Health promotion of the newborn and family"), ch("Chapter 8", "Health problems of newborns"), ch("Chapter 9", "Health promotion of the infant and family"), ch("Chapter 10", "Health problems of infants")] },
@@ -279,7 +290,7 @@ class Component extends DCLogic {
     const parts = (CHAPTERS[course] || []).map((p) => ({
       title: p.title,
       chapters: p.chapters.map((x) => ({
-        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : course === 'OB / Maternal-Newborn' ? 'OBChapter.dc.html' : course === 'Med-Surg I' ? 'MS1Chapter.dc.html' : course === 'Med-Surg II' ? 'MS2Chapter.dc.html' : course === 'Critical Care' ? 'CCChapter.dc.html' : course === 'Fundamentals' ? 'FundChapter.dc.html' : 'Chapter.dc.html',
+        num: x.num, title: x.title, href: course === 'Pediatrics' ? 'PedsChapter.dc.html' : course === 'Mental Health' ? 'MHChapter.dc.html' : course === 'Pathophysiology' ? 'PathoChapter.dc.html' : course === 'Pharmacology' ? 'PharmChapter.dc.html' : course === 'OB / Maternal-Newborn' ? 'OBChapter.dc.html' : course === 'Med-Surg I' ? 'MS1Chapter.dc.html' : course === 'Med-Surg II' ? 'MS2Chapter.dc.html' : course === 'Critical Care' ? 'CCChapter.dc.html' : course === 'Fundamentals' ? 'FundChapter.dc.html' : 'Chapter.dc.html',
         pick: () => { try { window.localStorage.setItem('statrn-course', course); window.localStorage.setItem('statrn-chapter', x.num); } catch (e) {} }
       }))
     }));

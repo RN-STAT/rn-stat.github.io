@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STAT-RN Mental Health chapter</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+.svf{margin:10px 0 6px;padding:14px;background:#FFFFFF;border:1px solid #E1E5EB;border-radius:12px;max-width:660px;box-sizing:border-box}.svf img{display:block;width:100%;height:auto}.svf>div{margin-top:8px;font-family:Inter,sans-serif;font-size:14px;line-height:1.45;color:#3A4657}.svf span{color:#5B6676}
+
+@keyframes statrnBeat{0%{stroke-dashoffset:100;opacity:1}55%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}.statrn-pulse polyline{stroke-dasharray:100;stroke-dashoffset:0;animation:statrnBeat 1.6s ease-in-out infinite}@media (prefers-reduced-motion: reduce){.statrn-pulse polyline{animation:none}}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #C8102E;outline-offset:2px;border-radius:4px}html{scroll-behavior:smooth}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}button:disabled{cursor:default}
+body{margin:0;background:#F7F8FA}
+a{color:#0F1B2D}a:hover{color:#B3192E}
+@media (max-width: 760px){[style*="padding: 20px 32px"],[style*="padding: 28px 32px"],[style*="padding: 32px 32px 0"],[style*="padding: 32px 32px 96px"],[style*="padding: 40px 32px 0"],[style*="padding: 40px 32px 64px"],[style*="padding: 40px 32px 72px"],[style*="padding: 40px 32px 96px"],[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 72px 32px 64px"],[style*="padding: 72px 32px 96px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-left:16px!important;padding-right:16px!important}[style*="padding: 64px 32px"],[style*="padding: 72px 32px"],[style*="padding: 80px 32px"],[style*="padding: 96px 32px"]{padding-top:48px!important;padding-bottom:48px!important}[style*="gap: 56px"],[style*="gap: 48px"],[style*="gap: 40px"]{gap:24px!important}[style*="padding: 28px;"],[style*="padding: 32px;"]{padding:20px!important}.hdr-menu{display:inline-flex!important}.hdr-nav{display:none!important;width:100%;flex-direction:column;align-items:stretch!important;gap:2px!important;padding-top:8px}.hdr-nav.open{display:flex!important}.hdr-nav ul{position:static!important;width:auto!important;max-width:none!important;box-shadow:none!important}.ch-aside{display:none!important}.ch-aside.open{display:block!important;flex:1 1 100%!important;position:static!important;max-height:none!important;padding:16px 16px 0!important}.ch-toggle{display:flex!important}.nb{padding:28px 14px 36px 42px!important;font-size:18px!important;background-image:linear-gradient(to right,transparent 30px,#F2A7B0 30px,#F2A7B0 32px,transparent 32px),repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#CFE0F2 35px,#CFE0F2 36px)!important}.sec-tabs{flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px}.nb table{font-size:15px!important;line-height:1.35!important}.nb th{font-size:18px!important}.nb td,.nb th{padding:6px!important;overflow-wrap:anywhere;word-break:normal}.nb div,.nb section,.nb p{max-width:100%;box-sizing:border-box;min-width:0}.nb h2{font-size:34px!important}.nb h3{font-size:27px!important}.sec-tabs button{flex:0 0 auto;white-space:nowrap}}.nb svg{max-width:100%;height:auto}.hdr-menu,.ch-toggle{display:none}
+html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.statrn-dark img,html.statrn-dark video{filter:invert(1) hue-rotate(180deg)}
+@media (max-width: 760px){.nb table,.nb table tbody,.nb table tr,.nb table td{display:block;width:100%;box-sizing:border-box}.nb table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nb table tr{padding:6px 0;border-bottom:2px solid #1E3A8A}.nb table tr:last-child{border-bottom:0}.nb table td{border-bottom:0 !important;padding:3px 14px !important;overflow-wrap:break-word}.nb table td:first-child{padding-top:8px !important;font-size:1.08em}.nb table td[data-label]:not(:first-child)::before{content:attr(data-label);display:block;font-family:'Caveat',cursive;font-size:20px;line-height:1.1;color:#C8102E}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1B2D; background: #F7F8FA; width: 100%">
+
+<div style="position: sticky; top: 0; z-index: 50">
+<dc-import name="Header" current="course" course="{{course}}" hint-size="100%,88px"></dc-import>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 8px; box-sizing: border-box">
+<button type="button" class="ch-toggle" onClick="{{toggleAside}}" aria-expanded="{{asideOpen}}" style="margin: 16px 16px 0; width: calc(100% - 32px); min-height: 48px; padding: 0 16px; align-items: center; justify-content: space-between; border: 1px solid #C5CCD6; border-radius: 10px; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #0F1B2D; cursor: pointer; box-sizing: border-box">{{asideLabel}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<aside aria-labelledby="chapter-list-h" class="{{asideClass}}" style="flex: 0 0 280px; position: sticky; top: 104px; max-height: calc(100vh - 120px); overflow-y: auto; box-sizing: border-box; padding: 40px 0 24px 24px">
+<h2 id="chapter-list-h" style="margin: 0 0 10px; font-family: 'Space Grotesk', sans-serif; font-size: 18px; line-height: 1.3">Chapters in {{course}}</h2>
+<sc-for list="{{chapterParts}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px">
+<h3 style="margin: 4px 0 0; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{p.title}}</h3>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 1px solid #E1E5EB; border-radius: 10px; overflow: hidden; background: #FFFFFF">
+<sc-for list="{{p.chapters}}" as="c" hint-placeholder-count="4">
+<li style="border-top: 1px solid #EEF1F5"><button type="button" onClick="{{c.pick}}" aria-current="{{c.current}}" style="{{c.style}}"><span style="display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; color: #5B6676"><span>{{c.num}}</span><span style="{{c.tagStyle}}">{{c.tag}}</span></span><span>{{c.title}}</span></button></li>
+</sc-for>
+</ol>
+</div>
+</sc-for>
+</aside>
+<div style="flex: 1 1 600px; min-width: 0">
+<section style="max-width: 880px; margin: 0 auto; padding: 40px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<nav aria-label="Breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #5B6676">
+<a href="Main.dc.html" style="color: #5B6676">Home</a>
+<span aria-hidden="true">/</span>
+<a href="Course.dc.html" style="color: #5B6676">{{course}}</a>
+<span aria-hidden="true">/</span>
+<span aria-current="page" style="color: #0F1B2D; font-weight: 600">{{num}}</span>
+</nav>
+<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">{{num}} · {{partTitle}}</p>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(31px, 3.61vw, 52px); line-height: 1.08; letter-spacing: -1.5px">{{title}}</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<button type="button" onClick="{{share}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #C5CCD6; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #0F1B2D; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"></path></svg>Share chapter</button>
+<sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}">
+<a href="#flashcards" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid #F2D46B; border-radius: 8px; background: #FFFBEA; font-size: 14px; font-weight: 600; color: #0F1B2D; text-decoration: none">Flashcards</a>
+</sc-if>
+<sc-if value="{{hasProgress}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 14px; font-weight: 600; color: #1F7A4D">{{progressLabel}}</span>
+</sc-if>
+<sc-if value="{{hasShareMsg}}" hint-placeholder-val="{{ false }}">
+<span role="status" style="font-size: 14px; font-weight: 600; color: #1F7A4D">{{shareMsg}}</span>
+</sc-if>
+</div>
+</section>
+
+<sc-if value="{{hasSlides}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Lecture slides" style="max-width: 880px; margin: 0 auto; padding: 32px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px">Lecture slides</h2>
+<span role="status" style="font-size: 15px; font-weight: 600; color: #5B6676">{{slideLabel}}</span>
+</div>
+<div style="border: 1px solid #E1E5EB; border-radius: 12px; overflow: hidden; background: #FFFFFF; box-shadow: 0 8px 24px rgba(15,27,45,0.08)">
+<sc-if value="{{noSprite}}" hint-placeholder-val="{{ true }}">
+<img src="{{slideSrc}}" alt="{{slideAlt}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain">
+</sc-if>
+<sc-if value="{{hasSprite}}" hint-placeholder-val="{{ false }}">
+<div role="img" aria-label="{{slideAlt}}" style="{{spriteStyle}}"></div>
+</sc-if>
+</div>
+<div style="display: flex; gap: 12px; justify-content: space-between">
+<button type="button" onClick="{{slidePrev}}" disabled="{{slideAtStart}}" style="{{slidePrevStyle}}">← Previous slide</button>
+<button type="button" onClick="{{slideNext}}" disabled="{{slideAtEnd}}" style="{{slideNextStyle}}">Next slide →</button>
+</div>
+</section>
+</sc-if>
+
+<article style="max-width: 880px; margin: 0 auto; padding: 40px 32px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<sc-if value="{{hasPdf}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; padding: 20px 24px; border: 1px solid #F7B6C0; border-top: 4px solid #C8102E; border-radius: 14px; background: #FDECEE">
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">{{num}} files</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #3A4657">Save these to your computer or phone for offline studying, because hospital Wi-Fi is a myth.</p>
+<sc-if value="{{hasDlMsg}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin: 0; font-size: 14px; font-weight: 600; color: #1F7A4D">{{dlMsg}}</p>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="{{pdfUrl}}" target="_blank" rel="noopener" onClick="{{savePdf}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; background: #0F1B2D; color: #FFFFFF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download notes (PDF)</a>
+<sc-if value="{{hasPptx}}" hint-placeholder-val="{{ true }}">
+<a href="{{pptxUrl}}" target="_blank" rel="noopener" onClick="{{savePptx}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download slides (PowerPoint)</a>
+</sc-if>
+<sc-if value="{{hasWs}}" hint-placeholder-val="{{ true }}">
+<a href="{{wsUrl}}" target="_blank" rel="noopener" onClick="{{saveWs}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 8px; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #E0B800; background: #FFFBEA; color: #0F1B2D"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>Download worksheet (PDF)</a>
+</sc-if>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasSecs}}" hint-placeholder-val="{{ false }}">
+<nav aria-label="Note sections" ref="{{notesTop}}" style="display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 104px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #5B6676">Sections</h2>
+<span role="status" style="font-size: 14px; font-weight: 600; color: #5B6676">{{secLabel}}</span>
+</div>
+<div class="sec-tabs" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{secTabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{t.pick}}" aria-current="{{t.current}}" style="{{t.style}}">{{t.label}}</button>
+</sc-for>
+</div>
+</nav>
+</sc-if>
+<sc-if value="{{hasPlain}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 12px; background: #FFFBEA; border: 1px solid #F2D46B; border-top: 4px solid #E0B800">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #8A6A00">In plain words</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #0F1B2D">{{plainText}}</p>
+</div>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; border-radius: 12px; background: #EAF0F8; border: 1px solid #B9CBE6; border-top: 4px solid #0F1B2D">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #0F1B2D">Why it matters for nursing</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #0F1B2D">{{whyText}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{hasTerms}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600; color: #5B6676">Key terms in this section · tap one for its meaning</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{terms}}" as="t" hint-placeholder-count="6">
+<button type="button" onClick="{{t.pick}}" aria-expanded="{{t.on}}" style="{{t.style}}">{{t.term}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasTermOpen}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 2px solid #E0B800">
+<strong style="font-size: 17px">{{termOpenName}}</strong>
+<span style="font-size: 16px; line-height: 1.55; color: #3A4657">{{termOpenDef}}</span>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<sc-if value="{{nbM1}}" hint-placeholder-val="{{ true }}">
+<div class="nb" style="position: relative; padding: 48px 40px 56px 88px; border-radius: 6px; background-color: #FFFEF7; background-image: linear-gradient(to right, transparent 64px, #F2A7B0 64px, #F2A7B0 66px, transparent 66px), repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #CFE0F2 35px, #CFE0F2 36px); box-shadow: 0 1px 2px rgba(15,27,45,0.08), 0 12px 32px rgba(15,27,45,0.10); font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 21px; line-height: 34px; color: #1E3A8A; display: flex; flex-direction: column; gap: 22px">
+<div style="position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; margin-left: -60px; background: rgba(250,230,160,0.75); transform: rotate(-2deg)" aria-hidden="true"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Caveat', cursive; font-size: 50px; line-height: 1.1; font-weight: 700; color: #0F1B2D">Ch. 1: Therapeutic communication</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 24px; color: #5B6676">Mental Health</span>
+</div>
+
+<p style="margin: 0;"><em>Big picture:</em> how to talk with clients so they feel safe and heard. Communication questions are some of the most common mental health questions on NCLEX.</p>
+
+<sc-if value="{{sec0}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">The nurse-client relationship</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• Peplau's phases: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">orientation</strong> (build trust, set the rules and the end date), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">working</strong> (work on problems and coping), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">termination</strong> (review progress and say goodbye).</p>
+<p style="margin: 0;">• Start talking about <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">termination in the orientation phase</strong>, so the ending is not a surprise.</p>
+<p style="margin: 0;">• The relationship is <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">therapeutic, not social</strong>. The focus stays on the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">client's</strong> needs, not the nurse's.</p>
+<p style="margin: 0;">• Keep <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">boundaries</strong>: no gifts of value, no personal phone numbers, no dating, no secrets.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Transference</strong>: the client reacts to the nurse like someone from their past. <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Countertransference</strong>: the nurse reacts to the client based on the nurse's own past.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> If a client asks you to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">keep a secret</strong>, don't promise. Say you will share information that affects their safety with the treatment team.</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> Clients may act out near the end of the relationship. <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Regression during termination</strong> is common and expected.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec1}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Therapeutic techniques</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<div style="overflow-x: auto; margin: 6px 0">
+<table aria-label="Therapeutic vs nontherapeutic" style="width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.4; border: 2px solid #1E3A8A; border-radius: 6px; background: rgba(255,254,247,0.92)">
+<thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Instead of this</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Why it blocks</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Try this</th></tr></thead>
+<tbody>
+<tr><td data-label="Instead of this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"Why did you do that?"</td><td data-label="Why it blocks" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Feels like blame; puts the client on the defense</td><td data-label="Try this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"Tell me what was happening when that happened."</td></tr>
+<tr><td data-label="Instead of this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"Don't worry, everything will be fine."</td><td data-label="Why it blocks" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">False reassurance</strong>; dismisses the feeling</td><td data-label="Try this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"You seem worried. What concerns you most?"</td></tr>
+<tr><td data-label="Instead of this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"If I were you, I would..."</td><td data-label="Why it blocks" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Giving advice</strong> takes away the client's choice</td><td data-label="Try this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"What options have you thought about?"</td></tr>
+<tr><td data-label="Instead of this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"Let's talk about something happier."</td><td data-label="Why it blocks" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Changing the subject</strong> shuts the client down</td><td data-label="Try this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"Go on. I'm listening."</td></tr>
+<tr><td data-label="Instead of this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"Your doctor is very good."</td><td data-label="Why it blocks" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Defending</strong> ignores the client's concern</td><td data-label="Try this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"You have concerns about your care. Tell me more."</td></tr>
+<tr><td data-label="Instead of this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"That's good" or "That's bad."</td><td data-label="Why it blocks" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Approval or disapproval</strong> judges the client</td><td data-label="Try this" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"How do you feel about that?"</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Open-ended questions</strong>: "Tell me about..." or "How did you feel when...?"</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Reflecting</strong>: return the feeling to the client. "You sound angry."</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Restating</strong>: repeat the main idea. "You can't sleep at night?"</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Clarifying</strong>: "I'm not sure I follow. Can you give me an example?"</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Silence</strong> and <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">offering self</strong>: "I'll sit with you for a while."</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Focusing</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">summarizing</strong> and <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">presenting reality</strong>: "I don't see anyone else in the room."</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> Pick the answer that is about the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">client's feelings</strong>, not facts, advice or the nurse.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">"Why" questions</strong> are almost always wrong, even when they sound caring.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec2}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Responding to hallucinations and delusions</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Hallucination</strong>: a false <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">sensory</strong> experience, like hearing voices. <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Delusion</strong>: a fixed false <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">belief</strong>, like being followed by the FBI.</p>
+<p style="margin: 0;">• Ask about the voices: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">"What are the voices telling you?"</strong> Command hallucinations can tell the client to hurt someone.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Present reality</strong>: "I don't hear the voices, but I understand they are real to you."</p>
+<p style="margin: 0;">• Don't <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">argue</strong> with a delusion and don't <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">agree</strong> with it. Focus on the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">feeling</strong> behind it: "That sounds frightening."</p>
+<p style="margin: 0;">• Redirect to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">reality-based activities</strong>, like a walk or a simple task.</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> Voices telling the client to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">harm self or others</strong> are a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">safety priority</strong>. Report them right away.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Saying "The voices aren't real" argues with the client. Saying "What do the voices sound like?" in detail reinforces them. Neither is the best answer.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec3}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Defense mechanisms</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<div style="overflow-x: auto; margin: 6px 0">
+<table aria-label="Common defense mechanisms" style="width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.4; border: 2px solid #1E3A8A; border-radius: 6px; background: rgba(255,254,247,0.92)">
+<thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Mechanism</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">What happens</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Example</th></tr></thead>
+<tbody>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Denial</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Refuses to accept a painful fact</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">A client after an MI says, "It was just indigestion."</td></tr>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Projection</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Blames others for one's own feelings</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">A client who is angry says, "The staff are angry at me."</td></tr>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Displacement</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Moves feelings to a safer target</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Yelled at by the boss, then yells at the dog</td></tr>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Rationalization</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Makes an excuse that sounds logical</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"I failed because the test was unfair."</td></tr>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Regression</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Goes back to an earlier stage of behavior</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">A 6-year-old in the hospital starts wetting the bed</td></tr>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Reaction formation</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Acts the opposite of how one feels</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Is extra sweet to a coworker they dislike</td></tr>
+<tr><td data-label="Mechanism" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Repression</strong> vs <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">suppression</strong></td><td data-label="What happens" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Unconscious forgetting vs a conscious choice to set it aside</td><td data-label="Example" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">"I'll think about it after my exam." (suppression)</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0;">• Most defense mechanisms are <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">unconscious</strong>. <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Suppression</strong> is the main <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">conscious</strong> one.</p>
+<p style="margin: 0;">• They are healthy in small amounts. They become a problem when they block coping or treatment.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Sublimation</strong> is the healthiest: putting an unacceptable feeling into an <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">acceptable</strong> activity.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Displacement</strong> = the feeling <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">moves to a safer target</strong>. <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Projection</strong> = the feeling is <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">put on someone else</strong>.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec4}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px">
+<div style="flex: 1 1 320px; padding: 22px 24px; background: #FFF2A8; transform: rotate(-1deg); box-shadow: 0 6px 14px rgba(15,27,45,0.15); font-size: 21px; line-height: 31px; color: #0F1B2D">
+<p style="margin: 0 0 8px; font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700; color: #C8102E">★ Top 5 to know cold</p>
+<p style="margin: 0">1. Pick the response that focuses on the client's feelings</p>
+<p style="margin: 0">2. Avoid "why" questions, false reassurance and advice</p>
+<p style="margin: 0">3. Present reality; don't argue with or agree with delusions</p>
+<p style="margin: 0">4. Ask what command hallucinations say: safety comes first</p>
+<p style="margin: 0">5. Plan termination from the orientation phase</p>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{nbM2}}" hint-placeholder-val="{{ false }}">
+<div class="nb" style="position: relative; padding: 48px 40px 56px 88px; border-radius: 6px; background-color: #FFFEF7; background-image: linear-gradient(to right, transparent 64px, #F2A7B0 64px, #F2A7B0 66px, transparent 66px), repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #CFE0F2 35px, #CFE0F2 36px); box-shadow: 0 1px 2px rgba(15,27,45,0.08), 0 12px 32px rgba(15,27,45,0.10); font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 21px; line-height: 34px; color: #1E3A8A; display: flex; flex-direction: column; gap: 22px">
+<div style="position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; margin-left: -60px; background: rgba(250,230,160,0.75); transform: rotate(-2deg)" aria-hidden="true"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Caveat', cursive; font-size: 50px; line-height: 1.1; font-weight: 700; color: #0F1B2D">Ch. 2: Safety: suicide, aggression and legal rights</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 24px; color: #5B6676">Mental Health</span>
+</div>
+
+<p style="margin: 0;"><em>Big picture:</em> how to keep clients and staff safe in mental health care: suicide risk, aggression, restraints and the client's legal rights.</p>
+
+<sc-if value="{{sec0}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Suicide risk</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• Ask directly: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">"Are you thinking about killing yourself?"</strong> Then ask about a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">plan</strong>, the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">means</strong> and <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">when</strong>.</p>
+<p style="margin: 0;">• Risk rises with a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">specific plan</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">access to lethal means</strong> (especially firearms), a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">past attempt</strong>, substance use, isolation and recent loss.</p>
+<p style="margin: 0;">• Warning signs: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">giving away possessions</strong>, saying goodbye, writing a will, talking about being a burden.</p>
+<p style="margin: 0;">• A <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">sudden calm or brighter mood</strong> in a depressed client can mean a decision has been made.</p>
+<p style="margin: 0;">• Risk can rise <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">as antidepressants start working</strong>: energy returns before mood lifts.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Asking about suicide <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">does not cause it</strong>. The wrong answer avoids the word "suicide."</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> "I won't be a problem much longer" is a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">warning sign</strong>. Ask directly about suicide.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec1}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Keeping a suicidal client safe</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• High risk: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">1:1 observation</strong> within arm's reach or constant sight, even in the bathroom.</p>
+<p style="margin: 0;">• Remove <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">belts, cords, shoelaces, glass, sharps and plastic bags</strong>. Search belongings per policy.</p>
+<p style="margin: 0;">• Place the client <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">near the nurses' station</strong>. Check that the client <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">swallows</strong> medicines.</p>
+<p style="margin: 0;">• A <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">safety plan</strong> (warning signs, coping steps, people to call, crisis line <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">988</strong>) works better than a "no-suicide contract."</p>
+<p style="margin: 0;">• Times of higher risk: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">shift changes</strong>, weekends and the weeks right after <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">discharge</strong>.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> A <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">no-suicide contract</strong> does not keep a client safe. Never use it as the only safety step.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec2}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Aggression and restraints</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<div style="overflow-x: auto; margin: 6px 0">
+<table aria-label="Restraint and seclusion rules" style="width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.4; border: 2px solid #1E3A8A; border-radius: 6px; background: rgba(255,254,247,0.92)">
+<thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Rule</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">What to remember</th></tr></thead>
+<tbody>
+<tr><td data-label="Rule" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">When</td><td data-label="What to remember" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Only for <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">immediate danger</strong> to self or others, after less restrictive steps fail</td></tr>
+<tr><td data-label="Rule" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Order</td><td data-label="What to remember" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">From a provider; <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">never PRN</strong>; renewed per time limits</td></tr>
+<tr><td data-label="Rule" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Time limits</td><td data-label="What to remember" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">4 h</strong> adults, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">2 h</strong> ages 9–17, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">1 h</strong> under 9</td></tr>
+<tr><td data-label="Rule" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Face-to-face exam</td><td data-label="What to remember" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Within <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">1 hour</strong> of starting</td></tr>
+<tr><td data-label="Rule" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Ongoing care</td><td data-label="What to remember" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Check circulation, skin and breathing; offer fluids, food and toileting; release one limb at a time</td></tr>
+<tr><td data-label="Rule" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">End</td><td data-label="What to remember" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Remove as soon as the client is <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">safe</strong>; document behavior and every check</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0;">• Early signs: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">pacing</strong>, clenched fists, a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">louder voice</strong>, staring, threats.</p>
+<p style="margin: 0;">• De-escalate: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">calm, low voice</strong>, short sentences, give <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">space</strong>, offer <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">choices</strong>, keep your <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">exit clear</strong>.</p>
+<p style="margin: 0;">• Order of interventions: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">talk</strong> first, then <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">PRN medicine</strong> (offered by mouth first), then <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">seclusion or restraints</strong>.</p>
+<p style="margin: 0;">• Restraints need a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">provider order</strong>. <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Never a PRN order</strong>. A face-to-face evaluation is required <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">within 1 hour</strong>.</p>
+<p style="margin: 0;">• Adult orders last up to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">4 hours</strong> (2 hours for ages 9–17, 1 hour under age 9). Monitor often and offer <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">fluids, food and toileting</strong>.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Least restrictive first</strong>: talk, then medicine, then seclusion, then restraints.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Restraints are <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">never</strong> used for staff convenience or as punishment.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec3}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Legal rights</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Voluntary</strong> admission: the client signs in and can ask to leave, usually <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">in writing</strong>. The team may hold them briefly per state law if they are dangerous.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Involuntary</strong> admission: the client is a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">danger to self</strong>, a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">danger to others</strong> or <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">gravely disabled</strong> (can't meet basic needs).</p>
+<p style="margin: 0;">• Clients keep the right to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">refuse treatment</strong> (except in an emergency), to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">communicate</strong>, to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">privacy</strong> and to the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">least restrictive</strong> setting.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Duty to warn</strong>: if a client makes a believable threat against a specific person, the team must warn that person.</p>
+<p style="margin: 0;">• Being admitted does <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">not</strong> mean the client is <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">legally incompetent</strong>. That takes a court ruling.</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> A voluntary client who wants to leave: let the provider know, check for safety risk, and follow your state's process.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec4}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px">
+<div style="flex: 1 1 320px; padding: 22px 24px; background: #FFF2A8; transform: rotate(-1deg); box-shadow: 0 6px 14px rgba(15,27,45,0.15); font-size: 21px; line-height: 31px; color: #0F1B2D">
+<p style="margin: 0 0 8px; font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700; color: #C8102E">★ Top 5 to know cold</p>
+<p style="margin: 0">1. Ask directly: "Are you thinking about killing yourself?"</p>
+<p style="margin: 0">2. Sudden calm after depression can be a warning sign</p>
+<p style="margin: 0">3. Least restrictive first; restraints never PRN</p>
+<p style="margin: 0">4. Restraint time limits: 4 h adults, 2 h ages 9–17, 1 h under 9</p>
+<p style="margin: 0">5. Involuntary: danger to self, danger to others or gravely disabled</p>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{nbM3}}" hint-placeholder-val="{{ false }}">
+<div class="nb" style="position: relative; padding: 48px 40px 56px 88px; border-radius: 6px; background-color: #FFFEF7; background-image: linear-gradient(to right, transparent 64px, #F2A7B0 64px, #F2A7B0 66px, transparent 66px), repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #CFE0F2 35px, #CFE0F2 36px); box-shadow: 0 1px 2px rgba(15,27,45,0.08), 0 12px 32px rgba(15,27,45,0.10); font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 21px; line-height: 34px; color: #1E3A8A; display: flex; flex-direction: column; gap: 22px">
+<div style="position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; margin-left: -60px; background: rgba(250,230,160,0.75); transform: rotate(-2deg)" aria-hidden="true"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Caveat', cursive; font-size: 50px; line-height: 1.1; font-weight: 700; color: #0F1B2D">Ch. 3: Depression and bipolar disorder</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 24px; color: #5B6676">Mental Health</span>
+</div>
+
+<p style="margin: 0;"><em>Big picture:</em> how depression and bipolar disorder look, how to keep these clients safe, and how antidepressants and lithium work.</p>
+
+<sc-if value="{{sec0}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Major depression</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• Signs for <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">2 weeks or more</strong>: low mood or <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">loss of interest</strong> (anhedonia), plus changes in sleep, appetite, energy and focus.</p>
+<p style="margin: 0;">• Mnemonic <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">SIG E CAPS</strong>: Sleep, Interest, Guilt, Energy, Concentration, Appetite, Psychomotor change, Suicidal thoughts.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Safety first</strong>: always assess for suicide.</p>
+<p style="margin: 0;">• Nursing care: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">short, simple</strong> talks; small, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">realistic goals</strong>; help with hygiene and eating; schedule activity.</p>
+<p style="margin: 0;">• Older adults may show depression as <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">memory problems</strong> or physical complaints.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">SIG E CAPS</strong>: think "prescribing energy capsules."</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> Make <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">small decisions</strong> for a severely depressed client at first ("It's time for a shower"), then add choices as they improve.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec1}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Antidepressants and ECT</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<div style="overflow-x: auto; margin: 6px 0">
+<table aria-label="Antidepressant classes" style="width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.4; border: 2px solid #1E3A8A; border-radius: 6px; background: rgba(255,254,247,0.92)">
+<thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Class</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Examples</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Watch for</th></tr></thead>
+<tbody>
+<tr><td data-label="Class" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">SSRI</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Fluoxetine, sertraline, escitalopram</td><td data-label="Watch for" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Serotonin syndrome; GI upset; sexual side effects</td></tr>
+<tr><td data-label="Class" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">SNRI</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Venlafaxine, duloxetine</td><td data-label="Watch for" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Raises <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">blood pressure</strong>; serotonin syndrome</td></tr>
+<tr><td data-label="Class" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Tricyclic</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Amitriptyline, nortriptyline</td><td data-label="Watch for" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Fatal overdose</strong>; dry mouth, urinary retention, orthostatic hypotension</td></tr>
+<tr><td data-label="Class" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">MAOI</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Phenelzine, selegiline patch</td><td data-label="Watch for" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Tyramine</strong> foods cause hypertensive crisis; many drug interactions</td></tr>
+<tr><td data-label="Class" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Atypical</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Bupropion</td><td data-label="Watch for" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Seizure</strong> risk; avoid in eating disorders</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">SSRIs</strong> (fluoxetine, sertraline): first-line. Full effect in <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">4–6 weeks</strong>. Side effects: GI upset, insomnia, sexual problems.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Serotonin syndrome</strong>: agitation, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">fever</strong>, sweating, fast heart rate, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">muscle twitching (clonus)</strong>. Stop the drug and get help.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Boxed warning</strong>: higher risk of suicidal thoughts in people <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">under 25</strong>, mostly early in treatment.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">MAOIs</strong>: avoid <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">tyramine</strong> (aged cheese, cured meats, tap beer, soy sauce) or risk a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">hypertensive crisis</strong> with a severe headache.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Tricyclics</strong> (amitriptyline): anticholinergic effects; <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">overdose can be fatal</strong> (heart rhythm problems). Give small supplies.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">ECT</strong>: NPO before; short-acting anesthesia and a muscle relaxant; expect <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">short-term confusion and memory loss</strong>.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Switching between an <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">MAOI and an SSRI</strong> needs a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">washout</strong> (usually 2 weeks; 5 weeks after fluoxetine) to prevent serotonin syndrome.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec2}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Bipolar disorder and mania</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Mania</strong>: high or irritable mood, little need for <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">sleep</strong>, racing thoughts, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">pressured speech</strong>, grandiosity, risky spending or sex.</p>
+<p style="margin: 0;">• Bipolar I has full <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">mania</strong>. Bipolar II has <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">hypomania</strong> (milder) and major depression.</p>
+<p style="margin: 0;">• Nursing care: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">low stimulation</strong> (quiet room, few people), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">firm and consistent limits</strong>, simple directions.</p>
+<p style="margin: 0;">• Give <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">high-calorie finger foods</strong> and fluids the client can eat while moving.</p>
+<p style="margin: 0;">• Choose <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">solo, physical activities</strong> (walking) over competitive games.</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> A client in mania who has not slept for days is at risk of <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">exhaustion and dehydration</strong>. Physical needs come first.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> Mania care: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">calm, quiet, finger food, firm limits</strong>.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec3}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Lithium and mood stabilizers</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• Therapeutic level: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">0.6–1.2 mEq/L</strong>. Signs of toxicity usually start <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">above 1.5 mEq/L</strong>.</p>
+<p style="margin: 0;">• Early toxicity: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">nausea, vomiting, diarrhea</strong>, coarse tremor, muscle weakness. Severe: confusion, ataxia, seizures.</p>
+<p style="margin: 0;">• A <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">fine hand tremor</strong> and thirst are common at normal levels.</p>
+<p style="margin: 0;">• Keep <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">sodium and fluid intake steady</strong> (about 2–3 L of fluid a day). <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Low sodium or dehydration raises lithium.</strong></p>
+<p style="margin: 0;">• Drugs that raise lithium: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">NSAIDs</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">thiazide diuretics</strong>, ACE inhibitors. Check kidney and <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">thyroid</strong> function.</p>
+<p style="margin: 0;">• Other mood stabilizers: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">valproate</strong> (liver toxicity, pancreatitis; teratogenic), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">lamotrigine</strong> (serious <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">rash</strong>, Stevens-Johnson syndrome), carbamazepine (low blood counts).</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Vomiting, diarrhea, heavy sweating or a low-salt diet can cause <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">lithium toxicity</strong>. Hold the dose and check a level.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Lithium follows sodium</strong>: less salt or water in the body = more lithium kept.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec4}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px">
+<div style="flex: 1 1 320px; padding: 22px 24px; background: #FFF2A8; transform: rotate(-1deg); box-shadow: 0 6px 14px rgba(15,27,45,0.15); font-size: 21px; line-height: 31px; color: #0F1B2D">
+<p style="margin: 0 0 8px; font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700; color: #C8102E">★ Top 5 to know cold</p>
+<p style="margin: 0">1. Always assess suicide risk in depression</p>
+<p style="margin: 0">2. Antidepressants take about 4–6 weeks for full effect</p>
+<p style="margin: 0">3. MAOI + tyramine = hypertensive crisis</p>
+<p style="margin: 0">4. Lithium 0.6–1.2 mEq/L; toxicity above 1.5</p>
+<p style="margin: 0">5. Mania: low stimulation, finger foods, firm limits</p>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{nbM4}}" hint-placeholder-val="{{ false }}">
+<div class="nb" style="position: relative; padding: 48px 40px 56px 88px; border-radius: 6px; background-color: #FFFEF7; background-image: linear-gradient(to right, transparent 64px, #F2A7B0 64px, #F2A7B0 66px, transparent 66px), repeating-linear-gradient(to bottom, transparent 0, transparent 35px, #CFE0F2 35px, #CFE0F2 36px); box-shadow: 0 1px 2px rgba(15,27,45,0.08), 0 12px 32px rgba(15,27,45,0.10); font-family: 'Patrick Hand', 'Comic Sans MS', cursive; font-size: 21px; line-height: 34px; color: #1E3A8A; display: flex; flex-direction: column; gap: 22px">
+<div style="position: absolute; top: -14px; left: 50%; width: 120px; height: 30px; margin-left: -60px; background: rgba(250,230,160,0.75); transform: rotate(-2deg)" aria-hidden="true"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Caveat', cursive; font-size: 50px; line-height: 1.1; font-weight: 700; color: #0F1B2D">Ch. 4: Schizophrenia and antipsychotics</h2>
+<span style="font-family: 'Caveat', cursive; font-size: 24px; color: #5B6676">Mental Health</span>
+</div>
+
+<p style="margin: 0;"><em>Big picture:</em> how schizophrenia shows up, how antipsychotics help, and how to catch their dangerous side effects early.</p>
+
+<sc-if value="{{sec0}}" hint-placeholder-val="{{ true }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Positive and negative symptoms</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<div style="overflow-x: auto; margin: 6px 0">
+<table aria-label="Positive vs negative symptoms" style="width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.4; border: 2px solid #1E3A8A; border-radius: 6px; background: rgba(255,254,247,0.92)">
+<thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Type</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Examples</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Nursing focus</th></tr></thead>
+<tbody>
+<tr><td data-label="Type" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Positive</strong> (added)</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Voices, paranoid delusions, word salad, agitation</td><td data-label="Nursing focus" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Safety</strong>, present reality, reduce stimulation</td></tr>
+<tr><td data-label="Type" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Negative</strong> (taken away)</td><td data-label="Examples" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Flat affect, alogia, avolition, withdrawal</td><td data-label="Nursing focus" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Small goals, structured routine, help with <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">hygiene and eating</strong></td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Positive</strong> symptoms (added): <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">hallucinations</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">delusions</strong>, disorganized speech, bizarre behavior.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Negative</strong> symptoms (taken away): <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">flat affect</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">alogia</strong> (little speech), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">avolition</strong> (no motivation), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">anhedonia</strong>, social withdrawal.</p>
+<p style="margin: 0;">• Negative symptoms often affect <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">daily life</strong> more and respond less to medicine.</p>
+<p style="margin: 0;">• Other features: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">loose associations</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">word salad</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">echolalia</strong> (repeating words), <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">neologisms</strong> (made-up words).</p>
+<p style="margin: 0;">• Care: build trust, keep a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">routine</strong>, keep talks short and concrete, and help with self-care.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Positive = plus</strong> (extra things). <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Negative = minus</strong> (missing things).</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> A client with paranoia may refuse food. Offer <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">sealed or packaged foods</strong>.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec1}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Antipsychotics</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">First-generation</strong> (typical): <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">haloperidol</strong>, chlorpromazine. Treat positive symptoms; <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">high risk of EPS</strong>.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Second-generation</strong> (atypical): risperidone, olanzapine, quetiapine, aripiprazole, clozapine. Treat positive and negative symptoms.</p>
+<p style="margin: 0;">• Atypicals cause <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">metabolic syndrome</strong>: weight gain, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">high glucose</strong>, high lipids. Check weight, waist, glucose and lipids.</p>
+<p style="margin: 0;">• Common effects: sedation, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">orthostatic hypotension</strong>, anticholinergic effects (dry mouth, constipation, urinary retention).</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Long-acting injections</strong> (every 2–4 weeks or longer) help clients who struggle to take daily pills.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Teach clients to <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">rise slowly</strong>. Orthostatic hypotension can cause falls, especially in older adults.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec2}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">EPS, TD and NMS</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<div style="overflow-x: auto; margin: 6px 0">
+<table aria-label="Movement side effects" style="width: 100%; border-collapse: collapse; font-size: 19px; line-height: 1.4; border: 2px solid #1E3A8A; border-radius: 6px; background: rgba(255,254,247,0.92)">
+<thead><tr><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Effect</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">When</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Looks like</th><th scope="col" style="text-align: left; padding: 8px 10px; border-bottom: 2px solid #1E3A8A; font-family: 'Caveat', cursive; font-size: 24px; color: #C8102E">Treatment</th></tr></thead>
+<tbody>
+<tr><td data-label="Effect" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Acute dystonia</strong></td><td data-label="When" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Hours to days</td><td data-label="Looks like" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Muscle spasms of neck, eyes (oculogyric crisis), tongue; <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">airway risk</strong></td><td data-label="Treatment" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">IM or IV <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">benztropine</strong> or <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">diphenhydramine</strong></td></tr>
+<tr><td data-label="Effect" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Akathisia</strong></td><td data-label="When" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Days to weeks</td><td data-label="Looks like" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Can't sit still, pacing, inner restlessness</td><td data-label="Treatment" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Lower dose; <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">propranolol</strong></td></tr>
+<tr><td data-label="Effect" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Pseudoparkinsonism</strong></td><td data-label="When" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Weeks</td><td data-label="Looks like" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Tremor, shuffling gait, rigidity, mask-like face</td><td data-label="Treatment" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Benztropine</strong>; lower dose</td></tr>
+<tr><td data-label="Effect" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Tardive dyskinesia</strong></td><td data-label="When" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Months to years</td><td data-label="Looks like" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Lip smacking, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">tongue thrusting</strong>, chewing movements</td><td data-label="Treatment" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Often <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">permanent</strong>; stop or change drug; valbenazine</td></tr>
+<tr><td data-label="Effect" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">NMS</strong></td><td data-label="When" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">Any time, often early</td><td data-label="Looks like" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top">High fever, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">lead-pipe rigidity</strong>, unstable vitals, confusion</td><td data-label="Treatment" style="padding: 8px 10px; border-bottom: 1.5px dashed #9DB3D6; vertical-align: top"><strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">Emergency</strong>: stop drug, cool, fluids, dantrolene</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0;">• Use the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">AIMS</strong> scale to screen for tardive dyskinesia.</p>
+<p style="margin: 0;">• <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">NMS</strong> (neuroleptic malignant syndrome) is an <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">emergency</strong>: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">high fever</strong>, <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">"lead pipe" rigidity</strong>, unstable BP and heart rate, confusion and a <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">high CK</strong>.</p>
+<p style="margin: 0;">• For NMS: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">stop the antipsychotic</strong>, cool the client, give fluids; dantrolene or bromocriptine may be ordered.</p>
+<p style="margin: 0; color: #C8102E">⚠ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Test trap:</span> Akathisia can be mistaken for <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">anxiety or agitation</strong>. Giving more antipsychotic makes it worse.</p>
+<p style="margin: 0; color: #6D28D9">✎ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Memory hook:</span> TD is <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">"tardy"</strong>: it shows up late and may not go away.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec3}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 12px 0 0; font-family: 'Caveat', cursive; font-size: 42px; line-height: 1.1; font-weight: 700; color: #0F1B2D; border-bottom: 3px solid #C8102E; align-self: flex-start; padding-right: 12px">Clozapine and adherence</h2>
+
+<section style="display: flex; flex-direction: column; gap: 4px">
+<p style="margin: 0;">• Clozapine is used for <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">treatment-resistant</strong> schizophrenia and to lower suicide risk.</p>
+<p style="margin: 0;">• Main danger: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">agranulocytosis</strong> (very low neutrophils). Check the <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">ANC</strong> before starting and <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">regularly</strong> as ordered, often weekly at first.</p>
+<p style="margin: 0;">• Teach: report <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">fever, sore throat or flu-like signs</strong> right away.</p>
+<p style="margin: 0;">• Other risks: <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">seizures</strong>, myocarditis, constipation, heavy drooling.</p>
+<p style="margin: 0;">• Many clients stop their medicine because of <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">side effects</strong>. Ask about them and teach that symptoms can return when doses are missed.</p>
+<p style="margin: 0; color: #1F7A4D">✚ <span style="font-family: 'Caveat', cursive; font-size: 26px; font-weight: 700">Clinical tie-in:</span> A sore throat in a client on clozapine is <strong style="font-weight: 400; background: linear-gradient(transparent 45%, #FFE58A 45%)">not a minor complaint</strong>. Hold the dose and report it; check the ANC.</p>
+</section>
+</sc-if>
+
+<sc-if value="{{sec4}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; margin-top: 12px">
+<div style="flex: 1 1 320px; padding: 22px 24px; background: #FFF2A8; transform: rotate(-1deg); box-shadow: 0 6px 14px rgba(15,27,45,0.15); font-size: 21px; line-height: 31px; color: #0F1B2D">
+<p style="margin: 0 0 8px; font-family: 'Caveat', cursive; font-size: 32px; font-weight: 700; color: #C8102E">★ Top 5 to know cold</p>
+<p style="margin: 0">1. Positive symptoms are added; negative symptoms are missing</p>
+<p style="margin: 0">2. Typicals: more EPS. Atypicals: more weight gain and high glucose</p>
+<p style="margin: 0">3. Acute dystonia threatens the airway: give benztropine or diphenhydramine</p>
+<p style="margin: 0">4. NMS: high fever and lead-pipe rigidity; stop the drug</p>
+<p style="margin: 0">5. Clozapine: check ANC; report sore throat or fever</p>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+
+
+
+
+
+<sc-if value="{{hasCheck}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 14px; background: #EAF0F8; border: 1px solid #B9CBE6; border-top: 4px solid #0F1B2D">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px">Check yourself</h3>
+<span role="status" style="font-size: 14px; font-weight: 600; color: #5B6676">{{checkScore}}</span>
+</div>
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 17px; font-weight: 600; line-height: 1.45">{{c.prompt}}</p>
+<div role="group" aria-label="Answer choices" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{c.options}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{c.answered}}" hint-placeholder-val="{{ false }}">
+<span style="{{c.verdictStyle}}">{{c.verdict}}</span>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasSecs}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<button type="button" onClick="{{secPrev}}" disabled="{{secAtStart}}" style="{{secPrevStyle}}">← {{secPrevLabel}}</button>
+<button type="button" onClick="{{secNext}}" style="{{secNextStyle}}">{{secNextLabel}} →</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; font-size: 14px; color: #5B6676">
+<span>{{reviewedLabel}}</span>
+<a href="About.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">About</a><a href="About.dc.html#feedback" onClick="{{reportErr}}" style="font-weight: 600; color: #B3192E">Spot an error? Report it →</a>
+</div>
+</sc-if>
+<sc-if value="{{hasPlainNotes}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="4">
+<section style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 24px">{{s.heading}}</h2>
+<ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.6; color: #3A4657">
+<sc-for list="{{s.points}}" as="pt" hint-placeholder-count="3">
+<li>{{pt}}</li>
+</sc-for>
+</ul>
+</section>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #FDECEE; border: 1px solid #F3C4CA">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">Test trap</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0F1B2D">{{trap}}</p>
+</div>
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 14px; background: #EAF6EF; border: 1px solid #BFE3CD">
+<h2 style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #1F7A4D">Nursing tie-in</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0F1B2D">{{tieIn}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{noNotes}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 32px; border: 1px dashed #C5CCD6; border-radius: 14px; background: #FFFFFF">
+<span style="align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: #FFF4E0; color: #8A4B00; font-size: 13px; font-weight: 600">Coming soon</span>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">Notes and practice questions for this chapter are on the way.</p>
+</div>
+</sc-if>
+</article>
+
+<sc-if value="{{hasCards}}" hint-placeholder-val="{{ true }}">
+<section id="flashcards" style="background: #FFFBEA; border-top: 1px solid #F2D46B">
+<div style="max-width: 880px; margin: 0 auto; padding: 56px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 2.78vw, 40px); line-height: 1.1; letter-spacing: -1px">Flashcards</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A4657">Key terms from your notes. Tap the card to flip it.</p>
+</div>
+<span role="status" style="font-size: 15px; font-weight: 600; color: #5B6676">{{fcLabel}}</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" onClick="{{fcAll}}" aria-pressed="{{fcAllOn}}" style="{{fcAllStyle}}">All cards</button>
+<button type="button" onClick="{{fcReview}}" aria-pressed="{{fcReviewOn}}" style="{{fcReviewStyle}}">Still learning</button>
+<button type="button" onClick="{{fcShuffle}}" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer">Shuffle</button>
+<button type="button" onClick="{{fcReset}}" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer">Start over</button>
+</div>
+<sc-if value="{{fcHasCard}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{fcFlip}}" style="{{fcCardStyle}}">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #6B5200">{{fcSide}}</span>
+<span style="{{fcTextStyle}}">{{fcText}}</span>
+<span style="font-size: 13px; color: #5B6676">{{fcHint}}</span>
+</button>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between">
+<button type="button" onClick="{{fcPrev}}" style="min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D">← Prev</button>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button type="button" onClick="{{fcAgain}}" style="min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid #C8102E; background: #FFFFFF; color: #C8102E">Review again</button>
+<button type="button" onClick="{{fcGot}}" style="min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 0; background: #1F7A4D; color: #FFFFFF">Got it ✓</button>
+</div>
+<button type="button" onClick="{{fcNext}}" style="min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D">Next →</button>
+</div>
+</sc-if>
+<p style="margin: 0; font-size: 14px; color: #5B6676">Cards you mark "Review again" come back for spaced review in <a href="StudyTools.dc.html" onClick="{{goWeak}}" style="font-weight: 600; color: #B3192E">Study tools → Weak spots</a> after 1, 3 and 7 days. Missed quiz questions go there too.</p>
+<sc-if value="{{fcEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 24px; border-radius: 12px; background: #FFFFFF; border: 1px solid #F2D46B; font-size: 17px; line-height: 1.5">Nice work: you've marked every card as known. Tap "All cards" to go through them again, or "Start over" to reset.</p>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{hasQuiz}}" hint-placeholder-val="{{ true }}">
+<section id="quiz" style="background: #EAF0F8; border-top: 1px solid #E1E5EB">
+<div style="max-width: 880px; margin: 0 auto; padding: 64px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; line-height: 1.1; letter-spacing: -1px">Test your knowledge</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #3A4657">Questions on {{num}}. Pick an answer to see the rationale.</p>
+</div>
+<div style="display: flex; align-items: center; gap: 16px">
+<span role="status" style="font-size: 16px; font-weight: 600">{{scoreLabel}}</span>
+<button type="button" onClick="{{resetQuiz}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #C5CCD6; border-radius: 8px; background: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; color: #0F1B2D; cursor: pointer">Try again</button>
+</div>
+</div>
+<sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid #E1E5EB; border-radius: 14px; background: #FFFFFF">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{q.number}}</span>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; line-height: 1.35">{{q.prompt}}</p>
+<div role="group" aria-label="Answer choices" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{q.options}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.chosen}}" style="{{o.style}}">{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{q.showCheck}}" hint-placeholder-val="{{ false }}">
+<button type="button" onClick="{{q.check}}" style="align-self: flex-start; min-height: 44px; padding: 0 20px; border: 0; border-radius: 8px; background: #0F1B2D; color: #FFFFFF; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer">Check answer</button>
+</sc-if>
+<sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">{{q.verdict}}</strong> {{q.rationale}}</p>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+
+<nav aria-label="Chapter navigation" style="max-width: 880px; margin: 0 auto; padding: 40px 32px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<button type="button" onClick="{{goPrev}}" disabled="{{noPrev}}" style="{{prevStyle}}">← {{prevLabel}}</button>
+<button type="button" onClick="{{goNext}}" disabled="{{noNext}}" style="{{nextStyle}}">{{nextLabel}} →</button>
+</nav>
+</div>
+</div>
+
+<footer style="background: #0F1B2D; color: #C9D2DE; border-top: 1px solid #22334A">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 16px; font-size: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center">
+<span><strong style="color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; white-space: nowrap">STAT<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">-</span><svg class="statrn-pulse" width="1.5em" height="0.75em" viewBox="0 0 48 24" aria-hidden="true" style="display: inline-block; vertical-align: -0.04em; margin: 0 0.06em; overflow: visible"><polyline pathLength="100" points="0,12 14,12 18,3 24,21 29,12 48,12" fill="none" stroke="#FF5A6E" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>RN™</strong> · Built by a nursing student, for nursing students. · Study Till Absolutely Tired™. · Powered by energy drinks and care plans.</span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 20px">
+<a href="https://www.tiktok.com/@studywithstatrn" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>TikTok @studywithstatrn</a>
+<a href="https://www.instagram.com/studywithstatrn/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFE58A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.8" fill="#FFE58A"></circle></svg>Instagram @studywithstatrn</a>
+<a href="Downloads.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Downloads</a><a href="FutureRN.dc.html" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Future RN</a><a href="About.dc.html#feedback" style="display: inline-flex; align-items: center; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none">Send feedback</a>
+</div>
+</div>
+<p style="margin: 0; padding-top: 14px; border-top: 1px solid #22334A; line-height: 1.6; color: #AEB9C7">STAT-RN is a study aid, not medical advice. Always follow your instructors, your clinical site's policies, and current guidelines. © 2026 STAT-RN. Not affiliated with NCSBN.</p>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":9000}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    try {
+      const v = window.localStorage.getItem('statrn-section');
+      if (v !== null) { window.localStorage.removeItem('statrn-section'); this.setState({ sec: parseInt(v, 10) || 0 }); }
+      const h = window.localStorage.getItem('statrn-jump');
+      if (h) { window.localStorage.removeItem('statrn-jump'); setTimeout(() => { const el = document.getElementById(h); if (el) el.scrollIntoView({ block: 'start' }); }, 300); }
+    } catch (e) {}
+  }
+  renderVals() {
+    const st = this.state || {};
+    const ch = (num, title, id) => ({ num: num, title: title, id: id });
+    const CHAPTERS = {
+      "Mental Health": [
+        { title: "Foundations of psychiatric care", chapters: [ch("Chapter 1", "Therapeutic communication", "MH Ch. 1"), ch("Chapter 2", "Safety: suicide, aggression and legal rights", "MH Ch. 2")] },
+        { title: "Mood and psychotic disorders", chapters: [ch("Chapter 3", "Depression and bipolar disorder", "MH Ch. 3"), ch("Chapter 4", "Schizophrenia and antipsychotics", "MH Ch. 4")] },
+        { title: "Anxiety, trauma and substance use", chapters: [ch("Chapter 5", "Anxiety, OCD and PTSD", "MH Ch. 5"), ch("Chapter 6", "Substance use and withdrawal", "MH Ch. 6")] },
+        { title: "Other disorders across the lifespan", chapters: [ch("Chapter 7", "Personality disorders", "MH Ch. 7"), ch("Chapter 8", "Eating disorders", "MH Ch. 8"), ch("Chapter 9", "Delirium and dementia", "MH Ch. 9"), ch("Chapter 10", "Child and adolescent disorders", "MH Ch. 10")] },
+        { title: "Crisis and medication review", chapters: [ch("Chapter 11", "Abuse, violence and crisis intervention", "MH Ch. 11"), ch("Chapter 12", "Psychiatric medications review", "MH Ch. 12")] }
+      ]
+    };
+    const NOTES = {
+      "Mental Health|Chapter 1": {
+        notebook: true,
+        pdf: '/_blob/2f998648135af0edb6e7c844de51ef57',
+        sprite: '',
+        pptx: '/_blob/bc14a9bbdf065968747cdb2e9ee096ff',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["A client says, \"I feel like nobody cares if I live or die.\" Which response is best?",["\"Your family visits you every day.\"","\"You feel like nobody cares about you?\"","\"Why would you think that?\"","\"Don't talk like that. Things will get better.\""],1,"Restating keeps the focus on the client's feelings and invites more talk."],["When should the nurse first discuss the end of the nurse-client relationship?",["In the orientation phase","In the working phase","On the last day","Only if the client asks"],0,"Termination is planned from the orientation phase."],["A client says, \"The voices are telling me to hurt my roommate.\" What does the nurse do first?",["Tell the client the voices are not real","Ask more about what the voices say and keep everyone safe","Give the client a puzzle to distract them","Document the statement at the end of the shift"],1,"Command hallucinations to harm others are a safety priority."],["A client says, \"The FBI put a chip in my tooth.\" Which response is best?",["\"That must be frightening. I don't believe that is happening.\"","\"Which tooth is the chip in?\"","\"The FBI doesn't do that.\"","\"Let's call the dentist to check.\""],0,"Acknowledge the feeling and gently present reality without arguing."],["Which statements are nontherapeutic? Select all that apply.",["\"Why did you stop taking your medicine?\"","\"Tell me more about that.\"","\"If I were you, I'd leave him.\"","\"Everything will be fine.\"","\"You seem upset.\""],[0,2,3],"\"Why\" questions, advice and false reassurance block communication."],["A client yelled at by a provider goes back to the room and kicks a chair. Which defense mechanism is this?",["Projection","Displacement","Denial","Sublimation"],1,"The anger moves from the provider to a safer target."],["A client after a heart attack says, \"It was only heartburn. I'm going back to work tomorrow.\" This is:",["Rationalization","Regression","Denial","Suppression"],2,"Refusing to accept a painful fact is denial."],["A client asks the nurse to keep a plan to run away a secret. What does the nurse say?",["\"I promise I won't tell anyone.\"","\"I can't keep that secret. I need to share it with the team to keep you safe.\"","\"Why do you want to run away?\"","\"Let's talk about that later.\""],1,"Safety information must be shared with the treatment team."],["Which defense mechanism is conscious?",["Repression","Suppression","Projection","Reaction formation"],1,"Suppression is a conscious choice to set a thought aside."],["Which responses are therapeutic? Select all that apply.",["\"I'll sit with you for a while.\"","\"Go on.\"","\"That's a good decision.\"","\"What options have you thought about?\"","\"Let's talk about something else.\""],[0,1,3],"Offering self, open leads and exploring options are therapeutic. Approval and changing the subject are not."]]
+      },
+      "Mental Health|Chapter 2": {
+        notebook: true,
+        pdf: '/_blob/35588486ec97649bafd9c6ded3c20e20',
+        sprite: '',
+        pptx: '/_blob/d25ca3441136049be4a4c682171c1874',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["A client with depression says, \"It won't matter much longer.\" What is the best response?",["\"Things will get better soon.\"","\"Are you thinking about killing yourself?\"","\"Why do you feel that way?\"","\"Let's talk about your discharge plans.\""],1,"Ask directly about suicide."],["Which finding most raises concern for suicide in a depressed client?",["Crying during group","Sleeping 10 hours a night","Giving away a favorite guitar","Asking for a snack"],2,"Giving away possessions is a classic warning sign."],["A client was withdrawn for weeks and is suddenly cheerful and calm. What does the nurse do?",["Note the improvement and plan discharge","Assess for suicidal thoughts and a plan","Decrease observation","Encourage a home pass"],1,"A sudden calm can mean the client has decided on suicide."],["Which items should be removed from the room of a client on suicide precautions? Select all that apply.",["Belt","Shoelaces","Paper cup","Phone charger cord","Glass picture frame"],[0,1,3,4],"Remove anything that could be used to hang, cut or strangle."],["A client is pacing, shouting and clenching their fists. What does the nurse do first?",["Apply 4-point restraints","Speak calmly, give space and offer choices","Call security to hold the client","Give an IM sedative"],1,"De-escalation is the least restrictive first step."],["Which order for restraints is not acceptable?",["Restraints for 4 hours for an adult","Restraints PRN for agitation","Face-to-face evaluation within 1 hour","Release when the client is safe"],1,"Restraint orders are never PRN."],["How long can a restraint order last for a 15-year-old?",["1 hour","2 hours","4 hours","24 hours"],1,"Ages 9–17: up to 2 hours per order."],["Which client meets criteria for involuntary admission?",["A client who refuses an antidepressant","A client with schizophrenia who has not eaten for days and can't find shelter","A client who wants to leave against advice and is calm","A client with anxiety who misses work"],1,"Being unable to meet basic needs is \"gravely disabled.\""],["A client says, \"I'm going to kill my ex-wife when I get out.\" What must happen?",["Keep it confidential","Report it so the team can warn the person","Ignore it unless repeated","Discharge the client"],1,"A believable threat to a specific person creates a duty to warn."],["Which rights does a client on involuntary admission keep? Select all that apply.",["Communicate with a lawyer","Refuse medicine except in an emergency","Privacy and confidentiality","Leave whenever they want","Least restrictive setting"],[0,1,2,4],"They keep their rights but can't leave freely while held."]]
+      },
+      "Mental Health|Chapter 3": {
+        notebook: true,
+        pdf: '/_blob/c7c9b0d2f5fcef45ccce4ed42ffa0c5c',
+        sprite: '',
+        pptx: '/_blob/226c968828dc99998191be7d6abdadfb',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["A client started sertraline 1 week ago and says, \"It's not working.\" What is the best response?",["\"Let's ask for a higher dose.\"","\"It can take 4–6 weeks to feel the full effect.\"","\"You may need a different drug.\"","\"Stop taking it if it doesn't help.\""],1,"SSRIs take weeks to reach full effect."],["A client on an MAOI should avoid which foods? Select all that apply.",["Aged cheddar","Salami","Fresh chicken","Soy sauce","Tap beer"],[0,1,3,4],"Aged, cured and fermented foods are high in tyramine."],["A client on an SSRI and tramadol has a temperature of 39.4 °C, tremor, sweating and agitation. What does the nurse suspect?",["Neuroleptic malignant syndrome","Serotonin syndrome","Lithium toxicity","Hypertensive crisis"],1,"Two serotonergic drugs plus fever, sweating and neuromuscular signs suggest serotonin syndrome."],["A client's lithium level is 1.9 mEq/L. Which finding does the nurse expect?",["Fine hand tremor only","Vomiting, diarrhea and coarse tremor","High blood pressure","Increased energy"],1,"Levels above 1.5 cause GI symptoms and a coarse tremor."],["Which teaching is correct for a client on lithium?",["Use a low-salt diet","Keep sodium and fluid intake steady","Take ibuprofen for headaches","Stop drinking water when thirsty"],1,"Low sodium or fluid raises lithium levels."],["A client in acute mania has not eaten in 2 days. Which meal is best?",["A plated dinner at the table","A turkey sandwich and a banana to carry","Soup and salad","A buffet in the dining room"],1,"High-calorie finger foods can be eaten while moving."],["Which activity is best for a client in acute mania?",["Group volleyball","Walking with a staff member","A card game tournament","A crowded art class"],1,"Solo, physical, low-stimulation activity is best."],["Which antidepressant is most dangerous in overdose?",["Sertraline","Amitriptyline","Escitalopram","Bupropion"],1,"Tricyclic overdose can cause fatal dysrhythmias."],["Which findings suggest depression? Select all that apply.",["Loss of interest in hobbies","Sleeping much more or less than usual","Feeling worthless","Pressured speech","Trouble concentrating"],[0,1,2,4],"Pressured speech is a sign of mania."],["After ECT, the client asks why they can't remember breakfast. What does the nurse say?",["\"That means the ECT failed.\"","\"Short-term memory loss is common and usually improves.\"","\"You may have had a stroke.\"","\"That memory will never return.\""],1,"Temporary confusion and short-term memory loss are expected after ECT."]]
+      },
+      "Mental Health|Chapter 4": {
+        notebook: true,
+        pdf: '/_blob/5eabacc5cda336881063634de2474fe8',
+        sprite: '',
+        pptx: '/_blob/04c2d094e4a2998728308a3c618189e3',
+        slides: [],
+        sections: [],
+        trap: '',
+        tieIn: '',
+        questions: [["Which symptoms are negative symptoms of schizophrenia? Select all that apply.",["Flat affect","Auditory hallucinations","Avolition","Alogia","Paranoid delusions"],[0,2,3],"Negative symptoms are things missing from normal function."],["A client started haloperidol yesterday and now has neck spasms and eyes rolled upward. What does the nurse do first?",["Document the finding","Give IM benztropine or diphenhydramine as ordered and watch the airway","Reassure the client it will pass","Give another haloperidol dose"],1,"Acute dystonia can affect the airway and needs prompt treatment."],["A client on an antipsychotic has a temperature of 40 °C, rigid muscles and a BP that keeps changing. What is the priority?",["Give acetaminophen and recheck in 4 hours","Stop the antipsychotic and notify the provider","Give a PRN antipsychotic","Encourage walking"],1,"These are signs of NMS, an emergency."],["A client on long-term chlorpromazine has lip smacking and tongue thrusting. The nurse recognizes:",["Akathisia","Acute dystonia","Tardive dyskinesia","Pseudoparkinsonism"],2,"TD appears after long-term use and may be permanent."],["A client on clozapine reports a sore throat and fever. What does the nurse do?",["Offer throat lozenges","Hold the dose, report it and check the ANC","Encourage fluids and rest only","Give the dose with food"],1,"These can be signs of agranulocytosis."],["Which labs should be monitored for a client on olanzapine? Select all that apply.",["Fasting glucose","Lipid panel","Weight and waist size","Serum lithium","Hemoglobin A1C"],[0,1,2,4],"Atypicals raise the risk of metabolic syndrome."],["A client on haloperidol paces and says, \"I can't sit still.\" What is this?",["Anxiety; give a PRN antipsychotic","Akathisia","Mania","Tardive dyskinesia"],1,"Akathisia is inner restlessness from the antipsychotic."],["A client with paranoid schizophrenia refuses meals, saying the food is poisoned. Which action is best?",["Tell the client the food is safe","Offer sealed, packaged foods","Insert a feeding tube","Skip meals until the belief passes"],1,"Sealed foods respect the fear while meeting nutrition needs."],["Which teaching helps a client on an antipsychotic avoid falls?",["Stand up quickly to get blood flowing","Get up slowly from lying or sitting","Limit fluids to prevent dizziness","Take the drug at noon"],1,"Orthostatic hypotension is common; rise slowly."],["Which statement shows the client understands their antipsychotic?",["\"I'll stop it once the voices are gone.\"","\"I'll tell my nurse about side effects instead of stopping it.\"","\"I can double up if I miss a dose.\"","\"I don't need follow-up labs.\""],1,"Stopping because of side effects is a common cause of relapse."]]
+      }
+    };
+    const courses = Object.keys(CHAPTERS);
+    let sCourse = null, sNum = null;
+    try { sCourse = window.localStorage.getItem('statrn-course'); sNum = window.localStorage.getItem('statrn-chapter'); } catch (e) {}
+    const course = "Mental Health";
+    const flat = [];
+    CHAPTERS[course].forEach((p) => p.chapters.forEach((x) => flat.push({ num: x.num, title: x.title, id: x.id, part: p.title.split(' · ').pop() })));
+    let idx = st.idx;
+    if (idx === undefined) { idx = flat.findIndex((x) => x.num === sNum); if (idx < 0) idx = 0; }
+    const cur = flat[idx];
+    const key = course + '|' + cur.num;
+    const KEY = cur.id || cur.num;
+    const FNAME = "Mental Health " + cur.num;
+    const note = NOTES[key];
+    const abs = (u) => { if (!u) return ''; try { return new URL(u, window.location.href).href; } catch (e) { return u; } };
+    const WS = {"MH Ch. 1": "/_blob/c3a8f0f780359e460a49c3731456107b", "MH Ch. 2": "/_blob/c8930def2788f02d1130ced49ef7075f", "MH Ch. 3": "/_blob/45054e6e1c56e67e301a0792210edb68", "MH Ch. 4": "/_blob/b25e09044974d51c33ea62456fef5b31"};
+    const saveFile = (url, filename) => async (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      if (!url) return;
+      this.setState({ dlMsg: 'Getting ' + filename + '…' });
+      let dl = null;
+      try { dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; } catch (err) { dl = null; }
+      if (!dl) { this.setState({ dlMsg: '' }); window.open(url, '_blank', 'noopener'); return; }
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('fetch');
+        const blob = await res.blob();
+        await dl.save({ filename, data: blob });
+        this.setState({ dlMsg: 'Saved ' + filename });
+      } catch (err) {
+        if (err && err.code === 'declined') { this.setState({ dlMsg: '' }); return; }
+        this.setState({ dlMsg: '' });
+        window.open(url, '_blank', 'noopener');
+      }
+    };
+    const SECS = {"MH Ch. 1": ["The nurse-client relationship","Therapeutic techniques","Responding to hallucinations and delusions","Defense mechanisms","★ Top 5 review"], "MH Ch. 2": ["Suicide risk","Keeping a suicidal client safe","Aggression and restraints","Legal rights","★ Top 5 review"], "MH Ch. 3": ["Major depression","Antidepressants and ECT","Bipolar disorder and mania","Lithium and mood stabilizers","★ Top 5 review"], "MH Ch. 4": ["Positive and negative symptoms","Antipsychotics","EPS, TD and NMS","Clozapine and adherence","★ Top 5 review"]};
+    const secNames = note && note.notebook ? (SECS[KEY] || []) : [];
+    const sec = Math.min(st.sec || 0, Math.max(secNames.length - 1, 0));
+    const toTop = () => { setTimeout(() => { try { if (this._notesTop) this._notesTop.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30); };
+    const toQuiz = () => { setTimeout(() => { try { const q = document.getElementById('quiz'); if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 30); };
+    const goSec = (k) => { try { window.speechSynthesis.cancel(); } catch (e) {} this.setState({ sec: k, speaking: false, termOpen: null, speakMsg: '' }); toTop(); };
+    const pill = 'min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; line-height: 1.3; text-align: left; cursor: pointer; ';
+    const chip = 'min-height: 40px; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; ';
+    const secBtn = 'min-height: 48px; padding: 0 20px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ';
+    const secVals = {};
+    for (let k = 0; k < 20; k++) secVals['sec' + k] = secNames.length ? sec === k : true;
+    const FLASH = {"MH Ch. 1": [["Orientation phase","First phase: build trust, set the rules and the end date",0],["Termination phase","Final phase: review progress and say goodbye; regression is common",0],["Countertransference","The nurse reacts to the client based on the nurse's own past",0],["Reflecting","Returning the feeling to the client: \"You sound angry.\"",1],["False reassurance","\"Don't worry, everything will be fine.\" Dismisses the feeling",1],["Presenting reality","\"I don't see anyone else in the room.\"",1],["Hallucination","A false sensory experience, like hearing voices",2],["Delusion","A fixed false belief that does not change with facts",2],["Command hallucination","Voices telling the client to do something, possibly harmful",2],["Projection","Putting one's own feelings on someone else",3],["Displacement","Moving a feeling to a safer target",3],["Sublimation","Putting an unacceptable feeling into an acceptable activity",3]], "MH Ch. 2": [["Direct suicide question","\"Are you thinking about killing yourself?\" Asking does not cause suicide",0],["Sudden calm","A brighter mood after deep depression; can mean a suicide plan is set",0],["Lethal means","Firearms, pills or other ways to complete suicide; access raises risk",0],["1:1 observation","Staff stays with the client at all times, even in the bathroom",1],["Safety plan","Written plan with warning signs, coping steps, contacts and the 988 crisis line",1],["988","U.S. Suicide and Crisis Lifeline: call or text",1],["De-escalation","Calm voice, space, choices and a clear exit before any restraint",2],["Restraint order","From a provider; never PRN; face-to-face exam within 1 hour",2],["Restraint time limit","4 hours for adults, 2 hours for ages 9–17, 1 hour under age 9",2],["Involuntary admission","Danger to self, danger to others or gravely disabled",3],["Duty to warn","Must warn a specific person who has been seriously threatened",3],["Right to refuse","Clients may refuse treatment except in an emergency",3]], "MH Ch. 3": [["Anhedonia","Loss of interest or pleasure in things once enjoyed",0],["SIG E CAPS","Sleep, Interest, Guilt, Energy, Concentration, Appetite, Psychomotor, Suicide",0],["SSRI onset","Full effect in about 4–6 weeks",1],["Serotonin syndrome","Agitation, fever, sweating, tachycardia, clonus; stop the drug",1],["Tyramine","In aged cheese and cured meats; causes hypertensive crisis with MAOIs",1],["Tricyclic overdose","Can cause fatal heart rhythm problems; give small supplies",1],["Mania","High or irritable mood, little sleep, racing thoughts, pressured speech",2],["Finger foods","High-calorie foods a client in mania can eat while moving",2],["Lithium range","0.6–1.2 mEq/L",3],["Lithium toxicity","Above 1.5: vomiting, diarrhea, coarse tremor; severe: confusion, seizures",3],["Lithium and sodium","Low sodium or dehydration raises the lithium level",3],["Lamotrigine","Mood stabilizer; watch for serious rash (Stevens-Johnson syndrome)",3]], "MH Ch. 4": [["Positive symptoms","Added experiences: hallucinations, delusions, disorganized speech",0],["Negative symptoms","Missing things: flat affect, alogia, avolition, withdrawal",0],["Alogia","Very little speech",0],["Avolition","Lack of motivation to start tasks",0],["Metabolic syndrome","Weight gain, high glucose and high lipids from atypical antipsychotics",1],["Haloperidol","First-generation antipsychotic with a high risk of EPS",1],["Acute dystonia","Sudden muscle spasms of neck, eyes or tongue; airway risk",2],["Akathisia","Restlessness and can't sit still",2],["Tardive dyskinesia","Late, often permanent lip smacking and tongue thrusting",2],["NMS","High fever, lead-pipe rigidity, unstable vitals, high CK: emergency",2],["Agranulocytosis","Dangerously low neutrophils; main risk of clozapine",3],["ANC","Absolute neutrophil count; checked often with clozapine",3]]};
+    const ls = (k, d) => { try { const v = window.localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+    const lsSet = (k, v) => { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const progAll = ls('statrn-progress', {});
+    const prog = progAll[KEY] || { secs: [], best: null, total: 0 };
+    if (secNames.length && !prog.secs.includes(sec)) { prog.secs = prog.secs.concat(sec); progAll[KEY] = prog; lsSet('statrn-progress', progAll); }
+    const knownAll = ls('statrn-known', {});
+    const known = knownAll[KEY] || [];
+    const deck0 = note && note.notebook ? (FLASH[KEY] || []) : [];
+    const order = st.fcOrder && st.fcOrder.length === deck0.length ? st.fcOrder : deck0.map((_, k) => k);
+    const fcMode = st.fcMode || 'all';
+    const deck = order.map((k) => deck0[k]).filter((c) => fcMode === 'all' || !known.includes(c[0]));
+    const fcI = deck.length ? Math.min(st.fcI || 0, deck.length - 1) : 0;
+    const card = deck[fcI];
+    const flipped = !!st.fcFlip;
+    const fcMove = (d) => this.setState({ fcI: deck.length ? (fcI + d + deck.length) % deck.length : 0, fcFlip: false });
+    const mark = (isKnown) => {
+      if (!card) return;
+      const k2 = ls('statrn-known', {}); const list = (k2[KEY] || []).filter((t) => t !== card[0]);
+      if (isKnown) list.push(card[0]);
+      if (!isKnown) { const s2 = ls('statrn-srs', {}); const key = KEY + '|' + card[0]; s2[key] = { step: 0, due: Date.now() + 86400000 }; lsSet('statrn-srs', s2); }
+      k2[KEY] = list; lsSet('statrn-known', k2);
+      if (fcMode === 'review' && isKnown) this.setState({ fcFlip: false, fcI: fcI }); else fcMove(1);
+    };
+    const pillOn = 'min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #0F1B2D; background: #0F1B2D; font: inherit; font-size: 14px; font-weight: 600; color: #FFFFFF; cursor: pointer';
+    const pillOff = 'min-height: 40px; padding: 8px 14px; border-radius: 999px; border: 1px solid #C5CCD6; background: #FFFFFF; font: inherit; font-size: 14px; color: #0F1B2D; cursor: pointer';
+    const PLAIN = {"MH Ch. 1": [["The relationship has a beginning, a middle and an end. Each phase has its own job, and the nurse keeps it professional the whole time.","Questions often ask what the nurse should do in a certain phase, or how to respond when a client tests a boundary."],["Good responses keep the client talking about their own feelings. They are open, calm and focused on the client.","On NCLEX, the right answer to a communication question is almost always the one that is therapeutic and client-centered."],["Don't argue with a false belief and don't go along with it. Gently say what is real, then focus on the feeling.","These responses are tested often, and the wrong choices sound kind but reinforce the false belief."],["Defense mechanisms are mostly unconscious ways the mind protects itself from anxiety. Each one has a pattern you can learn to spot.","NCLEX gives a short client quote and asks you to name the defense mechanism."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]], "MH Ch. 2": [["Ask about suicide directly. Asking does not put the idea in someone's head, and it is the only way to judge how much danger the client is in.","Suicide risk is a top safety priority, and NCLEX tests the warning signs and the exact question to ask."],["Remove anything the client could use to hurt themselves, keep them in sight, and build a written safety plan with them.","Questions ask which action is the priority once a client says they want to die."],["Try the least restrictive option first: talking, space and choices. Restraints or seclusion are a last resort for immediate danger.","NCLEX tests the order of interventions and the rules for restraint and seclusion."],["Clients in mental health units keep their rights. They can only be held against their will if they are a danger or can't care for themselves.","Questions test admission types, client rights and when you must break confidentiality."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]], "MH Ch. 3": [["Depression is more than sadness. It changes sleep, appetite, energy and thinking for at least 2 weeks.","You need to spot the signs, check for suicide risk and choose the right nursing care."],["Antidepressants take weeks to work. Each class has one dangerous effect you must know.","Medication questions focus on onset time, serotonin syndrome, MAOI diet and overdose risk."],["Bipolar disorder swings between depression and mania. In mania, clients may not sleep, eat or stay safe.","NCLEX tests how to protect a client in acute mania and meet basic needs."],["Lithium works well but the safe range is narrow. Changes in salt and water can push it into the toxic range.","Lithium levels and toxicity are some of the most tested numbers in mental health."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]], "MH Ch. 4": [["Positive symptoms are things added to normal experience, like voices. Negative symptoms are things taken away, like motivation.","NCLEX asks you to sort symptoms and plan care for each type."],["First-generation drugs cause more movement side effects. Second-generation drugs cause more weight gain and high blood sugar.","You need to know which side effects go with which group and what to monitor."],["Antipsychotics can cause movement problems. Some appear in hours, some after years, and one is an emergency.","NCLEX gives you a symptom and asks which side effect it is and what to do."],["Clozapine helps when other drugs fail but can wipe out white blood cells. Watch blood counts and any sign of infection.","Clozapine monitoring and medication adherence are common NCLEX topics."],["The five facts from this chapter you should know cold.","These show up again and again on exams."]]};
+    const plainNow = PLAIN[KEY] ? PLAIN[KEY][sec] : null;
+    const secCards = deck0.filter((c) => c[2] === sec);
+    const termOpen = st.termOpen && secCards.find((c) => c[0] === st.termOpen);
+    let cs = (sec + 1) * 7919 + idx * 104729; const crnd = () => { cs = (cs * 9301 + 49297) % 233280; return cs / 233280; };
+    const checkCards = secCards.slice().sort(() => crnd() - 0.5).slice(0, 2);
+    const chk = st.chk || {};
+    const chkKey = KEY + '|' + sec;
+    const chkAns = chk[chkKey] || {};
+    const chkOpt = 'min-height: 44px; padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 15px; text-align: left; cursor: pointer; color: #0F1B2D; ';
+    const checks = checkCards.map((c, ci) => {
+      const others = deck0.filter((d) => d[0] !== c[0]).sort(() => crnd() - 0.5).slice(0, 2).map((d) => d[0]);
+      const opts = [c[0]].concat(others).sort(() => crnd() - 0.5);
+      const a = chkAns[ci];
+      const answered = a !== undefined;
+      return {
+        prompt: (ci + 1) + '. Which term matches: "' + c[1] + '"?',
+        answered,
+        verdict: answered ? (opts[a] === c[0] ? 'Correct.' : 'Not quite: it\'s ' + c[0] + '.') : '',
+        verdictStyle: 'font-size: 15px; font-weight: 600; color: ' + (answered && opts[a] === c[0] ? '#1F7A4D' : '#B3192E'),
+        options: opts.map((o, oi) => {
+          let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
+          if (answered && o === c[0]) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
+          else if (answered && oi === a) look = 'border: 2px solid #B3192E; background: #FDECEE;';
+          return { label: o, on: answered && oi === a ? 'true' : 'false', style: chkOpt + look, pick: () => { if (!answered) this.setState({ chk: { ...chk, [chkKey]: { ...chkAns, [ci]: oi } } }); } };
+        }),
+        right: answered && opts[a] === c[0]
+      };
+    });
+    const speaking = !!st.speaking;
+    const stopSpeak = () => { try { window.speechSynthesis.cancel(); } catch (e) {} };
+    const go = (i) => {
+      try { window.localStorage.setItem('statrn-chapter', flat[i].num); } catch (e) {}
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      this.setState({ course: course, idx: i, answers: {}, sel: {}, slide: 0, sec: 0, aside: false, speaking: false, termOpen: null, speakMsg: '', fcI: 0, fcFlip: false, fcOrder: null, shareMsg: '' });
+    };
+    const answers = st.answers || {};
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const optBase = 'width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; color: #0F1B2D; ';
+    let right = 0;
+    const qs = note ? note.questions : [];
+    const sel = st.sel || {};
+    const questions = qs.map((q, qi) => {
+      const [prompt, opts, correct, rationale] = q;
+      const multi = Array.isArray(correct);
+      const pick = answers[qi];
+      const answered = pick !== undefined;
+      const isRight = answered && (multi
+        ? (pick.length === correct.length && pick.every((x) => correct.includes(x)))
+        : pick === correct);
+      if (isRight) right += 1;
+      const chosenNow = multi ? (answered ? pick : (sel[qi] || [])) : (answered ? [pick] : []);
+      const answerText = multi ? correct.map((i) => letters[i]).join(', ') : letters[correct];
+      return {
+        number: 'Question ' + (qi + 1) + ' of ' + qs.length + (multi ? ' · Select all that apply' : ''),
+        prompt, rationale, answered,
+        showCheck: multi && !answered,
+        check: () => { if (!answered && (sel[qi] || []).length) { const a = sel[qi].slice().sort(); if (!(a.length === correct.length && a.every((x) => correct.includes(x)))) { const mm = ls('statrn-missed', []); if (!mm.some((m) => m.n === KEY && m.p === prompt)) { mm.push({ n: KEY, p: prompt }); lsSet('statrn-missed', mm); } } this.setState({ answers: { ...answers, [qi]: a } }); } },
+        verdict: answered ? (isRight ? 'Correct.' : (multi ? 'Not quite. The answers are ' : 'Not quite. The answer is ') + answerText + '.') : '',
+        verdictStyle: isRight ? 'color: #1F7A4D' : 'color: #B3192E',
+        options: opts.map((text, i) => {
+          const isCorrect = multi ? correct.includes(i) : i === correct;
+          const chosen = chosenNow.includes(i);
+          let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
+          if (answered && isCorrect) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
+          else if (answered && chosen) look = 'border: 2px solid #B3192E; background: #FDECEE;';
+          else if (!answered && chosen) look = 'border: 2px solid #0F1B2D; background: #EEF1F5; font-weight: 600;';
+          return {
+            label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + letters[i] + '. ' + text,
+            chosen,
+            style: optBase + look,
+            pick: () => {
+              if (answered) return;
+              if (multi) {
+                const cur = sel[qi] || [];
+                const next = cur.includes(i) ? cur.filter((x) => x !== i) : cur.concat(i);
+                this.setState({ sel: { ...sel, [qi]: next } });
+              } else {
+                if (i !== correct) { const mm = ls('statrn-missed', []); if (!mm.some((m) => m.n === KEY && m.p === prompt)) { mm.push({ n: KEY, p: prompt }); lsSet('statrn-missed', mm); } }
+                this.setState({ answers: { ...answers, [qi]: i } });
+              }
+            }
+          };
+        })
+      };
+    });
+    const done = Object.keys(answers).length;
+    if (qs.length && done === qs.length && (prog.best === null || prog.best === undefined || right > prog.best)) { prog.best = right; prog.total = qs.length; progAll[KEY] = prog; lsSet('statrn-progress', progAll); }
+    const navBase = 'min-height: 48px; padding: 0 20px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; ';
+    const navOn = navBase + 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D; cursor: pointer';
+    const navOff = navBase + 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #8A94A3; cursor: default';
+    const hasPrev = idx > 0, hasNext = idx < flat.length - 1;
+    const slides = note && note.slides ? note.slides : [];
+    const slideIdx = Math.min(st.slide || 0, Math.max(slides.length - 1, 0));
+    return {
+      course,
+      num: cur.num,
+      title: cur.title,
+      partTitle: cur.part,
+      hasNotes: !!note,
+      isNotebook: !!(note && note.notebook),
+      nbCh1: key === 'Anatomy & Physiology I|Chapter 1',
+      nbCh2: key === 'Anatomy & Physiology I|Chapter 2',
+      nbCh3: key === 'Anatomy & Physiology I|Chapter 3',
+      nbCh4: key === 'Anatomy & Physiology I|Chapter 4',
+      nbCh5: key === 'Anatomy & Physiology I|Chapter 5',
+      nbCh6: key === 'Anatomy & Physiology I|Chapter 6',
+      nbCh7: key === 'Anatomy & Physiology I|Chapter 7',
+      nbCh8: key === 'Anatomy & Physiology I|Chapter 8',
+      nbCh9: key === 'Anatomy & Physiology I|Chapter 9',
+      nbCh10: key === 'Anatomy & Physiology I|Chapter 10',
+      nbCh11: key === 'Anatomy & Physiology I|Chapter 11',
+      nbCh12: key === 'Anatomy & Physiology I|Chapter 12',
+      nbAtlas: key === 'Anatomy & Physiology I|Atlas A',
+      nbCh13: key === 'Anatomy & Physiology II|Chapter 13',
+      nbCh14: key === 'Anatomy & Physiology II|Chapter 14',
+      nbCh15: key === 'Anatomy & Physiology II|Chapter 15',
+      nbCh16: key === 'Anatomy & Physiology II|Chapter 16',
+      nbCh17: key === 'Anatomy & Physiology II|Chapter 17',
+      nbCh18: key === 'Anatomy & Physiology II|Chapter 18',
+      nbCh19: key === 'Anatomy & Physiology II|Chapter 19',
+      nbCh20: key === 'Anatomy & Physiology II|Chapter 20',
+      nbCh21: key === 'Anatomy & Physiology II|Chapter 21',
+      nbCh22: key === 'Anatomy & Physiology II|Chapter 22',
+      nbCh23: key === 'Anatomy & Physiology II|Chapter 23',
+      nbCh24: key === 'Anatomy & Physiology II|Chapter 24',
+      nbCh25: key === 'Anatomy & Physiology II|Chapter 25',
+      nbCh26: key === 'Anatomy & Physiology II|Chapter 26',
+      nbM1: key === "Mental Health|Chapter 1",
+      nbM2: key === "Mental Health|Chapter 2",
+      nbM3: key === "Mental Health|Chapter 3",
+      nbM4: key === "Mental Health|Chapter 4",
+      hasPdf: !!(note && note.pdf),
+      hasPptx: !!(note && note.pptx),
+      pptxUrl: note && note.pptx ? abs(note.pptx) : '',
+      hasSlides: false,
+      slideSrc: slides.length ? slides[slideIdx] : '',
+      hasSprite: !!(note && note.sprite), noSprite: !(note && note.sprite),
+      spriteStyle: note && note.sprite ? 'display: block; width: 100%; aspect-ratio: 1067 / 600; background-image: url(' + abs(note.sprite) + '); background-repeat: no-repeat; background-size: 100% ' + (slides.length * 100) + '%; background-position: 0 ' + (slides.length > 1 ? (slideIdx / (slides.length - 1) * 100) : 0) + '%' : '',
+      slideAlt: 'Lecture slide ' + (slideIdx + 1) + ' of ' + slides.length + ' for ' + cur.num,
+      slideLabel: 'Slide ' + (slideIdx + 1) + ' of ' + slides.length,
+      slideAtStart: slideIdx === 0,
+      slideAtEnd: slideIdx >= slides.length - 1,
+      slidePrevStyle: slideIdx === 0 ? navOff : navOn,
+      slideNextStyle: slideIdx >= slides.length - 1 ? navOff : navOn,
+      slidePrev: () => { if (slideIdx > 0) this.setState({ slide: slideIdx - 1 }); },
+      slideNext: () => { if (slideIdx < slides.length - 1) this.setState({ slide: slideIdx + 1 }); },
+      pdfUrl: note && note.pdf ? abs(note.pdf) : '',
+      savePdf: saveFile(note && note.pdf ? abs(note.pdf) : '', 'STAT-RN ' + FNAME + ' Student Notes.pdf'),
+      wsUrl: WS[KEY] ? abs(WS[KEY]) : '', hasWs: !!WS[KEY], saveWs: saveFile(WS[KEY] ? abs(WS[KEY]) : '', 'STAT-RN ' + FNAME + ' Worksheet.pdf'),
+      savePptx: saveFile(note && note.pptx ? abs(note.pptx) : '', 'STAT-RN ' + FNAME + ' Instructor Slides.pptx'),
+      dlMsg: st.dlMsg || '',
+      hasDlMsg: !!st.dlMsg,
+      asideOpen: !!st.aside,
+      asideClass: st.aside ? 'ch-aside open' : 'ch-aside',
+      asideLabel: (st.aside ? 'Hide chapters' : 'All chapters') + ' · ' + cur.num,
+      toggleAside: () => this.setState({ aside: !st.aside }),
+      ...secVals,
+      hasSecs: secNames.length > 1,
+      notesTop: (el) => { this._notesTop = el; },
+      secLabel: 'Section ' + (sec + 1) + ' of ' + secNames.length,
+      reviewedLabel: 'Last updated: Dec 2026 \u00b7 Written by a nursing student \u00b7 Double-check with your course materials',
+      reportErr: () => { try { window.localStorage.setItem('statrn-report', 'Error report: ' + cur.num + ', section ' + (sec + 1) + ' (' + (secNames[sec] || '') + '): '); } catch (e) {} },
+      secTabs: secNames.map((name, k) => ({
+        label: (prog.secs.includes(k) && k !== sec ? '✓ ' : '') + (k + 1) + '. ' + name,
+        current: k === sec ? 'step' : 'false',
+        style: pill + (k === sec ? 'border: 1px solid #0F1B2D; background: #0F1B2D; color: #FFFFFF; font-weight: 600' : 'border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D')
+      })).map((t, k) => ({ ...t, pick: () => goSec(k) })),
+      secAtStart: sec === 0,
+      secPrevLabel: sec > 0 ? secNames[sec - 1] : 'Previous',
+      secPrevStyle: secBtn + (sec === 0 ? 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #8A94A3; cursor: default' : 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D'),
+      secPrev: () => { if (sec > 0) goSec(sec - 1); },
+      secNextLabel: sec < secNames.length - 1 ? 'Next: ' + secNames[sec + 1] : 'Take the quiz',
+      secNextStyle: secBtn + 'border: 0; background: #C8102E; color: #FFFFFF',
+      secNext: () => { if (sec < secNames.length - 1) goSec(sec + 1); else toQuiz(); },
+      hasPlainNotes: !!(note && !note.notebook),
+      noNotes: !note,
+      sections: note ? note.sections : [],
+      trap: note ? note.trap : '',
+      tieIn: note ? note.tieIn : '',
+      hasQuiz: qs.length > 0,
+      questions,
+      hasPlain: !!plainNow,
+      plainText: plainNow ? plainNow[0] : '',
+      whyText: plainNow ? plainNow[1] : '',
+      hasTerms: secCards.length > 0,
+      terms: secCards.map((c) => { const on = !!termOpen && termOpen[0] === c[0]; return { term: c[0], on: on ? 'true' : 'false', style: chip + (on ? 'border: 2px solid #E0B800; background: #FFF2A8; font-weight: 600; color: #0F1B2D' : 'border: 1px solid #F2D46B; background: #FFFBEA; color: #0F1B2D'), pick: () => this.setState({ termOpen: on ? null : c[0] }) }; }),
+      hasTermOpen: !!termOpen,
+      termOpenName: termOpen ? termOpen[0] : '',
+      termOpenDef: termOpen ? termOpen[1] : '',
+      hasCheck: checks.length > 0,
+      checks,
+      checkScore: (() => { const n = checks.filter((c) => c.answered).length; return n ? checks.filter((c) => c.right).length + ' of ' + n + ' right' : checks.length + ' quick question' + (checks.length === 1 ? '' : 's'); })(),
+      speaking: speaking ? 'true' : 'false',
+      listenLabel: speaking ? 'Stop reading' : 'Listen to this section',
+      listenStyle: 'display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; ' + (speaking ? 'border: 0; background: #0F1B2D; color: #FFFFFF' : 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D'),
+      speakMsg: st.speakMsg || '', hasSpeakMsg: !!st.speakMsg,
+      listen: () => {
+        if (speaking) { stopSpeak(); this.setState({ speaking: false, speakMsg: '' }); return; }
+        let synth = null; try { synth = window.speechSynthesis; } catch (e) {}
+        if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { this.setState({ speakMsg: 'Read-aloud isn\'t available in this browser.' }); return; }
+        let text = '';
+        try { const nb = document.querySelector('.nb'); text = nb ? nb.innerText : ''; } catch (e) {}
+        text = (plainNow ? 'In plain words. ' + plainNow[0] + ' ' : '') + text.replace(/[•→↳★✎⚠✚·]/g, ' ').replace(/\s+/g, ' ');
+        if (!text.trim()) return;
+        synth.cancel();
+        const chunks = text.match(/[^.!?]+[.!?]*/g) || [text];
+        chunks.forEach((c, ci) => { const u = new SpeechSynthesisUtterance(c.trim()); u.rate = 0.95; if (ci === chunks.length - 1) u.onend = () => this.setState({ speaking: false }); synth.speak(u); });
+        this.setState({ speaking: true, speakMsg: '' });
+      },
+      hasCards: deck0.length > 0,
+      fcHasCard: !!card,
+      fcEmpty: deck0.length > 0 && !card,
+      fcLabel: deck0.length ? (card ? 'Card ' + (fcI + 1) + ' of ' + deck.length + ' · ' : '') + known.filter((t) => deck0.some((c) => c[0] === t)).length + ' of ' + deck0.length + ' known' : '',
+      fcSide: flipped ? 'Meaning' : 'Term',
+      fcText: card ? (flipped ? card[1] : card[0]) : '',
+      fcHint: card ? (flipped ? 'From: ' + (secNames[card[2]] || cur.title) : (known.includes(card[0]) ? '✓ Known · tap to flip' : 'Tap to flip')) : '',
+      fcAria: card ? (flipped ? 'Meaning: ' + card[1] + '. Tap to show the term.' : 'Term: ' + card[0] + '. Tap to show the meaning.') : '',
+      fcCardStyle: 'display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; min-height: 240px; padding: 32px 24px; box-sizing: border-box; border-radius: 16px; cursor: pointer; font: inherit; text-align: center; color: #0F1B2D; box-shadow: 0 10px 28px rgba(15,27,45,0.10); ' + (flipped ? 'border: 2px solid #0F1B2D; background: #FFFFFF;' : 'border: 2px solid #E0B800; background: #FFF2A8;'),
+      fcTextStyle: flipped ? 'font-size: 20px; line-height: 1.5; max-width: 620px' : "font-family: 'Caveat', cursive; font-size: clamp(34px, 3.2vw, 46px); font-weight: 700; line-height: 1.15",
+      fcFlip: () => this.setState({ fcFlip: !flipped }),
+      fcPrev: () => fcMove(-1),
+      fcNext: () => fcMove(1),
+      fcGot: () => mark(true),
+      fcAgain: () => mark(false),
+      goWeak: () => { try { window.localStorage.setItem('statrn-tools-tab', 'weak'); } catch (e) {} },
+      fcAllOn: fcMode === 'all', fcReviewOn: fcMode === 'review',
+      fcAllStyle: fcMode === 'all' ? pillOn : pillOff,
+      fcReviewStyle: fcMode === 'review' ? pillOn : pillOff,
+      fcAll: () => this.setState({ fcMode: 'all', fcI: 0, fcFlip: false }),
+      fcReview: () => this.setState({ fcMode: 'review', fcI: 0, fcFlip: false }),
+      fcShuffle: () => { const o = deck0.map((_, k) => k); for (let a = o.length - 1; a > 0; a--) { const b = Math.floor(Math.random() * (a + 1)); [o[a], o[b]] = [o[b], o[a]]; } this.setState({ fcOrder: o, fcI: 0, fcFlip: false }); },
+      fcReset: () => { const k2 = ls('statrn-known', {}); delete k2[KEY]; lsSet('statrn-known', k2); this.setState({ fcI: 0, fcFlip: false, fcOrder: null, fcMode: 'all' }); },
+      hasProgress: secNames.length > 0,
+      progressLabel: (() => { const n = prog.secs.filter((x) => x < secNames.length).length; return n + ' of ' + secNames.length + ' sections read' + (prog.best !== null && prog.best !== undefined ? ' · Best quiz score ' + prog.best + '/' + prog.total : ''); })(),
+      shareMsg: st.shareMsg || '',
+      hasShareMsg: !!st.shareMsg,
+      share: async () => {
+        const url = (() => { try { return window.location.href; } catch (e) { return ''; } })();
+        const text = 'STAT-RN notes: ' + cur.num + ', ' + cur.title;
+        try { if (navigator.share) { await navigator.share({ title: text, text: text, url: url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+        try { await navigator.clipboard.writeText(text + ' ' + url); this.setState({ shareMsg: 'Link copied' }); } catch (e) { this.setState({ shareMsg: 'Copy this page\'s address to share it' }); }
+      },
+      scoreLabel: done === 0 ? '0 of ' + qs.length + ' answered' : right + ' of ' + done + ' correct',
+      resetQuiz: () => this.setState({ answers: {}, sel: {} }),
+      noPrev: !hasPrev, noNext: !hasNext,
+      prevLabel: hasPrev ? flat[idx - 1].num : 'Previous',
+      nextLabel: hasNext ? flat[idx + 1].num : 'Next',
+      prevStyle: hasPrev ? navOn : navOff,
+      nextStyle: hasNext ? navOn : navOff,
+      goPrev: () => { if (hasPrev) go(idx - 1); },
+      goNext: () => { if (hasNext) go(idx + 1); },
+      chapterParts: (() => { let n = 0; return CHAPTERS[course].map((p) => ({ title: p.title, chapters: p.chapters.map((x) => { const i = n++; const here = i === idx; const ready = !!NOTES[course + '|' + x.num]; return { num: x.num, title: x.title, current: here ? 'page' : 'false', tag: here ? 'Here' : (progAll[x.num] && progAll[x.num].best != null ? 'Quiz ' + progAll[x.num].best + '/' + progAll[x.num].total : ''), tagStyle: 'font-size: 11px; font-weight: 600; white-space: nowrap; color: ' + (here ? '#B3192E' : '#1F7A4D'), style: 'display: flex; flex-direction: column; gap: 2px; width: 100%; padding: 10px 12px; min-height: 44px; box-sizing: border-box; border: 0; font: inherit; font-size: 14px; line-height: 1.35; text-align: left; cursor: pointer; color: #0F1B2D; ' + (here ? 'background: #FDECEE; font-weight: 600;' : 'background: #FFFFFF;'), pick: () => { if (!here) { go(i); try { window.scrollTo(0, 0); } catch (e) {} } } }; }) })); })()
+    };
+  }
+}
+</script>
+</body>
+</html>

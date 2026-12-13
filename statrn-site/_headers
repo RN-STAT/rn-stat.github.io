@@ -32,6 +32,12 @@
 /files/pharmacology/worksheets/*
   Content-Disposition: attachment
 
+/files/fundamentals/notes/*
+  Content-Disposition: attachment
+
+/files/mental-health/slides/*
+  Content-Disposition: attachment
+
 /files/pediatrics/notes/*
   Content-Disposition: attachment
 
@@ -54,6 +60,9 @@
   Content-Disposition: attachment
 
 /files/pharmacology/slides/*
+  Content-Disposition: attachment
+
+/files/fundamentals/slides/*
   Content-Disposition: attachment
 
 /files/med-surg-2/notes/*
@@ -81,6 +90,15 @@
   Content-Disposition: attachment
 
 /files/critical-care/notes/*
+  Content-Disposition: attachment
+
+/files/mental-health/notes/*
+  Content-Disposition: attachment
+
+/files/fundamentals/worksheets/*
+  Content-Disposition: attachment
+
+/files/mental-health/worksheets/*
   Content-Disposition: attachment
 
 /files/other/worksheets/*
