@@ -7,12 +7,24 @@ Shared look for the five guide generators (Disease, Pharm, OB, Peds, Priority). 
 - `apply.py`: patches a guide's `gen.py` to use the style (keeps `gen.pre-restyle.py`).
 - `build.sh`: builds draft PDFs and runs the layout checks. It ships nothing.
 - `fitcheck.py`: reports the text size on each topic page.
-- `ship.py`: puts the drafts into the source tree with the published cover and the "Watch it move" video pages. Run the site build after it.
+- `cover.py`: the front cover and the chapter (section) covers, in the A&P lab booklet cover style. `icons.json` holds the flat icons as path data.
+- `coverchk.py`: checks every front cover and chapter cover (text present, list clear of the anatomy card and the side tabs).
+- `ship.py`: puts the drafts into the source tree and re-adds the "Watch it move" video pages. Run the site build after it.
 
-Order: `apply.py` → `build.sh` → check the drafts → `ship.py` → refresh the shop preview images → site build → deploy.
+Order: `apply.py` → `build.sh` → `coverchk.py` → check the drafts → `ship.py` → refresh the shop preview images → `mockups.py` → site build → deploy.
 
 Live since 2026-12-13.
 
 ## A&P lab booklets and workbook
 
 `aplab.py` edits those PDFs in place: the "Lab practical trap" box becomes brand red and the side tabs move inside a 0.25 in printer margin. It compares every page before and after and reports any change outside those areas. `mockups.py` refreshes the laptop-and-phone shop images for any product whose sample page changed.
+
+## Front cover and chapter covers
+
+The five guides share the A&P lab booklet cover: navy page, red circle with a flat white icon, 2027 edition tag, big title, yellow EKG line, red lower band. Chapter covers use the same top (section tag, title, icon) and list the topics with page numbers on the red band; a short list gets bigger type. On a chapter cover the open side tab is yellow so it shows on both navy and red (each guide's `tabs.py`).
+
+- Text and icon per guide: `COVER` and `SECTION_ICON` in `cover.py`.
+- Icons: Health Icons (healthicons.org), public domain (CC0 1.0). Each guide's references page credits them.
+- Shop images to refresh after a cover change: the product's `cover` image (page 1 at 640 x 828) and its `devices` mockup (`mockups.py` swaps the cover on the laptop and the phone).
+
+Live since 2026-12-13.

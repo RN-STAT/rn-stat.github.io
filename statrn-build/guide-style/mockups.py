@@ -1,4 +1,4 @@
-"""Refresh the 'devices' shop mockups (laptop + phone) after a product's pages change.
+"""Refresh the 'devices' shop mockups (laptop + phone) after a product's pages or front cover change.
 Finds the old sample page inside each mockup, measures the exact page edges, and puts the new page render there.
 Always starts from the saved original mockup, so it is safe to run again."""
 import pymupdf, cv2, numpy as np, json, re, os, shutil, sys
@@ -6,6 +6,7 @@ S='/tmp/claude-0/s/414127098523/scratchpad/'; R=S+'src4/STAT-RN-site/'
 m=json.load(open(R+'assets-map.json'))
 c=json.loads(re.search(r'const CATALOG = (\[.*?\]);',open(R+'design/Shop.dc.html').read()).group(1))
 PAGE={'disease':7,'pharmguide':5,'ob':38,'peds':21,'priority':10,'ap1':8,'ap2':9,'apwork':8}   # sample page shown, 1-based
+COVER={'disease','pharmguide','ob','peds','priority'}   # products whose front cover changed too
 def render(doc,i,w):
     p=doc[i]; z=w/p.rect.width; pm=p.get_pixmap(matrix=pymupdf.Matrix(z,z)); a=np.frombuffer(pm.samples,dtype=np.uint8).reshape(pm.h,pm.w,pm.n)[:,:,:3]
     return cv2.cvtColor(a,cv2.COLOR_RGB2BGR)
@@ -59,4 +60,34 @@ for x in c:
             cs,_=cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE); fill=np.zeros_like(mask); cv2.drawContours(fill,cs,-1,1,-1)
             fill=cv2.erode(fill,np.ones((3,3),np.uint8)); m3=cv2.merge([fill]*3).astype(bool); reg[m3]=tn[:hh][m3]
             found.append((name,round(v,2),'page',(x0,top,pw,hh),'visible',round(float(fill.mean()),2)))
+    if x['id'] in COVER:
+        # front cover (page 1): on the laptop's left page and at the top of the phone screen
+        for name,(a0,a1),wr in (('laptop',(0,int(W*0.5)),range(262,290)),('phone',(int(W*0.68),W),range(172,198))):
+            bst=locate(mock[:,a0:a1],old,0,wr,1.0); assert bst and bst[0]>0.6,(x['id'],name,'cover',bst)
+            v,w,(lx,ly)=bst; lx+=a0; h=round(w*792/612)
+            # exact edges from the cover's red lower band
+            red=(mock[:,:,2]>150)&(mock[:,:,1]<70)&(mock[:,:,0]<90)
+            r0,r1=ly+int(h*0.72),min(H-1,ly+h+8)
+            cols=[c_ for c_ in range(max(0,lx-8),min(W,lx+w+8)) if red[r0:r1,c_].mean()>0.5]; x0,x1=min(cols),max(cols)
+            rows=[r_ for r_ in range(r0,r1) if red[r_,x0+3:x1-3].mean()>0.5]; bot=max(rows)
+            pw=x1-x0+1; tn=render(new,0,pw); ph=tn.shape[0]; top=bot-ph+1
+            assert abs(pw-w)<=4 and abs(top-ly)<=4,(x['id'],name,'cover edges',pw,w,top,ly)
+            reg=res[top:top+ph,x0:x0+pw]
+            if name=='laptop': reg[:]=tn
+            else:
+                # keep the phone body (rounded corners, camera notch): pixels that match the bezel color
+                bez=np.median(mock[r0:bot,max(0,x0-5):x0-1].reshape(-1,3),axis=0)
+                src=mock[top:top+ph,x0:x0+pw].astype(int)
+                body=(np.abs(src-bez).max(axis=2)<=10).astype(np.uint8)
+                n_,lab,st,_=cv2.connectedComponentsWithStats(body,connectivity=8); keep=np.zeros_like(body)
+                for k in range(1,n_):
+                    xx,yy,ww,hh2,ar=st[k]
+                    if ar>=120 and yy<ph*0.2:                           # corners and notch sit in the top fifth
+                        comp=(lab==k).astype(np.uint8)
+                        if xx>0 and yy>0 and xx+ww<pw:                  # the notch: drop specks of old text stuck to its edge
+                            comp=cv2.morphologyEx(comp,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(9,9)))
+                        keep|=comp
+                keep=cv2.dilate(keep,np.ones((3,3),np.uint8))
+                m3=cv2.merge([1-keep]*3).astype(bool); reg[m3]=tn[m3]
+            found.append((name,'cover',round(v,2),(x0,top,pw,ph)))
     cv2.imwrite(f,res,[cv2.IMWRITE_JPEG_QUALITY,90]); print(x['id'],found)

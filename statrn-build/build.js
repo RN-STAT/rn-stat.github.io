@@ -1277,15 +1277,23 @@ function versionAssets() {
       media++; return pre + url + '?v=' + hashOf(abs) + '"';
     });
     const out3 = out2.replace(/(["'])(\/pathopharm\/media\/[^"'?#]+\.(?:mp4|jpg))\1/g, (m, q, url) => { const abs = path.join(OUT, url); if (!fs.existsSync(abs)) return m; media++; return q + url + '?v=' + hashOf(abs) + q; });
-    if (out3 !== h) { fs.writeFileSync(f, out3); pages++; }
+    const out4 = verImg(out3);
+    if (out4 !== h) { fs.writeFileSync(f, out4); pages++; }
   };
-  let media = 0;
+  let media = 0, imgs = 0;
+  /* Shop preview images (covers, sample pages, device mockups) keep their names when a product is redesigned
+     and files are cached 7 days, so a content hash makes browsers fetch the new picture at once. */
+  const IMG = /(["'])((?:(?:\.\.\/)+|https:\/\/www\.statrneducation\.com\/|@ROOT@|\/)?)(files\/(?:shop|ap-lab)\/[A-Za-z0-9_\-]+\.jpg)\1/g;
+  const verImg = (h) => h.replace(IMG, (m, q, pre, rel) => { const abs = path.join(OUT, rel); if (!fs.existsSync(abs)) return m; imgs++; return q + pre + rel + '?v=' + hashOf(abs) + q; });
+  /* The catalog script holds the image paths: version them first, before script hashes are taken. */
+  const cj = path.join(OUT, 'js', 'catalog.js');
+  if (fs.existsSync(cj)) { const h = fs.readFileSync(cj, 'utf8'), o = verImg(h); if (o !== h) fs.writeFileSync(cj, o); }
   /* Page scripts can hold media URLs too (Study tools hard-topic videos): version those first, before script hashes are taken. */
   const pj = path.join(OUT, 'js', 'pages');
   if (fs.existsSync(pj)) for (const n of fs.readdirSync(pj)) { if (!n.endsWith('.js')) continue; const f = path.join(pj, n), h = fs.readFileSync(f, 'utf8');
     const o = h.replace(/(["'])(\/pathopharm\/media\/[^"'?#]+\.(?:mp4|jpg))\1/g, (m, q, url) => { const abs = path.join(OUT, url); if (!fs.existsSync(abs)) return m; media++; return q + url + '?v=' + hashOf(abs) + q; });
     if (o !== h) fs.writeFileSync(f, o); }
-  walk(OUT); console.log('versioned', refs, 'script/style refs and', media, 'video/poster refs in', pages, 'pages');
+  walk(OUT); console.log('versioned', refs, 'script/style refs,', media, 'video/poster refs and', imgs, 'shop image refs in', pages, 'pages');
 }
 
 main();

@@ -39,5 +39,14 @@ for g in sys.argv[1:]:
     note = '<p class="small" style="margin-top:7pt">Scan the code in the bottom corner of a page with your phone camera. It opens the free STAT-RN notes and quizzes for the course, or a 1-minute video when the page has one.</p>\n'
     t = t[:m.start(2)] + key + note + t[m.start(2):]
     t = once(t, "open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'fit.js')).read()", 'G.FIT')
+    # front cover + chapter covers in the A&P cover style (gstyle/cover.py)
+    m = re.search(r"out\.append\(f\'\'\'<section class=\"pg cover\">.*?</section>\'\'\'\)", t, re.S)
+    assert m and '<section class="pg' not in m.group(0)[30:], g + ' cover'
+    t = t[:m.start()] + "out.append(G.cover(GUIDE, total, LOGOW))" + t[m.end():]
+    m = re.search(r"    return f\'\'\'<section class=\"pg div\">.*?</section>\'\'\'\n", t, re.S)
+    assert m and m.group(0).count('<section') == 1, g + ' divider'
+    t = t[:m.start()] + "    return G.divider(GUIDE, i, name, INTRO[name], items, pages, vhbox, LOGOW)\n" + t[m.end():]
+    if g == 'pg':  # the blood drop picture was only on the old chapter cover
+        t = once(t, ' 000660,', '')
     open(p, 'w').write(t)
     print(g, 'patched')

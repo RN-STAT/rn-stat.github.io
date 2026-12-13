@@ -32,3 +32,10 @@ python3 qr/stamp.py <built Pathopharm page html> $(python3 -c "import json;print
 ```
 
 `qr/map.json` lists which videos go on which chapter; `qr/chapter-rels.json` lists the 166 notes and worksheets that carry a video page. The stamp always starts from the plain copy, so it is safe to run twice.
+
+## Shop images and caching
+
+Files under `/files/` are cached by browsers for 7 days. Shop preview images (covers, sample pages, device mockups in `files/shop/` and `files/ap-lab/`) keep their names when a product is redesigned, so the build adds a content hash (`?v=`) to every link to them, in pages and in `js/catalog.js`. Replace an image in place, rebuild, and browsers fetch the new picture at once.
+
+Check: `node chk/shopimages.js https://www.statrneducation.com/` (run from the build tools folder) loads the home page, the shop, every product page and the cart on desktop and phone, and reports broken images, links without a version, and sideways overflow.
+

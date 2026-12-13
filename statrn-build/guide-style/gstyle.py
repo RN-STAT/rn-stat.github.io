@@ -10,6 +10,8 @@ E = html.escape
 SITE = 'https://www.statrneducation.com'
 import os
 FIT = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fit.js')).read()
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cover as COV
 
 CSS = """
 /* ---- restyle: color code, lead-ins, QR corner slot ---- */
@@ -59,6 +61,9 @@ table.nums tr.ok td:last-child { color: #14532D; padding-right: 6pt; border-radi
 .pg.t2 .hook, .pg.t2 .trap { padding: 7pt 11pt }
 .pg.t2 table.nums td { padding-top: 2.6pt; padding-bottom: 2.6pt }
 """
+CSS += COV.CSS
+cover = COV.cover
+divider = COV.divider
 
 TRI = '<svg viewBox="0 0 18 16" aria-hidden="true"><path d="M9 1 L17 15 H1 Z" fill="#FFFFFF"/><rect x="8.1" y="5.6" width="1.8" height="5" fill="#C8102E"/><rect x="8.1" y="11.6" width="1.8" height="1.8" fill="#C8102E"/></svg>'
 TRAP_K = f'<span class="k">{TRI}TEST TRAP</span>'
