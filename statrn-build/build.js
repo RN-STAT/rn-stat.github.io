@@ -523,6 +523,9 @@ fs.mkdirSync(path.join(OUT, 'css'), { recursive: true });
 copyDir(path.join(HERE, 'static', 'fonts'), path.join(OUT, 'fonts'));
 fs.writeFileSync(path.join(OUT, 'css', 'site.css'), '/* STAT-RN styles, collected from the design pages. Fonts are self-hosted (SIL Open Font License). */\n' + fs.readFileSync(path.join(HERE, 'static', 'fonts.css'), 'utf8') + '\n' + HEAD.css + '\n' + fs.readFileSync(path.join(HERE, 'static', 'extra.css'), 'utf8'));
 
+/* Social profiles. The footer of every design already links TikTok and Instagram; YouTube is added at build time. */
+const YOUTUBE_URL = 'https://www.youtube.com/@StudywithSTATRN';
+const ORG_LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'STAT-RN', url: SITE + '/', logo: SITE + '/icon-512.png', sameAs: ['https://www.tiktok.com/@studywithstatrn', 'https://www.instagram.com/studywithstatrn/', YOUTUBE_URL] }) + '</script>\n';
 function headHtml(p) {
   const url = SITE + '/' + p.path;
   return `<!doctype html>
@@ -541,7 +544,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${p.ogImage || SITE + '/media/hero-poster2.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C8102E">
+${p.path === '' ? ORG_LD : ''}<meta name="theme-color" content="#C8102E">
 <link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${p.root}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="${p.root}favicon-96.png" sizes="96x96" type="image/png">
@@ -745,6 +748,11 @@ function chapterFilesUnderMenu(name, t) {
 }
 function designTemplate(name, root) {
   let t = toTemplate(plainDownloads(D[name].body));
+  {
+    /* Add the YouTube channel right after the Instagram link in the footer. */
+    const ig = /(<a href="https:\/\/www\.instagram\.com\/studywithstatrn\/"[^>]*style="display: inline-flex;[^"]*"[^>]*>[\s\S]*?<\/a>)/;
+    if (ig.test(t)) t = t.replace(ig, (m) => m + '\n<a href="' + YOUTUBE_URL + '" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: #FFFFFF; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF5A6E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.5v5l4.5-2.5z" fill="#FF5A6E"></path></svg>YouTube @StudywithSTATRN</a>');
+  }
   if (TEMPLATE_FIX[name]) t = TEMPLATE_FIX[name](t);
   if (CHAPTER_NAMES.has(name)) t = chapterFilesUnderMenu(name, t);
   if (CHAPTER_NAMES.has(name)) {
