@@ -56,7 +56,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -760,6 +760,7 @@ const RUNTIME = fs.readFileSync(path.join(HERE, 'static', 'js', 'dc-runtime.js')
 fs.mkdirSync(path.join(OUT, 'js', 'pages'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'js', 'dc-runtime.js'), RUNTIME);
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'forms.js'), path.join(OUT, 'js', 'forms.js'));
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'ngn.js'), path.join(OUT, 'js', 'ngn.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'checkout.js'), path.join(OUT, 'js', 'checkout.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'analytics.js'), path.join(OUT, 'js', 'analytics.js'));
 
@@ -856,6 +857,9 @@ function main() {
     'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.'));
   writePage(page('PedsDose', 'study-tools/peds-dose/', 'Pediatric mg/kg safe-dose calculator | Peds med math | STAT-RN',
     'Free pediatric safe-dose calculator for nursing students: convert lb to kg, find the mg/kg safe range, compare the order, check the max dose and volume, with read-along steps and safety checks.'));
+  writePage(page('NGN', 'study-tools/next-gen/', 'Next Gen NCLEX case studies | Bowtie, matrix and highlight practice | STAT-RN',
+    'Free Next Gen NCLEX unfolding case studies for nursing students: read the patient chart, then answer highlight, matrix, drop-down, bowtie and select-all items with real NGN partial-credit scoring.',
+    { extraBody: '<script defer src="../../js/ngn.js"></script>\n' }));
   if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
     'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
   if (SHOP) writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
