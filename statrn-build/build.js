@@ -761,6 +761,16 @@ fs.mkdirSync(path.join(OUT, 'js', 'pages'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'js', 'dc-runtime.js'), RUNTIME);
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'forms.js'), path.join(OUT, 'js', 'forms.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'ngn.js'), path.join(OUT, 'js', 'ngn.js'));
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'backup.js'), path.join(OUT, 'js', 'backup.js'));
+{ /* case list for course, chapter and video links, read from the NGN engine */
+  const vm = require('vm'); const win = { addEventListener() {} };
+  const sb = { window: win, document: { readyState: 'complete', getElementById() { return null; }, documentElement: {} }, MutationObserver: function () { this.observe = () => {}; }, setTimeout() {}, localStorage: null };
+  vm.runInNewContext(fs.readFileSync(path.join(HERE, 'static', 'js', 'ngn.js'), 'utf8'), sb);
+  const list = win.STATRN_NGN.cases.map((c) => ({ id: c.id, title: c.title, course: c.course, video: c.video || '', links: c.links || [] }));
+  if (list.length < 10) throw new Error('NGN case list looks wrong');
+  fs.writeFileSync(path.join(OUT, 'js', 'ngn-links.js'), fs.readFileSync(path.join(HERE, 'static', 'js', 'ngn-links.js'), 'utf8').replace('__NGN_LINKS__', JSON.stringify(list)));
+}
+const NGN_LINKS = '<script defer src="/js/ngn-links.js"></script>\n';
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'checkout.js'), path.join(OUT, 'js', 'checkout.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'analytics.js'), path.join(OUT, 'js', 'analytics.js'));
 
@@ -849,12 +859,12 @@ function main() {
   writePage(page('FutureRN', 'future-rn/', 'Future RN | From nursing student to new grad nurse | STAT-RN',
     'Future RN: the road from nursing student to new grad nurse, from the maker of STAT-RN.'));
   writePage(page('Pathopharm', 'videos/', 'Videos | STAT-RN in motion: free 1-minute nursing animations | STAT-RN',
-    'Free 1-minute nursing animations for every course: how each body organ works, NCLEX favorite diseases like DKA, shock, stroke and sepsis, and key drug classes, each with a test trap.'));
+    'Free 1-minute nursing animations for every course: how each body organ works, NCLEX favorite diseases like DKA, shock, stroke and sepsis, and key drug classes, each with a test trap.', { extraBody: NGN_LINKS }));
   copyDir(path.join(HERE, 'static', 'pathopharm', 'media'), path.join(OUT, 'pathopharm', 'media'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
     'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
-    'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.'));
+    'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.', { extraBody: '<script defer src="/js/backup.js"></script>\n' }));
   writePage(page('PedsDose', 'study-tools/peds-dose/', 'Pediatric mg/kg safe-dose calculator | Peds med math | STAT-RN',
     'Free pediatric safe-dose calculator for nursing students: convert lb to kg, find the mg/kg safe range, compare the order, check the max dose and volume, with read-along steps and safety checks.'));
   writePage(page('NGN', 'study-tools/next-gen/', 'Next Gen NCLEX case studies | Bowtie, matrix and highlight practice | STAT-RN',
@@ -874,7 +884,7 @@ function main() {
     const slug = COURSE_SLUG[course];
     const vals = writePage(page('Course', slug + '/', `${course} | Free nursing study notes | STAT-RN`,
       `Free ${course} study notes for nursing students: notebook-style chapter notes, slides, downloads, flashcards and NCLEX-style quizzes with rationales.`,
-      { identity: { 'statrn-course': course } }));
+      { identity: { 'statrn-course': course }, extraBody: NGN_LINKS }));
     const design = CHAPTER_DESIGN[course];
     if (!design) continue;
     // chapter list from the chapter design itself
@@ -905,7 +915,7 @@ function main() {
       writePage(page(design, pth, `${ch.num}: ${ch.title} | ${course} | STAT-RN`,
         ready ? `Free ${short} ${ch.num} notes on ${ch.title}: notebook-style notes by section, slides, downloads, flashcards and an NCLEX-style quiz with rationales.`
           : `${short} ${ch.num}, ${ch.title}: free STAT-RN study notes and an NCLEX-style quiz are coming soon.`,
-        { identity, template: box.innerHTML }));
+        { identity, template: box.innerHTML, extraBody: NGN_LINKS }));
     }
     console.log(course, flat.length, 'chapters');
   }

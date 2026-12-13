@@ -936,7 +936,7 @@
     var g = el('div', 'pq-badges');
     BADGES.forEach(function (b) { var on = !!P.badges[b[0]], d = el('div', 'pq-badge' + (on ? '' : ' off')); d.appendChild(el('span', null, b[1])); d.appendChild(el('strong', null, b[2] + (on ? '' : ' (locked)'))); d.appendChild(el('div', null, b[3])); g.appendChild(d); });
     bd.appendChild(g); w.appendChild(bd);
-    w.appendChild(el('p', 'pq-note', 'Your progress is saved only on this device. XP counts in Just me and two-phone games.'));
+    w.appendChild(el('p', 'pq-note', 'Your progress is saved only on this device. To move it, use Export progress at the bottom of the Study tools page. XP counts in Just me and two-phone games.'));
     var row = el('div', 'pq-row');
     row.appendChild(btn('Back to setup', 'pq-dark', function () { loading(setup); }));
     row.appendChild(btn('Reset my stats', 'pq-line', function () { if (confirm('Reset your level, badges and stats on this device?')) { try { localStorage.removeItem(PROF_KEY); localStorage.removeItem('statrn-pq-best'); } catch (e) {} statsScreen(); } }));

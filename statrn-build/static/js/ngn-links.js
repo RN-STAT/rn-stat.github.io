@@ -1,0 +1,75 @@
+/* STAT-RN: links Next Gen case studies into course pages, chapter pages and the Videos page.
+ * The case list is filled in at build time from ngn.js. */
+(function () {
+  'use strict';
+  var D = __NGN_LINKS__;
+  var NGN = '/study-tools/next-gen/';
+  var CSS = '.ngx{margin:0 auto 28px;max-width:1200px;padding:0 clamp(16px,4vw,48px);box-sizing:border-box}' +
+    '.ngx-box{padding:20px 22px;border:1px solid #E1E5EB;border-left:5px solid #C8102E;border-radius:14px;background:#fff;display:flex;flex-direction:column;gap:12px}' +
+    '.ngx-k{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B3192E}' +
+    '.ngx h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.25;color:#0F1B2D}' +
+    '.ngx p{margin:0;font-size:15px;line-height:1.55;color:#3D4757}' +
+    '.ngx-list{display:flex;flex-wrap:wrap;gap:10px}' +
+    '.ngx a.ngx-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#C8102E;color:#fff;font-weight:600;font-size:15px;text-decoration:none}' +
+    '.ngx a.ngx-alt{background:#fff;color:#0F1B2D;border:1.5px solid #C5CCD6}' +
+    '.ngx a:focus-visible,.ngx-try:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
+    '.ngx-try{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:14.5px;font-weight:600;color:#B3192E;text-decoration:underline}';
+
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function link(c, alt) { var a = el('a', 'ngx-go' + (alt ? ' ngx-alt' : ''), alt ? c.title + ' →' : 'Try the case: ' + c.title + ' →'); a.href = NGN + '#case-' + c.id; return a; }
+
+  function box(id, kicker, title, text, cases) {
+    var s = el('section', 'ngx'); s.id = id; s.setAttribute('aria-labelledby', id + '-h');
+    var b = el('div', 'ngx-box');
+    b.appendChild(el('span', 'ngx-k', kicker));
+    var h = el('h2', null, title); h.id = id + '-h'; b.appendChild(h);
+    b.appendChild(el('p', null, text));
+    var l = el('div', 'ngx-list');
+    cases.forEach(function (c) { l.appendChild(link(c, cases.length > 1)); });
+    b.appendChild(l); s.appendChild(b);
+    return s;
+  }
+
+  /* put a section before the anchor's top-level section, so it sits between page blocks */
+  function place(node, anchor) {
+    var top = anchor;
+    var root = document.getElementById('dc-root') || document.body;
+    while (top.parentNode && top.parentNode !== root && top.parentNode.tagName !== 'MAIN' && top.parentNode !== document.body) top = top.parentNode;
+    top.parentNode.insertBefore(node, top);
+  }
+
+  function run() {
+    var m = /^\/([a-z0-9-]+)\/(?:chapter-(\d+)\/)?$/.exec(location.pathname);
+    if (m && m[1] !== 'videos') {
+      var course = m[1], ch = m[2] ? +m[2] : 0;
+      var hits = D.filter(function (c) { return c.links.some(function (l) { return l[0] === course && (!ch || l[1] === ch); }); });
+      if (!hits.length) return;
+      var id = ch ? 'ngx-apply' : 'ngx-strip';
+      if (document.getElementById(id)) return;
+      var anchor = document.getElementById(ch ? 'flashcards' : 'quiz') || document.getElementById('quiz');
+      if (!anchor) return;
+      var n = ch ? box(id, 'Apply it', 'Next Gen case study for this chapter', 'Use what you just studied on a client: read the chart, then answer 6 NCLEX-style items (highlight, matrix, drop-down and bowtie).', hits)
+        : box(id, 'Case studies for this course', 'Practice clinical judgment', 'Next Gen NCLEX-style cases built on this course. Each one takes about 10 minutes.', hits);
+      place(n, anchor);
+    }
+    if (location.pathname === '/videos/') {
+      D.forEach(function (c) {
+        if (!c.video) return;
+        var card = document.getElementById('v-' + c.video);
+        if (!card || card.querySelector('.ngx-try')) return;
+        var a = el('a', 'ngx-try', 'Try the case study →'); a.href = NGN + '#case-' + c.id;
+        a.setAttribute('aria-label', 'Try the case study: ' + c.title);
+        var body = card.querySelector(':scope > div') || card;
+        body.appendChild(a);
+      });
+    }
+  }
+
+  function boot() {
+    if (!document.getElementById('ngx-css')) { var st = el('style'); st.id = 'ngx-css'; st.textContent = CSS; document.head.appendChild(st); }
+    setTimeout(run, 0);
+    var t = null;
+    new MutationObserver(function () { if (t) return; t = setTimeout(function () { t = null; run(); }, 60); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();

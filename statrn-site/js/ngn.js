@@ -39,7 +39,7 @@
         { kind: 'highlight', prompt: 'Read the 0800 nurse\'s note. Highlight the findings that need immediate follow-up.',
           parts: ['Client admitted yesterday with ', ['community-acquired pneumonia', 0], '. Daughter says the client ', ['"isn\'t making sense today"', 1], '. ', ['Oriented to person only', 1], '; normally oriented x4. ', ['Crackles in the right lower lobe', 0], '. ', ['Productive cough with yellow-green sputum', 0], '. ', ['Voided 100 mL since 0200', 1], '. ', ['Rates pleuritic chest pain 3/10', 0], '.'],
           why: 'New confusion is a change from baseline and a sign of poor brain perfusion. 100 mL in 6 hours is about 17 mL/h, below 0.5 mL/kg/h (35 mL/h for 70 kg), so the kidneys are underperfused. Crackles, colored sputum and mild pleuritic pain are expected with pneumonia.' },
-        { kind: 'cloze', prompt: 'Complete the sentence using the chart.',
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence using the chart.',
           text: 'The client is most likely developing {0}, shown by {1} along with the low blood pressure and new confusion.',
           blanks: [[['sepsis', 'a pulmonary embolism', 'heart failure', 'dehydration only'], 0], [['a lactate of 3.1 mmol/L', 'a glucose of 168 mg/dL', 'crackles in the right lower lobe', 'a platelet count of 210,000'], 0]],
           why: 'Infection plus organ dysfunction is sepsis. A lactate above 2 means tissues are not getting enough oxygen. Stress raises glucose, and crackles fit the pneumonia, but neither shows organ dysfunction. Platelets are normal.' },
@@ -182,7 +182,7 @@
         { kind: 'highlight', prompt: 'Read the 2200 note. Highlight the findings that need immediate follow-up.',
           parts: ['Roommate says the client ', ['ran out of insulin 2 days ago', 1], '. Vomiting since last night, with belly pain. ', ['Drowsy', 1], ' but answers questions. Fruity breath odor. ', ['Deep, rapid respirations', 1], '. ', ['Dry mucous membranes', 1], '. ', ['Plays intramural soccer', 0], '. ', ['Allergic to penicillin', 0], '.'],
           why: 'No insulin for 2 days in type 1 diabetes leads to ketoacidosis. Drowsiness, Kussmaul breathing and dry membranes show acidosis and fluid loss. Activity level and a penicillin allergy don\'t need follow-up right now.' },
-        { kind: 'cloze', prompt: 'Complete the sentences using the labs.',
+        { kind: 'cloze', link: true, prompt: 'Complete the sentences using the labs.',
           text: 'These findings are consistent with {0} because of {1}. The deep, rapid breathing helps {2}.',
           blanks: [[['diabetic ketoacidosis (DKA)', 'hyperosmolar hyperglycemic state (HHS)', 'hypoglycemia', 'gastroenteritis'], 0], [['a pH of 7.18 with positive ketones', 'a glucose over 400 alone', 'a sodium of 131', 'a heart rate of 124'], 0], [['blow off CO₂ to raise the pH', 'hold on to CO₂', 'raise oxygen levels', 'lower the potassium'], 0]],
           why: 'DKA = high glucose + ketones + metabolic acidosis (pH below 7.30, low bicarbonate, high anion gap). HHS has much higher glucose with little or no ketones or acidosis. Kussmaul breathing is respiratory compensation for metabolic acidosis.' },
@@ -207,6 +207,367 @@
     }
   ];
 
+  /* ---------------------------------------------------------------- more cases */
+  CASES = CASES.concat([
+    {
+      id: 'pph', course: 'OB', title: 'Heavy bleeding after birth', video: 'ob-postpartum-hemorrhage', links: [['ob-maternal-newborn', 10]],
+      who: 'A 32-year-old G3P3 client, 1 hour after a vaginal birth of a 4.3 kg (9 lb 8 oz) baby after an 18-hour labor with oxytocin. History: mild asthma. 1300.',
+      chart: {
+        notes: [
+          { at: 0, time: '1300', text: 'Fundus boggy, 2 cm above the umbilicus and deviated to the right. Saturated a peripad in 15 minutes. Has not voided since the birth. Client says she feels "a little lightheaded." Breastfed for 20 minutes after birth. Second-degree laceration repaired; small amount of perineal swelling.' },
+          { at: 4, time: '1400', text: 'Fundus firmed with massage, then became boggy again. Bladder emptied with a straight catheter (450 mL). Quantified blood loss now 1,200 mL. Client pale, cool and clammy, and says "something is wrong."' },
+          { at: 5, time: '1700', text: 'Methylergonovine and tranexamic acid given. 2 units of packed red blood cells transfused. Fundus firm, midline, at the umbilicus. Lochia rubra, small.' }
+        ],
+        vitals: [
+          { at: 0, time: '1300', rows: [['Blood pressure', '108/68 mm Hg (prenatal 118/74)'], ['Heart rate', '104/min'], ['Respirations', '20/min'], ['Temperature', '37.4 °C (99.3 °F)'], ['SpO₂', '98% on room air']] },
+          { at: 4, time: '1400', rows: [['Blood pressure', '88/52 mm Hg'], ['Heart rate', '128/min'], ['Respirations', '24/min'], ['SpO₂', '96% on room air']] },
+          { at: 5, time: '1700', rows: [['Blood pressure', '112/70 mm Hg'], ['Heart rate', '92/min'], ['Pad count', '1 pad in 2 hours'], ['Urine output', '15 mL/h for 2 hours']] }
+        ],
+        labs: [
+          { at: 0, time: 'Admission', rows: [['Hemoglobin', '11.8 g/dL (before birth)'], ['Platelets', '220,000/mm³'], ['Blood type', 'O positive']] },
+          { at: 4, time: '1400', rows: [['Hemoglobin', '8.1 g/dL'], ['Type and crossmatch', '2 units ready']] }
+        ],
+        orders: [
+          { at: 3, text: 'Oxytocin 30 units in 500 mL at 125 mL/h; may increase per protocol. Fundal massage. Quantify blood loss. Methylergonovine 0.2 mg IM if bleeding continues and BP below 140/90. Carboprost 250 mcg IM per protocol (check contraindications). Tranexamic acid 1 g IV. Second large-bore IV. Type and crossmatch 2 units.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 1300 note. Highlight the findings that need immediate follow-up.',
+          parts: [['Fundus boggy', 1], ', 2 cm above the umbilicus and ', ['deviated to the right', 1], '. ', ['Saturated a peripad in 15 minutes', 1], '. Has not voided since the birth. Client feels ', ['"a little lightheaded"', 1], '. ', ['Breastfed for 20 minutes after birth', 0], '. ', ['Second-degree laceration repaired', 0], '; ', ['small amount of perineal swelling', 0], '.'],
+          why: 'A boggy fundus and a pad soaked in 15 minutes mean heavy bleeding. A fundus pushed to one side usually means a full bladder, which keeps the uterus from contracting. Lightheadedness can be an early sign of blood loss. Breastfeeding helps (it releases oxytocin), and a repaired laceration with mild swelling is expected.' },
+        { kind: 'matrix', prompt: 'For each finding, choose what it points to.',
+          cols: ['Hemorrhage', 'Full bladder', 'Expected after birth'],
+          rows: [['Boggy fundus', 0], ['Pad soaked in 15 minutes', 0], ['Heart rate 104/min', 0], ['Fundus deviated to the right', 1], ['Temperature 37.4 °C', 2], ['Mild perineal swelling', 2]],
+          why: 'Tachycardia is an early sign of blood loss; BP often stays normal until a large loss. A displaced fundus points to a full bladder. A temperature up to 38 °C in the first 24 hours can come from dehydration after labor.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The client is most likely experiencing {0}, as shown by {1}.',
+          blanks: [[['postpartum hemorrhage from uterine atony', 'bleeding from a cervical laceration', 'a normal amount of lochia', 'a uterine infection'], 0], [['a boggy fundus with heavy bleeding', 'the repaired laceration', 'a temperature of 37.4 °C', 'breastfeeding after birth'], 0]],
+          why: 'Atony (the uterus not contracting) causes most postpartum hemorrhages. Risk factors here: a large baby, a long labor and oxytocin use. Bleeding with a firm fundus would point to a laceration instead.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take now? Select all that apply.',
+          opts: [['Massage the fundus until it is firm', 1], ['Empty the bladder', 1], ['Increase the oxytocin infusion per protocol', 1], ['Weigh pads to quantify blood loss', 1], ['Stop breastfeeding for 24 hours', 0], ['Place the client in high Fowler\'s position', 0], ['Start a second large-bore IV', 1]],
+          why: 'Massage, an empty bladder and oxytocin help the uterus contract. Weighing pads gives a real number (1 g = 1 mL). Breastfeeding releases oxytocin, so it helps. If she becomes hypotensive, keep her flat with legs raised rather than sitting up.' },
+        { kind: 'matrix', prompt: 'It is 1400. Review the new note, vitals and labs. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Activate the hemorrhage protocol and call the provider', 0], ['Give methylergonovine 0.2 mg IM as ordered', 0], ['Give carboprost as ordered', 1], ['Prepare to transfuse packed red blood cells', 0], ['Give tranexamic acid as ordered', 0], ['Sit the client upright to help her breathe', 1]],
+          why: 'A blood loss of 1,000 mL or more with signs of shock is a hemorrhage emergency. Methylergonovine is safe here because her BP is low, not high. Carboprost can cause bronchospasm, so it is avoided in asthma. Tranexamic acid works best within 3 hours of birth.' },
+        { kind: 'matrix', prompt: 'It is 1700. For each finding, choose whether the client has improved or not improved.',
+          cols: ['Improved', 'Not improved'],
+          rows: [['Fundus firm and midline at the umbilicus', 0], ['1 pad in 2 hours', 0], ['BP 112/70 mm Hg', 0], ['Heart rate 92/min', 0], ['Urine output 15 mL/h', 1]],
+          why: 'The uterus is contracting and bleeding has slowed. Urine output below 30 mL/h shows the kidneys are still underperfused after a large blood loss. Report it and keep tracking intake and output.' }
+      ]
+    },
+    {
+      id: 'digoxin', course: 'Pharmacology', title: 'Seeing halos on digoxin', video: 'digoxin', links: [['pharmacology', 4], ['med-surg-1', 6]],
+      who: 'A 78-year-old client with heart failure and atrial fibrillation. Takes digoxin 0.25 mg daily, furosemide 40 mg twice a day and lisinopril. Medical unit, 1000.',
+      chart: {
+        notes: [
+          { at: 0, time: '1000', text: 'Admitted with 3 days of nausea and poor appetite. Says lights have "yellow-green halos." Daughter says the client has been confused since yesterday. Takes all pills with breakfast. Walks with a cane. Trace ankle edema, less than last month.' },
+          { at: 4, time: '1600', text: 'Monitor alarm. Client dizzy and pale. Rhythm shows complete heart block.' },
+          { at: 5, time: 'Next day', text: 'Digoxin immune fab given yesterday. Nausea gone; no halos. Client says, "If I miss a digoxin, I\'ll just take 2 the next day."' }
+        ],
+        vitals: [
+          { at: 0, time: '1000', rows: [['Apical pulse', '52/min, irregular (counted 1 full minute)'], ['Blood pressure', '104/62 mm Hg'], ['Respirations', '18/min'], ['SpO₂', '95% on room air'], ['Weight', '2 kg less than 3 days ago']] },
+          { at: 4, time: '1600', rows: [['Heart rate', '36/min'], ['Blood pressure', '78/44 mm Hg'], ['SpO₂', '93% on room air']] },
+          { at: 5, time: 'Next day', rows: [['Heart rate', '72/min, irregular'], ['Blood pressure', '118/70 mm Hg']] }
+        ],
+        labs: [
+          { at: 0, time: '0930', rows: [['Digoxin level', '2.8 ng/mL (0.5–2.0)'], ['Potassium', '2.9 mEq/L (3.5–5.0)'], ['Magnesium', '1.5 mg/dL (1.7–2.2)'], ['Creatinine', '1.8 mg/dL (baseline 1.1)'], ['Sodium', '138 mEq/L (135–145)']] },
+          { at: 5, time: 'Next day', rows: [['Potassium', '4.0 mEq/L'], ['Magnesium', '2.0 mg/dL'], ['Creatinine', '1.3 mg/dL']] }
+        ],
+        orders: [
+          { at: 3, text: 'Hold digoxin. Hold furosemide. Potassium chloride 10 mEq IV over 1 hour x 4 doses by infusion pump. Magnesium sulfate 2 g IV. Continuous cardiac monitoring. Repeat electrolytes and digoxin level in 6 hours. Digoxin immune fab per pharmacy for a life-threatening dysrhythmia.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 1000 note. Highlight the findings that need immediate follow-up.',
+          parts: ['Admitted with ', ['3 days of nausea and poor appetite', 1], '. Says lights have ', ['"yellow-green halos"', 1], '. ', ['Confused since yesterday', 1], '. ', ['Takes all pills with breakfast', 0], '. ', ['Walks with a cane', 0], '. ', ['Trace ankle edema, less than last month', 0], '.'],
+          why: 'Nausea, loss of appetite, visual changes (yellow-green halos, blurred vision) and confusion are classic signs of digoxin toxicity. Older adults often show GI and neuro signs first. Taking pills with breakfast and less edema don\'t need urgent action.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it raises the risk of digoxin toxicity.',
+          cols: ['Raises the risk', 'Does not raise the risk'],
+          rows: [['Potassium 2.9 mEq/L', 0], ['Magnesium 1.5 mg/dL', 0], ['Creatinine 1.8 mg/dL', 0], ['Age 78', 0], ['SpO₂ 95%', 1], ['Sodium 138 mEq/L', 1]],
+          why: 'Low potassium and low magnesium make the heart more sensitive to digoxin. Digoxin leaves through the kidneys, so a rising creatinine lets it build up. Older adults clear it more slowly. Normal sodium and SpO₂ don\'t change the risk.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The client\'s symptoms are most likely caused by {0}, made worse by {1}.',
+          blanks: [[['digoxin toxicity', 'a heart failure flare', 'a stroke', 'food poisoning'], 0], [['low potassium from the furosemide', 'the lisinopril raising sodium', 'taking pills with food', 'using a cane'], 0]],
+          why: 'Loop diuretics like furosemide waste potassium and magnesium. Low potassium is the most common trigger for digoxin toxicity, even when the dose hasn\'t changed.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Hold the digoxin', 1], ['Start continuous cardiac monitoring', 1], ['Give IV potassium by infusion pump, no faster than ordered', 1], ['Give potassium chloride IV push to correct it fast', 0], ['Give the digoxin with food to ease the nausea', 0], ['Hold the next furosemide dose as ordered', 1], ['Encourage a high-sodium diet', 0]],
+          why: 'Never give potassium IV push: it can stop the heart. Use a pump, usually no faster than 10 mEq/h on a medical unit. Holding the digoxin and the diuretic stops the buildup while electrolytes are replaced.' },
+        { kind: 'matrix', prompt: 'It is 1600. Review the new note and vitals. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Call the rapid response team', 0], ['Prepare digoxin immune fab as ordered', 0], ['Prepare atropine and transcutaneous pacing', 0], ['Give the scheduled 1700 digoxin dose', 1], ['Walk the client to the bathroom', 1]],
+          why: 'Complete heart block with a heart rate of 36 and low BP is a life-threatening dysrhythmia from digoxin toxicity. Digoxin immune fab binds the drug. Follow the bradycardia steps while it is prepared. Keep the client in bed.' },
+        { kind: 'matrix', prompt: 'It is the next day. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['Heart rate 72/min', 0], ['Potassium 4.0 mEq/L', 0], ['No halos, nausea gone', 0], ['BP 118/70 mm Hg', 0], ['"If I miss a digoxin, I\'ll just take 2 the next day."', 1]],
+          why: 'The toxicity has resolved. Never double a missed digoxin dose: take it if remembered within about 12 hours, otherwise skip it. Also teach to check the pulse, report nausea or vision changes, and keep potassium-rich foods in the diet while on the diuretic.' }
+      ]
+    },
+    {
+      id: 'stroke', course: 'Critical Care', title: 'Sudden slurred speech', video: 'stroke', links: [['med-surg-2', 4], ['critical-care', 8]],
+      who: 'A 66-year-old client with hypertension and type 2 diabetes, brought to the emergency department by a spouse. 0850.',
+      chart: {
+        notes: [
+          { at: 0, time: '0850', text: 'Spouse says the client was talking normally at breakfast at 0815, then suddenly had slurred speech and could not lift the right arm. Right facial droop. Wears reading glasses. Had oatmeal for breakfast. Takes metformin. Not on blood thinners.' },
+          { at: 4, time: '1015', text: 'Alteplase infusing (started 0945). Family member gave the client a sip of water; client coughed and drooled. Speech still slurred.' },
+          { at: 5, time: 'Next day 0800', text: 'Right arm now lifts against gravity. Speech clearer. Failed the bedside swallow screen again this morning: coughed with water. CT shows no bleeding.' }
+        ],
+        vitals: [
+          { at: 0, time: '0850', rows: [['Blood pressure', '196/108 mm Hg'], ['Heart rate', '88/min, irregular'], ['Respirations', '18/min'], ['SpO₂', '96% on room air'], ['NIH Stroke Scale', '12']] },
+          { at: 4, time: '1015', rows: [['Blood pressure', '192/112 mm Hg'], ['Heart rate', '84/min'], ['NIH Stroke Scale', '11']] },
+          { at: 5, time: 'Next day', rows: [['Blood pressure', '158/88 mm Hg'], ['Heart rate', '80/min'], ['NIH Stroke Scale', '5']] }
+        ],
+        labs: [
+          { at: 0, time: '0855', rows: [['Glucose (point of care)', '142 mg/dL'], ['Platelets', '230,000/mm³'], ['INR', '1.0']] },
+          { at: 3, time: '0920', rows: [['CT head without contrast', 'No bleeding']] }
+        ],
+        orders: [
+          { at: 3, text: 'Alteplase 0.9 mg/kg IV (10% bolus, rest over 60 minutes) once BP is below 185/110. Labetalol 10–20 mg IV for BP above 185/110 before alteplase, and above 180/105 after. Neuro checks and BP every 15 minutes. NPO until a swallow screen is passed. No aspirin, anticoagulants, NG tube or IM injections for 24 hours.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 0850 note. Highlight the findings that need immediate follow-up.',
+          parts: ['Talking normally at breakfast at 0815, then suddenly had ', ['slurred speech', 1], ' and ', ['could not lift the right arm', 1], '. ', ['Right facial droop', 1], '. ', ['Wears reading glasses', 0], '. ', ['Had oatmeal for breakfast', 0], '. ', ['Takes metformin', 0], '.'],
+          why: 'Sudden facial droop, arm weakness and speech changes are stroke signs (BE-FAST). The 0815 time is the "last known well" time, which decides who can get clot-busting drugs. Glasses, breakfast and metformin don\'t need urgent follow-up.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it is expected with a left-hemisphere stroke.',
+          cols: ['Expected', 'Not expected'],
+          rows: [['Right arm weakness', 0], ['Right facial droop', 0], ['Trouble speaking (aphasia)', 0], ['Ignoring the left side of the body', 1], ['Impulsive behavior with poor safety awareness', 1]],
+          why: 'The left hemisphere controls the right side of the body and, in most people, language. Left-side neglect and impulsiveness are typical of a right-hemisphere stroke.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The priority is to {0} because {1}.',
+          blanks: [[['get a CT of the head without contrast', 'give aspirin 325 mg', 'give a sip of water to test swallowing', 'insert a nasogastric tube'], 0], [['bleeding in the brain must be ruled out before alteplase', 'aspirin works within minutes', 'the client needs nutrition', 'the client may be dehydrated'], 0]],
+          why: 'Ischemic and hemorrhagic strokes look the same at the bedside. A noncontrast CT rules out bleeding, because alteplase would make a bleed worse. Alteplase is given within 4.5 hours of last known well.' },
+        { kind: 'sata', prompt: 'Review the CT result and orders. Which actions should the nurse plan? Select all that apply.',
+          opts: [['Keep the client NPO until a swallow screen is passed', 1], ['Give labetalol to bring the BP below 185/110 before alteplase', 1], ['Check neuro status and BP every 15 minutes', 1], ['Give aspirin 325 mg now', 0], ['Lower the BP to 120/80 right away', 0], ['Avoid IM injections and new needle sticks if possible', 1], ['Give oral medicines in applesauce', 0]],
+          why: 'BP must be below 185/110 to start alteplase and below 180/105 after. Lowering it too far can extend the stroke. No antiplatelets or anticoagulants for 24 hours after alteplase, and avoid invasive procedures because of bleeding risk.' },
+        { kind: 'matrix', prompt: 'It is 1015. Review the new note and vitals. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Give labetalol as ordered for BP above 180/105', 0], ['Keep the client NPO and teach the family why', 0], ['Continue neuro checks every 15 minutes', 0], ['Insert an NG tube for medicines', 1], ['Give aspirin now that alteplase has started', 1]],
+          why: 'BP above 180/105 during or after alteplase raises the risk of brain bleeding, so treat it. Coughing and drooling with water show aspiration risk: stay NPO until a formal swallow screen. No NG tube or aspirin for 24 hours.' },
+        { kind: 'matrix', prompt: 'It is the next morning. For each finding, choose whether the client has improved or not improved.',
+          cols: ['Improved', 'Not improved'],
+          rows: [['BP 158/88 mm Hg', 0], ['Right arm lifts against gravity', 0], ['NIH Stroke Scale 5', 0], ['CT shows no bleeding', 0], ['Coughs with water on the swallow screen', 1]],
+          why: 'Strength, speech and the stroke scale have improved without bleeding. Dysphagia continues, so the client stays NPO and needs a speech-language pathology evaluation before eating or drinking.' }
+      ]
+    },
+    {
+      id: 'aki', course: 'Med-Surg I', title: 'Kidneys shutting down after a stomach bug', video: 'aki', links: [['med-surg-1', 8], ['critical-care', 10]],
+      who: 'A 70-year-old client, 68 kg, with 3 days of vomiting and diarrhea. Takes lisinopril and ibuprofen 800 mg three times a day for arthritis. 1100.',
+      chart: {
+        notes: [
+          { at: 0, time: '1100', text: 'Urine output 60 mL in the last 8 hours, dark amber. Reports muscle weakness and says "my heart feels like it\'s skipping." Mucous membranes dry. Lives with spouse. Got a flu shot this fall.' },
+          { at: 4, time: 'Day 2, 0900', text: 'Received 2.5 L IV fluid. Urine output 20 mL/h for 4 hours. Crackles in both lung bases. New confusion. Weight up 3 kg since admission.' },
+          { at: 5, time: 'Day 3', text: 'Hemodialysis completed yesterday. Oriented x4. Client asks, "Can I go back to my ibuprofen for my knees at home?"' }
+        ],
+        vitals: [
+          { at: 0, time: '1100', rows: [['Blood pressure', '96/58 mm Hg'], ['Heart rate', '56/min'], ['Respirations', '20/min'], ['SpO₂', '96% on room air'], ['Weight', '68 kg']] },
+          { at: 4, time: 'Day 2', rows: [['Blood pressure', '148/90 mm Hg'], ['Heart rate', '62/min'], ['Respirations', '26/min'], ['SpO₂', '90% on room air'], ['Weight', '71 kg']] },
+          { at: 5, time: 'Day 3', rows: [['Blood pressure', '130/80 mm Hg'], ['SpO₂', '95% on room air'], ['Weight', '68.5 kg']] }
+        ],
+        labs: [
+          { at: 0, time: '1030', rows: [['Potassium', '6.8 mEq/L (3.5–5.0)'], ['Creatinine', '3.4 mg/dL (baseline 1.0)'], ['BUN', '62 mg/dL (10–20)'], ['Bicarbonate', '17 mEq/L (22–26)'], ['Sodium', '134 mEq/L (135–145)'], ['ECG', 'Peaked T waves']] },
+          { at: 4, time: 'Day 2', rows: [['Potassium', '6.2 mEq/L'], ['Creatinine', '4.6 mg/dL'], ['BUN', '90 mg/dL'], ['Bicarbonate', '14 mEq/L']] },
+          { at: 5, time: 'Day 3', rows: [['Potassium', '4.6 mEq/L'], ['BUN', '38 mg/dL'], ['Bicarbonate', '22 mEq/L']] }
+        ],
+        orders: [
+          { at: 3, text: 'Continuous cardiac monitoring. Calcium gluconate 1 g IV over 10 minutes. Regular insulin 10 units IV with dextrose 50% 50 mL. Albuterol 10 mg nebulized. Sodium zirconium cyclosilicate 10 g PO. Glucose every hour x 6. Hold lisinopril and ibuprofen. 0.9% sodium chloride 500 mL bolus, then 100 mL/h. Strict intake and output, daily weight.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 1100 note and the medicine list. Highlight the findings that need immediate follow-up.',
+          parts: [['Takes ibuprofen 800 mg three times a day', 1], '. ', ['Urine output 60 mL in the last 8 hours', 1], ', dark amber. Reports ', ['muscle weakness', 1], ' and says ', ['"my heart feels like it\'s skipping"', 1], '. ', ['Lives with spouse', 0], '. ', ['Got a flu shot this fall', 0], '.'],
+          why: 'About 7.5 mL/h is far below 0.5 mL/kg/h (34 mL/h). Weakness and palpitations suggest high potassium. Daily high-dose NSAIDs reduce blood flow to the kidneys, especially with dehydration and an ACE inhibitor.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it is a likely cause of the kidney injury or a result of it.',
+          cols: ['Likely cause', 'Result of the injury'],
+          rows: [['3 days of vomiting and diarrhea', 0], ['Daily ibuprofen', 0], ['Lisinopril while dehydrated', 0], ['Potassium 6.8 mEq/L', 1], ['Bicarbonate 17 mEq/L', 1], ['BUN 62 mg/dL', 1]],
+          why: 'Fluid loss lowers kidney blood flow (prerenal), and NSAIDs and ACE inhibitors make it worse by changing blood flow in and out of the glomerulus. When the kidneys fail, they can\'t clear potassium, acid or urea.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The priority problem is {0}, as shown by {1}.',
+          blanks: [[['hyperkalemia', 'fluid overload', 'hyponatremia', 'hypoglycemia'], 0], [['peaked T waves with a potassium of 6.8', 'a sodium of 134', 'a BP of 96/58', 'dark amber urine'], 0]],
+          why: 'Potassium above 6.5 with ECG changes can cause deadly dysrhythmias. The heart comes first, before the kidney numbers.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Give calcium gluconate first to protect the heart', 1], ['Give IV insulin with dextrose', 1], ['Check glucose every hour after the insulin', 1], ['Hold the ibuprofen and lisinopril', 1], ['Suggest a salt substitute for flavor', 0], ['Encourage bananas and orange juice', 0], ['Keep the client on a cardiac monitor', 1]],
+          why: 'Calcium stabilizes the heart muscle but doesn\'t lower potassium. Insulin and albuterol shift potassium into cells; binders remove it. Insulin can cause hypoglycemia, so check glucose. Salt substitutes and bananas add potassium.' },
+        { kind: 'matrix', prompt: 'It is day 2. Review the new note, vitals and labs. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Notify the provider and anticipate dialysis', 0], ['Ask the provider to stop or reduce the IV fluids', 0], ['Raise the head of the bed and give oxygen', 0], ['Give another 1 L fluid bolus', 1], ['Give ibuprofen for the knee pain', 1]],
+          why: 'The kidneys are not responding to fluids: low output, fluid overload (crackles, weight up 3 kg, SpO₂ 90%), high potassium, worse acidosis and new confusion from uremia. These are reasons for dialysis (remember AEIOU: acidosis, electrolytes, intoxication, overload, uremia).' },
+        { kind: 'matrix', prompt: 'It is day 3. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['Potassium 4.6 mEq/L', 0], ['SpO₂ 95% on room air', 0], ['Weight down 2.5 kg', 0], ['Oriented x4', 0], ['Asks to restart ibuprofen at home', 1]],
+          why: 'Dialysis corrected the potassium, fluid and confusion. The question shows a teaching need: avoid NSAIDs, which can injure the kidneys again. Ask the provider about other pain options.' }
+      ]
+    },
+    {
+      id: 'heart-failure', course: 'Critical Care', title: 'Can\'t breathe lying down', video: 'heart-failure', links: [['critical-care', 5], ['med-surg-1', 6]],
+      who: 'A 64-year-old client with heart failure (ejection fraction 25%). Stopped taking furosemide a week ago because "it makes me pee too much." Emergency department, 0300.',
+      chart: {
+        notes: [
+          { at: 0, time: '0300', text: 'Woke up gasping and can\'t lie flat. Coughing pink, frothy sputum. Crackles to the tops of both lungs. 3+ pitting edema to the knees. Anxious and restless. Wears dentures. Lives alone with a cat. Got a flu shot this fall.' },
+          { at: 4, time: '0600', text: 'On BiPAP. Urine output 1,400 mL since 0300. Client reports leg cramps.' },
+          { at: 5, time: 'Next day', text: 'On 2 L nasal cannula. Crackles only in the bases. Slept on 1 pillow. Client says, "I\'ll skip my water pill on days I have to go somewhere."' }
+        ],
+        vitals: [
+          { at: 0, time: '0300', rows: [['Blood pressure', '172/98 mm Hg'], ['Heart rate', '118/min'], ['Respirations', '32/min'], ['SpO₂', '86% on room air'], ['Weight', '4 kg above dry weight']] },
+          { at: 4, time: '0600', rows: [['Blood pressure', '92/56 mm Hg'], ['Heart rate', '104/min'], ['Respirations', '22/min'], ['SpO₂', '94% on BiPAP']] },
+          { at: 5, time: 'Next day', rows: [['Blood pressure', '118/72 mm Hg'], ['Heart rate', '88/min'], ['SpO₂', '96% on 2 L'], ['Weight', '2.5 kg less than admission']] }
+        ],
+        labs: [
+          { at: 0, time: '0310', rows: [['BNP', '1,850 pg/mL (< 100)'], ['Potassium', '4.1 mEq/L'], ['Sodium', '132 mEq/L'], ['Troponin', 'Normal']] },
+          { at: 4, time: '0600', rows: [['Potassium', '3.2 mEq/L'], ['Magnesium', '1.8 mg/dL']] }
+        ],
+        orders: [
+          { at: 3, text: 'BiPAP. Furosemide 80 mg IV now. Nitroglycerin infusion 10 mcg/min, titrate per protocol; hold for systolic BP below 100. Indwelling urinary catheter, hourly output. Potassium and magnesium at 0600. Daily weight. 2 g sodium diet, 1.5 L fluid restriction.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 0300 note. Highlight the findings that need immediate follow-up.',
+          parts: [['Can\'t lie flat', 1], '. ', ['Coughing pink, frothy sputum', 1], '. ', ['Crackles to the tops of both lungs', 1], '. 3+ pitting edema to the knees. ', ['Anxious and restless', 1], '. ', ['Wears dentures', 0], '. ', ['Lives alone with a cat', 0], '. ', ['Got a flu shot this fall', 0], '.'],
+          why: 'Orthopnea, pink frothy sputum and crackles high in the lungs mean fluid is flooding the alveoli. Restlessness and anxiety can be early signs of hypoxia.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'The client is most likely experiencing {0}, as shown by {1}.',
+          blanks: [[['acute pulmonary edema from heart failure', 'pneumonia', 'a pulmonary embolism', 'an asthma attack'], 0], [['pink, frothy sputum with crackles to the tops of the lungs', 'a normal troponin', 'a sodium of 132', 'living alone'], 0]],
+          why: 'Stopping the diuretic plus a failing left ventricle backs fluid up into the lungs. A BNP this high supports heart failure as the cause of the shortness of breath.' },
+        { kind: 'matrix', prompt: 'For each action, choose whether to do it now or whether it can wait.',
+          cols: ['Do now', 'Can wait'],
+          rows: [['Sit the client upright with legs down', 0], ['Apply oxygen and prepare for BiPAP', 0], ['Give IV furosemide as ordered', 0], ['Teach a low-sodium diet', 1], ['Refer to cardiac rehab', 1]],
+          why: 'Airway and breathing come first. Sitting up with the legs down reduces the blood returning to the heart. Oxygen, positive pressure and a diuretic treat the fluid in the lungs. Teaching waits until the client can breathe and learn.' },
+        { kind: 'sata', prompt: 'Review the orders. Which actions should the nurse take? Select all that apply.',
+          opts: [['Give furosemide 80 mg IV', 1], ['Start the nitroglycerin infusion and check BP often', 1], ['Measure urine output every hour', 1], ['Give a 1 L fluid bolus for the fast heart rate', 0], ['Lay the client flat for the chest x-ray', 0], ['Weigh the client every day on the same scale', 1], ['Give the furosemide by mouth to save the IV', 0]],
+          why: 'IV furosemide works faster and more reliably than oral when the gut is swollen. Nitroglycerin lowers preload and afterload. Fluids would add to the overload, and lying flat would worsen breathing.' },
+        { kind: 'matrix', prompt: 'It is 0600. Review the new note, vitals and labs. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Notify the provider of the potassium of 3.2', 0], ['Give potassium replacement as ordered', 0], ['Hold the nitroglycerin per protocol for the low BP', 0], ['Give another furosemide 80 mg IV now', 1], ['Take off the BiPAP because SpO₂ is 94%', 1]],
+          why: 'Big diuresis has lowered potassium (leg cramps) and BP. Systolic BP below 100 is the hold point for nitroglycerin. More diuretic now would worsen both. Weaning BiPAP is done with the provider and respiratory therapist, not on one reading.' },
+        { kind: 'matrix', prompt: 'It is the next day. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['SpO₂ 96% on 2 L', 0], ['Crackles only in the bases', 0], ['Weight down 2.5 kg', 0], ['Slept on 1 pillow', 0], ['"I\'ll skip my water pill on days I have to go somewhere."', 1]],
+          why: 'Oxygenation, lung sounds, weight and orthopnea have improved. The statement shows a teaching need: don\'t skip the diuretic. Take it in the morning so it\'s done working by afternoon, and call for a weight gain of 1 kg (2 lb) in a day or 2 kg (5 lb) in a week.' }
+      ]
+    },
+    {
+      id: 'peds-dehydration', course: 'Peds', title: 'Toddler with vomiting and diarrhea', video: 'peds-dehydration', links: [['pediatrics', 22]],
+      who: 'An 18-month-old with 2 days of vomiting and diarrhea. Weighed 12 kg at a clinic visit last week. Pediatric unit, 1000.',
+      chart: {
+        notes: [
+          { at: 0, time: '1000', text: 'Parent says 1 wet diaper in the last 12 hours, 6 watery stools today and 4 episodes of vomiting. Sleepy but wakes to voice. Cries without tears. Sunken eyes; dry mucous membranes. Up to date on vaccines. Goes to daycare. Likes apple juice.' },
+          { at: 4, time: '1400', text: 'Vomited each attempt of oral rehydration solution. Now hard to wake. Hands and feet cool and mottled. No wet diaper since admission.' },
+          { at: 5, time: '1800', text: '2 boluses given; on IV maintenance fluids. Awake and playing. 2 wet diapers since 1500. Parent is giving apple juice and soda "to keep fluids up."' }
+        ],
+        vitals: [
+          { at: 0, time: '1000', rows: [['Weight', '11 kg'], ['Heart rate', '162/min'], ['Respirations', '32/min'], ['Blood pressure', '90/56 mm Hg'], ['Capillary refill', '3 seconds'], ['Temperature', '38.3 °C (100.9 °F)']] },
+          { at: 4, time: '1400', rows: [['Heart rate', '178/min'], ['Respirations', '36/min'], ['Blood pressure', '76/48 mm Hg'], ['Capillary refill', '4 seconds']] },
+          { at: 5, time: '1800', rows: [['Heart rate', '128/min'], ['Blood pressure', '94/58 mm Hg'], ['Capillary refill', '2 seconds']] }
+        ],
+        labs: [
+          { at: 0, time: '1015', rows: [['Sodium', '137 mEq/L (135–145)'], ['Potassium', '3.4 mEq/L (3.5–5.0)'], ['Bicarbonate', '17 mEq/L (22–26)'], ['Glucose', '78 mg/dL']] },
+          { at: 4, time: '1405', rows: [['Glucose (point of care)', '64 mg/dL']] }
+        ],
+        orders: [
+          { at: 3, text: 'Oral rehydration solution 100 mL/kg over 4 hours, given in small, frequent amounts. Ondansetron 0.15 mg/kg PO once (max 4 mg). Strict intake and output; weigh diapers. If ORS fails: 0.9% sodium chloride 20 mL/kg IV bolus and call the provider.' }
+        ]
+      },
+      items: [
+        { kind: 'highlight', prompt: 'Read the 1000 note. Highlight the findings that need immediate follow-up.',
+          parts: [['1 wet diaper in the last 12 hours', 1], ', 6 watery stools today and 4 episodes of vomiting. ', ['Sleepy but wakes to voice', 1], '. ', ['Cries without tears', 1], '. ', ['Sunken eyes', 1], '; dry mucous membranes. ', ['Up to date on vaccines', 0], '. ', ['Goes to daycare', 0], '. ', ['Likes apple juice', 0], '.'],
+          why: 'Low urine output, no tears, sunken eyes and a less alert toddler are signs of significant dehydration. Daycare explains the exposure but doesn\'t need action now.' },
+        { kind: 'matrix', prompt: 'For each finding, choose whether it is a sign of dehydration or normal for an 18-month-old.',
+          cols: ['Sign of dehydration', 'Normal for age'],
+          rows: [['Heart rate 162/min', 0], ['Capillary refill 3 seconds', 0], ['Weight 11 kg (12 kg last week)', 0], ['Respirations 32/min', 1], ['BP 90/56 mm Hg', 1]],
+          why: 'A toddler\'s resting heart rate is about 98–140, so 162 is tachycardia. Capillary refill should be under 2 seconds. Respirations of 24–40 and this BP are normal for age. In children, BP drops late, so a normal BP doesn\'t rule out dehydration.' },
+        { kind: 'cloze', link: true, prompt: 'Complete the sentence.',
+          text: 'A weight loss of {0} means the child has {1} dehydration.',
+          blanks: [[['about 8%', 'about 3%', 'about 15%', 'about 1%'], 0], [['moderate', 'mild', 'severe', 'no'], 0]],
+          why: '1 kg lost ÷ 12 kg = about 8%. Mild is under 5%, moderate is about 6–9%, and severe is 10% or more. Each 1 kg lost is about 1 L of fluid.' },
+        { kind: 'cloze', prompt: 'Use the orders and the child\'s current weight (11 kg). Complete the plan.',
+          text: 'The child needs {0} of oral rehydration solution over 4 hours, given as {1}. The ondansetron dose is {2}.',
+          blanks: [[['1,100 mL', '550 mL', '110 mL', '2,200 mL'], 0], [['5 mL by syringe or spoon every 1–2 minutes', 'a full bottle every hour', 'apple juice mixed with water', 'large sips whenever the child wants'], 0], [['1.65 mg', '0.15 mg', '4 mg', '16.5 mg'], 0]],
+          why: '100 mL/kg × 11 kg = 1,100 mL. Small, frequent amounts stay down better after vomiting. 0.15 mg/kg × 11 kg = 1.65 mg, under the 4 mg max. Juice and soda have too much sugar and can worsen diarrhea.' },
+        { kind: 'matrix', prompt: 'It is 1400. Review the new note, vitals and glucose. Choose whether each action is indicated or not indicated now.',
+          cols: ['Indicated', 'Not indicated'],
+          rows: [['Call the provider or rapid response team', 0], ['Prepare a 20 mL/kg 0.9% sodium chloride bolus (220 mL)', 0], ['Treat the low glucose per protocol', 0], ['Keep pushing oral solution by bottle', 1], ['Give a bolus of D5W', 1]],
+          why: 'Lethargy, cool mottled skin, capillary refill of 4 seconds and low BP mean hypovolemic shock. Give an isotonic bolus (never a dextrose-only fluid, which can drop the sodium). Low glucose is common in children who can\'t keep food down.' },
+        { kind: 'matrix', prompt: 'It is 1800. For each finding, choose whether the treatment has been effective or not effective.',
+          cols: ['Effective', 'Not effective'],
+          rows: [['Heart rate 128/min', 0], ['Capillary refill 2 seconds', 0], ['2 wet diapers since 1500', 0], ['Awake and playing', 0], ['Parent giving apple juice and soda', 1]],
+          why: 'Perfusion and hydration are back. Teach the parent to use oral rehydration solution and the child\'s usual diet. Sugary drinks pull water into the gut and can make diarrhea worse.' }
+      ]
+    }
+  ]);
+
+  /* existing cases: where they link in the courses */
+  var LINKS = { sepsis: [['med-surg-1', 5], ['med-surg-2', 10]], preeclampsia: [['ob-maternal-newborn', 4]], bronchiolitis: [['pediatrics', 21]], dka: [['med-surg-2', 1]] };
+  CASES.forEach(function (c) { if (!c.links) c.links = LINKS[c.id] || []; });
+
+  /* ---------------------------------------------------------------- standalone items
+   * On the NCLEX, bowtie and trend items stand alone (not inside a 6-item case). */
+  var SETS = [
+    { id: 'bowtie', title: 'Standalone bowtie items', blurb: '5 single items, like test day: pick the condition, 2 actions and 2 things to monitor.', items: [
+      { kind: 'bowtie', course: 'Med-Surg II', who: 'A client receiving IV cefazolin for 5 minutes says, "My throat feels tight." Hives on the chest, wheezing, BP 82/50 mm Hg, heart rate 124/min.',
+        prompt: 'Complete the bowtie.',
+        cond: ['Anaphylaxis', 'Panic attack', 'Asthma attack', 'Red man syndrome'], condAns: 0,
+        act: ['Stop the infusion', 'Give epinephrine IM in the outer thigh', 'Give oral diphenhydramine and recheck in 1 hour', 'Slow the infusion rate', 'Lay the client flat with no oxygen'], actAns: [0, 1],
+        mon: ['Airway and breath sounds', 'Blood pressure', 'Blood glucose', 'Urine color', 'Pupil size'], monAns: [0, 1],
+        why: 'Throat tightness, wheezing and hypotension after a drug mean anaphylaxis. Stop the trigger and give IM epinephrine first (0.3–0.5 mg in adults); antihistamines don\'t treat airway swelling or shock. Watch the airway and BP closely.' },
+      { kind: 'bowtie', course: 'Med-Surg II', who: 'A client with type 1 diabetes, 2 hours after lunchtime insulin, ate half the meal. Now shaky, sweaty and irritable, but alert and able to swallow. Fingerstick glucose 52 mg/dL.',
+        prompt: 'Complete the bowtie.',
+        cond: ['Hypoglycemia', 'Diabetic ketoacidosis', 'Hyperosmolar hyperglycemic state', 'Anxiety'], condAns: 0,
+        act: ['Give 15 g of fast-acting carbohydrate', 'Recheck glucose in 15 minutes', 'Give the next insulin dose early', 'Give glucagon IM first', 'Have the client lie down and rest'], actAns: [0, 1],
+        mon: ['Blood glucose', 'Level of consciousness', 'Serum ketones', 'Urine output', 'Hemoglobin A1c'], monAns: [0, 1],
+        why: 'Use the rule of 15: 15 g of fast carbs (4 oz juice, glucose tablets), recheck in 15 minutes, repeat if still below 70, then a snack with protein. Glucagon or IV dextrose is for a client who can\'t swallow safely.' },
+      { kind: 'bowtie', course: 'Med-Surg I', who: 'A client with chest trauma suddenly has severe shortness of breath. Trachea shifted to the right. No breath sounds on the left. BP 78/40 mm Hg, heart rate 136/min, neck veins distended.',
+        prompt: 'Complete the bowtie.',
+        cond: ['Tension pneumothorax', 'Pulmonary embolism', 'Myocardial infarction', 'Pneumonia'], condAns: 0,
+        act: ['Call for emergency needle decompression', 'Give high-flow oxygen', 'Place the client flat', 'Give a nebulizer treatment', 'Recheck the vital signs in 30 minutes'], actAns: [0, 1],
+        mon: ['SpO₂ and breath sounds', 'Blood pressure', 'Blood glucose', 'Temperature', 'Bowel sounds'], monAns: [0, 1],
+        why: 'Air trapped in the chest pushes the trachea away and compresses the heart and great vessels (low BP, distended neck veins). It needs immediate decompression, then a chest tube. This is a medical emergency.' },
+      { kind: 'bowtie', course: 'Med-Surg II', who: 'A client with a new long-leg cast for a tibia fracture rates pain 10/10, not relieved by morphine. Pain gets worse when the nurse moves the toes. Toes feel tingly. Pedal pulse is present.',
+        prompt: 'Complete the bowtie.',
+        cond: ['Compartment syndrome', 'Normal fracture pain', 'Deep vein thrombosis', 'Fat embolism'], condAns: 0,
+        act: ['Notify the provider at once', 'Keep the leg at heart level', 'Raise the leg above the heart', 'Wrap the cast with an elastic bandage', 'Give more morphine and recheck in 1 hour'], actAns: [0, 1],
+        mon: ['Pain with passive stretch and sensation', 'Capillary refill and pulses in the toes', 'Blood glucose', 'Bowel sounds', 'Temperature'], monAns: [0, 1],
+        why: 'Pain out of proportion that worsens with passive stretch, plus tingling, are early signs of compartment syndrome. A pulse can still be present. Keep the limb at heart level (raising it lowers blood flow) and get the cast opened fast; the muscle can die within hours.' },
+      { kind: 'bowtie', course: 'Peds', who: 'A 4-year-old who has not been vaccinated has a fever of 39.8 °C (103.6 °F), drools, sits leaning forward on the hands and speaks in a muffled voice. Started suddenly tonight.',
+        prompt: 'Complete the bowtie.',
+        cond: ['Epiglottitis', 'Croup', 'Strep throat', 'Asthma'], condAns: 0,
+        act: ['Keep the child calm on the parent\'s lap', 'Have emergency airway equipment ready', 'Look in the throat with a tongue blade', 'Lay the child flat for a throat swab', 'Give a cool-mist treatment and discharge'], actAns: [0, 1],
+        mon: ['Signs of airway blockage (stridor, retractions)', 'SpO₂', 'Bowel sounds', 'Blood glucose', 'Head circumference'], monAns: [0, 1],
+        why: 'Drooling, tripod position, muffled voice and high fever point to epiglottitis, a swollen airway that can close completely. Don\'t put anything in the mouth or upset the child. Keep them upright and calm until the airway is secured.' }
+    ] },
+    { id: 'trend', title: 'Standalone trend items', blurb: '5 single items with data over time. Spot the direction things are going, not just one number.', items: [
+      { kind: 'mc', course: 'Med-Surg I', who: 'A client returned from abdominal surgery at 1500.',
+        table: { head: ['', '1600', '1700', '1800', '1900'], rows: [['Heart rate (/min)', '88', '96', '108', '118'], ['Blood pressure (mm Hg)', '128/80', '120/76', '108/70', '96/60'], ['Urine output (mL/h)', '60', '40', '25', '15'], ['Wound drain (mL/h)', '30', '60', '110', '150']] },
+        prompt: 'Which conclusion about the trend is most accurate?',
+        opts: ['The client is bleeding and developing hypovolemic shock', 'These are normal changes after surgery', 'The client is in pain and needs more analgesia', 'The client is fluid overloaded'], ans: 0,
+        why: 'Each hour the heart rate climbs, the BP and urine output fall, and the drain output rises. Together they show ongoing bleeding. Report the trend to the surgeon now; don\'t wait for the BP to crash.' },
+      { kind: 'matrix', course: 'Critical Care', who: 'A client with a head injury is monitored every hour.',
+        table: { head: ['', '0800', '0900', '1000'], rows: [['Blood pressure (mm Hg)', '130/80', '150/70', '176/62'], ['Heart rate (/min)', '84', '66', '52'], ['Respirations', '18, regular', '14, regular', '10, irregular'], ['Glasgow Coma Scale', '13', '11', '8'], ['Temperature', '37.0 °C', '37.0 °C', '37.0 °C']] },
+        prompt: 'For each trend, choose whether it is a sign of rising intracranial pressure.',
+        cols: ['Sign of rising ICP', 'Not a sign'],
+        rows: [['Widening pulse pressure', 0], ['Falling heart rate', 0], ['Slower, irregular breathing', 0], ['Falling Glasgow Coma Scale', 0], ['Steady temperature', 1]],
+        why: 'Rising systolic BP with a widening pulse pressure, bradycardia and irregular respirations is Cushing\'s triad, a late sign of rising ICP. A falling level of consciousness is the earliest and most important sign. Notify the provider right away.' },
+      { kind: 'mc', course: 'Med-Surg I', who: 'A client admitted with black, tarry stools.',
+        table: { head: ['', 'Day 1, 0800', 'Day 1, 2000', 'Day 2, 0800'], rows: [['Hemoglobin (g/dL)', '9.8', '8.6', '7.1'], ['BUN (mg/dL)', '22', '38', '46'], ['Creatinine (mg/dL)', '0.9', '0.9', '1.0'], ['Heart rate (/min)', '92', '104', '116']] },
+        prompt: 'Which conclusion about the trend is most accurate?',
+        opts: ['The upper GI bleed is continuing', 'The kidneys are failing', 'The client is recovering as expected', 'The client is dehydrated from too little intake'], ans: 0,
+        why: 'Falling hemoglobin with a rising heart rate shows ongoing blood loss. BUN rises with a stable creatinine because the gut digests the blood protein, a classic sign of an upper GI bleed. Report it and anticipate a transfusion and endoscopy.' },
+      { kind: 'sata', course: 'Pharmacology', who: 'A client taking lithium for bipolar disorder has had vomiting and diarrhea for 2 days.',
+        table: { head: ['', 'Last month', 'Yesterday', 'Today'], rows: [['Lithium level (mEq/L)', '0.9', '1.4', '2.1'], ['Sodium (mEq/L)', '139', '136', '133'], ['Tremor', 'Fine hand tremor', 'Fine hand tremor', 'Coarse tremor'], ['Mental status', 'Alert', 'Alert', 'Confused']] },
+        prompt: 'Which actions should the nurse take? Select all that apply.',
+        opts: [['Hold the next lithium dose', 1], ['Notify the provider', 1], ['Watch for seizures and keep the client safe', 1], ['Restrict sodium in the diet', 0], ['Give the next dose with food to ease the nausea', 0], ['Monitor intake and output', 1]],
+        why: 'The level has climbed into the toxic range (above 1.5) along with a coarse tremor and confusion. Vomiting and diarrhea cause fluid and sodium loss, so the kidneys hold on to lithium. Low sodium raises lithium levels, so don\'t restrict it.' },
+      { kind: 'mc', course: 'Med-Surg I', who: 'A client with COPD. The oxygen was turned up to 6 L at 0900 for an SpO₂ of 86%.',
+        table: { head: ['', '0800', '1000', '1200'], rows: [['Oxygen', '2 L', '6 L', '6 L'], ['SpO₂', '86%', '97%', '98%'], ['pH', '7.36', '7.30', '7.24'], ['PaCO₂ (mm Hg)', '52', '62', '74'], ['Mental status', 'Alert', 'Drowsy', 'Hard to rouse']] },
+        prompt: 'Which conclusion about the trend is most accurate?',
+        opts: ['Too much oxygen is worsening carbon dioxide retention', 'The client\'s oxygenation is improving, so no action is needed', 'The client is developing metabolic alkalosis', 'The client is sleeping well and should be left to rest'], ans: 0,
+        why: 'The SpO₂ looks better, but PaCO₂ keeps rising and the pH keeps falling, with worsening drowsiness: respiratory acidosis. In clients who retain CO₂, aim for SpO₂ of 88–92%. Report it, and expect to lower the oxygen and possibly start BiPAP.' }
+    ] }
+  ];
+  [['Anaphylaxis', 'Hypoglycemia', 'Tension pneumothorax', 'Compartment syndrome', 'Epiglottitis'],
+   ['Bleeding after surgery', 'Rising intracranial pressure', 'Upper GI bleed', 'Lithium toxicity', 'Oxygen and CO₂ retention in COPD']].forEach(function (t, k) { SETS[k].items.forEach(function (it, j) { it.topic = t[j]; }); });
+  var TKEY = 'statrn-ngn-timed';
+  function timedOn() { try { return localStorage.getItem(TKEY) === '1'; } catch (e) { return false; } }
+
   /* ------------------------------------------------------------------ helpers */
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function btn(text, cls, fn) { var b = el('button', 'ngn-b ' + (cls || ''), text); b.type = 'button'; b.addEventListener('click', fn); return b; }
@@ -220,7 +581,8 @@
     if (it.kind === 'highlight') return it.parts.filter(function (p) { return Array.isArray(p) && p[1]; }).length;
     if (it.kind === 'sata') return it.opts.filter(function (o) { return o[1]; }).length;
     if (it.kind === 'matrix') return it.rows.length;
-    if (it.kind === 'cloze') return it.blanks.length;
+    if (it.kind === 'cloze') return it.link ? 1 : it.blanks.length;
+    if (it.kind === 'mc') return 1;
     if (it.kind === 'bowtie') return 5;
     return 0;
   }
@@ -231,7 +593,8 @@
       return Math.max(0, s);
     }
     if (it.kind === 'matrix') return it.rows.reduce(function (s, r, i) { return s + (a.pick && a.pick[i] === r[1] ? 1 : 0); }, 0);
-    if (it.kind === 'cloze') return it.blanks.reduce(function (s, b, i) { return s + (a.pick && a.pick[i] === b[1] ? 1 : 0); }, 0);
+    if (it.kind === 'cloze') { var n = it.blanks.reduce(function (s, b, i) { return s + (a.pick && a.pick[i] === b[1] ? 1 : 0); }, 0); return it.link ? (n === it.blanks.length ? 1 : 0) : n; }
+    if (it.kind === 'mc') return a.pick === it.ans ? 1 : 0;
     if (it.kind === 'bowtie') {
       var s2 = a.cond === it.condAns ? 1 : 0;
       (a.act || []).forEach(function (i) { if (it.actAns.indexOf(i) >= 0) s2++; });
@@ -245,10 +608,12 @@
     if (it.kind === 'matrix') return it.rows.every(function (r, i) { return a.pick && a.pick[i] != null; });
     if (it.kind === 'cloze') return it.blanks.every(function (b, i) { return a.pick && a.pick[i] != null; });
     if (it.kind === 'bowtie') return a.cond != null && (a.act || []).length === 2 && (a.mon || []).length === 2;
+    if (it.kind === 'mc') return a.pick != null;
     return false;
   }
   var RULE = { highlight: 'Highlight · +/- scoring: +1 for each right pick, −1 for each wrong pick', sata: 'Select all that apply · +/- scoring: +1 for each right pick, −1 for each wrong pick',
-    matrix: 'Matrix · 1 point for each row', cloze: 'Drop-down · 1 point for each blank', bowtie: 'Bowtie · 1 point for each of the 5 spots' };
+    matrix: 'Matrix · 1 point for each row', cloze: 'Drop-down · 1 point for each blank', bowtie: 'Bowtie · 1 point for each of the 5 spots', mc: 'Multiple choice · 1 point' };
+  function ruleOf(it) { var r = it.kind === 'cloze' && it.link ? 'Linked drop-down · rationale scoring: 1 point only if every blank is right' : RULE[it.kind]; return (it.table ? 'Trend · ' : '') + r; }
 
   /* ------------------------------------------------------------------ styles */
   var CSS = [
@@ -314,6 +679,13 @@
     '.ngn-big{font-family:"Space Grotesk",sans-serif;font-size:44px;font-weight:700;line-height:1}',
     '.ngn-steps{width:100%;border-collapse:collapse;font-size:15px}.ngn-steps td{padding:8px 4px;border-top:1px solid #EEF1F5}.ngn-steps td:last-child{text-align:right;font-weight:600}',
     '.ngn-who{padding:14px 16px;border-radius:12px;background:#0F1B2D;color:#fff;font-size:15.5px;line-height:1.55}',
+    '.ngn-trend{width:100%;border-collapse:collapse;font-size:14.5px}.ngn-trend th,.ngn-trend td{padding:7px 6px;border-bottom:1px solid #E1E5EB;text-align:center}.ngn-trend th{background:#EEF1F5;font-size:13px}.ngn-trend td:first-child,.ngn-trend th:first-child{text-align:left;font-weight:600}',
+    '.ngn-tw{overflow-x:auto;border:1px solid #E1E5EB;border-radius:10px}',
+    '.ngn-opt .bx.rd{border-radius:50%}',
+    '.ngn-sec{margin:28px 0 12px;font-family:"Space Grotesk",sans-serif;font-size:24px}.ngn-sec:first-child{margin-top:0}',
+    '.ngn-timed{display:flex;gap:10px;align-items:center;margin:0 0 18px;font-size:15px;font-weight:600}.ngn-timed input{width:22px;height:22px;accent-color:#C8102E}',
+    '.ngn-clock{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;padding:6px 10px;border-radius:8px;background:#EEF1F5}.ngn-clock.up{background:#FDECEE;color:#9B0E24}',
+    '.ngn-local{font-size:13px;color:#5B6676}',
     '.ngn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}'
   ].join('');
 
@@ -321,7 +693,7 @@
   var app, run = null;
 
   function home() {
-    run = null;
+    run = null; tick();
     app.innerHTML = '';
     var saved = load();
     var how = el('div', 'ngn-how');
@@ -329,8 +701,14 @@
     var ul = el('ul');
     ['Select all that apply and highlight items use +/- scoring: each right pick earns a point, each wrong pick takes one away, and you can\'t go below 0. Guessing extra answers costs you.',
       'Matrix, drop-down and bowtie items give 1 point for each row, blank or spot you get right, so partial credit counts.',
+      'Linked drop-downs use rationale scoring: the answer and its reason count as 1 point, so you need every blank right to earn it.',
       'Each case follows the 6 clinical judgment steps: recognize cues, analyze cues, prioritize hypotheses, generate solutions, take action, evaluate outcomes.'].forEach(function (t) { ul.appendChild(el('li', null, t)); });
     how.appendChild(ul);
+    var tw = el('label', 'ngn-timed'), tb = el('input'); tb.type = 'checkbox'; tb.id = 'ngn-timed'; tb.checked = timedOn();
+    tb.addEventListener('change', function () { try { localStorage.setItem(TKEY, tb.checked ? '1' : '0'); } catch (e) {} });
+    tw.appendChild(tb); tw.appendChild(document.createTextNode('Timed mode: 12 minutes for each case, 2 minutes for each standalone item'));
+    app.appendChild(tw);
+    app.appendChild(el('h2', 'ngn-sec', 'Case studies'));
     var grid = el('div', 'ngn-cards');
     CASES.forEach(function (c) {
       var card = el('article', 'ngn-card');
@@ -338,19 +716,47 @@
       card.appendChild(el('h3', null, c.title));
       card.appendChild(el('p', null, c.who));
       var r = saved[c.id];
-      if (r) card.appendChild(el('span', 'ngn-best', 'Best score: ' + r.best + '% · played ' + r.n + (r.n === 1 ? ' time' : ' times')));
+      if (r) { card.appendChild(el('span', 'ngn-best', 'Best score: ' + r.best + '% · played ' + r.n + (r.n === 1 ? ' time' : ' times'))); card.appendChild(el('span', 'ngn-local', 'Saved on this device')); }
       var b = btn(r ? 'Play again' : 'Start case', 'ngn-red', function () { start(c); });
       b.style.alignSelf = 'flex-start'; b.style.marginTop = 'auto';
       card.appendChild(b);
       grid.appendChild(card);
     });
     app.appendChild(grid);
-    app.appendChild(how);
+    app.appendChild(el('h2', 'ngn-sec', 'Standalone items'));
+    var g2 = el('div', 'ngn-cards');
+    SETS.forEach(function (st) {
+      var card = el('article', 'ngn-card'); card.id = 'ngn-set-' + st.id;
+      card.appendChild(el('span', 'ngn-tag', 'Mixed courses · ' + st.items.length + ' items'));
+      card.appendChild(el('h3', null, st.title));
+      card.appendChild(el('p', null, st.blurb));
+      var r = saved['set-' + st.id];
+      if (r) { card.appendChild(el('span', 'ngn-best', 'Best score: ' + r.best + '% · played ' + r.n + (r.n === 1 ? ' time' : ' times'))); card.appendChild(el('span', 'ngn-local', 'Saved on this device')); }
+      var b = btn(r ? 'Play again' : 'Start', 'ngn-red', function () { start(st, true); });
+      b.style.alignSelf = 'flex-start'; b.style.marginTop = 'auto';
+      card.appendChild(b); g2.appendChild(card);
+    });
+    app.appendChild(g2);
+    var hw = el('div'); hw.style.marginTop = '28px'; hw.appendChild(how); app.appendChild(hw);
   }
 
-  function start(c) {
-    run = { c: c, i: 0, ans: c.items.map(function () { return {}; }), done: c.items.map(function () { return false; }), pts: [], tab: 'notes', seen: { notes: -1, vitals: -1, labs: -1, orders: -1 }, chartOpen: false };
+  function start(c, isSet) {
+    run = { c: c, set: !!isSet, end: timedOn() ? Date.now() + (isSet ? 2 * 60000 * c.items.length : 12 * 60000) : 0, t0: Date.now(), i: 0, ans: c.items.map(function () { return {}; }), done: c.items.map(function () { return false; }), pts: [], tab: 'notes', seen: { notes: -1, vitals: -1, labs: -1, orders: -1 }, chartOpen: false };
+    tick();
     draw(true);
+  }
+
+  var timer = null;
+  function fmt(ms) { var t = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(t / 60) + ':' + ('0' + t % 60).slice(-2); }
+  function tick() {
+    if (timer) { clearInterval(timer); timer = null; }
+    if (!run || !run.end) return;
+    timer = setInterval(function () {
+      var k = document.getElementById('ngn-clock'); if (!run || !k) return;
+      var left = run.end - Date.now();
+      k.textContent = left > 0 ? fmt(left) + ' left' : 'Time\'s up';
+      if (left <= 0 && !run.up) { run.up = true; k.className = 'ngn-clock up'; var n = document.getElementById('ngn-upnote'); if (n) n.hidden = false; }
+    }, 1000);
   }
 
   function visible(list, i) { return (list || []).filter(function (x) { return x.at <= i; }); }
@@ -394,7 +800,23 @@
 
   function body(it, a, shown) {
     var w = el('div');
-    var redraw = function (sel) { return function () { draw(false, sel); }; };
+    if (it.table) {
+      var tw = el('div', 'ngn-tw'), tt = el('table', 'ngn-trend'), th = el('thead'), hr0 = el('tr');
+      it.table.head.forEach(function (x, k) { var c0 = el('th', null, x || 'Finding'); c0.setAttribute('scope', 'col'); hr0.appendChild(c0); });
+      th.appendChild(hr0); tt.appendChild(th);
+      var tbd = el('tbody'); it.table.rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (x, k) { var c1 = el(k ? 'td' : 'th', null, x); if (!k) c1.setAttribute('scope', 'row'); tr.appendChild(c1); }); tbd.appendChild(tr); });
+      tt.appendChild(tbd); tw.appendChild(tt); w.appendChild(tw); w.style.display = 'flex'; w.style.flexDirection = 'column'; w.style.gap = '14px';
+    }
+    if (it.kind === 'mc') {
+      var mb = el('div', 'ngn-opts'); mb.setAttribute('role', 'group'); mb.setAttribute('aria-label', 'Answer choices');
+      it.opts.forEach(function (o, idx) {
+        var on = a.pick === idx, mark = shown ? (on ? (idx === it.ans ? 'ok' : 'bad') : (idx === it.ans ? 'miss' : '')) : '';
+        var b = opt(o, on, shown ? null : function () { a.pick = idx; draw(false, '.ngn-opts .ngn-opt:nth-child(' + (idx + 1) + ')'); }, mark);
+        b.querySelector('.bx').className = 'bx rd'; mb.appendChild(b);
+      });
+      w.appendChild(mb);
+      if (shown) w.appendChild(el('p', 'ngn-rule', 'Green: right. Red: your pick, wrong. Dashed green: the right answer.'));
+    }
     if (it.kind === 'highlight') {
       var p = el('p', 'ngn-text'); var k = 0; a.sel = a.sel || [];
       it.parts.forEach(function (part) {
@@ -497,35 +919,39 @@
   }
 
   function draw(top, focusSel) {
-    var c = run.c, i = run.i, it = c.items[i], a = run.ans[i], shown = run.done[i];
+    var c = run.c, i = run.i, it = c.items[i], a = run.ans[i], shown = run.done[i], N = c.items.length;
     app.innerHTML = '';
     var head = el('div', 'ngn-head');
-    var lt = el('div'); lt.appendChild(el('span', 'ngn-step', c.course + ' · ' + c.title));
+    var lt = el('div'); lt.appendChild(el('span', 'ngn-step', run.set ? 'Standalone · ' + it.course : c.course + ' · ' + c.title));
     head.appendChild(lt);
     var rt = el('div', 'ngn-row');
+    if (run.end) { var left = run.end - Date.now(), ck = el('span', 'ngn-clock' + (left > 0 ? '' : ' up'), left > 0 ? fmt(left) + ' left' : 'Time\'s up'); ck.id = 'ngn-clock'; ck.setAttribute('aria-label', 'Time left'); rt.appendChild(ck); }
+    if (!run.set) {
     var cb = btn(run.chartOpen ? 'Hide chart' : 'Open chart', 'ngn-chartbtn', function () { run.chartOpen = !run.chartOpen; draw(false, '.ngn-chartbtn'); });
     cb.setAttribute('aria-expanded', run.chartOpen ? 'true' : 'false'); cb.setAttribute('aria-controls', 'ngn-chart');
     rt.appendChild(cb);
-    rt.appendChild(btn('All cases', '', function () { if (run.done.some(Boolean) && !run.done.every(Boolean) && !confirm('Leave this case? Your answers so far won\'t be saved.')) return; home(); scrollTop(); }));
+    }
+    rt.appendChild(btn(run.set ? 'All items' : 'All cases', '', function () { if (run.done.some(Boolean) && !run.done.every(Boolean) && !confirm('Leave this case? Your answers so far won\'t be saved.')) return; home(); scrollTop(); }));
     head.appendChild(rt);
     app.appendChild(head);
-    var who = el('p', 'ngn-who', c.who); who.style.margin = '0'; app.appendChild(who);
+    if (run.end) { var up = el('p', 'ngn-fresh', 'Time\'s up. On test day you\'d move on. Finish for practice; your score still counts here.'); up.id = 'ngn-upnote'; up.style.margin = '0'; up.setAttribute('role', 'status'); up.hidden = run.end > Date.now(); app.appendChild(up); }
+    var who = el('p', 'ngn-who', run.set ? it.who : c.who); who.style.margin = '0'; app.appendChild(who);
     var wrap = el('div', 'ngn-wrap');
-    wrap.appendChild(chart());
+    if (!run.set) wrap.appendChild(chart());
     var main = el('div', 'ngn-main');
     var prog = el('div'); prog.style.display = 'flex'; prog.style.flexDirection = 'column'; prog.style.gap = '6px';
-    var pl = el('div', 'ngn-head'); pl.appendChild(el('span', 'ngn-step', 'Item ' + (i + 1) + ' of 6 · ' + STEPS[i]));
+    var pl = el('div', 'ngn-head'); pl.appendChild(el('span', 'ngn-step', 'Item ' + (i + 1) + ' of ' + N + ' · ' + (run.set ? (c.id === 'bowtie' ? 'Standalone bowtie' : 'Trend item') : STEPS[i])));
     var sc = run.pts.reduce(function (s, x) { return s + x[0]; }, 0), mx = run.pts.reduce(function (s, x) { return s + x[1]; }, 0);
     if (mx) pl.appendChild(el('span', 'ngn-rule', sc + ' / ' + mx + ' points so far'));
     prog.appendChild(pl);
-    var bar = el('div', 'ngn-bar'); var fill = el('i'); fill.style.width = ((i + (shown ? 1 : 0)) / 6 * 100) + '%'; bar.appendChild(fill); prog.appendChild(bar);
+    var bar = el('div', 'ngn-bar'); var fill = el('i'); fill.style.width = ((i + (shown ? 1 : 0)) / N * 100) + '%'; bar.appendChild(fill); prog.appendChild(bar);
     main.appendChild(prog);
-    if (i > 0 && c.items[i] && [c.chart.notes, c.chart.vitals, c.chart.labs, c.chart.orders].some(function (l) { return (l || []).some(function (x) { return x.at === i; }); })) {
+    if (!run.set && i > 0 && c.items[i] && [c.chart.notes, c.chart.vitals, c.chart.labs, c.chart.orders].some(function (l) { return (l || []).some(function (x) { return x.at === i; }); })) {
       var nd = el('p', 'ngn-fresh', 'New in the chart: look for the tabs marked New before you answer.'); nd.style.margin = '0'; nd.style.fontSize = '15px'; nd.setAttribute('role', 'status'); main.appendChild(nd);
     }
     var q = el('section', 'ngn-q'); q.setAttribute('aria-labelledby', 'ngn-qh');
     var h = el('h2', null, it.prompt); h.id = 'ngn-qh'; h.tabIndex = -1; q.appendChild(h);
-    q.appendChild(el('p', 'ngn-rule', RULE[it.kind])).style.margin = '0';
+    q.appendChild(el('p', 'ngn-rule', ruleOf(it))).style.margin = '0';
     q.appendChild(body(it, a, shown));
     var row = el('div', 'ngn-row');
     if (!shown) {
@@ -534,15 +960,15 @@
       });
       sub.disabled = !complete(it, a);
       row.appendChild(sub);
-      if (!complete(it, a)) row.appendChild(el('span', 'ngn-rule', it.kind === 'bowtie' ? 'Fill all 5 spots to submit.' : it.kind === 'matrix' ? 'Answer every row to submit.' : it.kind === 'cloze' ? 'Fill every blank to submit.' : 'Pick at least 1 to submit.'));
+      if (!complete(it, a)) row.appendChild(el('span', 'ngn-rule', it.kind === 'bowtie' ? 'Fill all 5 spots to submit.' : it.kind === 'matrix' ? 'Answer every row to submit.' : it.kind === 'cloze' ? 'Fill every blank to submit.' : it.kind === 'mc' ? 'Pick 1 answer to submit.' : 'Pick at least 1 to submit.'));
     } else {
       var p0 = run.pts[i][0], m0 = run.pts[i][1];
       var fb = el('div', 'ngn-fb' + (p0 === m0 ? '' : p0 === 0 ? ' zero' : ' part')); fb.tabIndex = -1; fb.setAttribute('role', 'status');
       fb.appendChild(el('strong', null, (p0 === m0 ? 'Full credit: ' : p0 === 0 ? 'No credit: ' : 'Partial credit: ') + p0 + ' of ' + m0 + ' points'));
       fb.appendChild(el('span', null, it.why));
       q.appendChild(fb);
-      row.appendChild(btn(i < 5 ? 'Next item' : 'See case results', 'ngn-red ngn-go', function () {
-        if (i < 5) { run.i++; run.tab = nextTab(); draw(true, '#ngn-qh'); } else summary();
+      row.appendChild(btn(i < N - 1 ? 'Next item' : (run.set ? 'See results' : 'See case results'), 'ngn-red ngn-go', function () {
+        if (i < N - 1) { run.i++; if (!run.set) run.tab = nextTab(); draw(true, '#ngn-qh'); } else summary();
       }));
     }
     q.appendChild(row);
@@ -565,27 +991,30 @@
   function scrollTop() { var r = app.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight) window.scrollTo({ top: window.scrollY + r.top - 110, behavior: reduced() ? 'auto' : 'smooth' }); }
 
   function summary() {
-    var c = run.c;
+    var c = run.c, isSet = run.set, used = Date.now() - run.t0, timed = !!run.end;
+    if (timer) { clearInterval(timer); timer = null; }
+    var lab = function (k) { return isSet ? c.items[k].topic : STEPS[k]; };
     var sc = run.pts.reduce(function (s, x) { return s + x[0]; }, 0), mx = run.pts.reduce(function (s, x) { return s + x[1]; }, 0), p = pct(sc, mx);
-    var saved = load(), r = saved[c.id] || { best: 0, n: 0 };
+    var sk = (isSet ? 'set-' : '') + c.id, saved = load(), r = saved[sk] || { best: 0, n: 0 };
     var newBest = p > r.best;
-    saved[c.id] = { best: Math.max(r.best, p), n: r.n + 1, last: p };
+    saved[sk] = { best: Math.max(r.best, p), n: r.n + 1, last: p };
     store(saved);
     app.innerHTML = '';
     var s = el('section', 'ngn-sum'); s.setAttribute('aria-labelledby', 'ngn-sh');
-    s.appendChild(el('span', 'ngn-step', c.course + ' · Case results'));
+    s.appendChild(el('span', 'ngn-step', isSet ? 'Standalone · Results' : c.course + ' · Case results'));
     var h = el('h2', null, c.title); h.id = 'ngn-sh'; h.tabIndex = -1; h.style.margin = '0'; h.style.fontFamily = '"Space Grotesk",sans-serif'; s.appendChild(h);
     s.appendChild(el('div', 'ngn-big', p + '%'));
-    s.appendChild(el('p', null, sc + ' of ' + mx + ' points' + (newBest && r.n ? ' · New best score!' : ''))).style.margin = '0';
+    s.appendChild(el('p', null, sc + ' of ' + mx + ' points' + (newBest && r.n ? ' · New best score!' : '') + (timed ? ' · Time used ' + fmt(used) + (run.up ? ' (over the limit)' : '') : ''))).style.margin = '0';
+    s.appendChild(el('p', 'ngn-local', 'Your best score is saved on this device. To move it to another device, use Export progress on the Study tools page.')).style.margin = '0';
     var t = el('table', 'ngn-steps');
-    run.pts.forEach(function (x, k) { var tr = el('tr'); tr.appendChild(el('td', null, (k + 1) + '. ' + STEPS[k])); tr.appendChild(el('td', null, x[0] + ' / ' + x[1])); t.appendChild(tr); });
+    run.pts.forEach(function (x, k) { var tr = el('tr'); tr.appendChild(el('td', null, (k + 1) + '. ' + lab(k))); tr.appendChild(el('td', null, x[0] + ' / ' + x[1])); t.appendChild(tr); });
     s.appendChild(t);
     var weak = run.pts.map(function (x, k) { return [x[1] ? x[0] / x[1] : 1, k]; }).filter(function (x) { return x[0] < 1; }).sort(function (a, b) { return a[0] - b[0]; });
-    s.appendChild(el('p', null, weak.length ? 'Focus next time on: ' + weak.slice(0, 2).map(function (x) { return STEPS[x[1]].toLowerCase(); }).join(' and ') + '.' : 'Every step was full credit. Try another case.')).style.margin = '0';
+    s.appendChild(el('p', null, weak.length ? 'Focus next time on: ' + weak.slice(0, 2).map(function (x) { return (isSet ? lab(x[1]) : lab(x[1]).toLowerCase()); }).join(' and ') + '.' : (isSet ? 'Every item was full credit. Nice work.' : 'Every step was full credit. Try another case.'))).style.margin = '0';
     var row = el('div', 'ngn-row');
-    row.appendChild(btn('Try this case again', 'ngn-red', function () { start(c); }));
-    row.appendChild(btn('All cases', 'ngn-dark', function () { home(); scrollTop(); }));
-    if (c.video) { var v = el('a', 'ngn-b', 'Watch the 1-minute video'); v.href = '/v/' + c.video + '/'; v.style.display = 'inline-flex'; v.style.alignItems = 'center'; v.style.textDecoration = 'none'; row.appendChild(v); }
+    row.appendChild(btn(isSet ? 'Try these again' : 'Try this case again', 'ngn-red', function () { start(c, isSet); }));
+    row.appendChild(btn(isSet ? 'All cases and items' : 'All cases', 'ngn-dark', function () { home(); scrollTop(); }));
+    if (!isSet && c.video) { var v = el('a', 'ngn-b', 'Watch the 1-minute video'); v.href = '/v/' + c.video + '/'; v.style.display = 'inline-flex'; v.style.alignItems = 'center'; v.style.textDecoration = 'none'; row.appendChild(v); }
     s.appendChild(row);
     app.appendChild(s);
     scrollTop(); h.focus({ preventScroll: true });
@@ -596,11 +1025,15 @@
     if (!app || app.getAttribute('data-ngn')) return;
     app.setAttribute('data-ngn', '1');
     if (!document.getElementById('ngn-css')) { var st = el('style'); st.id = 'ngn-css'; st.textContent = CSS; document.head.appendChild(st); }
-    var m = /^#case-([a-z0-9-]+)$/.exec(location.hash), c = m && CASES.filter(function (x) { return x.id === m[1]; })[0];
-    if (c) start(c); else home();
+    if (!route()) home();
   }
-  window.addEventListener('hashchange', function () { var m = /^#case-([a-z0-9-]+)$/.exec(location.hash), c = m && CASES.filter(function (x) { return x.id === m[1]; })[0]; if (c && app) start(c); });
-  window.STATRN_NGN = { cases: CASES, scoreOf: scoreOf, maxOf: maxOf };
+  function route() {
+    var m = /^#(case|set)-([a-z0-9-]+)$/.exec(location.hash); if (!m) return false;
+    var c = (m[1] === 'case' ? CASES : SETS).filter(function (x) { return x.id === m[2]; })[0];
+    if (c) start(c, m[1] === 'set'); return !!c;
+  }
+  window.addEventListener('hashchange', function () { if (app) route(); });
+  window.STATRN_NGN = { cases: CASES, sets: SETS, scoreOf: scoreOf, maxOf: maxOf };
   /* The page runtime renders on DOMContentLoaded; mount after it, and again if a re-render replaces the container. */
   function boot() { setTimeout(mount, 0); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
