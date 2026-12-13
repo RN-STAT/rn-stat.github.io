@@ -35,3 +35,11 @@ Live since 2026-12-13.
 Clinical Pocket Guide, Clinical Templates, Dosage Calculations Workbook, and ECG Rhythm Workbook have no PDF yet, so only their shop pictures use the new cover. Their text and icon are in `COVER` in `cover.py` (the Pocket Guide uses the pocket-size page, `pocket=True`). `sooncovers.py` renders each cover into its shop `cover` image (same file name and size); `soonmock.py` then swaps it into the `devices` mockup. Both start from the saved originals, so they are safe to run again. When one of these products gets its PDF, use the same `COVER` entry for page 1.
 
 The flashcard products keep their card-style title image, like the A&P Lab Practical Cards. The prep textbook stays as is until its launch.
+
+## NCLEX case studies
+
+Each guide ends with an "NCLEX case studies" section before the references: a chapter cover, a "How to answer Next Gen NCLEX items" page, then 3 pages per case (chart and questions, more questions, answers with a rationale and a strategy for each). One case per chapter, 6 items in the NCSBN clinical judgment order. Built by `cases.py`; `apply.py` adds the hooks to each `gen.py`, `tabs.py` (a "Cases" side tab) and `outline.py` (bookmarks).
+
+- Case content lives in `<guide>/cases.json` in the scratch build folder. It is paid content: keep it out of git.
+- `cases/SPEC.md` is the writing spec and JSON format. `cases/check.py <file> "<chapter>|<chapter>|..."` checks a file before a build.
+- Page counts with cases: Disease 128, Pharm 94, OB 79, Peds 85, Priority 51.

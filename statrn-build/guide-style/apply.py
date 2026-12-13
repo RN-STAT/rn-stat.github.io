@@ -48,5 +48,16 @@ for g in sys.argv[1:]:
     t = t[:m.start()] + "    return G.divider(GUIDE, i, name, INTRO[name], items, pages, vhbox, LOGOW)\n" + t[m.end():]
     if g == 'pg':  # the blood drop picture was only on the old chapter cover
         t = once(t, ' 000660,', '')
+    # NCLEX case studies section (gstyle/cases.py), after the last chapter
+    t = once(t, "    refs_page = n; ty_page = n + 1; back = n + 2\n", "    CS, cdiv, chow, cpages, n = G.CASES.plan(GUIDE, n)\n    refs_page = n; ty_page = n + 1; back = n + 2\n")
+    t = once(t, "    toc += f'<div class=\"s\"><b><span>References and image credits", "    if CS: toc += f'<div class=\"s\"><b><span>{len(plan) + 1:02d} · NCLEX case studies</span><span>{cdiv}</span></b></div>'\n    toc += f'<div class=\"s\"><b><span>References and image credits")
+    t = once(t, "    out.append(open('refs.html')", "    if CS: out.append(G.CASES.section(GUIDE, len(plan) + 1, CS, cdiv, chow, cpages, LOGOW, foot))\n    out.append(open('refs.html')")
+    t = once(t, "'refs': refs_page, 'thanks'", "'cases': ({'div': cdiv, 'how': chow, 'pages': cpages, 'titles': [c['title'] for c in CS], 'end': refs_page - 1} if CS else None), 'refs': refs_page, 'thanks'")
+    t = once(t, "+ G.FIT +", "+ G.FIT + G.CASES.JS +")
+    # side tab and PDF bookmarks for the case section (tabs.py and outline.py, patched once)
+    for f, a, b in (('tabs.py', "W, H = 612, 792\n", "if P.get('cases'): secs.append(('Cases', P['cases']['div'], P['cases']['end']))\nW, H = 612, 792\n"),
+                    ('outline.py', "toc+= [[1,'References", "if P.get('cases'):\n  C=P['cases'];nm=f\"{len(P['plan'])+1:02d} NCLEX case studies\";toc.append([1,nm,C['div']]);links.append((f\"{len(P['plan'])+1:02d} · NCLEX case studies\",C['div']));toc.append([2,'How to answer Next Gen items',C['how']])\n  for ti,pp in zip(C['titles'],C['pages']): toc.append([2,ti,pp])\ntoc+= [[1,'References")):
+        q = f'{S}/{g}/{f}'; u = open(q).read()
+        if "P.get('cases')" not in u: open(q, 'w').write(once(u, a, b, what=g + ' ' + f))
     open(p, 'w').write(t)
     print(g, 'patched')

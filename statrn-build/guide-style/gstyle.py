@@ -62,6 +62,8 @@ table.nums tr.ok td:last-child { color: #14532D; padding-right: 6pt; border-radi
 .pg.t2 table.nums td { padding-top: 2.6pt; padding-bottom: 2.6pt }
 """
 CSS += COV.CSS
+import cases as CASES
+CSS += CASES.CSS
 cover = COV.cover
 divider = COV.divider
 

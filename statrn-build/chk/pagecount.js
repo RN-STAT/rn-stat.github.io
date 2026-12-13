@@ -1,6 +1,6 @@
 // Product pages, shop and cart show the true PDF page counts; no broken images, no sideways scroll on a phone.
 const {chromium}=require('playwright');
-const WANT={disease:93,pharmguide:62,ob:59,peds:62,priority:34,ap1:33,ap2:36,apwork:35};
+const WANT={disease:128,pharmguide:94,ob:79,peds:85,priority:51,ap1:33,ap2:36,apwork:35};
 const OLD={disease:91,pharmguide:61,ob:58,peds:60,ap1:32,ap2:32,apwork:31};
 (async()=>{const base=process.argv[2].replace(/\/$/,'');const b=await chromium.launch();let fail=0;const errs=[];
 for(const vp of [{width:1440,height:900},{width:390,height:844}]){const p=await b.newPage({viewport:vp});p.on('pageerror',e=>errs.push(e.message));
