@@ -18,11 +18,17 @@ DC.define('StudyTools', class Component extends DCLogic {
     const btn = 'min-height: 48px; padding: 0 20px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ';
     const tab = st.tab || 'exam';
     const inPractice = tab === 'exam' || tab === 'weak';
-    const TABS = [['practice', 'Practice'], ['prep', 'Exam prep'], ['hard', 'Hard topics'], ['math', 'Dosage & med math'], ['pref', 'Peds reference'], ['pdrill', 'Peds drills'], ['order', 'Put in order'], ['label', 'Label it'], ['ties', 'Clinical tie-ins'], ['hooks', 'Memory hooks & test traps'], ['search', 'Search & glossary']];
+    const TABS = [['practice', 'Practice'], ['prep', 'Exam prep'], ['hard', 'Hard topics'], ['math', 'Dosage & med math'], ['pref', 'Peds reference'], ['pdrill', 'Peds drills'], ['order', 'Put in order'], ['label', 'Label it'], ['ref', 'Quick reference']];
+    const REFT = [['cmp', 'Compare tables'], ['hooks', 'Memory hooks & test traps'], ['ties', 'Clinical tie-ins'], ['search', 'Search & glossary']];
+    const inRef = REFT.some((r) => r[0] === tab);
+    const CMPS = [['dka-vs-hhs', 'DKA vs HHS', 'Med-Surg II'], ['siadh-vs-diabetes-insipidus', 'SIADH vs diabetes insipidus', 'Med-Surg II'], ['left-vs-right-heart-failure', 'Left vs right heart failure', 'Med-Surg I'], ['ischemic-vs-hemorrhagic-stroke', 'Ischemic vs hemorrhagic stroke', 'Med-Surg II'], ['cushings-vs-addisons', 'Cushing\'s vs Addison\'s', 'Med-Surg II'], ['hyperthyroidism-vs-hypothyroidism', 'Hyperthyroidism vs hypothyroidism', 'Med-Surg II'], ['hyperkalemia-vs-hypokalemia', 'Hyperkalemia vs hypokalemia', 'Med-Surg I'], ['placenta-previa-vs-abruption', 'Placenta previa vs abruption', 'OB'], ['croup-vs-epiglottitis', 'Croup vs epiglottitis', 'Peds'], ['delirium-vs-dementia', 'Delirium vs dementia', 'Critical Care']];
     const goTo = (t, id) => () => { this.setState({ tab: t }); if (id) setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); };
     const PRACTICE = [['exam', 'Timed practice exam', null], ['missed', 'Missed questions', 'pr-missed'], ['cards', 'Flashcards due', 'pr-cards']];
     const out = {
-      tabs: TABS.map(([id, label]) => { const on = id === tab || (id === 'practice' && inPractice); return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: id === 'practice' ? goTo('exam') : () => this.setState({ tab: id }) }; }),
+      tabs: TABS.map(([id, label]) => { const on = id === tab || (id === 'practice' && inPractice) || (id === 'ref' && inRef); return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: id === 'practice' ? goTo('exam') : id === 'ref' ? goTo('cmp') : () => this.setState({ tab: id }) }; }),
+      tabRef: inRef, tabCmp: tab === 'cmp',
+      qrPills: REFT.map(([k, label]) => { const on = k === tab; return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: () => this.setState({ tab: k }) }; }),
+      cmpCards: CMPS.map(([slug, title, course]) => ({ href: '/study-tools/compare/' + slug + '/', title, course })),
       tabPractice: inPractice, gameStyle: pillOff,
       practicePills: PRACTICE.map(([k, label, id]) => { const on = k === 'exam' ? tab === 'exam' : tab === 'weak' && (st.prView || 'missed') === k; return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: () => { this.setState({ prView: k }); goTo(k === 'exam' ? 'exam' : 'weak', id)(); } }; }),
       tabSearch: tab === 'search', tabPrep: tab === 'prep', tabWeak: tab === 'weak', tabHard: tab === 'hard', tabOrder: tab === 'order', tabLabel: tab === 'label', tabPref: tab === 'pref', tabPdrill: tab === 'pdrill', tabExam: tab === 'exam', tabMath: tab === 'math', tabList: tab === 'ties' || tab === 'hooks'

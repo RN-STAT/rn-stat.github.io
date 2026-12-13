@@ -48,6 +48,27 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 
+<sc-if value="{{tabRef}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Quick reference</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Look things up fast: side-by-side tables, memory hooks, clinical tie-ins and the glossary.</p>
+<div role="group" aria-label="Quick reference options" style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{qrPills}}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{tabCmp}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Conditions that look alike on the NCLEX, side by side. Each table has a test trap and a quick check. <a href="/study-tools/compare/" style="color: #B3192E; font-weight: 600">See all compare tables →</a></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
+<sc-for list="{{cmpCards}}" as="c" hint-placeholder-count="10">
+<a href="{{c.href}}" data-cmp style="display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 14px 16px; border: 1px solid #E1E5EB; border-left: 4px solid #C8102E; border-radius: 10px; background: #FFFFFF; color: #0F1B2D; text-decoration: none"><span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{c.course}}</span><strong style="font-size: 17px">{{c.title}}</strong></a>
+</sc-for>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{tabSearch}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="tool-search" style="font-size: 15px; font-weight: 600">Search terms and sections</label>
@@ -621,11 +642,17 @@ class Component extends DCLogic {
     const btn = 'min-height: 48px; padding: 0 20px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; ';
     const tab = st.tab || 'exam';
     const inPractice = tab === 'exam' || tab === 'weak';
-    const TABS = [['practice', 'Practice'], ['prep', 'Exam prep'], ['hard', 'Hard topics'], ['math', 'Dosage & med math'], ['pref', 'Peds reference'], ['pdrill', 'Peds drills'], ['order', 'Put in order'], ['label', 'Label it'], ['ties', 'Clinical tie-ins'], ['hooks', 'Memory hooks & test traps'], ['search', 'Search & glossary']];
+    const TABS = [['practice', 'Practice'], ['prep', 'Exam prep'], ['hard', 'Hard topics'], ['math', 'Dosage & med math'], ['pref', 'Peds reference'], ['pdrill', 'Peds drills'], ['order', 'Put in order'], ['label', 'Label it'], ['ref', 'Quick reference']];
+    const REFT = [['cmp', 'Compare tables'], ['hooks', 'Memory hooks & test traps'], ['ties', 'Clinical tie-ins'], ['search', 'Search & glossary']];
+    const inRef = REFT.some((r) => r[0] === tab);
+    const CMPS = [['dka-vs-hhs', 'DKA vs HHS', 'Med-Surg II'], ['siadh-vs-diabetes-insipidus', 'SIADH vs diabetes insipidus', 'Med-Surg II'], ['left-vs-right-heart-failure', 'Left vs right heart failure', 'Med-Surg I'], ['ischemic-vs-hemorrhagic-stroke', 'Ischemic vs hemorrhagic stroke', 'Med-Surg II'], ['cushings-vs-addisons', 'Cushing\'s vs Addison\'s', 'Med-Surg II'], ['hyperthyroidism-vs-hypothyroidism', 'Hyperthyroidism vs hypothyroidism', 'Med-Surg II'], ['hyperkalemia-vs-hypokalemia', 'Hyperkalemia vs hypokalemia', 'Med-Surg I'], ['placenta-previa-vs-abruption', 'Placenta previa vs abruption', 'OB'], ['croup-vs-epiglottitis', 'Croup vs epiglottitis', 'Peds'], ['delirium-vs-dementia', 'Delirium vs dementia', 'Critical Care']];
     const goTo = (t, id) => () => { this.setState({ tab: t }); if (id) setTimeout(() => { const el = document.getElementById(id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60); };
     const PRACTICE = [['exam', 'Timed practice exam', null], ['missed', 'Missed questions', 'pr-missed'], ['cards', 'Flashcards due', 'pr-cards']];
     const out = {
-      tabs: TABS.map(([id, label]) => { const on = id === tab || (id === 'practice' && inPractice); return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: id === 'practice' ? goTo('exam') : () => this.setState({ tab: id }) }; }),
+      tabs: TABS.map(([id, label]) => { const on = id === tab || (id === 'practice' && inPractice) || (id === 'ref' && inRef); return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: id === 'practice' ? goTo('exam') : id === 'ref' ? goTo('cmp') : () => this.setState({ tab: id }) }; }),
+      tabRef: inRef, tabCmp: tab === 'cmp',
+      qrPills: REFT.map(([k, label]) => { const on = k === tab; return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: () => this.setState({ tab: k }) }; }),
+      cmpCards: CMPS.map(([slug, title, course]) => ({ href: '/study-tools/compare/' + slug + '/', title, course })),
       tabPractice: inPractice, gameStyle: pillOff,
       practicePills: PRACTICE.map(([k, label, id]) => { const on = k === 'exam' ? tab === 'exam' : tab === 'weak' && (st.prView || 'missed') === k; return { label, on: on ? 'true' : 'false', style: on ? pillOn : pillOff, pick: () => { this.setState({ prView: k }); goTo(k === 'exam' ? 'exam' : 'weak', id)(); } }; }),
       tabSearch: tab === 'search', tabPrep: tab === 'prep', tabWeak: tab === 'weak', tabHard: tab === 'hard', tabOrder: tab === 'order', tabLabel: tab === 'label', tabPref: tab === 'pref', tabPdrill: tab === 'pdrill', tabExam: tab === 'exam', tabMath: tab === 'math', tabList: tab === 'ties' || tab === 'hooks'

@@ -113,16 +113,14 @@
 
 <button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D">Label it</button>
 
-<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D">Clinical tie-ins</button>
-
-<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D">Memory hooks &amp; test traps</button>
-
-<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D">Search &amp; glossary</button>
+<button type="button" role="tab" aria-selected="false" style="min-height: 40px; padding: 8px 14px; border-radius: 999px; font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #C5CCD6; background: #FFFFFF; color: #0F1B2D">Quick reference</button>
 
 </div>
 </section>
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+
+
 
 
 
@@ -289,6 +287,27 @@
 
 <section style="max-width: 1000px; margin: 0 auto; padding: 24px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
 
+<template data-sc="if" value="{{tabRef}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px">Quick reference</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Look things up fast: side-by-side tables, memory hooks, clinical tie-ins and the glossary.</p>
+<div role="group" aria-label="Quick reference options" style="display: flex; flex-wrap: wrap; gap: 8px">
+<template data-sc="for" list="{{qrPills}}" as="p">
+<button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="{{p.style}}">{{p.label}}</button>
+</template>
+</div>
+</div>
+</template>
+<template data-sc="if" value="{{tabCmp}}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #3A4657">Conditions that look alike on the NCLEX, side by side. Each table has a test trap and a quick check. <a href="/study-tools/compare/" style="color: #B3192E; font-weight: 600">See all compare tables →</a></p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px">
+<template data-sc="for" list="{{cmpCards}}" as="c">
+<a href="{{c.href}}" data-cmp style="display: flex; flex-direction: column; gap: 4px; min-height: 44px; padding: 14px 16px; border: 1px solid #E1E5EB; border-left: 4px solid #C8102E; border-radius: 10px; background: #FFFFFF; color: #0F1B2D; text-decoration: none"><span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{c.course}}</span><strong style="font-size: 17px">{{c.title}}</strong></a>
+</template>
+</div>
+</div>
+</template>
 <template data-sc="if" value="{{tabSearch}}">
 <div style="display: flex; flex-direction: column; gap: 8px">
 <label for="tool-search" style="font-size: 15px; font-weight: 600">Search terms and sections</label>
@@ -843,9 +862,9 @@
 </div>
 </template>
 <script defer src="/js/backup.js?v=ef9b135ebc"></script>
-<script defer src="../js/dc-runtime.js?v=e7735085db"></script>
+<script defer src="../js/dc-runtime.js?v=b74c0665f0"></script>
 <script defer src="../js/pages/Header-1.js?v=9804377215"></script>
-<script defer src="../js/pages/StudyTools-1.js?v=6b0d2f30da"></script>
+<script defer src="../js/pages/StudyTools-1.js?v=dc810247c9"></script>
 <script defer src="../js/forms.js?v=c5bf4f46a0"></script>
 <script defer src="../js/partner.js?v=07bde378db"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>

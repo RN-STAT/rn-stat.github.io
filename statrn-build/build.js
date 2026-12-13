@@ -56,7 +56,7 @@ function readDesign(name) {
   if (!code.startsWith('class Component extends DCLogic')) throw new Error(name + ': unexpected script start');
   return { name, helmet, body, code };
 }
-const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
+const NAMES = ['Header', 'Main', 'About', 'Donate', 'Downloads', 'StudyTools', 'Shop', 'Product', 'Cart', 'Course', 'Chapter', 'PathoChapter', 'PharmChapter', 'PedsChapter', 'Legal', 'FutureRN', 'Pathopharm', 'PedsDose', 'NGN', 'Compare', 'OBChapter', 'MS1Chapter', 'MS2Chapter', 'CCChapter'];
 const D = {};
 for (const n of NAMES) D[n] = readDesign(n);
 
@@ -870,6 +870,36 @@ function main() {
   writePage(page('NGN', 'study-tools/next-gen/', 'Next Gen NCLEX case studies | Bowtie, matrix and highlight practice | STAT-RN',
     'Free Next Gen NCLEX unfolding case studies for nursing students: read the patient chart, then answer highlight, matrix, drop-down, bowtie and select-all items with real NGN partial-credit scoring.',
     { extraBody: '<script defer src="../../js/ngn.js"></script>\n' }));
+  /* Compare tables: a hub plus one static page per pair, so each table can be found by search. */
+  {
+    const CMP = require('./compare-data.js');
+    const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-maternal-newborn': 'OB', pediatrics: 'Peds', 'critical-care': 'Critical Care' };
+    const CSS = '<style>#cmp-app{display:flex;flex-direction:column;gap:22px}.cmp-t{width:100%;border-collapse:collapse;background:#fff;border:1px solid #E1E5EB;border-radius:14px;overflow:hidden;font-size:16px;line-height:1.5}.cmp-t th,.cmp-t td{padding:12px 14px;border-bottom:1px solid #EEF1F5;text-align:left;vertical-align:top}.cmp-t thead th{background:#0F1B2D;color:#fff;font-family:"Space Grotesk",sans-serif;font-size:18px}.cmp-t tbody th{width:22%;font-size:14px;letter-spacing:.5px;text-transform:uppercase;color:#5B6676}.cmp-t tbody tr:nth-child(even) td{background:#F7F8FA}.cmp-c{display:none}.cmp-row{border:1px solid #E1E5EB;border-radius:12px;background:#fff;overflow:hidden}.cmp-row h3{margin:0;padding:10px 14px;background:#EEF1F5;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#3D4757}.cmp-row div{padding:10px 14px;font-size:16px;line-height:1.5}.cmp-row div+div{border-top:1px solid #EEF1F5}.cmp-row b{display:block;font-size:13px;color:#B3192E}@media (max-width:700px){.cmp-t{display:none}.cmp-c{display:flex;flex-direction:column;gap:12px}}.cmp-trap{padding:16px 18px;border-radius:12px;border-left:5px solid #C8102E;background:#FDECEE;font-size:16px;line-height:1.55}.cmp-q{padding:20px;border:1px solid #B9CBE6;border-radius:14px;background:#EAF0F8;display:flex;flex-direction:column;gap:10px}.cmp-q h2,.cmp-more h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:22px}.cmp-q ol{margin:0;padding-left:24px;list-style:upper-alpha;font-size:16px;line-height:1.7}.cmp-q summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer;color:#0F1B2D}.cmp-q details p{margin:6px 0 0}.cmp-links{display:flex;flex-wrap:wrap;gap:10px}.cmp-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #C5CCD6;background:#fff;color:#0F1B2D;font-size:15px;font-weight:600;text-decoration:none}.cmp-links a.go{background:#C8102E;border-color:#C8102E;color:#fff}.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}.cmp-card{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid #E1E5EB;border-top:4px solid #C8102E;border-radius:12px;background:#fff;color:#0F1B2D;text-decoration:none}.cmp-card strong{font-family:"Space Grotesk",sans-serif;font-size:19px}.cmp-card span{font-size:14.5px;color:#3D4757;line-height:1.45}.cmp-card em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B3192E}.cmp-links a:focus-visible,.cmp-card:focus-visible,.cmp-q summary:focus-visible{outline:3px solid #C8102E;outline-offset:2px}</style>';
+    const card = (c) => `<a class="cmp-card" href="/study-tools/compare/${c.slug}/"><em>${esc(c.course)}</em><strong>${esc(c.a)} vs ${esc(c.b)}</strong><span>${esc(c.intro)}</span></a>`;
+    const fill = (root, h1, intro, body) => designTemplate('Compare', root).replace('CMP_H1', h1).replace('CMP_INTRO', intro).replace('CMP_BODY', CSS + body);
+    const hubRoot = depthRoot('study-tools/compare/');
+    writePage(page('Compare', 'study-tools/compare/', 'Nursing compare tables | DKA vs HHS, SIADH vs DI and more | STAT-RN',
+      'Free side-by-side nursing comparison tables for look-alike conditions: DKA vs HHS, SIADH vs DI, left vs right heart failure, previa vs abruption, croup vs epiglottitis and more.',
+      { template: fill(hubRoot, 'Compare tables', 'Side-by-side charts for conditions that look alike on the NCLEX. Each one has the key differences, a test trap and a quick check.', `<div class="cmp-grid">${CMP.map(card).join('')}</div>`) }));
+    for (const c of CMP) {
+      const pth = 'study-tools/compare/' + c.slug + '/';
+      const thead = `<thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Feature</span></th><th scope="col">${esc(c.a)}</th><th scope="col">${esc(c.b)}</th></tr></thead>`;
+      const tbody = '<tbody>' + c.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') + '</tbody>';
+      const cards = '<div class="cmp-c">' + c.rows.map((r) => `<section class="cmp-row"><h3>${esc(r[0])}</h3><div><b>${esc(c.a)}</b>${esc(r[1])}</div><div><b>${esc(c.b)}</b>${esc(r[2])}</div></section>`).join('') + '</div>';
+      const L = 'ABCD';
+      const quiz = `<section class="cmp-q" aria-labelledby="cmp-qh"><h2 id="cmp-qh">Quick check</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(c.quiz.q)}</p><ol>${c.quiz.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[c.quiz.ans]}. ${esc(c.quiz.opts[c.quiz.ans])}</strong> ${esc(c.quiz.why)}</p></details></section>`;
+      const links = [`<a class="go" href="/${c.ch[0]}/chapter-${String(c.ch[1]).padStart(2, '0')}/">Study it: ${esc(SHORTC[c.ch[0]] || c.course)} Ch. ${c.ch[1]} →</a>`];
+      if (c.video) links.push(`<a href="/v/${c.video}/">Watch the 1-minute video</a>`);
+      if (c.ngn) links.push(`<a href="/study-tools/next-gen/#case-${c.ngn}">Try the case study</a>`);
+      const more = `<section class="cmp-more" style="display:flex;flex-direction:column;gap:12px"><h2>More compare tables</h2><div class="cmp-grid">${CMP.filter((x) => x !== c).map(card).join('')}</div></section>`;
+      const body = `<p style="margin:0;font-size:15px;color:#5B6676"><strong style="color:#0F1B2D">${esc(c.a)}:</strong> ${esc(c.aFull)} · <strong style="color:#0F1B2D">${esc(c.b)}:</strong> ${esc(c.bFull)}</p><table class="cmp-t"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(c.a)} compared with ${esc(c.b)}</caption>${thead}${tbody}</table>${cards}<p class="cmp-trap"><strong>Test trap:</strong> ${esc(c.trap)}</p>${quiz}<div class="cmp-links">${links.join('')}</div>${more}`;
+      writePage(page('Compare', pth, `${c.a} vs ${c.b}: nursing comparison table | STAT-RN`,
+        `${c.a} vs ${c.b} side by side for nursing students: ${c.rows.slice(0, 4).map((r) => r[0].toLowerCase()).join(', ')}, treatment and nursing priorities, plus an NCLEX test trap.`,
+        { template: fill(depthRoot(pth), `${esc(c.a)} vs ${esc(c.b)}`, esc(c.intro), body) }));
+    }
+    console.log('compare pages', CMP.length + 1);
+  }
   if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
     'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
   if (SHOP) writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
