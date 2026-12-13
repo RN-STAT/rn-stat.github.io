@@ -59,6 +59,9 @@
 /files/med-surg-2/slides/*
   Content-Disposition: attachment
 
+/files/mental-health/worksheets/*
+  Content-Disposition: attachment
+
 /files/pharmacology/slides/*
   Content-Disposition: attachment
 
@@ -96,9 +99,6 @@
   Content-Disposition: attachment
 
 /files/fundamentals/worksheets/*
-  Content-Disposition: attachment
-
-/files/mental-health/worksheets/*
   Content-Disposition: attachment
 
 /files/other/worksheets/*
