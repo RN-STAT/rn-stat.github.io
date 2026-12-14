@@ -45,7 +45,8 @@ const fixBlobs = (s, root) => s.replace(blobRe, (b) => {
 
 /* ------------------------------------------------------------ read designs */
 function readDesign(name) {
-  const s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
+  let s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
+  if (name === 'Course') { const q = 'A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?'; if (s.split(q).length !== 2) throw new Error('Course: CPR stem not found once'); s = s.replace(q, 'A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?'); }
   const x0 = s.indexOf('<x-dc>') + 6, x1 = s.indexOf('</x-dc>');
   let body = s.slice(x0, x1);
   const h0 = body.indexOf('<helmet>'), h1 = body.indexOf('</helmet>');
@@ -773,14 +774,20 @@ function mainPolish(t) {
   sec = must('Main', sec, '>New: free videos</span>', '>Free videos</span>');
   sec = must('Main', sec, '>New: STAT-RN in motion</strong>', '>STAT-RN in motion</strong>');
   sec = must('Main', sec, 'aria-label="New this week"', 'aria-label="Free videos"');
-  t = t.slice(0, a) + css + grid + tt + sec + t.slice(b);
+  t = t.slice(0, a) + css + grid + sec + t.slice(b);
+  const ms = t.indexOf('<section id="my-study"');
+  if (ms < 0 || t.indexOf('<section id="my-study"', ms + 1) >= 0) throw new Error('Main: my-study section not found once');
+  const tp = t.lastIndexOf('<template', ms);
+  if (tp < 0 || !/^<template[^>]*>\s*$/.test(t.slice(tp, ms))) throw new Error('Main: my-study wrapper not as expected');
+  t = t.slice(0, tp) + tt + t.slice(tp);
   const cta = '<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 8px; background: #C8102E;';
   return must('Main', t, cta, cta.replace('Course.dc.html', '#courses'));
 }
 const TEMPLATE_FIX = {
   Main: (t) => mainPolish(mainForms(t)), /* launchTop off: textbook hidden */
   Header: (t) => headerGame(ppWave(holidayLogo(t))), /* launchBar(t) off: textbook launch postponed */
-  About: (t) => aboutForm(t),
+  About: (t) => must('About', aboutForm(t), 'Free for every nursing student, always. Nursing school costs enough already.', 'Every course, note and quiz is free for every nursing student, always. Nursing school costs enough already. The optional printable PDFs in the shop help keep the site running.'),
+  StudyTools: (t) => must('StudyTools', must('StudyTools', t, '>All 9 courses, one place</p>', '>Free practice tools, one place</p>'), 'You get about 1 minute per question, like the real thing.', 'You get about 1 minute per question to practice your pacing.'),
   Product: (t) => productCheckout(t),
   Cart: (t) => cartCheckout(t),
   Shop: (t) => shopCheckout(t) /* shopMerch off: merch teaser removed */

@@ -37,7 +37,7 @@ DC.define('Course', class Component extends DCLogic {
         ['A conscious client has a blood glucose of 58 mg/dL. What should the nurse do first?', ['Give regular insulin', 'Give 15 g of fast-acting carbohydrate', 'Give a protein snack', 'Recheck the glucose in 1 hour'], 1, 'Follow the rule of 15: give 15 g of fast-acting carbohydrate and recheck in 15 minutes.']
       ],
       'Fundamentals': [
-        ["A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?",["Open the airway","Give 2 rescue breaths","Start chest compressions","Check the blood pressure"],2,"For cardiac arrest the order is CAB: compressions first."],
+        ["A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?",["Open the airway","Give 2 rescue breaths","Start chest compressions","Check the blood pressure"],2,"For cardiac arrest the order is CAB: compressions first."],
         ["Which precautions does a client with active TB need?",["Contact","Droplet","Airborne","Standard only"],2,"TB spreads through the air: N95 and a negative-pressure room."]
       ],
       'Critical Care': [
