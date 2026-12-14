@@ -745,8 +745,40 @@ function headerGame(t) {
     + '@media (max-width: 340px){header>div{column-gap:4px!important}.hdr-dark-m{margin-left:0!important}header [style*="font-size: 24px; letter-spacing: -0.5px"]{font-size:18px!important}}</style>';
   return css + css2 + t.replace(m, fm + bm + m).replace(f, d + f);
 }
+
+/* Polish pass (Dec 2026): a course picker and a "from TikTok" strip on the home page.
+   The stale "New this week: OB" card is retired; the videos card stays. */
+function mainPolish(t) {
+  const a = t.indexOf('<section aria-label="New this week"'), b = t.indexOf('</section>', a) + 10;
+  if (a < 0 || t.indexOf('<section aria-label="New this week"', a + 1) >= 0) throw new Error('Main: new-this-week section not found once');
+  const courses = [['anatomy-physiology-1', 'A&amp;P I', 12], ['anatomy-physiology-2', 'A&amp;P II', 14], ['fundamentals', 'Fundamentals', 12], ['pathophysiology', 'Pathophysiology', 44],
+    ['pharmacology', 'Pharmacology', 16], ['med-surg-1', 'Med-Surg I', 10], ['med-surg-2', 'Med-Surg II', 10], ['ob-maternal-newborn', 'OB / Maternal-Newborn', 12],
+    ['pediatrics', 'Pediatrics', 31], ['mental-health', 'Mental Health', 12], ['critical-care', 'Critical Care', 11]];
+  const tik = [['Pharm', '/pharmacology/', 'Drug notes and quizzes'], ['Med Math', '/study-tools/peds-dose/', 'Dose calculator and practice'], ['Disease of the Week', '/pathophysiology/', 'Disease notes by body system'],
+    ['NCLEX Prep', '/study-tools/next-gen/', 'Next Gen practice cases'], ['Fundamentals', '/fundamentals/', 'Notes and quizzes'], ['Mental Health', '/mental-health/', 'Notes and quizzes']];
+  const css = '<style>.hp-wrap{max-width:1200px;margin:0 auto;padding:0 32px 40px;box-sizing:border-box}.hp-h{margin:0 0 6px;font-family:\'Space Grotesk\',sans-serif;font-size:30px;line-height:1.2;letter-spacing:-.5px;color:#0F1B2D}.hp-sub{margin:0 0 20px;font-size:17px;line-height:1.5;color:#3A4657}'
+    + '.hp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.hp-c{display:flex;flex-direction:column;gap:4px;min-height:76px;justify-content:center;padding:14px 18px;border:1px solid #E1E5EB;border-radius:12px;background:#FFFFFF;color:#0F1B2D;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}'
+    + '.hp-c:hover,.hp-c:focus-visible{border-color:#C8102E;box-shadow:0 6px 18px rgba(15,27,45,.10);transform:translateY(-1px)}.hp-c:focus-visible{outline:3px solid #1F5FA8;outline-offset:2px}.hp-c b{font-family:\'Space Grotesk\',sans-serif;font-size:18px;line-height:1.25}.hp-c span{font-size:14px;color:#5B6676}.hp-c b::after{content:" \\2192";color:#C8102E}'
+    + '.hp-tt{display:flex;flex-direction:column;gap:14px;padding:22px 26px;border-radius:14px;background:#0F1B2D;color:#FFFFFF}.hp-tt .hp-e{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#FFD84D}.hp-tt strong{font-family:\'Space Grotesk\',sans-serif;font-size:22px;line-height:1.3}'
+    + '.hp-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hp-chip{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#FFFFFF;text-decoration:none}.hp-chip:hover,.hp-chip:focus-visible{background:rgba(255,255,255,.18);border-color:#FFD84D}.hp-chip:focus-visible{outline:3px solid #FFD84D;outline-offset:2px}.hp-chip b{font-size:16px}.hp-chip span{font-size:13.5px;color:#D5DCE6}'
+    + '@media (max-width:760px){.hp-wrap{padding:0 16px 32px}.hp-h{font-size:26px}.hp-grid{grid-template-columns:1fr 1fr;gap:10px}.hp-c{padding:12px 14px}.hp-c b{font-size:16px}.hp-chips{grid-template-columns:1fr 1fr}.hp-tt{padding:20px 16px}}@media (prefers-reduced-motion:reduce){.hp-c{transition:none}.hp-c:hover{transform:none}}</style>';
+  const grid = '<section id="courses" aria-labelledby="courses-h" class="hp-wrap" style="scroll-margin-top: 90px"><h2 id="courses-h" class="hp-h">Pick your course</h2><p class="hp-sub">11 free courses. Every chapter has notes, flashcards and a quiz with rationales.</p><div class="hp-grid">'
+    + courses.map(([slug, name, n]) => '<a class="hp-c" href="/' + slug + '/"><b>' + name + '</b><span>' + n + ' chapters</span></a>').join('') + '</div></section>\n';
+  const tt = '<section aria-labelledby="tt-h" class="hp-wrap"><div class="hp-tt"><span class="hp-e">Here from TikTok?</span><strong id="tt-h">Find the lesson behind the video</strong><div class="hp-chips">'
+    + tik.map(([name, href, sub]) => '<a class="hp-chip" href="' + href + '"><b>' + name + '</b><span>' + sub + '</span></a>').join('') + '</div></div></section>\n';
+  let sec = t.slice(a, b);
+  const k = sec.indexOf('<div style="display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: space-between; padding: 22px 26px; border: 1px solid #F2D46B');
+  if (k < 0) throw new Error('Main: OB card not found');
+  sec = sec.slice(0, k) + '</section>';
+  sec = must('Main', sec, '>New: free videos</span>', '>Free videos</span>');
+  sec = must('Main', sec, '>New: STAT-RN in motion</strong>', '>STAT-RN in motion</strong>');
+  sec = must('Main', sec, 'aria-label="New this week"', 'aria-label="Free videos"');
+  t = t.slice(0, a) + css + grid + tt + sec + t.slice(b);
+  const cta = '<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 8px; background: #C8102E;';
+  return must('Main', t, cta, cta.replace('Course.dc.html', '#courses'));
+}
 const TEMPLATE_FIX = {
-  Main: (t) => mainForms(t), /* launchTop off: textbook hidden */
+  Main: (t) => mainPolish(mainForms(t)), /* launchTop off: textbook hidden */
   Header: (t) => headerGame(ppWave(holidayLogo(t))), /* launchBar(t) off: textbook launch postponed */
   About: (t) => aboutForm(t),
   Product: (t) => productCheckout(t),
@@ -1215,7 +1247,7 @@ function writeMeta() {
   // Brand mark: every "STAT-RN" in page text gets the red dash (logo color) and a ™.
   {
     const MARK = 'STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup>';
-    const CSS = '<style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}</style>';
+    const CSS = '<style>.srn-d{color:#C8102E}.srn-tm{font-size:.55em;vertical-align:super;line-height:0;margin-left:1px;font-weight:inherit}@media (max-width:640px){footer>div{padding-left:20px!important;padding-right:20px!important}footer>div>div>div{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px!important;width:100%}footer>div>div>div>a[target=_blank]{grid-column:1/-1}}</style>';
     const JS = '<script>(function(){function red(c){var m=(c||"").match(/[\\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script>';
     const TXT = /STAT-RN(?:™|&trade;|<sup[^>]*>(?:™|&trade;)<\/sup>)?/g;
     const ATTR = /(\s(?:title|alt|aria-label|content|placeholder)=")([^"]*)"/g;
