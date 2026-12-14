@@ -46,7 +46,7 @@ const fixBlobs = (s, root) => s.replace(blobRe, (b) => {
 /* ------------------------------------------------------------ read designs */
 function readDesign(name) {
   let s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
-  if (name === 'Course') { const q = 'A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?'; if (s.split(q).length !== 2) throw new Error('Course: CPR stem not found once'); s = s.replace(q, 'A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?'); }
+  if (name === 'Course') { const q = 'A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?'; if (s.split(q).length !== 2) throw new Error('Course: CPR stem not found once'); s = s.replace(q, 'A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?'); const r = '"Restating keeps the focus on the client\'s feelings and invites more talk."'; if (s.split(r).length !== 2) throw new Error('Course: MH rationale not found once'); s = s.replace(r, '"Restating keeps the focus on the client\'s feelings and invites more talk. Next, ask directly about thoughts of suicide."'); }
   const x0 = s.indexOf('<x-dc>') + 6, x1 = s.indexOf('</x-dc>');
   let body = s.slice(x0, x1);
   const h0 = body.indexOf('<helmet>'), h1 = body.indexOf('</helmet>');

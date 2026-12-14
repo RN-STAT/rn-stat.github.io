@@ -961,7 +961,7 @@
       card.appendChild(el('p', null, c.who));
       var r = saved[c.id];
       if (r) { card.appendChild(el('span', 'ngn-best', 'Best score: ' + r.best + '% · played ' + r.n + (r.n === 1 ? ' time' : ' times'))); card.appendChild(el('span', 'ngn-local', 'Saved on this device')); }
-      var b = btn(r ? 'Play again' : 'Start case', 'ngn-red', function () { start(c); });
+      var b = btn(r ? 'Play again' : 'Start case', 'ngn-red', function () { start(c); }); b.setAttribute('aria-label', (r ? 'Play again: ' : 'Start case: ') + c.title);
       b.style.alignSelf = 'flex-start'; b.style.marginTop = 'auto';
       card.appendChild(b);
       grid.appendChild(card);
@@ -976,7 +976,7 @@
       card.appendChild(el('p', null, st.blurb));
       var r = saved['set-' + st.id];
       if (r) { card.appendChild(el('span', 'ngn-best', 'Best score: ' + r.best + '% · played ' + r.n + (r.n === 1 ? ' time' : ' times'))); card.appendChild(el('span', 'ngn-local', 'Saved on this device')); }
-      var b = btn(r ? 'Play again' : 'Start', 'ngn-red', function () { start(st, true); });
+      var b = btn(r ? 'Play again' : 'Start', 'ngn-red', function () { start(st, true); }); b.setAttribute('aria-label', (r ? 'Play again: ' : 'Start: ') + st.title);
       b.style.alignSelf = 'flex-start'; b.style.marginTop = 'auto';
       card.appendChild(b); g2.appendChild(card);
     });

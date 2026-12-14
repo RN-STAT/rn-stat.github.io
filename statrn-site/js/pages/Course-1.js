@@ -49,7 +49,7 @@ DC.define('Course', class Component extends DCLogic {
         ['What is the normal fetal heart rate baseline at term?', ['90 to 110 bpm', '110 to 160 bpm', '160 to 200 bpm', '60 to 100 bpm'], 1, 'A normal FHR baseline is 110 to 160 bpm. Below 110 is bradycardia and above 160 is tachycardia.']
       ],
       'Mental Health': [
-        ["A client says, \"I feel like nobody cares if I live or die.\" Which response is best?",["\"Your family visits you every day.\"","\"You feel like nobody cares about you?\"","\"Why would you think that?\"","\"Don't talk like that. Things will get better.\""],1,"Restating keeps the focus on the client's feelings and invites more talk."],
+        ["A client says, \"I feel like nobody cares if I live or die.\" Which response is best?",["\"Your family visits you every day.\"","\"You feel like nobody cares about you?\"","\"Why would you think that?\"","\"Don't talk like that. Things will get better.\""],1,"Restating keeps the focus on the client's feelings and invites more talk. Next, ask directly about thoughts of suicide."],
         ["A client's lithium level is 1.9 mEq/L. Which finding does the nurse expect?",["Fine hand tremor only","Vomiting, diarrhea and coarse tremor","High blood pressure","Increased energy"],1,"Levels above 1.5 cause GI symptoms and a coarse tremor."]
       ],
       'Pediatrics': [

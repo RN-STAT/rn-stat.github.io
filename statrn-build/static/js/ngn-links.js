@@ -32,9 +32,7 @@
 
   /* put a section before the anchor's top-level section, so it sits between page blocks */
   function place(node, anchor) {
-    var top = anchor;
-    var root = document.getElementById('dc-root') || document.body;
-    while (top.parentNode && top.parentNode !== root && top.parentNode.tagName !== 'MAIN' && top.parentNode !== document.body) top = top.parentNode;
+    var top = (anchor.closest && anchor.closest('section')) || anchor;
     top.parentNode.insertBefore(node, top);
   }
 
@@ -53,6 +51,11 @@
       place(n, anchor);
     }
     if (location.pathname === '/videos/') {
+      Array.prototype.forEach.call(document.querySelectorAll('article.pp-card details > summary'), function (sm) {
+        if (sm.getAttribute('aria-label')) return;
+        var c = sm.closest('article.pp-card'), h = c && c.querySelector('h2,h3,h4');
+        if (h && h.textContent.trim()) sm.setAttribute('aria-label', sm.textContent.trim() + ': ' + h.textContent.trim());
+      });
       D.forEach(function (c) {
         if (!c.video) return;
         var card = document.getElementById('v-' + c.video);
