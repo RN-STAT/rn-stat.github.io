@@ -20,6 +20,8 @@
  *   dose         Dosage Calculations Workbook ($14.99)
  *   priority     Priority Guide for the NCLEX-RN® ($19.99)
  *   b-aplab      A&P Lab Bundle ($24.99)
+ *   bundle-clinical-survival Clinical Survival Bundle ($54.99)
+ *   bundle-complete Complete STAT-RN Bundle ($79.99)
  * =========================================================================
  */
 
@@ -41,6 +43,8 @@
   ];
   var BUNDLES = [
   {"id":"b-aplab","name":"A&P Lab Bundle","price":24.99,"was":35.96,"items":["ap1","ap2","apcards","apwork"],"deliverable":true},
+  {"id":"bundle-clinical-survival","name":"Clinical Survival Bundle","price":54.99,"was":86.96,"items":["disease","pharmguide","ob","peds"],"deliverable":true},
+  {"id":"bundle-complete","name":"Complete STAT-RN Bundle","price":79.99,"was":157.9,"items":["disease","pharmguide","ob","peds","ap1","ap2","apcards","apwork","dose","priority"],"deliverable":true},
   ];
   /* Scheduled launch and sale: before "available" the product shows as coming soon; during "sale" it shows the
      sale price next to the regular price. Checkout charges whatever the server's clock says. */

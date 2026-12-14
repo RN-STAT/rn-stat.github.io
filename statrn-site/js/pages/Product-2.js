@@ -14,7 +14,7 @@ DC.define('Product', class Component extends DCLogic {
     const addToCart = (cart, id) => {
       if (cart.includes(id) || covered(cart, id)) return cart;
       const b = bundleOf(id);
-      const next = b ? cart.filter((c) => !b.items.includes(c) && !(id === 'b-all' && bundleOf(c))) : cart.slice();
+      const next = b ? cart.filter((c) => !b.items.includes(c) && !(bundleOf(c) && bundleOf(c).items.every((i) => b.items.includes(i)))) : cart.slice();
       next.push(id); writeCart(next); return next;
     };
 
@@ -25,7 +25,7 @@ DC.define('Product', class Component extends DCLogic {
     const img = st.img || 'cover';
     const open = (nid) => () => { try { window.localStorage.setItem('statrn-product', nid); } catch (e) {} this.setState({ id: nid, img: 'cover' }); };
     const added = cart.includes(p.id) || covered(cart, p.id);
-    const b = BUNDLES.filter((x) => x.items.includes(p.id) && x.id !== 'b-all')[0] || BUNDLES.find((x) => x.id === 'b-all');
+    const b = BUNDLES.filter((x) => x.items.includes(p.id) && x.id !== 'bundle-complete')[0] || BUNDLES.find((x) => x.id === 'bundle-complete');
     const names = !b ? [] : b.items.map((i) => (CATALOG.find((x) => x.id === i) || {}).name).filter(Boolean);
     const bAdded = !!b && cart.includes(b.id);
     const stages = p.stage.split(' ');
@@ -49,7 +49,7 @@ DC.define('Product', class Component extends DCLogic {
       addStyle: 'min-height: 52px; padding: 0 28px; border-radius: 12px; border: 0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; ' + (added ? 'background: #E1E5EB; color: #3D4757' : 'background: #C8102E; color: #FFFFFF'),
       add: () => this.setState({ cart: addToCart(cart, p.id) }),
       hasBundle: !!b,
-      bundle: !b ? { add: () => {} } : { name: b.name, priceText: '$' + b.price, wasText: '$' + b.was, list: b.id === 'b-all' ? 'All 17 STAT-RN products' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
+      bundle: !b ? { add: () => {} } : { name: b.name, priceText: '$' + b.price, wasText: '$' + Number(b.was).toFixed(2), list: b.id === 'bundle-complete' ? 'All 10 STAT-RN PDFs' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
       related: related.map((x) => ({ name: x.name, cover: x.cover, priceText: '$' + x.price, open: open(x.id) }))
     };
   }

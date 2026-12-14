@@ -14,7 +14,7 @@ DC.define('Shop', class Component extends DCLogic {
     const addToCart = (cart, id) => {
       if (cart.includes(id) || covered(cart, id)) return cart;
       const b = bundleOf(id);
-      const next = b ? cart.filter((c) => !b.items.includes(c) && !(id === 'b-all' && bundleOf(c))) : cart.slice();
+      const next = b ? cart.filter((c) => !b.items.includes(c) && !(bundleOf(c) && bundleOf(c).items.every((i) => b.items.includes(i)))) : cart.slice();
       next.push(id); writeCart(next); return next;
     };
 
@@ -24,7 +24,7 @@ DC.define('Shop', class Component extends DCLogic {
     const STAGES = [];
     const base = 'min-height: 44px; padding: 0 16px; border-radius: 999px; font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; ';
     const open = (id) => () => { try { window.localStorage.setItem('statrn-product', id); } catch (e) {} };
-    const bun = (id) => { const inCart = cart.includes(id); const b = BUNDLES.find((x) => x.id === id); return { added: inCart, label: inCart ? 'In your crash cart' : (id === 'b-all' ? 'Add the library' : 'Add the bundle'), add: () => this.setState({ cart: addToCart(cart, id) }) }; };
+    const bun = (id) => { const inCart = cart.includes(id); const b = BUNDLES.find((x) => x.id === id); return { added: inCart, label: inCart ? 'In your crash cart' : 'Add bundle to cart', add: () => this.setState({ cart: addToCart(cart, id) }) }; };
     const codeBlue = () => {
       try {
         if (window.localStorage.getItem('statrn-sound') === '0') return;
@@ -80,6 +80,8 @@ DC.define('Shop', class Component extends DCLogic {
       bundle_nclex: bun('b-nclex'),
       bundle_aplab: bun('b-aplab'),
       bundle_all: bun('b-all'),
+      bundle_cs: bun('bundle-clinical-survival'),
+      bundle_cmp: bun('bundle-complete'),
       hasCart: cart.length > 0,
       ccCode: code, silence, cc0: !code && ccLevel === 0, cc1: !code && ccLevel === 1, cc2: !code && ccLevel === 2, cc3: !code && ccLevel === 3, cc4: !code && ccLevel === 4, cc5: !code && ccLevel === 5,
       ccLine: code ? (st.ccMuted ? 'Alarm silenced. Now restock that cart!' : 'Code blue! Tap the defib to silence the alarm.') : ccLevel === 0 ? 'Patient stable. Your crash cart is empty. Stock it up.' : ccLevel === 5 ? 'Fully stocked. You are ready for anything.' : 'You\u2019ve got this. Keep stocking your cart.',

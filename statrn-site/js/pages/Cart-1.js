@@ -14,7 +14,7 @@ DC.define('Cart', class Component extends DCLogic {
     const addToCart = (cart, id) => {
       if (cart.includes(id) || covered(cart, id)) return cart;
       const b = bundleOf(id);
-      const next = b ? cart.filter((c) => !b.items.includes(c) && !(id === 'b-all' && bundleOf(c))) : cart.slice();
+      const next = b ? cart.filter((c) => !b.items.includes(c) && !(bundleOf(c) && bundleOf(c).items.every((i) => b.items.includes(i)))) : cart.slice();
       next.push(id); writeCart(next); return next;
     };
 

@@ -65,7 +65,9 @@ for (const n of NAMES) D[n] = readDesign(n);
  * products stay in the design so they can come back by setting ALL_PRODUCTS=1. */
 const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
 /* Cleanup (Dec 2026): the NCLEX textbook is hidden until it is close to launch (after May 2028). */
-const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork', 'dose'], AP_BUNDLES = ['b-aplab'];
+const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork', 'dose'], AP_BUNDLES = ['b-aplab', 'bundle-clinical-survival', 'bundle-complete'];
+const NEW_BUNDLES = [{ id: 'bundle-clinical-survival', name: 'Clinical Survival Bundle', price: 54.99, was: 86.96, items: ['disease', 'pharmguide', 'ob', 'peds'] },
+  { id: 'bundle-complete', name: 'Complete STAT-RN Bundle', price: 79.99, was: 157.9, items: ['disease', 'pharmguide', 'ob', 'peds', 'ap1', 'ap2', 'apcards', 'apwork', 'dose', 'priority'] }];
 const HIDDEN_PRODUCTS = [];
 /* Files of products hidden from the shop: still paid, so they must never be copied to the public site. */
 const HIDDEN_FILES = [];
@@ -74,6 +76,31 @@ function must(name, t, a, b) {
   if (n !== 1) throw new Error(name + ': expected once, found ' + n + ': ' + a.slice(0, 60));
   return t.replace(a, () => b);
 }
+
+/* 3-tier bundle row (Dec 2026): anchor right, "Most popular" center, entry left. Mobile shows the center card first. */
+function tierBundles(sec) {
+  const h = sec.indexOf('<div style="display: grid;');
+  if (h < 0 || !/bundle_aplab/.test(sec)) throw new Error('Shop: bundle grid not found');
+  const SR = 'position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap';
+  const card = (o) => `<article class="tier${o.pop ? ' tier-pop' : ''}" aria-labelledby="${o.key}-h" style="position: relative; border: ${o.pop ? '2px solid #1F5FA8' : '1.5px solid #E1E5EB'}; border-radius: 18px; padding: ${o.pop ? '30px' : '24px'} 24px 24px; display: flex; flex-direction: column; gap: 12px; background: ${o.pop ? '#F4F8FD' : '#FFFFFF'}${o.pop ? '; box-shadow: 0 18px 40px rgba(31,95,168,0.18)' : ''}">
+${o.pop ? '<span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 5px 14px; border-radius: 999px; background: #1F5FA8; color: #FFFFFF; font-size: 13px; font-weight: 700; letter-spacing: .5px">Most popular</span>\n' : ''}<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12.5px; letter-spacing: 1.5px; color: ${o.pop ? '#1F5FA8' : '#C8102E'}">${o.tag}</div>
+<h3 id="${o.key}-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 23px; line-height: 1.2">${o.name}</h3>
+<ul style="margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.7; color: #3D4757">${o.items.map((x) => '<li>' + x + '</li>').join('')}</ul>
+<div style="margin-top: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px">${o.price}</span><span style="font-size: 15px; color: #5B6676; text-decoration: line-through"><span style="${SR}">Regular price </span>${o.was}</span><span style="font-size: 13px; font-weight: 700; color: #1E6B3A; background: #E8F4EC; border-radius: 999px; padding: 2px 9px">Save ${o.save}</span></div>
+${o.note ? '<p style="margin: -4px 0 0; font-size: 14px; line-height: 1.5; color: #3D4757">' + o.note + '</p>\n' : ''}<button type="button" onClick="{{${o.bind}.add}}" disabled="{{${o.bind}.added}}" style="min-height: 48px; border-radius: 10px; border: 0; background: ${o.pop ? '#C8102E' : '#0F1B2D'}; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">{{${o.bind}.label}}</button>
+</article>`;
+  const grid = `<style>.tiers{container-type:inline-size;padding-top:14px}.tiers>div{display:grid;grid-template-columns:1fr;gap:26px}.tiers .tier-pop{order:-1}@container (min-width: 720px){.tiers>div{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.tiers .tier-pop{order:0;transform:scale(1.035);z-index:1}}</style>
+<div class="tiers"><div>
+${card({ key: 'b-aplab', bind: 'bundle_aplab', tag: 'PRE-NURSING · 4 PDFs', name: 'A&amp;P Lab Bundle', items: ['A&amp;P I Lab Booklet', 'A&amp;P II Lab Booklet', 'A&amp;P Lab Practical Cards', 'A&amp;P Lab Workbook'], price: '$24.99', was: '$35.96', save: '$10.97' })}
+${card({ key: 'b-clinical', bind: 'bundle_cs', pop: true, tag: 'MOST POPULAR · 4 PDFs', name: 'Clinical Survival Bundle', items: ['Disease Survival Guide', 'Pharm Survival Guide', 'OB Survival Guide', 'Peds Survival Guide'], price: '$54.99', was: '$86.96', save: '$31.97', note: 'Just $8.01 more than buying Disease + Pharm alone.' })}
+${card({ key: 'b-complete', bind: 'bundle_cmp', tag: 'BEST VALUE · ALL 10 PDFs', name: 'Complete STAT-RN Bundle', items: ['All 4 Clinical Survival Guides', 'All 4 A&amp;P Lab Guides', 'Dosage Calculations Workbook', 'Priority Guide for the NCLEX-RN®'], price: '$79.99', was: '$157.90', save: '$77.91' })}
+</div></div>
+`;
+  /* the grid div runs to the end of the section body: replace it and its articles */
+  const end = sec.lastIndexOf('</div>\n</div>');
+  if (end < h) throw new Error('Shop: bundle grid end not found');
+  return sec.slice(0, h) + grid + sec.slice(end + '</div>\n'.length);
+}
 if (AP_ONLY) {
   for (const n of ['Shop', 'Product', 'Cart']) {
     let c = D[n].code;
@@ -81,7 +108,18 @@ if (AP_ONLY) {
       const all = JSON.parse(j); if (n === 'Shop') all.forEach((x) => { if (!AP_IDS.includes(x.id)) { HIDDEN_PRODUCTS.push(x.id); if (x.file) HIDDEN_FILES.push(x.file); } });
       return '    const CATALOG = ' + JSON.stringify(all.filter((x) => AP_IDS.includes(x.id))) + ';';
     });
-    c = c.replace(/^    const BUNDLES = (\[.*\]);$/m, (m, j) => '    const BUNDLES = ' + JSON.stringify(JSON.parse(j).filter((x) => AP_BUNDLES.includes(x.id))) + ';');
+    c = c.replace(/^    const BUNDLES = (\[.*\]);$/m, (m, j) => '    const BUNDLES = ' + JSON.stringify(JSON.parse(j).filter((x) => AP_BUNDLES.includes(x.id)).concat(NEW_BUNDLES)) + ';');
+    /* A bigger bundle replaces any bundle it fully contains (was: only the old library did). */
+    c = must(n, c, "!(id === 'b-all' && bundleOf(c))) : cart.slice();", "!(bundleOf(c) && bundleOf(c).items.every((i) => b.items.includes(i)))) : cart.slice();");
+    if (n === 'Shop') {
+      c = must(n, c, "(id === 'b-all' ? 'Add the library' : 'Add the bundle')", "'Add bundle to cart'");
+      c = must(n, c, "bundle_all: bun('b-all'),", "bundle_all: bun('b-all'),\n      bundle_cs: bun('bundle-clinical-survival'),\n      bundle_cmp: bun('bundle-complete'),");
+    }
+    if (n === 'Product') {
+      c = must(n, c, "x.items.includes(p.id) && x.id !== 'b-all')[0] || BUNDLES.find((x) => x.id === 'b-all');", "x.items.includes(p.id) && x.id !== 'bundle-complete')[0] || BUNDLES.find((x) => x.id === 'bundle-complete');");
+      c = must(n, c, "b.id === 'b-all' ? 'All 17 STAT-RN products'", "b.id === 'bundle-complete' ? 'All 10 STAT-RN PDFs'");
+      c = must(n, c, "wasText: '$' + b.was,", "wasText: '$' + Number(b.was).toFixed(2),");
+    }
     if (n === 'Shop') c = c.replace(/const STAGES = \[[^\n]*\];/, 'const STAGES = [];');
     D[n].code = c;
   }
@@ -99,23 +137,22 @@ if (AP_ONLY) {
   let s = D.Shop.body;
   s = must('Shop', s, '>The big idea, the numbers, what the nurse does first, and red flags.</p>', '>Every disease, drug class, topic, and lab station gets one page, laid out the same way.</p>');
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
-  s = must('Shop', s, 'Save up to $184 with a bundle', 'Launch prices: save $10.97 with the A&amp;P Lab Bundle');
+  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save up to $77.91 with a bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
   s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>10</span><span style="font-size: 13px; color: #D5DBE3">printable guides');
   s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
   s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>74</span><span style="font-size: 13px; color: #D5DBE3">diseases covered');
   s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
-  s = must('Shop', s, 'Everything for one semester, or everything at once.', 'All four A&amp;P lab guides in one download.');
   const b0 = s.indexOf('<section id="bundles"'), b1 = s.indexOf('</section>', b0);
   let sec = s.slice(b0, b1);
   sec = sec.replace(/<img src="[^"]*" alt="An open STAT-RN book[^>]*>\n?/, '');
-  sec = sec.replace(/<article\b[\s\S]*?<\/article>\n?/g, (a) => /bundle_(clin|nclex|all)\.add/.test(a) ? '' : a);
-  if (/bundle_(clin|nclex|all)|An open STAT-RN book/.test(sec) || !/bundle_aplab/.test(sec)) throw new Error('Shop: bundle cards not trimmed');
+  sec = tierBundles(sec);
+  if (/An open STAT-RN book|bundle_(clin|nclex|all)\./.test(sec)) throw new Error('Shop: old bundle art or cards left');
   s = s.slice(0, b0) + SOON + sec + s.slice(b1);
-  s = must('Shop', s, '>Next Gen ready</h3>', '>Exam and practical ready</h3>');
+  s = must('Shop', s, '>Next Gen ready</h3>', '>Exam &amp; practical ready</h3>');
   s = must('Shop', s, 'Matrix, drop-down, highlight, and bowtie items, plus 6 unfolding case studies.', 'Next Gen NCLEX case studies with rationales in every survival guide, and look-and-name practice for the A&amp;P lab practical.');
-  s = must('Shop', s, 'are the cheapest way in.</p></details>', 'are the cheapest way in.</p></details>\n<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What is your refund policy?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">PDFs are instant downloads, so sales are final once downloaded. You get a full refund if a file won’t open and we can’t send a working copy, you were charged twice, or your download link never arrived. Email us within 14 days. <a href="../policies/#refunds" style="color: #B3192E; font-weight: 600">Read the full refund policy</a>.</p></details>');
+  s = must('Shop', s, 'are the cheapest way in.</p></details>', 'are the cheapest way in.</p></details>\n<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What is your refund policy?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">Because PDFs are delivered immediately, all sales are generally final, but if a file won’t open or you accidentally bought a duplicate, email <a href="mailto:help@statrneducation.com" style="color: #B3192E; font-weight: 600">help@statrneducation.com</a> and I’ll make it right. See our full <a href="../policies/#refunds" style="color: #B3192E; font-weight: 600">Refunds page</a> for details.</p></details>');
   s = must('Shop', s, 'without leaving the STAT-RN site.', 'through Stripe checkout.');
   s = must('Shop', s, 'Message us through the shop and we’ll send it again.', 'Email <a href="mailto:help@statrneducation.com" style="color: #B3192E; font-weight: 600">help@statrneducation.com</a> and we’ll send it again.');
   s = s.replace(/<details\b(?:(?!<\/details>)[\s\S])*?Are the NCLEX® questions real exam questions\?[\s\S]*?<\/details>\n?/, '');
@@ -135,7 +172,7 @@ if (AP_ONLY) {
   m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'All four A&amp;P lab guides in one download. Save $10.97.');
   m = must('Main', m, 'From $10 →', '$24.99 →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
-  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>A&amp;P Lab Bundle</a> is $24.99 for all four (you save $10.97).');
+  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>Complete STAT-RN Bundle</a> is $79.99 for all 10 PDFs (you save $77.91).');
   /* textbook promo (INCOMING SHIFT 2028) removed in the Dec 2026 cleanup; restore from bk/build.pre-cleanup.js line 135 near launch */
   m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>)/, (x, r) => '<a href="Shop.dc.html#bundles"' + r);
   if (!/<a href="Shop\.dc\.html#bundles"[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>/.test(m)) throw new Error('Main: bundle card link not set');
@@ -929,7 +966,7 @@ function main() {
     }
     console.log('compare pages', CMP.length + 1);
   }
-  if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN nursing and NCLEX study guides, workbooks and bundles',
+  if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN Nursing & NCLEX Study Guides, Flashcards & Bundles',
     'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
   if (SHOP) writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
   for (const p of SHOP ? cat : []) {
