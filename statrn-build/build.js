@@ -97,13 +97,12 @@ if (AP_ONLY) {
 </section>
 `;
   let s = D.Shop.body;
-  s = must('Shop', s, '>One topic, one page</h3>', '>One lab, one page</h3>');
-  s = must('Shop', s, '>The big idea, the numbers, what the nurse does first, and red flags.</p>', '>What to find, how to spot it, and what it does, all on one page.</p>');
+  s = must('Shop', s, '>The big idea, the numbers, what the nurse does first, and red flags.</p>', '>Every disease, drug class, topic, and lab station gets one page, laid out the same way.</p>');
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
   s = must('Shop', s, 'Save up to $184 with a bundle', 'Launch prices: save $10.97 with the A&amp;P Lab Bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
-  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>9</span><span style="font-size: 13px; color: #D5DBE3">printable products');
+  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>10</span><span style="font-size: 13px; color: #D5DBE3">printable guides');
   s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
   s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>74</span><span style="font-size: 13px; color: #D5DBE3">diseases covered');
   s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
@@ -114,8 +113,9 @@ if (AP_ONLY) {
   sec = sec.replace(/<article\b[\s\S]*?<\/article>\n?/g, (a) => /bundle_(clin|nclex|all)\.add/.test(a) ? '' : a);
   if (/bundle_(clin|nclex|all)|An open STAT-RN book/.test(sec) || !/bundle_aplab/.test(sec)) throw new Error('Shop: bundle cards not trimmed');
   s = s.slice(0, b0) + SOON + sec + s.slice(b1);
-  s = must('Shop', s, '>Next Gen ready</h3>', '>Practical ready</h3>');
-  s = must('Shop', s, 'Matrix, drop-down, highlight, and bowtie items, plus 6 unfolding case studies.', 'Look-and-name practice and look-alike traps, so the lab practical feels familiar.');
+  s = must('Shop', s, '>Next Gen ready</h3>', '>Exam and practical ready</h3>');
+  s = must('Shop', s, 'Matrix, drop-down, highlight, and bowtie items, plus 6 unfolding case studies.', 'Next Gen NCLEX case studies with rationales in every survival guide, and look-and-name practice for the A&amp;P lab practical.');
+  s = must('Shop', s, 'are the cheapest way in.</p></details>', 'are the cheapest way in.</p></details>\n<details style="background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 12px; padding: 16px 18px"><summary style="cursor: pointer; font-weight: 600; font-size: 17px">What is your refund policy?</summary><p style="margin: 10px 0 0; font-size: 15.5px; line-height: 1.6; color: #3D4757">PDFs are instant downloads, so sales are final once downloaded. You get a full refund if a file won’t open and we can’t send a working copy, you were charged twice, or your download link never arrived. Email us within 14 days. <a href="../policies/#refunds" style="color: #B3192E; font-weight: 600">Read the full refund policy</a>.</p></details>');
   s = must('Shop', s, 'without leaving the STAT-RN site.', 'through Stripe checkout.');
   s = must('Shop', s, 'Message us through the shop and we’ll send it again.', 'Email <a href="mailto:help@statrneducation.com" style="color: #B3192E; font-weight: 600">help@statrneducation.com</a> and we’ll send it again.');
   s = s.replace(/<details\b(?:(?!<\/details>)[\s\S])*?Are the NCLEX® questions real exam questions\?[\s\S]*?<\/details>\n?/, '');
@@ -929,7 +929,7 @@ function main() {
     }
     console.log('compare pages', CMP.length + 1);
   }
-  if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN study guides, flashcards and bundles',
+  if (SHOP) writePage(page('Shop', 'shop/', 'Shop | STAT-RN nursing and NCLEX study guides, workbooks and bundles',
     'STAT-RN study guides, flashcards and A&P lab packs for nursing students, with bundles that save you money and free sample pages.', { catalog: true }));
   if (SHOP) writePage(page('Cart', 'cart/', 'Your cart | STAT-RN Shop', 'Your STAT-RN shop cart.', { catalog: true, noindex: true }));
   for (const p of SHOP ? cat : []) {

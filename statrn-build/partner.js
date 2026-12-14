@@ -160,7 +160,7 @@
     ['daily', '📅', 'Daily habit', 'Play a daily challenge.'], ['daily3', '📆', '3-day streak', 'Play the daily challenge 3 days in a row.'],
     ['daily7', '🗓️', 'Full week', 'Play the daily challenge 7 days in a row.'], ['century', '💪', 'Century', 'Answer 100 right in all.'],
     ['thousand', '🏅', 'Thousand club', 'Answer 1,000 right in all.'], ['h2h', '🤝', 'Head-to-head win', 'Win a two-phone game.'],
-    ['allcourses', '🌎', 'Well rounded', 'Get a question right in all 9 courses.'], ['master', '🎓', 'Course master', 'Answer 50 right in one course at 80% or better.'],
+    ['allcourses', '🌎', 'Well rounded', 'Get a question right in every course.'], ['master', '🎓', 'Course master', 'Answer 50 right in one course at 80% or better.'],
     ['nolife', '🧠', 'No help needed', 'A perfect game of 10+ with lifelines on, and none used.']];
   function levelOf(xp) { var i = 0; while (i + 1 < LEVELS.length && xp >= LEVELS[i + 1][0]) i++; return { n: i + 1, name: LEVELS[i][1], at: LEVELS[i][0], next: LEVELS[i + 1] ? LEVELS[i + 1][0] : null }; }
   function loadProf() {
@@ -947,7 +947,7 @@
     var P = loadProf(), key = today(), done = P.daily[key];
     var d = el('div', 'pq-sec');
     d.appendChild(el('h3', null, 'Today’s challenge · ' + key));
-    d.appendChild(el('p', null, '10 questions from all 9 courses. Everyone on STAT-RN gets the same 10 today. 30 seconds each. Your first run counts.'));
+    d.appendChild(el('p', null, '10 questions from across every course. Everyone on STAT-RN gets the same 10 today. 30 seconds each. Your first run counts.'));
     var ds = dailyStreak(P); if (ds) d.appendChild(el('p', 'pq-big', '📅 ' + ds + '-day streak' + (done ? '' : '. Play today to keep it going!')));
     if (done) d.appendChild(el('p', 'pq-note', 'You already played today: ' + done[0] + ' of 10 right, ' + done[1].toLocaleString() + ' points. You can play a practice run. A new challenge starts at midnight.'));
     w.appendChild(d);
