@@ -50,7 +50,9 @@ const CLINICAL_FIXES = [
   ["Restating keeps the focus on the client's feelings and invites more talk.", "Restating keeps the focus on the client's feelings and invites more talk. Next, ask directly about thoughts of suicide."],
   ['"It traps air in the right side of the heart."', '"The classic test answer: it is meant to trap air in the right side of the heart. Also clamp the line and give 100% oxygen. Newer guidance questions the head-down tilt, so follow your facility protocol."'],
   ['<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">', '<p role="status" style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">'],
-  ["t: 'Safe to give', b: 'The order is inside the safe range", "t: 'Within the safe range you entered', b: 'The order is inside the safe range"]
+  ["t: 'Safe to give', b: 'The order is inside the safe range", "t: 'Within the safe range you entered', b: 'The order is inside the safe range"],
+  ['A patient on vancomycin has a trough above the target range. What does the nurse do?', 'A patient on IV vancomycin has a drug level (trough or AUC) above the target range. What does the nurse do?'],
+  ['A high trough means the drug is building up and toxicity is likely.', 'A high level means the drug is building up, and kidney injury is more likely. Many hospitals now dose vancomycin by AUC (target 400 to 600) instead of the trough alone. Either way: hold the dose and notify the prescriber.']
 ];
 function clinicalFixes(s) { for (const [a, b] of CLINICAL_FIXES) s = s.split(a).join(b); return s; }
 function readDesign(name) {
@@ -783,7 +785,7 @@ function mainPolish(t) {
     + '.hp-c:hover,.hp-c:focus-visible{border-color:#C8102E;box-shadow:0 6px 18px rgba(15,27,45,.10);transform:translateY(-1px)}.hp-c:focus-visible{outline:3px solid #1F5FA8;outline-offset:2px}.hp-c b{font-family:\'Space Grotesk\',sans-serif;font-size:18px;line-height:1.25}.hp-c span{font-size:14px;color:#5B6676}.hp-c b::after{content:" \\2192";color:#C8102E}'
     + '.hp-tt{display:flex;flex-direction:column;gap:14px;padding:22px 26px;border-radius:14px;background:#0F1B2D;color:#FFFFFF}.hp-tt .hp-e{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#FFD84D}.hp-tt strong{font-family:\'Space Grotesk\',sans-serif;font-size:22px;line-height:1.3}'
     + '.hp-chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.hp-chip{display:flex;flex-direction:column;gap:2px;min-height:56px;justify-content:center;padding:10px 16px;border-radius:10px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);color:#FFFFFF;text-decoration:none}.hp-chip:hover,.hp-chip:focus-visible{background:rgba(255,255,255,.18);border-color:#FFD84D}.hp-chip:focus-visible{outline:3px solid #FFD84D;outline-offset:2px}.hp-chip b{font-size:16px}.hp-chip span{font-size:13.5px;color:#D5DCE6}'
-    + '@media (max-width:760px){.hp-wrap{padding:0 16px 32px}.hp-h{font-size:26px}.hp-grid{grid-template-columns:1fr 1fr;gap:10px}.hp-c{padding:12px 14px}.hp-c b{font-size:16px}.hp-chips{grid-template-columns:1fr 1fr}.hp-tt{padding:20px 16px}}@media (prefers-reduced-motion:reduce){.hp-c{transition:none}.hp-c:hover{transform:none}}</style>';
+    + '.hp-tt-m{display:none}@media (max-width:760px){.hp-tt-d{display:none}.hp-tt-m{display:block;width:100%;text-shadow:none}.hp-wrap{padding:0 16px 32px}.hp-h{font-size:26px}.hp-grid{grid-template-columns:1fr 1fr;gap:10px}.hp-c{padding:12px 14px}.hp-c b{font-size:16px}.hp-chips{grid-template-columns:1fr 1fr}.hp-tt{padding:20px 16px}}@media (prefers-reduced-motion:reduce){.hp-c{transition:none}.hp-c:hover{transform:none}}</style>';
   const grid = '<section id="courses" aria-labelledby="courses-h" class="hp-wrap" style="scroll-margin-top: 90px"><h2 id="courses-h" class="hp-h">Pick your course</h2><p class="hp-sub">11 free courses. Every chapter has notes, flashcards and a quiz with rationales.</p><div class="hp-grid">'
     + courses.map(([slug, name, n]) => '<a class="hp-c" href="/' + slug + '/"><b>' + name + '</b><span>' + n + ' chapters</span></a>').join('') + '</div></section>\n';
   const tt = '<section aria-labelledby="tt-h" class="hp-wrap"><div class="hp-tt"><span class="hp-e">Here from TikTok?</span><strong id="tt-h">Find the lesson behind the video</strong><div class="hp-chips">'
@@ -800,7 +802,15 @@ function mainPolish(t) {
   if (ms < 0 || t.indexOf('<section id="my-study"', ms + 1) >= 0) throw new Error('Main: my-study section not found once');
   const tp = t.lastIndexOf('<template', ms);
   if (tp < 0 || !/^<template[^>]*>\s*$/.test(t.slice(tp, ms))) throw new Error('Main: my-study wrapper not as expected');
-  t = t.slice(0, tp) + tt + t.slice(tp);
+  t = t.slice(0, tp) + tt.replace('class="hp-wrap"', 'class="hp-wrap hp-tt-d"') + t.slice(tp);
+  /* phones: a second copy sits inside the hero, above the email signup; each copy is display:none at the other width */
+  const he = t.indexOf('id="hero-email"');
+  if (he < 0 || t.indexOf('id="hero-email"', he + 1) >= 0) throw new Error('Main: hero-email not found once');
+  const hf = t.lastIndexOf('<form', he);
+  if (hf < 0 || he - hf > 1500) throw new Error('Main: hero form not found');
+  const ttm = tt.replace('<section aria-labelledby="tt-h" class="hp-wrap">', '<section aria-labelledby="tt-hm" class="hp-tt-m">').replace('id="tt-h"', 'id="tt-hm"').replace('</section>\n', '</section>');
+  if (ttm.indexOf('hp-tt-m') < 0 || ttm.indexOf('tt-hm"') < 0) throw new Error('Main: phone TikTok strip not built');
+  t = t.slice(0, hf) + ttm + t.slice(hf);
   const cta = '<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 8px; background: #C8102E;';
   return must('Main', t, cta, cta.replace('Course.dc.html', '#courses'));
 }
