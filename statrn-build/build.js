@@ -65,7 +65,7 @@ for (const n of NAMES) D[n] = readDesign(n);
  * products stay in the design so they can come back by setting ALL_PRODUCTS=1. */
 const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
 /* Cleanup (Dec 2026): the NCLEX textbook is hidden until it is close to launch (after May 2028). */
-const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork'], AP_BUNDLES = ['b-aplab'];
+const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork', 'dose'], AP_BUNDLES = ['b-aplab'];
 const HIDDEN_PRODUCTS = [];
 /* Files of products hidden from the shop: still paid, so they must never be copied to the public site. */
 const HIDDEN_FILES = [];
@@ -85,7 +85,7 @@ if (AP_ONLY) {
     if (n === 'Shop') c = c.replace(/const STAGES = \[[^\n]*\];/, 'const STAGES = [];');
     D[n].code = c;
   }
-  if (HIDDEN_PRODUCTS.length !== 8) throw new Error('A&P-only shop: expected 8 hidden products, got ' + HIDDEN_PRODUCTS.length);
+  if (HIDDEN_PRODUCTS.length !== 7) throw new Error('A&P-only shop: expected 7 hidden products, got ' + HIDDEN_PRODUCTS.length);
   const SOON = `<section id="coming-soon" aria-labelledby="soon-h" style="max-width: 1200px; margin: 0 auto; padding: 8px 32px 40px; box-sizing: border-box">
 <div style="display: flex; flex-direction: column; gap: 12px; padding: 28px; border: 1px solid #F1D77A; border-left: 6px solid #E0B800; border-radius: 16px; background: #FFF8D6">
 <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #0F1B2D; color: #FFE58A; font-size: 12px; font-weight: 700; letter-spacing: 1px">INCOMING SHIFT</span>
