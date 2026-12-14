@@ -44,6 +44,15 @@ const fixBlobs = (s, root) => s.replace(blobRe, (b) => {
 });
 
 /* ------------------------------------------------------------ read designs */
+/* Wording fixes applied to every design file wherever the text appears (course page, chapter quiz, study tools, quiz bank). */
+const CLINICAL_FIXES = [
+  ['A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?', 'A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?'],
+  ["Restating keeps the focus on the client's feelings and invites more talk.", "Restating keeps the focus on the client's feelings and invites more talk. Next, ask directly about thoughts of suicide."],
+  ['"It traps air in the right side of the heart."', '"The classic test answer: it is meant to trap air in the right side of the heart. Also clamp the line and give 100% oxygen. Newer guidance questions the head-down tilt, so follow your facility protocol."'],
+  ['<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">', '<p role="status" style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">'],
+  ["t: 'Safe to give', b: 'The order is inside the safe range", "t: 'Within the safe range you entered', b: 'The order is inside the safe range"]
+];
+function clinicalFixes(s) { for (const [a, b] of CLINICAL_FIXES) s = s.split(a).join(b); return s; }
 function readDesign(name) {
   let s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
   if (name === 'Course') {
@@ -58,7 +67,7 @@ function readDesign(name) {
     if (s.split(u2).length !== 2) throw new Error('Course: unit end not found once');
     s = s.replace(u2, '</sc-for>\n</ol>\n</details>\n</sc-for>');
   }
-  if (name === 'Course') { const q = 'A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?'; if (s.split(q).length !== 2) throw new Error('Course: CPR stem not found once'); s = s.replace(q, 'A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?'); const r = '"Restating keeps the focus on the client\'s feelings and invites more talk."'; if (s.split(r).length !== 2) throw new Error('Course: MH rationale not found once'); s = s.replace(r, '"Restating keeps the focus on the client\'s feelings and invites more talk. Next, ask directly about thoughts of suicide."'); }
+  s = clinicalFixes(s);
   const x0 = s.indexOf('<x-dc>') + 6, x1 = s.indexOf('</x-dc>');
   let body = s.slice(x0, x1);
   const h0 = body.indexOf('<helmet>'), h1 = body.indexOf('</helmet>');
@@ -1288,7 +1297,7 @@ function writeMeta() {
     walkB(OUT); console.log('brand mark pages', nb);
   }
   // Short video links for the QR codes in the PDF guides: /v/<id>/ -> the video card on Pathopharm in Motion
-  [...new Set([...fs.readFileSync(path.join(SRC, 'design', 'Pathopharm.dc.html'), 'utf8').matchAll(/id="v-([a-z0-9-]+)"/g)].map((m) => m[1]))].forEach((id) => {
+  [...new Set([...clinicalFixes(fs.readFileSync(path.join(SRC, 'design', 'Pathopharm.dc.html'), 'utf8')).matchAll(/id="v-([a-z0-9-]+)"/g)].map((m) => m[1]))].forEach((id) => {
     const to = '/videos/#v-' + id, dir = path.join(OUT, 'v', id);
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening the video…</title><link rel="canonical" href="https://www.statrneducation.com/pathopharm/"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">Open the video</a></p></body></html>`);
@@ -1308,7 +1317,7 @@ function writeMeta() {
   console.log('assets copied', copied, 'missing', missing.length);
   /* Guard: no product PDF from any shop catalog (listed or hidden) may land on the public site. */
   for (const n of ['Shop', 'Product', 'Cart']) {
-    const raw = fs.readFileSync(path.join(SRC, 'design', n + '.dc.html'), 'utf8');
+    const raw = clinicalFixes(fs.readFileSync(path.join(SRC, 'design', n + '.dc.html'), 'utf8'));
     for (const m of raw.matchAll(/"id": "([a-z0-9-]+)"[^{}]*?"file": "([^"]+)"/g)) {
       const rel = decodeURIComponent(fixBlobs(m[2], ''));
       if (rel && fs.existsSync(path.join(OUT, rel))) throw new Error('paid PDF on the public site: ' + m[1] + ' ' + rel);

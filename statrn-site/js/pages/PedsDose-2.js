@@ -93,7 +93,7 @@ DC.define('PedsDose', class Component extends DCLogic {
     }
 
     const stops = alerts.some((a) => /#FDECEE/.test(a.style));
-    if (verdict === 'safe' && !stops) v = { k: 'Result', t: 'Safe to give', b: 'The order is inside the safe range and under any max you entered. Still do your rights of med administration.', s: box('#E8F5EE', '#1E7B4F', '#0F3D27') };
+    if (verdict === 'safe' && !stops) v = { k: 'Result', t: 'Within the safe range you entered', b: 'The order is inside the safe range and under any max you entered. Still do your rights of med administration.', s: box('#E8F5EE', '#1E7B4F', '#0F3D27') };
     else if (verdict === 'high') v = { k: 'Result', t: 'Do not give. Hold and call the provider.', b: 'The order is above the safe range or the max dose. Clarify it before you give anything, and document that you held it.', s: box('#FDECEE', '#C8102E', '#7A0F1F') };
     else if (verdict === 'low') v = { k: 'Result', t: 'Below the safe range. Clarify first.', b: 'An underdose may not work. Hold and clarify with the provider before you give it.', s: box('#FFF4D6', '#9A6700', '#5C3D00') };
     else if (verdict === 'safe' && stops) v = { k: 'Result', t: 'Fix the flagged numbers first', b: 'The math lands in range, but a safety check failed. Recheck before you trust the result.', s: box('#FFF4D6', '#9A6700', '#5C3D00') };

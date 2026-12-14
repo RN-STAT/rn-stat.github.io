@@ -554,7 +554,7 @@
 </template>
 </div>
 <template data-sc="if" value="{{q.answered}}">
-<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">{{q.verdict}}</strong> {{q.rationale}}</p>
+<p role="status" style="margin: 0; font-size: 15px; line-height: 1.55; color: #3A4657"><strong style="{{q.verdictStyle}}">{{q.verdict}}</strong> {{q.rationale}}</p>
 </template>
 </div>
 </template>
@@ -582,12 +582,12 @@
 
 </div>
 </template>
-<script defer src="/js/ngn-links.js?v=b67e1680a2"></script>
+<script defer src="/js/ngn-links.js?v=5df56a9c91"></script>
 <script defer src="../js/dc-runtime.js?v=852c90ad22"></script>
 <script defer src="../js/pages/Header-1.js?v=8144875958"></script>
 <script defer src="../js/pages/Course-1.js?v=d6029b81bc"></script>
 <script defer src="../js/forms.js?v=c5bf4f46a0"></script>
-<script defer src="../js/partner.js?v=4d91b15d16"></script>
+<script defer src="../js/partner.js?v=5dbc246211"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script></body>
 </html>

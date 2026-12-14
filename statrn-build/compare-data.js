@@ -4,7 +4,7 @@ module.exports = [
   {
     slug: 'dka-vs-hhs', a: 'DKA', b: 'HHS', aFull: 'Diabetic ketoacidosis', bFull: 'Hyperosmolar hyperglycemic state',
     course: 'Med-Surg II', ch: ['med-surg-2', 1], video: 'dka-vs-hhs', ngn: 'dka',
-    intro: 'Both are high-glucose emergencies. The difference is ketones: DKA makes them, HHS doesn\'t.',
+    intro: 'Both are high-glucose emergencies. The difference is ketones: DKA makes a lot of them, HHS makes few or none.',
     rows: [
       ['Who gets it', 'Usually type 1 diabetes; younger clients', 'Usually type 2 diabetes; older adults'],
       ['Onset', 'Fast: hours to a day', 'Slow: days to weeks'],
@@ -54,7 +54,7 @@ module.exports = [
   {
     slug: 'ischemic-vs-hemorrhagic-stroke', a: 'Ischemic stroke', b: 'Hemorrhagic stroke', aFull: 'Ischemic stroke', bFull: 'Hemorrhagic stroke',
     course: 'Med-Surg II', ch: ['med-surg-2', 4], video: 'stroke', ngn: 'stroke',
-    intro: 'Same signs at the bedside, opposite treatments. A clot needs a clot-buster; a bleed must never get one.',
+    intro: 'Same signs at the bedside, opposite treatments. A clot may get a clot-buster if the client qualifies; a bleed must never get one.',
     rows: [
       ['Cause', 'A clot blocks an artery (about 87% of strokes)', 'A vessel ruptures and bleeds into or around the brain'],
       ['Onset clues', 'Often sudden weakness; may follow TIAs; AFib is a risk', 'Often sudden "worst headache of my life," vomiting, quick drop in consciousness'],
