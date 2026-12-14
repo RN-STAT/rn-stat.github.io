@@ -815,7 +815,7 @@ function mainPolish(t) {
   return must('Main', t, cta, cta.replace('Course.dc.html', '#courses'));
 }
 const TEMPLATE_FIX = {
-  Main: (t) => mainPolish(mainForms(t)), /* launchTop off: textbook hidden */
+  Main: (t) => must('Main', mainPolish(mainForms(t)), '>STAT.</span></h1>', '>STAT.</span><sup class="srn-tm" style="font-size:.3em;letter-spacing:0">™</sup></h1>'), /* launchTop off: textbook hidden */
   Header: (t) => headerGame(ppWave(holidayLogo(t))), /* launchBar(t) off: textbook launch postponed */
   About: (t) => must('About', aboutForm(t), 'Free for every nursing student, always. Nursing school costs enough already.', 'Every course, note and quiz is free for every nursing student, always. Nursing school costs enough already. The optional printable PDFs in the shop help keep the site running.'),
   StudyTools: (t) => must('StudyTools', must('StudyTools', t, '>All 9 courses, one place</p>', '>Free practice tools, one place</p>'), 'You get about 1 minute per question, like the real thing.', 'You get about 1 minute per question to practice your pacing.'),
@@ -1301,8 +1301,9 @@ function writeMeta() {
     let nb = 0;
     const walkB = (d) => { for (const f of fs.readdirSync(d)) { const q = path.join(d, f); const st = fs.statSync(q); if (st.isDirectory()) walkB(q); else if (f.endsWith('.html')) {
       let h = fs.readFileSync(q, 'utf8'); if (!h.includes('STAT-RN')) continue;
-      h = h.split('© 2026 STAT-RN. ').join('© 2026 STAT-RN. All rights reserved. STAT-RN, the heartbeat logo, and Study Till Absolutely Tired™ are trademarks of STAT-RN. ');
-      h = brand(h); if (h.includes('srn-d') && !h.includes('.srn-d{')) { h = h.replace('</head>', CSS + '</head>'); h = h.replace(/<\/body>(?![\s\S]*<\/body>)/, JS + '</body>'); }
+      h = h.split('© 2026 STAT-RN. ').join('© 2026 STAT-RN. All rights reserved. STAT-RN, the heartbeat logo, Study Till Absolutely Tired™, STAT-RN in motion™, and Slides to answers, STAT.™ are trademarks of STAT-RN. ');
+      h = brand(h); for (const end of ['</strong>', '</p>']) h = h.split(MARK + ' in motion' + end).join(MARK + ' in motion<sup class="srn-tm">™</sup>' + end);
+      if (h.includes('srn-d') && !h.includes('.srn-d{')) { h = h.replace('</head>', CSS + '</head>'); h = h.replace(/<\/body>(?![\s\S]*<\/body>)/, JS + '</body>'); }
       fs.writeFileSync(q, h); nb++; } } };
     walkB(OUT); console.log('brand mark pages', nb);
   }
