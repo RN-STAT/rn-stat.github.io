@@ -986,7 +986,7 @@ function main() {
     'Free 1-minute nursing animations for every course: how each body organ works, NCLEX favorite diseases like DKA, shock, stroke and sepsis, and key drug classes, each with a test trap.', { extraBody: NGN_LINKS }));
   copyDir(path.join(HERE, 'static', 'pathopharm', 'media'), path.join(OUT, 'pathopharm', 'media'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
-    'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.'));
+    'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.', { extraBody: NGN_LINKS }));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
     'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.', { extraBody: '<script defer src="/js/backup.js"></script>\n' }));
   writePage(page('PedsDose', 'study-tools/peds-dose/', 'Pediatric mg/kg safe-dose calculator | Peds med math | STAT-RN',
