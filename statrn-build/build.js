@@ -46,6 +46,18 @@ const fixBlobs = (s, root) => s.replace(blobRe, (b) => {
 /* ------------------------------------------------------------ read designs */
 function readDesign(name) {
   let s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
+  if (name === 'Course') {
+    const mark = "    };\n    const ch = (num, title)";
+    if (s.split(mark).length !== 2) throw new Error('Course: BANK end not found once');
+    const extra = fs.readFileSync(path.join(__dirname, 'course-extra-q.json'), 'utf8');
+    s = s.replace(mark, () => "    };\n    { const EXTRA = " + extra + "; Object.keys(EXTRA).forEach((k) => { if (BANK[k]) BANK[k] = BANK[k].concat(EXTRA[k]); }); }\n    const ch = (num, title)");
+    const u1 = '<div style="display: flex; flex-direction: column; gap: 8px">\n<h3 style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{p.title}}</h3>';
+    if (s.split(u1).length !== 2) throw new Error('Course: unit heading not found once');
+    s = s.replace(u1, '<details class="crs-unit" open style="display: flex; flex-direction: column; gap: 8px">\n<summary class="crs-unit-s"><h3 style="margin: 0; display: inline; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #B3192E">{{p.title}}</h3></summary>');
+    const u2 = '</sc-for>\n</ol>\n</div>\n</sc-for>';
+    if (s.split(u2).length !== 2) throw new Error('Course: unit end not found once');
+    s = s.replace(u2, '</sc-for>\n</ol>\n</details>\n</sc-for>');
+  }
   if (name === 'Course') { const q = 'A client in cardiac arrest is found unresponsive with no pulse. What does the nurse do first?'; if (s.split(q).length !== 2) throw new Error('Course: CPR stem not found once'); s = s.replace(q, 'A client is found unresponsive with no pulse. After calling for help, what does the nurse do first?'); const r = '"Restating keeps the focus on the client\'s feelings and invites more talk."'; if (s.split(r).length !== 2) throw new Error('Course: MH rationale not found once'); s = s.replace(r, '"Restating keeps the focus on the client\'s feelings and invites more talk. Next, ask directly about thoughts of suicide."'); }
   const x0 = s.indexOf('<x-dc>') + 6, x1 = s.indexOf('</x-dc>');
   let body = s.slice(x0, x1);

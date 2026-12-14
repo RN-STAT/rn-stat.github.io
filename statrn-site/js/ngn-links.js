@@ -10,6 +10,9 @@
     '.ngx h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.25;color:#0F1B2D}' +
     '.ngx p{margin:0;font-size:15px;line-height:1.55;color:#3D4757}' +
     '.ngx-list{display:flex;flex-wrap:wrap;gap:10px}' +
+    '.crs-unit-s{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer;list-style:none;border-radius:8px}.crs-unit-s::-webkit-details-marker{display:none}' +
+    '.crs-unit-s::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid #B3192E;border-bottom:2px solid #B3192E;transform:rotate(-45deg);transition:transform .15s}.crs-unit[open]>.crs-unit-s::before{transform:rotate(45deg)}' +
+    '.crs-unit-s:focus-visible{outline:3px solid #C8102E;outline-offset:2px}.crs-unit-n{margin-left:auto;font-size:13px;color:#5B6676;white-space:nowrap}@media (prefers-reduced-motion:reduce){.crs-unit-s::before{transition:none}}' +
     '.ngx a.ngx-go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:#C8102E;color:#fff;font-weight:600;font-size:15px;text-decoration:none}' +
     '.ngx a.ngx-alt{background:#fff;color:#0F1B2D;border:1.5px solid #C5CCD6}' +
     '.ngx a:focus-visible,.ngx-try:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
@@ -36,7 +39,24 @@
     top.parentNode.insertBefore(node, top);
   }
 
+  var unitState = {}, unitPath = '';
+  function units() {
+    var list = document.querySelectorAll('details.crs-unit');
+    if (!list.length) return;
+    if (unitPath !== location.pathname) { unitPath = location.pathname; unitState = {}; }
+    var total = document.querySelectorAll('details.crs-unit li').length, long = total > 20;
+    Array.prototype.forEach.call(list, function (d, i) {
+      var h = d.querySelector('summary h3'), key = h ? h.textContent : String(i), n = d.querySelectorAll('li').length;
+      var sm = d.querySelector('summary');
+      if (sm && !sm.querySelector('.crs-unit-n')) sm.appendChild(el('span', 'crs-unit-n', n + (n === 1 ? ' chapter' : ' chapters')));
+      if (!(key in unitState)) unitState[key] = !long || i === 0;
+      if (d.open !== unitState[key]) d.open = unitState[key];
+      if (sm && !sm.__u) { sm.__u = 1; sm.addEventListener('click', function () { setTimeout(function () { unitState[key] = d.open; }, 0); }); }
+    });
+  }
+
   function run() {
+    units();
     var m = /^\/([a-z0-9-]+)\/(?:chapter-(\d+)\/)?$/.exec(location.pathname);
     if (m && m[1] !== 'videos') {
       var course = m[1], ch = m[2] ? +m[2] : 0;
