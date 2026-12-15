@@ -88,6 +88,10 @@ DC.define('Header', class Component extends DCLogic {
     };
   }
 });
+/* Courses menu: close on a click or tap outside it, and on Escape */
+(function () { function openBtn() { return document.querySelector('.hdr-courses > button[aria-expanded="true"]'); }
+  document.addEventListener('pointerdown', function (e) { var b = openBtn(); if (!b) return; var t = e.target; if (t && t.closest && t.closest('.hdr-courses')) return; b.click(); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var b = openBtn(); if (b) { b.click(); b.focus(); } }); })();
 document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();

@@ -449,7 +449,11 @@ const EXTRA = {
 
 ` + VIDEO_POPUP,
   StudyTools: VIDEO_POPUP,
-  Header: `document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
+  Header: `/* Courses menu: close on a click or tap outside it, and on Escape */
+(function () { function openBtn() { return document.querySelector('.hdr-courses > button[aria-expanded="true"]'); }
+  document.addEventListener('pointerdown', function (e) { var b = openBtn(); if (!b) return; var t = e.target; if (t && t.closest && t.closest('.hdr-courses')) return; b.click(); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var b = openBtn(); if (b) { b.click(); b.focus(); } }); })();
+document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
   /* Textbook launch postponed until after May 2028 graduation: no sale bars. Holiday logos still show. */
@@ -821,7 +825,8 @@ function mainPolish(t) {
 }
 const TEMPLATE_FIX = {
   Main: (t) => must('Main', mainPolish(mainForms(t)), '>STAT.</span></h1>', '>STAT.</span><sup class="srn-tm" style="font-size:.3em;letter-spacing:0">™</sup></h1>'), /* launchTop off: textbook hidden */
-  Header: (t) => must('Header', headerGame(ppWave(holidayLogo(t))), 'max-width: 90vw; max-height: 440px; overflow-y: auto;', 'max-width: 90vw; max-height: min(520px, calc(100vh - 96px)); overflow-y: auto;'), /* Courses menu: 11 links fit without a scrollbar */ /* launchBar(t) off: textbook launch postponed */
+  Header: (t) => must('Header', ((x, k) => { const n = x.split(k).length - 1; if (n < 1) throw new Error('Header: courses wrapper not found'); return x.split(k).join('<a href="Main.dc.html" style="{{homeStyle}}">Home</a>\n<div class="hdr-courses" style="position: relative">'); })(headerGame(ppWave(holidayLogo(t))),
+    '<a href="Main.dc.html" style="{{homeStyle}}">Home</a>\n<div style="position: relative">'), 'max-width: 90vw; max-height: 440px; overflow-y: auto;', 'max-width: 90vw; max-height: min(520px, calc(100vh - 96px)); overflow-y: auto;'), /* Courses menu: 11 links fit without a scrollbar */ /* launchBar(t) off: textbook launch postponed */
   About: (t) => must('About', aboutForm(t), 'Free for every nursing student, always. Nursing school costs enough already.', 'Every course, note and quiz is free for every nursing student, always. Nursing school costs enough already. The optional printable PDFs in the shop help keep the site running.'),
   StudyTools: (t) => must('StudyTools', must('StudyTools', t, '>All 9 courses, one place</p>', '>Free practice tools, one place</p>'), 'You get about 1 minute per question, like the real thing.', 'You get about 1 minute per question to practice your pacing.'),
   Product: (t) => productCheckout(t),
