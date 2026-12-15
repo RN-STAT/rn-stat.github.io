@@ -58,6 +58,11 @@ function clinicalFixes(s) { for (const [a, b] of CLINICAL_FIXES) s = s.split(a).
 function readDesign(name) {
   let s = fs.readFileSync(path.join(DESIGN, name + '.dc.html'), 'utf8');
   if (name === 'Course') {
+    { /* videos banner on every course that has videos (all but Fundamentals and Mental Health); no longer "New" */
+      const A1 = "      isPatho: course === 'Pathophysiology',", A2 = '>New: STAT-RN in motion</strong>';
+      if (s.split(A1).length !== 2 || s.split(A2).length !== 2) throw new Error('Course: videos banner not found once');
+      s = s.replace(A1, "      isPatho: course !== 'Fundamentals' && course !== 'Mental Health',").replace(A2, '>STAT-RN in motion</strong>');
+    }
     const mark = "    };\n    const ch = (num, title)";
     if (s.split(mark).length !== 2) throw new Error('Course: BANK end not found once');
     const extra = fs.readFileSync(path.join(__dirname, 'course-extra-q.json'), 'utf8');
