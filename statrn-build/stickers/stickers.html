@@ -1,0 +1,230 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Caveat';font-weight:700;src:url('Caveat-700.woff2') format('woff2')}
+@font-face{font-family:'Inter';font-weight:700;src:url('Inter-700.woff2') format('woff2')}
+@font-face{font-family:'SG';font-weight:700;src:url('SpaceGrotesk-700.woff2') format('woff2')}
+html,body{margin:0;background:transparent}
+.wrap{display:flex;flex-wrap:wrap;gap:10px;padding:20px;width:1700px;align-items:flex-start}
+svg.s{display:block;overflow:visible}
+.sg{font-family:SG;font-weight:700}
+.hand{font-family:Caveat;font-weight:700}
+.k{font-family:Inter;font-weight:700;letter-spacing:5px}
+.o{stroke:#0F1B2D;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+body.print svg.s>g{filter:url(#dieprint)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+<defs>
+<!-- die-cut: smooth white contour + soft shadow -->
+<filter id="die" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/>
+<feGaussianBlur in="d" stdDeviation="5" result="b"/>
+<feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="24" intercept="-7"/></feComponentTransfer>
+<feFlood flood-color="#FFFFFF"/><feComposite in2="t" operator="in" result="w"/>
+<feGaussianBlur in="t" stdDeviation="5" result="sb"/><feOffset in="sb" dy="5" result="so"/>
+<feFlood flood-color="#0F1B2D" flood-opacity=".26"/><feComposite in2="so" operator="in" result="sh"/>
+<feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<!-- print: white contour + thin grey cut line, no shadow -->
+<filter id="dieprint" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+<feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/>
+<feGaussianBlur in="d" stdDeviation="5" result="b"/>
+<feComponentTransfer in="b" result="t"><feFuncA type="linear" slope="24" intercept="-7"/></feComponentTransfer>
+<feFlood flood-color="#FFFFFF"/><feComposite in2="t" operator="in" result="w"/>
+<feMorphology in="t" operator="dilate" radius="1.5" result="t2"/>
+<feFlood flood-color="#B4BCC8"/><feComposite in2="t2" operator="in" result="cut"/>
+<feMerge><feMergeNode in="cut"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge>
+</filter>
+<path id="star" d="M0 -16 Q2 -2 16 0 Q2 2 0 16 Q-2 2 -16 0 Q-2 -2 0 -16Z"/>
+</defs></svg>
+<div class="wrap">
+
+<!-- 01 logo -->
+<svg class="s" id="s01" width="600" height="250" viewBox="0 0 600 250"><g filter="url(#die)">
+<rect x="40" y="40" width="520" height="170" rx="46" fill="#0F1B2D"/>
+<rect x="52" y="52" width="496" height="146" rx="35" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
+<text class="sg" x="268" y="140" font-size="74" fill="#FFFFFF" text-anchor="end" letter-spacing="2">STAT</text>
+<polyline points="275,116 299,116 309,92 323,140 334,116 367,116" fill="none" stroke="#FF5A6E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<text class="sg" x="375" y="140" font-size="74" fill="#FFFFFF" letter-spacing="2">RN</text>
+<text class="sg" x="482" y="104" font-size="19" fill="#FFFFFF">™</text>
+<text class="k" x="300" y="178" font-size="12.5" fill="#A9B7CB" text-anchor="middle">STUDY TILL ABSOLUTELY TIRED</text>
+</g></svg>
+
+<!-- 02 motto acrostic -->
+<svg class="s" id="s02" width="470" height="500" viewBox="0 0 470 500"><g filter="url(#die)">
+<rect x="40" y="40" width="390" height="420" rx="42" fill="#C8102E"/>
+<rect x="52" y="52" width="366" height="396" rx="31" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="2"/>
+<text class="k" x="82" y="102" font-size="14" fill="#FFD9DF">THE MOTTO</text>
+<g class="sg" font-size="58" fill="#FFFFFF">
+<text x="80" y="172"><tspan fill="#FFD84D">S</tspan>tudy</text>
+<text x="80" y="242"><tspan fill="#FFD84D">T</tspan>ill</text>
+<text x="80" y="312"><tspan fill="#FFD84D">A</tspan>bsolutely</text>
+<text x="80" y="382"><tspan fill="#FFD84D">T</tspan>ired<tspan font-size="20" dy="-26">™</tspan></text>
+</g>
+<polyline points="82,420 190,420 202,402 218,436 230,420 388,420" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>
+
+<!-- 03 hold for report: speech bubble -->
+<svg class="s" id="s03" width="540" height="450" viewBox="0 0 540 450"><g filter="url(#die)">
+<path class="o" d="M90 40 H450 Q500 40 500 90 V290 Q500 340 450 340 H230 L138 408 L160 340 H90 Q40 340 40 290 V90 Q40 40 90 40Z" fill="#FFF4C2"/>
+<circle cx="170" cy="97" r="8" fill="#C8102E"/>
+<text class="k" x="190" y="104" font-size="19" fill="#C8102E">ON HOLD</text>
+<text class="sg" x="270" y="176" font-size="58" fill="#0F1B2D" text-anchor="middle">Please hold</text>
+<text class="sg" x="270" y="240" font-size="58" fill="#0F1B2D" text-anchor="middle">for report</text>
+<text class="hand" x="270" y="296" font-size="38" fill="#4A5567" text-anchor="middle">(I'm studying)</text>
+</g></svg>
+
+<!-- 04 0400 labs pending: sleepy lab tube -->
+<svg class="s" id="s04" width="420" height="570" viewBox="0 0 420 570"><g filter="url(#die)">
+<path class="o" d="M318 58 A52 52 0 1 0 368 132 A40 40 0 1 1 318 58Z" fill="#FFD84D" stroke-width="5"/>
+<use href="#star" transform="translate(122 196) scale(1.3)" fill="#FFD84D" class="o" stroke-width="3.5"/>
+<path class="o" d="M164 140 V386 Q164 432 210 432 Q256 432 256 386 V140Z" fill="#FFFFFF"/>
+<path d="M167 268 H253 V386 Q253 429 210 429 Q167 429 167 386Z" fill="#C8102E"/>
+<path d="M167 268 Q189 256 210 268 T253 268 V280 H167Z" fill="#C8102E"/>
+<rect class="o" x="176" y="170" width="68" height="70" rx="6" fill="#FFFFFF" stroke-width="4"/>
+<path d="M188 186 V224 M196 186 V224 M206 186 V224 M212 186 V224 M222 186 V224 M232 186 V224" stroke="#0F1B2D" stroke-width="3.5"/>
+<path class="o" d="M164 140 V386 Q164 432 210 432 Q256 432 256 386 V140" fill="none"/>
+<rect class="o" x="146" y="66" width="128" height="82" rx="16" fill="#8E73D0"/>
+<path d="M176 82 V132 M198 82 V132 M222 82 V132 M244 82 V132" stroke="#0F1B2D" stroke-opacity=".35" stroke-width="5" stroke-linecap="round"/>
+<path d="M183 328 Q192 338 201 328 M219 328 Q228 338 237 328" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="210" cy="352" rx="8" ry="6" fill="#FFFFFF"/>
+<ellipse cx="180" cy="346" rx="9" ry="6" fill="#FF8C9C"/><ellipse cx="240" cy="346" rx="9" ry="6" fill="#FF8C9C"/>
+<text class="hand" x="286" y="232" font-size="50" fill="#0F1B2D" transform="rotate(-10 286 232)">z</text>
+<text class="hand" x="312" y="196" font-size="36" fill="#0F1B2D" transform="rotate(-10 312 196)">z</text>
+<rect x="50" y="408" width="320" height="122" rx="30" fill="#0F1B2D"/>
+<text class="sg" x="210" y="466" font-size="58" fill="#FFD84D" text-anchor="middle" letter-spacing="2">0400</text>
+<text class="sg" x="210" y="506" font-size="29" fill="#FFFFFF" text-anchor="middle">labs pending</text>
+</g></svg>
+
+<!-- 05 ABCs first: round badge -->
+<svg class="s" id="s05" width="440" height="440" viewBox="0 0 440 440"><g filter="url(#die)">
+<circle cx="220" cy="220" r="180" fill="#0F1B2D"/>
+<circle cx="220" cy="220" r="168" fill="none" stroke="#FFD84D" stroke-width="3"/>
+<circle cx="220" cy="220" r="118" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+<path id="ringT" d="M95.3 292 A144 144 0 1 1 344.7 292" fill="none"/>
+<path id="ringB" d="M62 220 A158 158 0 0 0 378 220" fill="none"/>
+<text class="k" font-size="19" fill="#DCE4EF" text-anchor="middle" style="letter-spacing:3.4px"><textPath href="#ringT" startOffset="50%">AIRWAY ★ BREATHING ★ CIRCULATION</textPath></text>
+<text class="k" font-size="19" fill="#FFD84D" text-anchor="middle" style="letter-spacing:5px"><textPath href="#ringB" startOffset="50%">★ PRIORITIZE ★</textPath></text>
+<text class="sg" x="220" y="238" font-size="84" fill="#FFD84D" text-anchor="middle">ABCs</text>
+<text class="hand" x="220" y="290" font-size="52" fill="#FFFFFF" text-anchor="middle">first!</text>
+</g></svg>
+
+<!-- 06 name it spot it pass it: checklist note -->
+<svg class="s" id="s06" width="440" height="460" viewBox="0 0 440 460"><g filter="url(#die)"><g transform="rotate(-3 220 230)">
+<path class="o" d="M56 70 H384 V340 L334 400 H56Z" fill="#FDE3E7"/>
+<path class="o" d="M384 340 H334 V400Z" fill="#F7B9C3"/>
+<rect class="o" x="160" y="46" width="120" height="44" rx="6" fill="#FFD84D" stroke-width="5" transform="rotate(3 220 68)"/>
+<g class="o" stroke-width="5" fill="#FFFFFF"><rect x="88" y="132" width="42" height="42" rx="9"/><rect x="88" y="212" width="42" height="42" rx="9"/><rect x="88" y="292" width="42" height="42" rx="9"/></g>
+<g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M96 152 L107 164 L128 134" stroke="#1B6E45"/><path d="M96 232 L107 244 L128 214" stroke="#1B6E45"/><path d="M96 312 L107 324 L128 294" stroke="#C8102E"/></g>
+<path d="M148 296 H322 Q330 296 328 306 L324 334 Q322 342 314 342 H146 Q138 342 140 332 L142 304 Q143 296 148 296Z" fill="#FFD84D"/>
+<g class="sg" font-size="48"><text x="152" y="170" fill="#0F1B2D">Name it.</text><text x="152" y="250" fill="#0F1B2D">Spot it.</text><text x="152" y="334" fill="#B00D27">Pass it.</text></g>
+</g></g></svg>
+
+<!-- 07 you've got this: heart + ribbon -->
+<svg class="s" id="s07" width="440" height="440" viewBox="0 0 440 440"><g filter="url(#die)">
+<g transform="translate(59 34) scale(1.4)">
+<path d="M115 188 C40 140 8 98 12 58 C16 22 52 6 80 14 C98 19 108 32 115 44 C122 32 132 19 150 14 C178 6 214 22 218 58 C222 98 190 140 115 188Z" fill="#E8344E" stroke="#0F1B2D" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M30 62 C30 36 54 24 74 30" fill="none" stroke="#FF9FAD" stroke-width="8" stroke-linecap="round"/>
+<path d="M76 86 Q86 74 96 86 M134 86 Q144 74 154 86" fill="none" stroke="#0F1B2D" stroke-width="5" stroke-linecap="round"/>
+<path d="M98 100 Q115 122 132 100Z" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="68" cy="104" rx="11" ry="7" fill="#FF9FAD"/><ellipse cx="162" cy="104" rx="11" ry="7" fill="#FF9FAD"/>
+</g>
+<use href="#star" transform="translate(76 70) scale(1.5)" fill="#FFD84D" class="o" stroke-width="3"/>
+<use href="#star" transform="translate(372 96) scale(1.1)" fill="#FFD84D" class="o" stroke-width="3.5"/>
+<path class="o" d="M40 300 L72 300 V362 H40 L58 331Z" fill="#E9B91E"/><path class="o" d="M400 300 L368 300 V362 H400 L382 331Z" fill="#E9B91E"/>
+<rect class="o" x="62" y="282" width="316" height="72" rx="14" fill="#FFD84D"/>
+<text class="hand" x="220" y="334" font-size="48" fill="#0F1B2D" text-anchor="middle">You've got this!</text>
+</g></svg>
+
+<!-- 08 brain cells loading -->
+<svg class="s" id="s08" width="440" height="430" viewBox="0 0 440 430"><g filter="url(#die)">
+<g transform="translate(52 34) scale(1.4)">
+<path d="M58 160 C24 156 10 128 18 104 C4 86 12 56 36 50 C38 24 66 10 90 20 C104 4 136 4 150 20 C176 10 204 24 206 50 C230 58 236 88 222 104 C230 130 214 156 182 160 C170 178 140 182 120 170 C100 182 70 178 58 160Z" fill="#F7A8C0" stroke="#0F1B2D" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M120 22 V168" stroke="#0F1B2D" stroke-width="4" fill="none"/>
+<path d="M46 78 Q66 66 82 82 M158 66 Q178 56 196 74 M40 122 Q60 112 76 126 M166 118 Q186 108 202 124 M70 44 Q84 38 96 48 M144 44 Q156 36 170 44" stroke="#D86C8E" stroke-width="5" fill="none" stroke-linecap="round"/>
+<circle cx="92" cy="102" r="8" fill="#0F1B2D"/><circle cx="148" cy="102" r="8" fill="#0F1B2D"/>
+<circle cx="95" cy="99" r="2.8" fill="#fff"/><circle cx="151" cy="99" r="2.8" fill="#fff"/>
+<path d="M108 122 Q120 134 132 122" fill="none" stroke="#0F1B2D" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="76" cy="116" rx="9" ry="6" fill="#FF7FA0"/><ellipse cx="164" cy="116" rx="9" ry="6" fill="#FF7FA0"/>
+</g>
+<rect x="50" y="270" width="340" height="118" rx="30" fill="#0F1B2D"/>
+<text class="hand" x="220" y="318" font-size="38" fill="#FFFFFF" text-anchor="middle">Brain cells: loading...</text>
+<g><rect x="84" y="338" width="50" height="20" rx="6" fill="#F7A8C0"/><rect x="140" y="338" width="50" height="20" rx="6" fill="#F7A8C0"/><rect x="196" y="338" width="50" height="20" rx="6" fill="#33445E"/><rect x="252" y="338" width="50" height="20" rx="6" fill="#33445E"/><rect x="308" y="338" width="50" height="20" rx="6" fill="#33445E"/></g>
+</g></svg>
+
+<!-- 09 bone-a-fide -->
+<svg class="s" id="s09" width="470" height="350" viewBox="0 0 470 350"><g filter="url(#die)">
+<rect x="60" y="158" width="350" height="152" rx="32" fill="#C8102E"/>
+<text class="sg" x="235" y="246" font-size="44" fill="#FFFFFF" text-anchor="middle">Bone-a-fide</text>
+<text class="k" x="237" y="282" font-size="16" fill="#FFE3E8" text-anchor="middle">NURSING STUDENT</text>
+<g transform="translate(46 24) scale(1.4)">
+<path d="M58 44 C50 18 18 18 14 40 C10 56 24 64 34 65 C24 66 10 74 14 90 C18 112 50 112 58 86 L212 86 C220 112 252 112 256 90 C260 74 246 66 236 65 C246 64 260 56 256 40 C252 18 220 18 212 44Z" fill="#FFF7E4" stroke="#0F1B2D" stroke-width="4.6" stroke-linejoin="round"/>
+<path d="M26 42 C28 32 40 30 46 38" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+<circle cx="116" cy="60" r="7" fill="#0F1B2D"/><circle cx="154" cy="60" r="7" fill="#0F1B2D"/>
+<circle cx="118.500" cy="57.500" r="2.4" fill="#fff"/><circle cx="156.500" cy="57.500" r="2.4" fill="#fff"/>
+<path d="M125 70 Q135 80 145 70" fill="none" stroke="#0F1B2D" stroke-width="4.5" stroke-linecap="round"/>
+<ellipse cx="102" cy="72" rx="8" ry="5" fill="#FFB3BF"/><ellipse cx="168" cy="72" rx="8" ry="5" fill="#FFB3BF"/>
+</g>
+</g></svg>
+
+<!-- 10 charting please wait: monitor -->
+<svg class="s" id="s10" width="520" height="410" viewBox="0 0 520 410"><g filter="url(#die)">
+<rect class="o" x="216" y="300" width="88" height="50" fill="#C9D2DE"/>
+<rect class="o" x="150" y="340" width="220" height="30" rx="15" fill="#C9D2DE"/>
+<rect class="o" x="40" y="40" width="440" height="272" rx="28" fill="#0F1B2D"/>
+<circle cx="76" cy="74" r="8" fill="#FF5A6E"/><circle cx="102" cy="74" r="8" fill="#FFD84D"/><circle cx="128" cy="74" r="8" fill="#5FD08D"/>
+<text class="k" x="444" y="81" font-size="15" fill="#FF9AA8" text-anchor="end">STATUS</text>
+<path d="M43 102 H477" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="2"/>
+<text class="sg" x="72" y="176" font-size="56" fill="#FFFFFF">Charting...</text>
+<rect x="372" y="132" width="10" height="50" rx="3" fill="#FFD84D"/>
+<g><rect x="72" y="206" width="68" height="24" rx="7" fill="#FF5A6E"/><rect x="149" y="206" width="68" height="24" rx="7" fill="#FF5A6E"/><rect x="226" y="206" width="68" height="24" rx="7" fill="#FF5A6E"/><rect x="303" y="206" width="68" height="24" rx="7" fill="#33445E"/><rect x="380" y="206" width="68" height="24" rx="7" fill="#33445E"/></g>
+<text class="hand" x="72" y="278" font-size="40" fill="#DCE4EF">please wait</text>
+</g></svg>
+
+<!-- 11 hydrate: bottle -->
+<svg class="s" id="s11" width="420" height="530" viewBox="0 0 420 530"><g filter="url(#die)">
+<rect class="o" x="50" y="330" width="320" height="160" rx="32" fill="#E3F1FF"/>
+<text class="sg" x="210" y="418" font-size="54" fill="#0F1B2D" text-anchor="middle">Hydrate.</text>
+<text class="hand" x="210" y="462" font-size="34" fill="#2E3A4C" text-anchor="middle">Then do one more page.</text>
+<g transform="translate(108 30) scale(1.7)">
+<rect x="38" y="6" width="44" height="22" rx="6" fill="#0F1B2D"/>
+<path d="M30 30 H90 Q104 30 104 46 V150 Q104 164 90 164 H30 Q16 164 16 150 V46 Q16 30 30 30Z" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="3.8" stroke-linejoin="round"/>
+<path d="M18.500 84 Q32 76 46 84 T74 84 T101.500 84 V150 Q101.500 161.500 90 161.500 H30 Q18.500 161.500 18.500 150Z" fill="#6FB6FF"/>
+<path d="M86 44 H94 M88 60 H94 M86 76 H94" stroke="#0F1B2D" stroke-width="3" stroke-linecap="round"/>
+<path d="M28 48 V70" stroke="#DCEBFA" stroke-width="5" stroke-linecap="round"/>
+<circle cx="47" cy="112" r="6" fill="#0F1B2D"/><circle cx="73" cy="112" r="6" fill="#0F1B2D"/>
+<circle cx="49" cy="110" r="2" fill="#fff"/><circle cx="75" cy="110" r="2" fill="#fff"/>
+<path d="M51 126 Q60 135 69 126" fill="none" stroke="#0F1B2D" stroke-width="3.6" stroke-linecap="round"/>
+<ellipse cx="37" cy="124" rx="6" ry="4" fill="#B9DCFF"/><ellipse cx="83" cy="124" rx="6" ry="4" fill="#B9DCFF"/>
+</g>
+<path class="o" d="M102 196 Q124 230 102 244 Q80 230 102 196Z" fill="#6FB6FF" stroke-width="5"/>
+<path class="o" d="M318 150 Q336 178 318 190 Q300 178 318 150Z" fill="#6FB6FF" stroke-width="5"/>
+</g></svg>
+
+<!-- 12 future RN: ID badge -->
+<svg class="s" id="s12" width="400" height="580" viewBox="0 0 400 580"><g filter="url(#die)">
+<rect class="o" x="166" y="36" width="68" height="72" rx="10" fill="#C9D2DE"/>
+<rect class="o" x="50" y="78" width="300" height="462" rx="30" fill="#FFFFFF"/>
+<rect class="o" x="156" y="98" width="88" height="20" rx="10" fill="#0F1B2D" stroke-width="4"/>
+<rect class="o" x="182" y="60" width="36" height="52" rx="6" fill="#C9D2DE" stroke-width="5"/>
+<rect x="53" y="136" width="294" height="70" fill="#C8102E"/>
+<path d="M53 136 H347 M53 206 H347" stroke="#0F1B2D" stroke-width="5"/>
+<text class="sg" x="200" y="186" font-size="42" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">FUTURE RN</text>
+<rect class="o" x="124" y="228" width="152" height="152" rx="22" fill="#E3F1FF" stroke-width="5"/>
+<clipPath id="ph"><rect x="127" y="231" width="146" height="146" rx="19"/></clipPath>
+<g clip-path="url(#ph)">
+<path d="M140 400 Q140 330 200 330 Q260 330 260 400Z" fill="#1F5FA8" stroke="#0F1B2D" stroke-width="5"/>
+<path d="M184 332 L200 352 L216 332" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="200" cy="290" r="36" fill="#FFE2C6" stroke="#0F1B2D" stroke-width="5"/>
+<path d="M164 286 Q166 250 200 250 Q234 250 236 286 Q220 268 200 270 Q180 268 164 286Z" fill="#0F1B2D"/>
+<circle cx="188" cy="294" r="4.500" fill="#0F1B2D"/><circle cx="212" cy="294" r="4.500" fill="#0F1B2D"/>
+<path d="M190 306 Q200 315 210 306" fill="none" stroke="#0F1B2D" stroke-width="4" stroke-linecap="round"/>
+<path d="M176 340 Q170 366 190 372 M224 340 Q230 362 224 370" fill="none" stroke="#FFD84D" stroke-width="5" stroke-linecap="round"/>
+<circle cx="224" cy="371" r="6" fill="#FFD84D" stroke="#0F1B2D" stroke-width="3"/>
+</g>
+<text class="k" x="202" y="416" font-size="15" fill="#B00D27" text-anchor="middle">LOADING...</text>
+<rect x="90" y="430" width="220" height="18" rx="9" fill="#E6EAF0"/><rect x="90" y="430" width="150" height="18" rx="9" fill="#C8102E"/>
+<path d="M96 472 V512 M106 472 V512 M112 472 V512 M124 472 V512 M134 472 V512 M140 472 V512 M152 472 V512 M158 472 V512 M170 472 V512 M180 472 V512 M186 472 V512 M198 472 V512 M208 472 V512 M214 472 V512 M226 472 V512 M232 472 V512 M244 472 V512 M254 472 V512 M260 472 V512 M272 472 V512 M282 472 V512 M288 472 V512 M300 472 V512" stroke="#0F1B2D" stroke-width="4"/>
+</g></svg>
+
+</div></body></html>

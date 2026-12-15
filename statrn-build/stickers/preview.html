@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0}
+body{width:1400px;background:#E6EBF1;background-image:radial-gradient(#D3DAE3 1.6px,transparent 1.7px);background-size:28px 28px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 10px;padding:44px 30px 50px;align-items:center;justify-items:center}
+img{display:block}
+</style></head><body><div class="g" id="g"></div><script>
+const n=['01-statrn-logo','02-study-till-absolutely-tired','03-please-hold-for-report','04-0400-labs-pending','05-abcs-first','06-name-it-spot-it-pass-it','07-youve-got-this-heart','08-brain-cells-loading','09-bone-a-fide','10-charting-please-wait','11-hydrate','12-future-rn'];
+const rot=[-3,2,-2,-4,3,2,-3,2,-2,2,-3,3];
+n.forEach((f,i)=>{const im=new Image();im.src='out/png/'+f+'.png';im.onload=()=>{im.style.width=(im.naturalWidth/3*0.74)+'px';};im.style.transform='rotate('+rot[i]+'deg)';document.getElementById('g').appendChild(im);});
+</script></body></html>
