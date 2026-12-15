@@ -821,7 +821,7 @@ function mainPolish(t) {
 }
 const TEMPLATE_FIX = {
   Main: (t) => must('Main', mainPolish(mainForms(t)), '>STAT.</span></h1>', '>STAT.</span><sup class="srn-tm" style="font-size:.3em;letter-spacing:0">™</sup></h1>'), /* launchTop off: textbook hidden */
-  Header: (t) => headerGame(ppWave(holidayLogo(t))), /* launchBar(t) off: textbook launch postponed */
+  Header: (t) => must('Header', headerGame(ppWave(holidayLogo(t))), 'max-width: 90vw; max-height: 440px; overflow-y: auto;', 'max-width: 90vw; max-height: min(520px, calc(100vh - 96px)); overflow-y: auto;'), /* Courses menu: 11 links fit without a scrollbar */ /* launchBar(t) off: textbook launch postponed */
   About: (t) => must('About', aboutForm(t), 'Free for every nursing student, always. Nursing school costs enough already.', 'Every course, note and quiz is free for every nursing student, always. Nursing school costs enough already. The optional printable PDFs in the shop help keep the site running.'),
   StudyTools: (t) => must('StudyTools', must('StudyTools', t, '>All 9 courses, one place</p>', '>Free practice tools, one place</p>'), 'You get about 1 minute per question, like the real thing.', 'You get about 1 minute per question to practice your pacing.'),
   Product: (t) => productCheckout(t),
