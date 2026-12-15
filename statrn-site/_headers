@@ -154,6 +154,10 @@
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
+/pathopharm/media/cell-structure.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
 /pathopharm/media/cirrhosis.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
@@ -219,6 +223,10 @@
   Cache-Control: public, max-age=2592000
 
 /pathopharm/media/med-math.mp4
+  Content-Type: video/mp4
+  Cache-Control: public, max-age=2592000
+
+/pathopharm/media/membrane-transport.mp4
   Content-Type: video/mp4
   Cache-Control: public, max-age=2592000
 
