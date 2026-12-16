@@ -49,7 +49,7 @@ async function api(method, url, body, headers = {}) {
     }
     console.log('functions', Object.keys(functions).map((n) => n + ' ' + (fnZip[n].length / 1e6).toFixed(1) + 'MB').join(', '));
   }
-  const dep = await api('POST', `/sites/${SITE}/deploys`, JSON.stringify(Object.assign({ files, functions, async: false }, process.env.DRAFT === '1' ? { draft: true } : {})), { 'Content-Type': 'application/json' });
+  const dep = await api('POST', `/sites/${SITE}/deploys`, JSON.stringify(Object.assign({ files, functions, async: false }, process.env.DRAFT === '1' ? Object.assign({ draft: true }, process.env.BRANCH ? { branch: process.env.BRANCH } : {}) : {})), { 'Content-Type': 'application/json' });
   for (const name of Object.keys(functions)) {
     if ((dep.required_functions || []).includes(functions[name])) {
       await api('PUT', `/deploys/${dep.id}/functions/${name}?runtime=js${STREAM.has(name) ? '&invocation_mode=stream' : ''}`, fnZip[name], { 'Content-Type': 'application/octet-stream' });

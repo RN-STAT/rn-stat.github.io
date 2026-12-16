@@ -25490,7 +25490,7 @@ function stores(event) {
   const c = JSON.parse(Buffer.from(event.blobs || "", "base64").toString("utf8"));
   const h = event.headers || {};
   setEnvironmentContext({ deployID: h["x-nf-deploy-id"], siteID: h["x-nf-site-id"], edgeURL: c.url, uncachedEdgeURL: c.url_uncached, primaryRegion: c.primary_region, token: c.token });
-  if (TRIAL_DRAFT()) return [getDeployStore({ name: "video-codes", consistency: "strong" }), fileStore(path.join(__dirname, "lib"))];
+  if (TRIAL_DRAFT()) return [getStore({ name: "video-codes-trial", consistency: "strong" }), fileStore(path.join(__dirname, "lib"))];
   return [getStore({ name: "video-codes", consistency: "strong" }), getStore({ name: "video-library", consistency: "strong" })];
 }
 async function limited(codes, bucket, id, max, win) {
