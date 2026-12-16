@@ -44,9 +44,9 @@ const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';           // no 0/O, 1/I/L
 const LEN = 10, DAYS = 14, MONTHS = 6, DEVICES = 3;
 const KEYS = 6, PK_MIN = 5;
 const MIN = 60 * 1000, OTP_MIN = 10, OTP_TRIES = 5, RESEND_S = 60;
-/* The library page signs out after 15 minutes without activity and pings every few minutes while the student is active.
-   The server ends any session unused for 20 minutes (15 plus room for the ping interval). */
-const IDLE_MIN = 20;
+/* The library page signs out after 30 minutes without activity and pings every few minutes while the student is active.
+   The server ends any session unused for 35 minutes (30 plus room for the ping interval). */
+const IDLE_MIN = 35;
 const H = { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer', 'Cross-Origin-Resource-Policy': 'same-origin' };
 const COOKIE = '__Secure-statrn_lib', CPATH = '/.netlify/functions/vcode';
 const setCookie = (v, maxAge) => COOKIE + '=' + v + '; Path=' + CPATH + '; Max-Age=' + maxAge + '; Secure; HttpOnly; SameSite=Strict';
@@ -399,7 +399,7 @@ async function access(codes, h) {
   if (now >= p.expiresAt) return { fail: out(410, { expired: true, expiresAt: p.expiresAt, error: 'Your 6 months of access has ended.' }) };
   if (now - (p.seen || p.created) > IDLE_MIN * MIN) {
     await codes.delete('p/' + key);
-    return { fail: out(401, { signedOut: true, idle: true, error: 'You were signed out after 15 minutes without activity. Sign in again with your email.' }) };
+    return { fail: out(401, { signedOut: true, idle: true, error: 'You were signed out after 30 minutes without activity. Sign in again with your email.' }) };
   }
   if (now - (p.seen || p.created) > MIN) { p.seen = now; await codes.setJSON('p/' + key, p); }
   return { p, pass: key };

@@ -231,7 +231,7 @@ body.lb-locked .lb-wrap { grid-template-columns: minmax(0, 1fr); }
 #lb-welcome .lb-video { height: min(48dvh, 520px); }
 @media (max-width: 599px) { #lb-welcome { padding: 18px 16px; } #lb-welcome h2 { font-size: 22px; } .lb-wbtns .lb-btn { flex: 1 1 140px; } .lb-main h1 { font-size: 28px; } .lb-q { padding: 14px; } .lb-opt { padding: 10px 12px; } }
 .lb-wbtns { display: flex; flex-wrap: wrap; gap: 10px; }
-.lb-idle { position: fixed; z-index: 120; left: 12px; right: 12px; bottom: 12px; max-width: 440px; margin: 0 auto; box-sizing: border-box; padding: 18px; background: #FFFFFF; border: 2px solid #0F1B2D; border-radius: 14px; box-shadow: 0 16px 40px rgba(15, 27, 45, .35); }
+.lb-idle { position: fixed; z-index: 120; left: 12px; right: 12px; bottom: 12px; max-width: 440px; margin: 0 auto; box-sizing: border-box; padding: 18px; background: #FFFFFF; border: 2px solid #0F1B2D; border-radius: 14px; box-shadow: 0 16px 40px rgba(15, 27, 45, .35), 0 0 0 200vmax rgba(15, 27, 45, .55); }
 .lb-idle h2 { margin: 0 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; }
 .lb-idle p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: #3A4657; }
 @media (prefers-reduced-motion: reduce) { .lb-spot { transition: none; } }

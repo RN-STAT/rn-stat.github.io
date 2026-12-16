@@ -1303,7 +1303,7 @@ function writeCheckoutPage() {
 /* Study library codes (built only with VIDEO_CODES): /redeem/ takes the one-time code from the order page and the
    student's email, confirmed with a 6-digit email code (or Face ID or fingerprint after that); /library/ (source in
    library/) opens the videos and practice questions for 6 months. The session token stays in this browser and ends
-   after 15 minutes without activity. */
+   after 30 minutes without activity. */
 function writeVideoPages() {
   /* Both pages get their own minimal head: no analytics or other scripts, so the strict CSP (securePages) can list
      every script and style by hash. */
@@ -1372,7 +1372,7 @@ ${TOP}
 </form>
 <div class="rd-mode"><button type="button" class="rd-link" id="r-mode">Returning student? Sign in</button></div>
 </div>
-<p class="rd-safe">${ICON_SAFE}<span>Secure sign-in. We confirm your email with a one-time code. Face ID and fingerprints stay on your device. For your safety, you’re signed out after 15 minutes without activity.</span></p>
+<p class="rd-safe">${ICON_SAFE}<span>Secure sign-in. We confirm your email with a one-time code. Face ID and fingerprints stay on your device. For your safety, you’re signed out after 30 minutes without activity.</span></p>
 <p class="rd-foot">Need help? Email <a href="mailto:help@statrneducation.com">help@statrneducation.com</a> with your receipt.</p>
 </main>
 <script>

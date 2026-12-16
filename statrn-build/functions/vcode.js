@@ -25411,7 +25411,7 @@ var MIN = 60 * 1e3;
 var OTP_MIN = 10;
 var OTP_TRIES = 5;
 var RESEND_S = 60;
-var IDLE_MIN = 20;
+var IDLE_MIN = 35;
 var H = { "Content-Type": "application/json", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", "Cross-Origin-Resource-Policy": "same-origin" };
 var COOKIE = "__Secure-statrn_lib";
 var CPATH = "/.netlify/functions/vcode";
@@ -25800,7 +25800,7 @@ async function access(codes, h) {
   if (now >= p.expiresAt) return { fail: out(410, { expired: true, expiresAt: p.expiresAt, error: "Your 6 months of access has ended." }) };
   if (now - (p.seen || p.created) > IDLE_MIN * MIN) {
     await codes.delete("p/" + key);
-    return { fail: out(401, { signedOut: true, idle: true, error: "You were signed out after 15 minutes without activity. Sign in again with your email." }) };
+    return { fail: out(401, { signedOut: true, idle: true, error: "You were signed out after 30 minutes without activity. Sign in again with your email." }) };
   }
   if (now - (p.seen || p.created) > MIN) {
     p.seen = now;

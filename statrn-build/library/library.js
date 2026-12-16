@@ -64,12 +64,12 @@
     fetch(FN, { method: 'POST', credentials: 'same-origin', headers: JSONH, body: JSON.stringify({ action: 'signout' }), keepalive: true }).then(done, done);
   }
 
-  /* ---------- auto sign-out after 15 minutes without activity ----------
+  /* ---------- auto sign-out after 30 minutes without activity ----------
      Taps, keys, scrolling and a playing video count as activity, in any tab of the library. A warning shows for the
      last minute. While the student is active the page pings the server every 4 minutes; the server ends any session
-     unused for 20 minutes, so a session left open on a shared computer can't be picked up later. */
+     unused for 35 minutes, so a session left open on a shared computer can't be picked up later. */
   const idle = (function () {
-    const LIMIT = 15 * 60 * 1000, WARN = 60 * 1000, PING = 4 * 60 * 1000;
+    const LIMIT = 30 * 60 * 1000, WARN = 60 * 1000, PING = 4 * 60 * 1000;
     let last = Math.max(Date.now(), 0), pinged = Date.now(), box = null, timer = null, gone = false;
     const latest = () => Math.max(last, Number(store.get(ACT, 0)) || 0);
     function mark() {
@@ -117,7 +117,7 @@
       addEventListener('storage', (e) => { if (e.key === ACT) check(); if (e.key === KEY && !e.newValue && !gone) { gone = true; location.replace('../redeem/?signin=1&out=1'); } });
       timer = setInterval(check, 1000);
     }
-    /* Back after more than 15 minutes away (tab closed, phone asleep): sign out before showing anything. */
+    /* Back after more than 30 minutes away (tab closed, phone asleep): sign out before showing anything. */
     function expired() { const a = Number(store.get(ACT, 0)) || 0; return !!a && Date.now() - a > LIMIT; }
     return { start, expired, out };
   })();
@@ -256,7 +256,7 @@
       el('li', null, [el('b', { text: 'Finish strong.' }), ' After the chapters, try Next Gen practice and the 85-item practice exam.'])
     ]));
     v.appendChild(el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => tour.start() }, ['Take the tour']));
-    v.appendChild(el('p', { class: 'lb-note', text: 'Your progress saves on this device. For your security, you’re signed out after 15 minutes without activity. On another phone or computer, open statrneducation.com/redeem and select Returning student. You can stay signed in on up to 3 devices.' }));
+    v.appendChild(el('p', { class: 'lb-note', text: 'Your progress saves on this device. For your security, you’re signed out after 30 minutes without activity. On another phone or computer, open statrneducation.com/redeem and select Returning student. You can stay signed in on up to 3 devices.' }));
     v.appendChild(el('button', { type: 'button', class: 'lb-link', onclick: () => signOut('out'), text: 'Sign out of this device' }));
   }
   /* Progress for each practice set, from this device. */

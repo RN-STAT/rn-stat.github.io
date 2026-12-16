@@ -12,9 +12,9 @@
   var q = new URLSearchParams(location.search), mode = q.get('signin') ? 'signin' : 'redeem', step = 'ask', sentTo = '', wait = 0, timer = null;
   var pkOk = false, pkOpts = null;
 
-  /* Already signed in here (and active in the last 15 minutes)? Offer the library. */
+  /* Already signed in here (and active in the last 30 minutes)? Offer the library. */
   var hint = get(KEY), act = Number(get(ACT)) || 0;
-  if (hint && hint.expiresAt > Date.now() && Date.now() - act < 15 * 60 * 1000 && !q.get('out') && !q.get('idle')) {
+  if (hint && hint.expiresAt > Date.now() && Date.now() - act < 30 * 60 * 1000 && !q.get('out') && !q.get('idle')) {
     var a = document.createElement('a'); a.href = '../library/'; a.textContent = 'Open your study library';
     var b = document.createElement('b'); b.textContent = day(hint.expiresAt);
     HV.append('You’re signed in on this device until ', b, '. ', a); HV.hidden = false;
@@ -117,7 +117,7 @@
   MODE.addEventListener('click', function () { mode = mode === 'redeem' ? 'signin' : 'redeem'; say(''); draw(true); });
   RS.addEventListener('click', function () { step = 'ask'; send(); });
   BK.addEventListener('click', function () { step = 'ask'; say(''); clearInterval(timer); draw(true); });
-  if (q.get('idle')) say('For your security, you were signed out after 15 minutes without activity. Your progress is saved. Sign in again.', true);
+  if (q.get('idle')) say('For your security, you were signed out after 30 minutes without activity. Your progress is saved. Sign in again.', true);
   else if (q.get('out')) say('You’re signed out on this device.', true);
   draw(false);
 })();
