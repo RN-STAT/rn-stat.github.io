@@ -19,6 +19,16 @@ const HIDDEN_PAID = new Set(); /* paid files of hidden products: kept off the pu
 const SHOP = process.env.SHOP === '1';
 /* The Donate button and page are hidden unless the build runs with DONATE=1. */
 const DONATE = process.env.DONATE === '1';
+/* Video codes are off unless the build runs with VIDEO_CODES=<product ids, comma-separated>. Orders that include one of
+   those products get a one-time code for 6 months of the video library (/redeem/ and /library/, both noindex). */
+const VIDEO_CODES = (process.env.VIDEO_CODES || '').split(',').map((x) => x.trim()).filter(Boolean);
+/* Library videos: with LIBRARY_DIR (made by make-library.py, kept out of git) the build copies only its v/*.mp4 and
+   v/*.jpg into an unlisted folder, /lv/<LIBRARY_VIDEO_PATH>/ (a random 16-64 character token, also kept out of git).
+   Nothing on the site links there; the vcode function hands the URLs to signed-in students only. index.json and the
+   practice sets are never copied into the site: vcode-admin.js uploads them to private storage. */
+const LIBRARY_DIR = process.env.LIBRARY_DIR || '', LIBRARY_VIDEO_PATH = process.env.LIBRARY_VIDEO_PATH || '';
+const LIBRARY_TEST_INBOX = process.env.LIBRARY_TEST_INBOX === '1';
+let LV_FILES = [];
 let FN_DATA = null;
 const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
 
@@ -535,6 +545,12 @@ function writeCatalog() {
     const r = strip(o); r.deliverable = o.items.every((id) => fnProducts[id] && fnProducts[id].file); return r;
   });
   FN_DATA = { products: fnProducts, bundles: fnBundles };
+  if (VIDEO_CODES.length) {
+    const bad = VIDEO_CODES.filter((id) => !fnProducts[id]);
+    if (bad.length) throw new Error('VIDEO_CODES: no product ' + bad.join(', '));
+    FN_DATA.videoCodeIds = VIDEO_CODES;
+    if (LIBRARY_TEST_INBOX) FN_DATA.libraryTestInbox = true;   // test builds only: @example.test addresses get the 6-digit code back
+  }
   const line = (o) => '  ' + JSON.stringify(o) + ',';
   const key = (o) => ` *   ${o.id.padEnd(12)} ${o.name} ($${o.price})${o.deliverable ? '' : '  [no PDF yet: stays "coming soon"]'}`;
   const js = `/*
@@ -1099,8 +1115,9 @@ function main() {
   // thank-you page (no-JS form fallback)
   writeThanks();
   writeWelcome();
-  if (SHOP) { writeOrderPage(); writeCheckoutPage(); }
+  if (SHOP) { writeOrderPage(); writeCheckoutPage(); if (VIDEO_CODES.length) writeVideoPages(); }
   writeMeta();
+  if (SHOP && VIDEO_CODES.length) securePages();
   writeFunctions();
   console.log('pages', pages.length, SHOP ? '(shop on)' : '(shop hidden)', DONATE ? '(donate on)' : '(donate hidden)');
 }
@@ -1174,7 +1191,13 @@ function writeOrderPage() {
 <p id="o-heart" hidden style="margin: 0; font-size: 18px; line-height: 1.6; color: #0F1B2D">From one tired nursing student to another: thank you. Every guide you buy helps keep STAT-RN free for the next student studying at 2 a.m. You’re going to be an amazing nurse.</p>
 <p id="o-pun" hidden style="margin: 0; padding: 14px 16px; border-left: 4px solid #E0B800; background: #FFF8D6; border-radius: 8px; font-size: 16px; line-height: 1.6; color: #3A4657"><b>Directions:</b> Take one PDF PRN for exam anxiety. Side effects may include confidence, highlighted notes, and saying “I know this one!” out loud. No prior authorization needed.</p>
 <ul id="o-list" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; width: 100%"></ul>
-<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Lost this page or trouble downloading? Email <a href="mailto:help@statrneducation.com" style="color: #B3192E">help@statrneducation.com</a> with your receipt.</p>
+${VIDEO_CODES.length ? `<section id="o-vcode" hidden aria-labelledby="o-vh" style="width: 100%; box-sizing: border-box; padding: 20px; border: 2px solid #0F1B2D; border-radius: 12px; background: #F5F7FA; display: flex; flex-direction: column; gap: 12px">
+<h2 id="o-vh" style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">Your study library code</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><code id="o-vc" style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 30px; font-weight: 700; letter-spacing: 3px; color: #0F1B2D"></code><button id="o-vcopy" type="button" style="${btn}; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D; font-size: 16px; cursor: pointer">Copy code</button></div>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4657">This code works one time. Redeem it at <a id="o-vlink" href="../redeem/" style="color: #B3192E; font-weight: 600">statrneducation.com/redeem</a> to open the topic videos and practice questions for 6 months, starting the day you redeem it. We also emailed it to the address on your receipt.</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0F1B2D"><b>Save this code now.</b> This page stops working 14 days after your purchase.</p>
+</section>
+` : ''}<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Lost this page or trouble downloading? Email <a href="mailto:help@statrneducation.com" style="color: #B3192E">help@statrneducation.com</a> with your receipt.</p>
 <a href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
 </main>
 <script>
@@ -1199,7 +1222,18 @@ function writeOrderPage() {
       a.textContent = 'Download PDF'; a.setAttribute('aria-label', 'Download ' + it.name + ' (PDF)'); a.style.cssText = '${btn}; background: #0F1B2D; color: #FFFFFF';
       li.appendChild(n); li.appendChild(a); L.appendChild(li);
     });
-    N.hidden = false;
+    N.hidden = false;${VIDEO_CODES.length ? `
+    var VC = ${JSON.stringify(VIDEO_CODES)};
+    if (x.d.items.some(function (it) { return VC.indexOf(it.id) > -1; })) {
+      fetch('/.netlify/functions/vcode?session_id=' + encodeURIComponent(sid), { headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (v) {
+        if (!v || !v.code) return;
+        var box = document.getElementById('o-vcode'), b = document.getElementById('o-vcopy');
+        document.getElementById('o-vc').textContent = v.code;
+        document.getElementById('o-vlink').href = '../redeem/?code=' + encodeURIComponent(v.code);
+        b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(v.code) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select the code to copy it'; }); };
+        box.hidden = false;
+      }).catch(function () {});
+    }` : ''}
     try {
       var bought = x.d.paidIds || [], c = JSON.parse(localStorage.getItem('statrn-cart') || '[]');
       localStorage.setItem('statrn-cart', JSON.stringify(c.filter(function (id) { return bought.indexOf(id) === -1; })));
@@ -1266,12 +1300,227 @@ function writeCheckoutPage() {
   fs.writeFileSync(path.join(OUT, 'checkout', 'index.html'), html);
 }
 
+/* Study library codes (built only with VIDEO_CODES): /redeem/ takes the one-time code from the order page and the
+   student's email, confirmed with a 6-digit email code (or Face ID or fingerprint after that); /library/ (source in
+   library/) opens the videos and practice questions for 6 months. The session token stays in this browser and ends
+   after 15 minutes without activity. */
+function writeVideoPages() {
+  /* Both pages get their own minimal head: no analytics or other scripts, so the strict CSP (securePages) can list
+     every script and style by hash. */
+  const page = (dir, title, desc, body) => {
+    fs.mkdirSync(path.join(OUT, dir), { recursive: true });
+    fs.writeFileSync(path.join(OUT, dir, 'index.html'), `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body class="lbx">
+` + body + '\n</body>\n</html>\n');
+  };
+  const LIB = (f) => fs.readFileSync(path.join(HERE, 'library', f), 'utf8');
+  const ICON_KEY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11c0 3-1 6-3 8"/><path d="M8.5 8.6A4 4 0 0 1 16 11c0 1.4-.1 2.8-.4 4.1"/><path d="M5.2 6.3A8 8 0 0 1 20 11c0 .9 0 1.8-.1 2.7"/><path d="M4 11c0 1.4-.3 2.7-.8 3.9"/><path d="M12 11c0 2.1-.4 4.1-1.2 6M15.4 17.9c-.4 1-.9 2-1.4 2.8"/></svg>';
+  const ICON_SAFE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+  const TOP = `<header class="rd-top"><div class="rd-topin"><span class="rd-brand"><img src="../favicon.svg" alt="" width="30" height="30">STAT-RN</span><span class="rd-tag">Study library</span><a class="rd-help" href="mailto:help@statrneducation.com">Help</a></div></header>`;
+
+  page('redeem', 'Redeem your library code | STAT-RN', 'Redeem your STAT-RN study library code, or sign in again.', `<style>${LIB('redeem.css')}</style>
+${TOP}
+<main class="rd-main">
+<div class="rd-card">
+<ol class="rd-steps" id="r-steps" aria-label="Progress"><li id="r-s1">Your code</li><li id="r-s2">Check email</li><li id="r-s3">Study</li></ol>
+<p class="rd-eyebrow">STAT-RN study library</p>
+<h1 class="rd-h" id="r-h" tabindex="-1">Redeem your library code</h1>
+<p class="rd-intro" id="r-intro"></p>
+<p class="rd-have" id="r-have" hidden></p>
+<form class="rd-form" id="r-form" novalidate>
+<div id="r-pkwrap" hidden>
+<button type="button" class="rd-btn rd-navy" id="r-pk">${ICON_KEY}<span id="r-pkt">Sign in with Face ID or fingerprint</span></button>
+<p class="rd-or">or use your email</p>
+</div>
+<div class="rd-field" id="r-codebox">
+<label for="r-code">Library code</label>
+<input class="rd-in rd-code" id="r-code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCDE-FGHJK" maxlength="24" aria-describedby="r-chelp r-msg">
+<p class="rd-hint" id="r-chelp">It’s on your order page and in your receipt email.</p>
+</div>
+<div class="rd-field" id="r-emailbox">
+<label for="r-email">Your email</label>
+<input class="rd-in" id="r-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" aria-describedby="r-ehelp r-msg">
+<p class="rd-hint" id="r-ehelp">Your library is tied to this email. You’ll use it to sign in on other devices.</p>
+</div>
+<div class="rd-field" id="r-otpbox" hidden>
+<p class="rd-sent" id="r-sent" role="status"></p>
+<label for="r-otp">6-digit code from the email</label>
+<input class="rd-in rd-otp" id="r-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" aria-describedby="r-msg">
+</div>
+<p class="rd-msg" id="r-msg" role="alert"></p>
+<button type="submit" class="rd-btn rd-red" id="r-btn">Email me a code</button>
+<div class="rd-links" id="r-otplinks" hidden>
+<button type="button" class="rd-link" id="r-resend">Send a new code</button>
+<button type="button" class="rd-link" id="r-back">Use a different email</button>
+</div>
+</form>
+<div class="rd-mode"><button type="button" class="rd-link" id="r-mode">Returning student? Sign in</button></div>
+</div>
+<p class="rd-safe">${ICON_SAFE}<span>Secure sign-in. We confirm your email with a one-time code. Face ID and fingerprints stay on your device. For your safety, you’re signed out after 15 minutes without activity.</span></p>
+<p class="rd-foot">Need help? Email <a href="mailto:help@statrneducation.com">help@statrneducation.com</a> with your receipt.</p>
+</main>
+<script>
+${LIB('passkey.js')}
+${LIB('redeem.js')}
+</script>`);
+
+  page('library', 'Your study library | STAT-RN', 'Your STAT-RN study library: topic videos and practice questions by chapter.', `<style>${LIB('library.css')}</style>
+<a class="lb-skip" href="#lib-main">Skip to content</a>
+<header class="lb-top"><div class="lb-topin">
+<a class="lb-brand" href="#start" aria-label="STAT-RN study library home"><img src="../favicon.svg" alt="" width="30" height="30">STAT-RN</a><span class="lb-sub">Study library</span>
+<span class="lb-access" id="lb-access"></span>
+<button type="button" class="lb-btn lb-ghost lb-help" id="lb-help">How to use</button>
+</div></header>
+<div class="lb-wrap">
+<nav class="lb-menu" id="lb-menu" aria-label="Study library">
+<button type="button" class="lb-mtoggle" id="lb-menu-toggle" aria-expanded="false" aria-controls="lb-menu-list"><span>Menu:</span> <b id="lb-menu-now">Start here</b><span aria-hidden="true">▾</span></button>
+<div id="lb-menu-list" class="lb-mlist"></div>
+</nav>
+<main id="lib-main" class="lb-main" tabindex="-1"><div id="lb-view"><p role="status">Loading your study library…</p></div></main>
+</div>
+<p id="lb-say" class="lb-sr" aria-live="polite"></p>
+<dialog id="lb-welcome" aria-labelledby="lb-wh">
+<h2 id="lb-wh">Welcome to your study library</h2>
+<div id="lb-wbody"></div>
+<div class="lb-wbtns"><button type="button" class="lb-btn lb-red" id="lb-wtour">Show me around</button><button type="button" class="lb-btn lb-ghost" id="lb-wskip">Skip</button></div>
+</dialog>
+<script>
+${LIB('passkey.js')}
+${LIB('library.js')}
+</script>`);
+  /* The owner's desk for library codes. Nothing on the site links to it; it does nothing without the admin key. */
+  page('admin', 'Library desk | STAT-RN', 'Owner tools for STAT-RN study library codes.', `<style>${LIB('admin.css')}</style>
+<div class="ad-body">
+<header class="ad-top"><div class="ad-topin"><span class="ad-brand"><img src="../favicon.svg" alt="" width="30" height="30">STAT-RN</span><span class="ad-tag">Library desk</span><button type="button" class="ad-btn ad-top-b" id="a-out" hidden>Lock</button></div></header>
+<main class="ad-main">
+<section class="ad-card" id="a-lock" hidden>
+<h1 class="ad-h">Owner sign-in</h1>
+<p class="ad-p">Enter your admin key. It stays in this tab only and is cleared when you lock or close it.</p>
+<form id="a-kform" class="ad-row" novalidate>
+<div class="ad-f"><label for="a-key">Admin key</label><input class="ad-in" id="a-key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="a-kmsg"></div>
+<button type="submit" class="ad-btn">Unlock</button>
+</form>
+<p class="ad-msg" id="a-kmsg" role="alert"></p>
+</section>
+<div id="a-app" hidden>
+<div class="ad-tabs" role="tablist" aria-label="Desk tools">
+<button type="button" class="ad-tab" role="tab" id="a-t-find" aria-controls="a-p-find" aria-selected="true">Find a code</button>
+<button type="button" class="ad-tab" role="tab" id="a-t-issue" aria-controls="a-p-issue" aria-selected="false">Make codes</button>
+<button type="button" class="ad-tab" role="tab" id="a-t-log" aria-controls="a-p-log" aria-selected="false">Activity</button>
+</div>
+<div id="a-p-find" role="tabpanel" aria-labelledby="a-t-find">
+<section class="ad-card">
+<h1 class="ad-h2">Find a code</h1>
+<p class="ad-p">Search by library code, or by the student’s email once they’ve redeemed.</p>
+<form id="a-fform" class="ad-row" novalidate>
+<div class="ad-f"><label for="a-q">Code or email</label><input class="ad-in" id="a-q" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ABCDE-FGHJK or name@email.com" aria-describedby="a-fmsg"></div>
+<button type="submit" class="ad-btn">Find</button>
+</form>
+<p class="ad-msg" id="a-fmsg" role="status"></p>
+</section>
+<section class="ad-card" id="a-card" hidden aria-live="polite"></section>
+</div>
+<div id="a-p-issue" role="tabpanel" aria-labelledby="a-t-issue" hidden>
+<section class="ad-card">
+<h1 class="ad-h2">Make codes</h1>
+<p class="ad-p">Each code works one time and opens the library for 6 months from the day it’s redeemed.</p>
+<form id="a-iform" novalidate>
+<div class="ad-row">
+<div class="ad-f ad-s"><label for="a-n">How many</label><input class="ad-in" id="a-n" type="number" min="1" max="50" value="1" inputmode="numeric"></div>
+<div class="ad-f"><label for="a-lockto">Lock to one email (optional, 1 code)</label><input class="ad-in" id="a-lockto" type="email" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+<div class="ad-f"><label for="a-note">Note for you (optional)</label><input class="ad-in" id="a-note" maxlength="120" autocomplete="off" placeholder="Giveaway, replacement, print batch"></div>
+</div>
+<label class="ad-chk" id="a-sendbox" hidden><input type="checkbox" id="a-send"> Email the code to that address</label>
+<p class="ad-row"><button type="submit" class="ad-btn ad-red" id="a-make">Make codes</button></p>
+</form>
+<p class="ad-msg" id="a-imsg" role="status"></p>
+<div id="a-made" hidden>
+<div class="ad-list" id="a-list" tabindex="0" aria-label="New codes"></div>
+<div class="ad-row"><button type="button" class="ad-btn ad-ghost" id="a-copy">Copy all</button><button type="button" class="ad-btn ad-ghost" id="a-csv">Download CSV</button><button type="button" class="ad-btn ad-ghost" id="a-clear">Clear list</button></div>
+<p class="ad-note">Save these now. Treat them like gift cards: anyone who has an unlocked code can redeem it.</p>
+</div>
+</section>
+</div>
+<div id="a-p-log" role="tabpanel" aria-labelledby="a-t-log" hidden>
+<section class="ad-card">
+<h1 class="ad-h2">Activity</h1>
+<p class="ad-p">The last 40 changes made from this desk.</p>
+<table class="ad-log"><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Code</th></tr></thead><tbody id="a-logbody"></tbody></table>
+<p class="ad-msg" id="a-lmsg" role="status"></p>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script>
+${LIB('admin.js')}
+</script>`);
+  if (LIBRARY_DIR) {
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(LIBRARY_VIDEO_PATH)) throw new Error('LIBRARY_VIDEO_PATH must be a random token of 16-64 letters, digits, - or _');
+    const dst = path.join(OUT, 'lv', LIBRARY_VIDEO_PATH);
+    fs.mkdirSync(dst, { recursive: true });
+    /* LIBRARY_STREAM=1: videos come from Bunny Stream, so only the poster pictures are published here, no video files. */
+    const ONLY_POSTERS = process.env.LIBRARY_STREAM === '1';
+    LV_FILES = fs.readdirSync(path.join(LIBRARY_DIR, 'v')).filter((f) => (ONLY_POSTERS ? /^[a-z0-9-]+\.jpg$/ : /^[a-z0-9-]+\.(mp4|jpg)$/).test(f));
+    for (const f of LV_FILES) fs.copyFileSync(path.join(LIBRARY_DIR, 'v', f), path.join(dst, f));
+    console.log('library videos copied:', LV_FILES.filter((f) => f.endsWith('.mp4')).length, 'videos,', LV_FILES.filter((f) => f.endsWith('.jpg')).length, 'posters');
+  }
+  console.log('video code pages written for', VIDEO_CODES.join(', '));
+}
+
+/* Strict browser rules for /redeem/ and /library/: the browser runs only the exact inline scripts and styles these
+   pages ship (listed by SHA-256), loads nothing from other sites, can't be framed, and may use Face ID or
+   fingerprints only for this site. Hashes are taken from the final files, after every other build step. */
+function securePages() {
+  const crypto = require('crypto');
+  const csp = (dir) => {
+    const h = fs.readFileSync(path.join(OUT, dir, 'index.html'), 'utf8');
+    const hash = (re) => [...h.matchAll(re)].map((m) => "'sha256-" + crypto.createHash('sha256').update(m[1], 'utf8').digest('base64') + "'");
+    const js = hash(/<script>([\s\S]*?)<\/script>/g), css = hash(/<style>([\s\S]*?)<\/style>/g);
+    if (/<script\s+src=|\sstyle="|\son[a-z]+="/i.test(h)) throw new Error(dir + ': external script, style attribute or inline handler would break the CSP');
+    return ["default-src 'none'", 'script-src ' + js.join(' '), "style-src 'self' " + css.join(' '), "img-src 'self' data:", "media-src 'self'", "frame-src https://player.mediadelivery.net", "font-src 'self'",
+      "connect-src 'self'", "manifest-src 'self'", "form-action 'self'", "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "require-trusted-types-for 'script'"].join('; ');
+  };
+  const common = ['  X-Frame-Options: DENY', '  Referrer-Policy: no-referrer', '  Cross-Origin-Opener-Policy: same-origin', '  Cross-Origin-Resource-Policy: same-origin',
+    '  Strict-Transport-Security: max-age=31536000', '  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), publickey-credentials-create=(self), publickey-credentials-get=(self)',
+    '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-cache'];
+  const rules = ['redeem', 'library', 'admin'].flatMap((d) => ['/' + d + '/*', '  Content-Security-Policy: ' + csp(d), ...common, '']);
+  if (LV_FILES.length) rules.push('/lv/*', '  X-Robots-Tag: noindex, nofollow', '  Cross-Origin-Resource-Policy: same-origin', '  Cache-Control: public, max-age=604800', '');
+  /* On the About page only, the hyphen in the footer's "(c) STAT-RN" opens the owner's desk. It looks like plain text.
+     Only in builds that have the desk. */
+  {
+    const hp = path.join(OUT, 'about', 'index.html'), h = fs.readFileSync(hp, 'utf8'), ft = h.lastIndexOf('<footer');
+    const re = /STAT(<span class="srn-d">-<\/span>|-)(RN(?:<sup[^>]*>[^<]*<\/sup>)?\. Not affiliated)/;
+    if (ft < 0 || !re.test(h.slice(ft))) throw new Error('About page footer line not found for the desk link');
+    fs.writeFileSync(hp, h.slice(0, ft) + h.slice(ft).replace(re, (m, dash, rest) => 'STAT<a href="../admin/" rel="nofollow" aria-label="Owner sign-in" style="color: inherit; text-decoration: none; cursor: text; padding: 12px 5px; margin: -12px -5px">' + dash + '</a>' + rest));
+  }
+  const f = path.join(OUT, '_headers');
+  fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/\n\/\*\n/, '\n' + rules.join('\n') + '\n/*\n'));
+  console.log('strict headers for /redeem/ and /library/' + (LV_FILES.length ? ' and /lv/' : ''));
+}
+
 /* Netlify Functions (deployed separately from the drag-and-drop folder). */
 function writeFunctions() {
   if (!FN) return;
   fs.rmSync(FN, { recursive: true, force: true });
   fs.mkdirSync(path.join(FN, 'private'), { recursive: true });
-  for (const f of fs.readdirSync(path.join(HERE, 'functions'))) fs.copyFileSync(path.join(HERE, 'functions', f), path.join(FN, f));
+  for (const f of fs.readdirSync(path.join(HERE, 'functions'))) if (f !== 'vcode.js' || VIDEO_CODES.length) fs.copyFileSync(path.join(HERE, 'functions', f), path.join(FN, f));
   fs.writeFileSync(path.join(FN, 'products.json'), JSON.stringify(FN_DATA, null, 2) + '\n');
   let n = 0;
   for (const rel of PAID) if (fs.existsSync(path.join(SRC, rel))) { fs.copyFileSync(path.join(SRC, rel), path.join(FN, 'private', path.basename(rel))); n++; }

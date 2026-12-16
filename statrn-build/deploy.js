@@ -37,10 +37,11 @@ async function api(method, url, body, headers = {}) {
   const functions = {}, fnZip = {};
   if (FNDIR) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fn-'));
-    for (const name of ['checkout', 'order', 'dltest', 'room'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js')))) {
+    for (const name of ['checkout', 'order', 'dltest', 'room', 'vcode'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js')))) {
       const dir = path.join(tmp, name); fs.mkdirSync(dir);
       for (const f of [name + '.js', '_stripe.js', 'products.json']) fs.copyFileSync(path.join(FNDIR, f), path.join(dir, f));
       if (name === 'order') fs.cpSync(path.join(FNDIR, 'private'), path.join(dir, 'private'), { recursive: true });
+      if (name === 'vcode' && fs.existsSync(path.join(FNDIR, 'vcode-lib'))) fs.cpSync(path.join(FNDIR, 'vcode-lib'), path.join(dir, 'lib'), { recursive: true });   // private trial drafts only
       const zip = path.join(tmp, name + '.zip');
       execFileSync('zip', ['-qrX', zip, '.'], { cwd: dir });
       fnZip[name] = fs.readFileSync(zip);
@@ -48,7 +49,7 @@ async function api(method, url, body, headers = {}) {
     }
     console.log('functions', Object.keys(functions).map((n) => n + ' ' + (fnZip[n].length / 1e6).toFixed(1) + 'MB').join(', '));
   }
-  const dep = await api('POST', `/sites/${SITE}/deploys`, JSON.stringify({ files, functions, async: false }), { 'Content-Type': 'application/json' });
+  const dep = await api('POST', `/sites/${SITE}/deploys`, JSON.stringify(Object.assign({ files, functions, async: false }, process.env.DRAFT === '1' ? { draft: true } : {})), { 'Content-Type': 'application/json' });
   for (const name of Object.keys(functions)) {
     if ((dep.required_functions || []).includes(functions[name])) {
       await api('PUT', `/deploys/${dep.id}/functions/${name}?runtime=js${STREAM.has(name) ? '&invocation_mode=stream' : ''}`, fnZip[name], { 'Content-Type': 'application/octet-stream' });
@@ -73,4 +74,4 @@ async function api(method, url, body, headers = {}) {
     if (d.state === 'ready' || d.state === 'error') { console.log('final', d.state, d.error_message || '', d.ssl_url || d.url); break; }
     await new Promise((r) => setTimeout(r, 5000));
   }
-})().catch((e) => { console.error('FAILED', e.message); process.exit(1); });
+})().catch((e) => { console.error('FAILED', e.message, e.cause && (e.cause.code || e.cause.message)); process.exit(1); });
