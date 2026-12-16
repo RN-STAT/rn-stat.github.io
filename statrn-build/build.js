@@ -1502,13 +1502,13 @@ function securePages() {
     '  X-Robots-Tag: noindex, nofollow', '  Cache-Control: no-cache'];
   const rules = ['redeem', 'library', 'admin'].flatMap((d) => ['/' + d + '/*', '  Content-Security-Policy: ' + csp(d), ...common, '']);
   if (LV_FILES.length) rules.push('/lv/*', '  X-Robots-Tag: noindex, nofollow', '  Cross-Origin-Resource-Policy: same-origin', '  Cache-Control: public, max-age=604800', '');
-  /* On the About page only, the hyphen in the footer's "(c) STAT-RN" opens the owner's desk. It looks like plain text.
+  /* On the About page only, the words "NCLEX prep" at the end of the footer open the owner's desk. They look like plain text.
      Only in builds that have the desk. */
   {
     const hp = path.join(OUT, 'about', 'index.html'), h = fs.readFileSync(hp, 'utf8'), ft = h.lastIndexOf('<footer');
-    const re = /STAT(<span class="srn-d">-<\/span>|-)(RN(?:<sup[^>]*>[^<]*<\/sup>)?\. Not affiliated)/;
+    const re = /Not affiliated with NCSBN\.<\/p>/;
     if (ft < 0 || !re.test(h.slice(ft))) throw new Error('About page footer line not found for the desk link');
-    fs.writeFileSync(hp, h.slice(0, ft) + h.slice(ft).replace(re, (m, dash, rest) => 'STAT<a href="../admin/" rel="nofollow" aria-label="Owner sign-in" style="color: inherit; text-decoration: none; cursor: text; padding: 12px 5px; margin: -12px -5px">' + dash + '</a>' + rest));
+    fs.writeFileSync(hp, h.slice(0, ft) + h.slice(ft).replace(re, 'Not affiliated with NCSBN. <a href="../admin/" rel="nofollow" style="color: inherit; text-decoration: none; cursor: text; padding: 12px 4px; margin: -12px -4px">NCLEX prep</a></p>'));
   }
   const f = path.join(OUT, '_headers');
   fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace(/\n\/\*\n/, '\n' + rules.join('\n') + '\n/*\n'));
