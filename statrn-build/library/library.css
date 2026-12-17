@@ -241,7 +241,7 @@ body.lb-locked .lb-wrap { grid-template-columns: minmax(0, 1fr); }
 
 /* tour and welcome */
 .lb-tour { position: fixed; inset: 0; z-index: 100; }
-.lb-spot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(15, 27, 45, .62); outline: 3px solid #FFE07A; transition: all .25s ease; pointer-events: none; }
+.lb-spot { position: fixed; border-radius: 12px; box-shadow: 0 0 0 9999px rgba(15, 27, 45, .62); outline: 3px dashed #FFE07A; transition: all .25s ease; pointer-events: none; }
 .lb-tcard { position: fixed; z-index: 101; box-sizing: border-box; overflow: auto; padding: 18px 18px 14px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 16px 40px rgba(15, 27, 45, .35); outline: none; }
 .lb-tcard h2 { margin: 2px 0 6px; font-family: 'Space Grotesk', sans-serif; font-size: 21px; }
 .lb-tcard p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: #3A4657; }
@@ -393,7 +393,7 @@ body.lb-ts-open { overflow: hidden; }
 .lb-calcpop.is-left { left: 24px; right: auto; }
 .lb-chead { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 8px; font-family: 'Space Grotesk', sans-serif; }
 .lb-chead .lb-sp { flex: 1; }
-.lb-cmove { min-height: 44px; padding: 0 12px; border: 1px solid #D2D9E3; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #0F1B2D; cursor: pointer; }
+.lb-cmove { white-space: nowrap; min-height: 44px; padding: 0 10px; border: 1px solid #D2D9E3; border-radius: 999px; background: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; color: #0F1B2D; cursor: pointer; }
 .lb-cmove:hover { border-color: #0F1B2D; }
 .lb-cx { width: 44px; height: 44px; border: 0; background: none; font-size: 24px; cursor: pointer; color: #0F1B2D; }
 .lb-cdisp { display: block; padding: 12px 14px; margin-bottom: 10px; border-radius: 12px; background: #0F1B2D; color: #FFFFFF; text-align: right; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-variant-numeric: tabular-nums; overflow: hidden; }

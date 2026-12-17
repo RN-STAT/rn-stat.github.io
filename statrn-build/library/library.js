@@ -29,6 +29,14 @@
   }
   const day = (t) => new Date(t).toLocaleDateString(undefined, { month: 'long', day: 'numeric', year: 'numeric' });
   const say = (t) => { const s = $('#lb-say'); s.textContent = ''; setTimeout(() => { s.textContent = t; }, 30); };
+  /* While a full-screen layer is open (the test view, the tour), the page behind it is inert, so Tab and screen
+     readers stay in the layer. The announcer and dialogs stay live. Returns a function that undoes it. */
+  function shut(layer) {
+    const off = [];
+    for (let n = layer; n && n.parentElement && n !== document.body; n = n.parentElement)
+      [...n.parentElement.children].forEach((s) => { if (s !== n && !s.inert && !/^(SCRIPT|STYLE|DIALOG)$/.test(s.tagName) && !s.matches('[aria-live], .lb-idle')) { s.inert = true; off.push(s); } });
+    return () => { off.forEach((s) => { s.inert = false; }); off.length = 0; };
+  }
 
   /* The session itself is an HttpOnly cookie that only the vcode function sees; this page never holds the token. */
   const JSONH = { 'Content-Type': 'application/json' };
@@ -70,7 +78,7 @@
      unused for 35 minutes, so a session left open on a shared computer can't be picked up later. */
   const idle = (function () {
     const LIMIT = 30 * 60 * 1000, WARN = 60 * 1000, PING = 4 * 60 * 1000;
-    let last = Math.max(Date.now(), 0), pinged = Date.now(), box = null, timer = null, gone = false;
+    let last = Math.max(Date.now(), 0), pinged = Date.now(), box = null, prev = null, timer = null, gone = false;
     const latest = () => Math.max(last, Number(store.get(ACT, 0)) || 0);
     function mark() {
       const now = Date.now();
@@ -79,7 +87,8 @@
       if (box) hide();
       if (now - pinged > PING) { pinged = now; api('ping=1').catch((e) => { denied(e); }); }
     }
-    function hide() { if (box) { box.remove(); box = null; } }
+    /* Focus goes back to where it was before the warning (or to the page), not to the top of the page. */
+    function hide() { if (box) { const had = box.contains(document.activeElement); box.remove(); box = null; if (had) { const t = prev && prev.isConnected && !prev.closest('[inert]') ? prev : $('#lib-main'); if (t) t.focus({ preventScroll: true }); } } }
     function show(left) {
       const secs = Math.max(0, Math.ceil(left / 1000));
       if (!box) {
@@ -90,7 +99,7 @@
           el('h2', { id: 'lb-idh', text: 'Still studying?' }), el('p', { id: 'lb-idt' }),
           el('div', { class: 'lb-wbtns' }, [el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => { last = 0; mark(); }, text: 'Stay signed in' }),
             el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => out('out'), text: 'Sign out now' })])]);
-        document.body.appendChild(box); $('button', box).focus();
+        prev = document.activeElement; document.body.appendChild(box); $('button', box).focus();
       }
       $('#lb-idt', box).textContent = 'For your security, we’ll sign you out in ' + secs + ' second' + (secs === 1 ? '' : 's') + '. Your progress stays saved on this device. It doesn’t move to your other devices.';
     }
@@ -580,7 +589,8 @@
      a top bar with the item number, timer, and case study screen; a case's chart in tabs on the left and the
      question on the right; a highlighter and a calculator; Back and Next at the bottom. Phones stack the panes. */
   let tsHL = false;
-  function tsClose() { const o = $('.lb-ts'); if (o) o.remove(); document.body.classList.remove('lb-ts-open'); }
+  let tsUndo = null;
+  function tsClose() { const o = $('.lb-ts'); if (o) o.remove(); document.body.classList.remove('lb-ts-open'); if (tsUndo) { tsUndo(); tsUndo = null; } }
   /* Split text into word spans so the highlighter works by tap or drag (text selection is off in the library).
      Spaces get their own span so a run of highlighted words is painted as one stroke (see .lb-ws in library.css). */
   function wordify(node) {
@@ -697,7 +707,7 @@
     });
     ov.addEventListener('pointermove', (e) => { if (paint == null) return; const t = document.elementFromPoint(e.clientX, e.clientY); const k = t ? run.indexOf(t) : -1; if (k >= 0) spread(k); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => ov.addEventListener(t, () => { paint = null; }));
-    $('#lb-view').appendChild(ov); document.body.classList.add('lb-ts-open');
+    $('#lb-view').appendChild(ov); document.body.classList.add('lb-ts-open'); tsUndo = shut(ov);
     return { ov, art, main };
   }
   const tsFocus = (t) => { const s = t.art.querySelector('.lb-stem'); t.main.scrollTop = 0; t.main.querySelectorAll('.lb-tsl, .lb-tsrt').forEach((p) => { p.scrollTop = 0; }); s.setAttribute('tabindex', '-1'); s.focus({ preventScroll: true }); };
@@ -937,7 +947,7 @@
       });
       box.appendChild(el('div', { class: 'lb-tw' }, [el('table', { class: 'lb-table lb-stack lb-cats' }, [el('caption', { text: 'Score by category' }),
         el('thead', null, [el('tr', null, H.map((h) => el('th', { scope: 'col', text: h })))]), el('tbody', null, rows)])]));
-      box.appendChild(el('p', { class: 'lb-note', text: 'Your weakest categories are at the top. Select a category to redo its chapter’s practice questions.' }));
+      box.appendChild(el('p', { class: 'lb-note', text: 'Your weakest categories are at the top. Bars: red is below 70% (review it), amber is 70 to 79% (close), green is 80% and up (strong). Select a category to redo its chapter’s practice questions.' }));
       box.appendChild(el('div', { class: 'lb-nav' }, [
         el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => review(0, false), text: 'Review answers' }),
         el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => review(0, true), text: 'Review missed items' }),
@@ -970,7 +980,7 @@
       { menu: true, target: '[data-sec="exam"]', title: 'Practice exam', text: '85 items, scored when you finish, with a score for each category. Take it after the chapters.' },
       { target: '#lb-help', title: 'Need a refresher?', text: 'Select How to use any time to watch the intro video or take this tour again. On another device, sign in with your email and we’ll send you a 6-digit code.' }
     ];
-    let k = 0, ov, spot, card, back, seq = 0, tgt = '';
+    let k = 0, ov, spot, card, back, undo = null, seq = 0, tgt = '';
     const mobile = () => matchMedia('(max-width: 899px)').matches;
     /* The highlight and the card always stay inside the visible screen. */
     function place() {
@@ -1016,7 +1026,10 @@
       if (!ov) return;
       ov.remove(); ov = null; menuOpen(false); removeEventListener('resize', place); removeEventListener('scroll', place, true);
       store.set(WKEY, 1);
-      if (back && back.focus) back.focus();
+      if (undo) { undo(); undo = null; }
+      /* On first visit the tour starts from the welcome box, so there is no button to go back to: use How to use. */
+      const t = back && back !== document.body && back.isConnected && !back.closest('dialog:not([open])') ? back : $('#lb-help');
+      if (t && t.focus) t.focus();
     }
     function start() {
       if (ov) return;
@@ -1030,7 +1043,7 @@
         el('div', { class: 'lb-tbtns' }, [el('button', { type: 'button', class: 'lb-link', onclick: end, text: 'Skip tour' }), el('span', { class: 'lb-sp' }),
           el('button', { type: 'button', class: 'lb-btn lb-ghost', 'data-t': 'back', onclick: () => step(k - 1), text: 'Back' }),
           el('button', { type: 'button', class: 'lb-btn lb-red', 'data-t': 'next', onclick: () => (k === STEPS.length - 1 ? end() : step(k + 1)), text: 'Next' })])]);
-      ov.appendChild(spot); ov.appendChild(card); document.body.appendChild(ov);
+      ov.appendChild(spot); ov.appendChild(card); document.body.appendChild(ov); undo = shut(ov);
       addEventListener('resize', place); addEventListener('scroll', place, true);
       step(0);
     }
