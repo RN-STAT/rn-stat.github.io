@@ -212,6 +212,12 @@
   function menuOpen(open) {
     const t = $('#lb-menu-toggle'); t.setAttribute('aria-expanded', open ? 'true' : 'false');
     $('#lb-menu').classList.toggle('is-open', open);
+    menuCue();
+  }
+  /* Phones: a fade at the bottom of the open menu while more items are below it; it goes away at the end. */
+  function menuCue() {
+    const l = $('#lb-menu-list');
+    $('#lb-menu').classList.toggle('is-more', l.scrollHeight - l.scrollTop - l.clientHeight > 4);
   }
 
   /* ---------- routing ---------- */
@@ -263,7 +269,7 @@
     if (IDX.intro) { v.appendChild(p.node); p.load(IDX.intro, 'Intro: how to use your study library', false, false); }
     v.appendChild(el('ol', { class: 'lb-steps' }, [
       el('li', null, [el('b', { text: 'Pick a chapter' }), ' from the menu. Each chapter has its own videos and practice questions.']),
-      el('li', null, [el('b', { text: 'Watch the videos.' }), ' Each one reviews one topic in about a minute.']),
+      el('li', null, [el('b', { text: 'Watch the videos.' }), ' Each one reviews one topic in a few minutes.']),
       el('li', null, [el('b', { text: 'Practice the questions.' }), ' Answer, then select Check answer to see why each option is right or wrong.']),
       el('li', null, [el('b', { text: 'Finish strong.' }), ' After the chapters, try Next Gen practice and the 85-item practice exam.'])
     ]));
@@ -575,14 +581,15 @@
      question on the right; a highlighter and a calculator; Back and Next at the bottom. Phones stack the panes. */
   let tsHL = false;
   function tsClose() { const o = $('.lb-ts'); if (o) o.remove(); document.body.classList.remove('lb-ts-open'); }
-  /* Split text into word spans so the highlighter works by tap or drag (text selection is off in the library). */
+  /* Split text into word spans so the highlighter works by tap or drag (text selection is off in the library).
+     Spaces get their own span so a run of highlighted words is painted as one stroke (see .lb-ws in library.css). */
   function wordify(node) {
     const tw = document.createTreeWalker(node, NodeFilter.SHOW_TEXT), list = [];
     while (tw.nextNode()) list.push(tw.currentNode);
     list.forEach((t) => {
       if (!/\S/.test(t.nodeValue) || t.parentNode.closest('button, select, input, label, option, th, td')) return;
       const f = document.createDocumentFragment();
-      t.nodeValue.split(/(\s+)/).forEach((w) => f.appendChild(/\S/.test(w) ? el('span', { class: 'lb-w', text: w }) : document.createTextNode(w)));
+      t.nodeValue.split(/(\s+)/).forEach((w) => f.appendChild(/\S/.test(w) ? el('span', { class: 'lb-w', text: w }) : el('span', { class: 'lb-ws', text: w })));
       t.parentNode.replaceChild(f, t);
     });
   }
@@ -636,9 +643,13 @@
       const m = { '*': '×', '/': '÷', '-': '−', '+': '+', Enter: '=', '=': '=', Backspace: '⌫', Delete: 'C', '.': '.', ',': '.' };
       if (/^[0-9]$/.test(e.key)) { e.preventDefault(); press(e.key); } else if (m[e.key]) { e.preventDefault(); press(m[e.key]); } else if (e.key === 'Escape') { e.preventDefault(); onClose(); }
     } }, [el('div', { class: 'lb-chead' }, [el('b', { text: 'Calculator' }), el('span', { class: 'lb-sp' }),
-        el('button', { type: 'button', class: 'lb-cmove', 'aria-label': 'Move calculator to the other side', onclick: () => { calcLeft = !calcLeft; pop.classList.toggle('is-left', calcLeft); say(calcLeft ? 'Calculator moved to the left.' : 'Calculator moved to the right.'); }, text: 'Move' }),
+        el('button', { type: 'button', class: 'lb-cmove', onclick: () => { calcLeft = !calcLeft; pop.classList.toggle('is-left', calcLeft); moveText(); say(calcLeft ? 'Calculator moved to the left.' : 'Calculator moved to the right.'); } }),
         el('button', { type: 'button', class: 'lb-cx', 'aria-label': 'Close calculator', onclick: onClose, text: '×' })]), out,
       el('div', { class: 'lb-ckeys' }, KEYS.map((k) => el('button', { type: 'button', class: (k === '=' ? 'is-eq' : '') + ('+−×÷'.includes(k) ? ' is-op' : '') + (k === '0' ? ' is-zero' : ''), 'aria-label': NAMES[k] || k, onclick: () => press(k), text: k })))]);
+    /* The button names the way it moves: "← Move left" while on the right, "Move right →" while on the left. */
+    const mv = $('.lb-cmove', pop);
+    const moveText = () => { mv.textContent = calcLeft ? 'Move right →' : '← Move left'; mv.setAttribute('aria-label', calcLeft ? 'Move right' : 'Move left'); };
+    moveText();
     pop.classList.toggle('is-left', calcLeft);
     return pop;
   }
@@ -891,9 +902,10 @@
         if (st.i === n - 1) { st.done = true; save(); tsClose(); results(true); } else item(st.i + 1, true);
       };
       /* Hide timer: the clock keeps counting, it just isn't shown. The choice is saved with the exam. */
-      const tb = el('button', { type: 'button', class: 'lb-tool lb-clocktool', 'aria-pressed': st.hideClock ? 'true' : 'false', onclick: () => {
-        st.hideClock = !st.hideClock; save(); tb.setAttribute('aria-pressed', String(!!st.hideClock));
-        if (t) t.ov.classList.toggle('is-noclock', !!st.hideClock); say(st.hideClock ? 'Timer hidden. It still counts your time.' : 'Timer shown.'); }, text: 'Hide timer' });
+      const tb = el('button', { type: 'button', class: 'lb-tool lb-clocktool' + (st.hideClock ? ' is-on' : ''), onclick: () => {
+        st.hideClock = !st.hideClock; save(); tb.classList.toggle('is-on', !!st.hideClock);   /* the label says the action, so no aria-pressed */
+        tb.textContent = st.hideClock ? 'Show timer' : 'Hide timer';
+        if (t) t.ov.classList.toggle('is-noclock', !!st.hideClock); say(st.hideClock ? 'Timer hidden. It still counts your time.' : 'Timer shown.'); }, text: st.hideClock ? 'Show timer' : 'Hide timer' });
       const t = tsOpen({ name: 'Practice exam', set, i: st.i, r, locked: false, showType: false, err, clock: clock(st.ms), pct: 100 * st.i / n,
         prog: [el('b', { class: 'lb-tsitem', text: 'Item ' + (st.i + 1) + ' of ' + n })], tools: [tb],
         nav: [el('button', { type: 'button', class: 'lb-btn lb-red', onclick: next, text: st.i === n - 1 ? 'Finish exam' : 'Next →' })],
@@ -921,7 +933,7 @@
         return el('tr', null, [
           el('th', { scope: 'row' }, [d ? el('a', { class: 'lb-catlink', href: d[0] }, [el('span', { text: d[1] }), p < 70 ? el('span', { class: 'lb-redo', text: 'Redo these practice questions' }) : null]) : c]),
           el('td', { 'data-th': H[1], text: ok + ' of ' + all }),
-          el('td', { 'data-th': H[2] }, [el('span', { class: 'lb-pct' }, [el('span', { text: p + '%' }), el('span', { class: 'lb-tbar', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + p + '%' })])])])]);
+          el('td', { 'data-th': H[2] }, [el('span', { class: 'lb-pct' }, [el('span', { text: p + '%' }), el('span', { class: 'lb-tbar', 'aria-hidden': 'true' }, [el('span', { class: p < 70 ? 'is-low' : p < 80 ? 'is-mid' : null, style: 'width:' + p + '%' })])])])]);
       });
       box.appendChild(el('div', { class: 'lb-tw' }, [el('table', { class: 'lb-table lb-stack lb-cats' }, [el('caption', { text: 'Score by category' }),
         el('thead', null, [el('tr', null, H.map((h) => el('th', { scope: 'col', text: h })))]), el('tbody', null, rows)])]));
@@ -994,6 +1006,7 @@
         $('#lb-tt', card).textContent = s.title; $('#lb-tx', card).textContent = s.text;
         $('#lb-tn', card).textContent = 'Step ' + (k + 1) + ' of ' + STEPS.length;
         $('[data-t=back]', card).disabled = k === 0;
+        $('.lb-link', card).hidden = k === STEPS.length - 1;   /* the last step has Done, so no Skip tour */
         $('[data-t=next]', card).textContent = k === STEPS.length - 1 ? 'Done' : 'Next';
         place(); card.focus();
       };
@@ -1010,7 +1023,7 @@
       back = document.activeElement;
       ov = el('div', { class: 'lb-tour', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'lb-tt', onkeydown: (e) => {
         if (e.key === 'Escape') { e.preventDefault(); end(); }
-        if (e.key === 'Tab') { const f = [...card.querySelectorAll('button:not([disabled])')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
+        if (e.key === 'Tab') { const f = [...card.querySelectorAll('button:not([disabled]):not([hidden])')]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } }
       } });
       spot = el('div', { class: 'lb-spot' });
       card = el('div', { class: 'lb-tcard', tabindex: '-1' }, [el('p', { class: 'lb-tn', id: 'lb-tn' }), el('h2', { id: 'lb-tt' }), el('p', { id: 'lb-tx' }),
@@ -1074,6 +1087,7 @@
 
   /* ---------- start ---------- */
   $('#lb-menu-toggle').addEventListener('click', () => menuOpen($('#lb-menu-toggle').getAttribute('aria-expanded') !== 'true'));
+  $('#lb-menu-list').addEventListener('scroll', menuCue, { passive: true }); addEventListener('resize', menuCue);
   $('#lb-help').addEventListener('click', () => { if (IDX) welcome(); });
   if (idle.expired()) { idle.out('idle'); return; }
   api('list=1').then((r) => r.json()).then((d) => {
