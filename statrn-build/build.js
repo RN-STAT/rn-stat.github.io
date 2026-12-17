@@ -1196,9 +1196,10 @@ ${VIDEO_CODES.length ? `<section id="o-vcode" hidden aria-labelledby="o-vh" styl
 <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><code id="o-vc" style="font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 30px; font-weight: 700; letter-spacing: 3px; color: #0F1B2D"></code><button id="o-vcopy" type="button" style="${btn}; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D; font-size: 16px; cursor: pointer">Copy code</button></div>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3A4657">This code works one time. Redeem it at <a id="o-vlink" href="../redeem/" style="color: #B3192E; font-weight: 600">statrneducation.com/redeem</a> to open the topic videos and practice questions for 6 months, starting the day you redeem it. We also emailed it to the address on your receipt.</p>
 <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #0F1B2D"><b>Save this code now.</b> This page stops working 14 days after your purchase.</p>
+<a id="o-vgo" href="../redeem/" style="${btn}; align-self: flex-start; gap: 8px; background: #C8102E; color: #FFFFFF">Redeem my code <span aria-hidden="true">→</span></a>
 </section>
 ` : ''}<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Lost this page or trouble downloading? Email <a href="mailto:help@statrneducation.com" style="color: #B3192E">help@statrneducation.com</a> with your receipt.</p>
-<a href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
+<a id="o-shop" href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
 </main>
 <script>
 (function () {
@@ -1229,7 +1230,9 @@ ${VIDEO_CODES.length ? `<section id="o-vcode" hidden aria-labelledby="o-vh" styl
         if (!v || !v.code) return;
         var box = document.getElementById('o-vcode'), b = document.getElementById('o-vcopy');
         document.getElementById('o-vc').textContent = v.code;
-        document.getElementById('o-vlink').href = '../redeem/?code=' + encodeURIComponent(v.code);
+        document.getElementById('o-vlink').href = document.getElementById('o-vgo').href = '../redeem/?code=' + encodeURIComponent(v.code);
+        /* One main action: Redeem my code. Back to the shop becomes an outline button. */
+        var shop = document.getElementById('o-shop'); shop.style.background = '#FFFFFF'; shop.style.border = '1px solid #0F1B2D'; shop.style.color = '#0F1B2D';
         b.onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(v.code) : Promise.reject()).then(function () { b.textContent = 'Copied'; }, function () { b.textContent = 'Select the code to copy it'; }); };
         box.hidden = false;
       }).catch(function () {});

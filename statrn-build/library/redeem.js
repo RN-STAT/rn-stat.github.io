@@ -117,7 +117,7 @@
   MODE.addEventListener('click', function () { mode = mode === 'redeem' ? 'signin' : 'redeem'; say(''); draw(true); });
   RS.addEventListener('click', function () { step = 'ask'; send(); });
   BK.addEventListener('click', function () { step = 'ask'; say(''); clearInterval(timer); draw(true); });
-  if (q.get('idle')) say('For your security, you were signed out after 30 minutes without activity. Your progress is saved. Sign in again.', true);
+  if (q.get('idle')) say('For your security, you were signed out after 30 minutes without activity. Your progress is still saved on this device. Sign in again.', true);
   else if (q.get('out')) say('You’re signed out on this device.', true);
   draw(false);
 })();

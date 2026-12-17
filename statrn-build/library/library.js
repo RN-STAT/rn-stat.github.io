@@ -3,7 +3,7 @@
    access pass saved by /redeem/. Built into the page only when the build runs with VIDEO_CODES. */
 (function () {
   'use strict';
-  const KEY = 'statrn-vpass', FN = '/.netlify/functions/vcode', WKEY = 'statrn-lib-welcomed', LAST = 'statrn-lib-last', ACT = 'statrn-lib-active', PKEY = 'statrn-lib-pk', RESUME = 'statrn-lib-resume';
+  const KEY = 'statrn-vpass', FN = '/.netlify/functions/vcode', WKEY = 'statrn-lib-welcomed', LAST = 'statrn-lib-last', ACT = 'statrn-lib-active', PKEY = 'statrn-lib-pk', PKD = 'statrn-lib-pk-dismissed', RESUME = 'statrn-lib-resume';
   const L = 'ABCDEFGHIJKL';
   const TYPE = { mc: 'Multiple choice', sata: 'Select all that apply', order: 'Ordered response', matrix: 'Matrix', cloze: 'Drop-down', bowtie: 'Bowtie', highlight: 'Highlight', calc: 'Calculation' };
   const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
@@ -86,13 +86,13 @@
         /* Close the welcome box and the tour first: an open modal would sit on top and block "Stay signed in". */
         const d = $('#lb-welcome'); if (d && d.open) d.close();
         try { tour.end(); } catch (e) {}
-        box = el('div', { class: 'lb-idle', role: 'alertdialog', 'aria-labelledby': 'lb-idh', 'aria-describedby': 'lb-idt' }, [
+        box = el('div', { class: 'lb-idle', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'lb-idh', 'aria-describedby': 'lb-idt' }, [
           el('h2', { id: 'lb-idh', text: 'Still studying?' }), el('p', { id: 'lb-idt' }),
           el('div', { class: 'lb-wbtns' }, [el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => { last = 0; mark(); }, text: 'Stay signed in' }),
             el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => out('out'), text: 'Sign out now' })])]);
         document.body.appendChild(box); $('button', box).focus();
       }
-      $('#lb-idt', box).textContent = 'For your security, we’ll sign you out in ' + secs + ' second' + (secs === 1 ? '' : 's') + '. Your progress stays saved on this device.';
+      $('#lb-idt', box).textContent = 'For your security, we’ll sign you out in ' + secs + ' second' + (secs === 1 ? '' : 's') + '. Your progress stays saved on this device. It doesn’t move to your other devices.';
     }
     function out(why) { if (gone) return; gone = true; clearInterval(timer); hide(); const d = $('#lb-welcome'); if (d && d.open) d.close(); signOut(why); }
     function check() {
@@ -109,9 +109,11 @@
       addEventListener('message', (e) => {
         /* Only Bunny's player, only from our own player frame, only its documented events. */
         if (e.origin !== 'https://player.mediadelivery.net' || !e.source) return;
-        if (![].some.call(document.querySelectorAll('.lb-iframe'), (f) => f.contentWindow === e.source)) return;
+        const fr = [].find.call(document.querySelectorAll('.lb-iframe'), (f) => f.contentWindow === e.source);
+        if (!fr) return;
         let m = e.data; if (typeof m === 'string') { try { m = JSON.parse(m); } catch (x) { return; } }
         if (m && m.context === 'player.js' && (m.event === 'play' || m.event === 'timeupdate' || m.event === 'ready')) mark();
+        if (m && m.context === 'player.js' && m.event === 'timeupdate') { const t = m.value && (m.value.seconds != null ? m.value.seconds : m.value.currentTime); if (t == null || t > 1) markSeen(fr.dataset.vid); }
       });
       document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
       addEventListener('storage', (e) => { if (e.key === ACT) check(); if (e.key === KEY && !e.newValue && !gone) { gone = true; location.replace('../redeem/?signin=1&out=1'); } });
@@ -129,6 +131,8 @@
     const h = el('h2', { class: 'lb-ph', tabindex: '-1' }), st = el('p', { class: 'lb-pst', role: 'status' });
     const v = el('video', { controls: true, playsinline: true, 'webkit-playsinline': true, preload: 'metadata', class: 'lb-video' });
     v.playsInline = true;
+    let vidNow = '';
+    v.addEventListener('timeupdate', () => { if (v.currentTime > 1) markSeen(vidNow); });   /* watched once it has really played, not on a tap */
     v.addEventListener('error', () => { if (v.getAttribute('src')) st.textContent = 'This video didn’t load. Check your connection and try again.'; });
     /* Streamed videos (Bunny Stream): the server signs a player link that works for 5 minutes, asked for only when the
        student taps. The page shows a poster and play button until then. */
@@ -147,7 +151,7 @@
           if (!d.embed || d.embed.indexOf(SP + '/embed/') !== 0) throw {};
           st.textContent = '';
           const f = el('iframe', { title: 'Video: ' + h.textContent, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true,
-            referrerpolicy: 'no-referrer', class: 'lb-iframe' });
+            referrerpolicy: 'no-referrer', class: 'lb-iframe', 'data-vid': id });
           f.addEventListener('load', () => { ['play', 'timeupdate'].forEach((ev) => { try { f.contentWindow.postMessage(JSON.stringify({ context: 'player.js', method: 'addEventListener', value: ev }), SP); } catch (e) {} }); });
           f.src = d.embed; fw.appendChild(f);
         }).catch((e) => { if (n === want && !denied(e)) st.textContent = (e && e.s === 429) ? e.d.error : 'This video didn’t load. Check your connection and try again.'; });
@@ -163,7 +167,7 @@
       load(id, title, focus, start) {
         const x = VID[id]; box.hidden = false; h.textContent = title; st.textContent = '';
         if (x && x.stream) { stream(id, x, start); if (focus) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); h.focus({ preventScroll: true }); } return; }
-        clearFrame(); want++; v.hidden = false;
+        clearFrame(); want++; v.hidden = false; vidNow = id;
         if (!x || !x.url) { v.removeAttribute('src'); v.load(); st.textContent = 'This video isn’t available yet.'; return; }
         if (x.poster) v.poster = x.poster; else v.removeAttribute('poster');
         if (v.getAttribute('src') !== x.url) { v.src = x.url; v.load(); }
@@ -176,6 +180,13 @@
   }
 
   /* ---------- menu ---------- */
+  /* An open book, drawn as SVG (el() makes HTML elements only). Attributes, not inline styles, so the CSP allows it. */
+  function bookIcon() {
+    const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    [['viewBox', '0 0 16 16'], ['width', '16'], ['height', '16'], ['fill', 'none'], ['aria-hidden', 'true'], ['focusable', 'false']].forEach(([k, v]) => s.setAttribute(k, v));
+    [['d', 'M2 3.5c2-.8 4-.8 6 .6 2-1.4 4-1.4 6-.6v9c-2-.8-4-.8-6 .6-2-1.4-4-1.4-6-.6zM8 4.1v9.1'], ['stroke', 'currentColor'], ['stroke-width', '1.5'], ['stroke-linejoin', 'round']].forEach(([k, v]) => p.setAttribute(k, v));
+    s.appendChild(p); return s;
+  }
   function buildMenu() {
     const byCh = {};
     (IDX.videos || []).forEach((v) => { (byCh[v.ch] = byCh[v.ch] || { ch: v.ch, name: v.chname, videos: [] }).videos.push(v); });
@@ -185,11 +196,12 @@
     });
     CH = Object.keys(byCh).map(Number).sort((a, b) => a - b).map((n) => byCh[n]);
     CH.forEach((c) => c.videos.sort((a, b) => a.k - b.k));
+    /* badge: text, or a node (the book icon). */
     const item = (sec, label, badge, color) => el('li', null, [el('a', { href: '#' + sec, 'data-sec': sec, 'data-label': label, class: 'lb-mi' }, [
-      badge != null ? el('span', { class: 'lb-num', 'aria-hidden': 'true', style: color ? '--c:' + color : null, text: String(badge) }) : null,
+      badge != null ? el('span', { class: 'lb-num', 'aria-hidden': 'true', style: color ? '--c:' + color : null, text: typeof badge === 'object' ? null : String(badge) }, typeof badge === 'object' ? [badge] : null) : null,
       el('span', { text: label })])]);
     const list = $('#lb-menu-list'); list.textContent = '';
-    list.appendChild(el('ul', null, [item('start', 'Start here', '★')].concat(IDX.book ? [item('book', 'Read your book', '❙❙')] : [])));
+    list.appendChild(el('ul', null, [item('start', 'Start here', '★')].concat(IDX.book ? [item('book', 'Read your book', bookIcon())] : [])));
     list.appendChild(el('h2', { class: 'lb-grp', text: 'Chapters' }));
     list.appendChild(el('ul', null, CH.map((c) => item('ch' + c.ch, c.name, c.ch, c.color))));
     if (MORE.length) {
@@ -231,7 +243,7 @@
   function where(h) {
     const [sec, tab] = (h || '').split('/');
     const c = CH.find((x) => 'ch' + x.ch === sec);
-    if (c) return 'Chapter ' + c.ch + ' ' + (tab === 'practice' ? 'practice questions' : 'videos') + ': ' + c.name;
+    if (c) return 'Chapter ' + c.ch + ' ' + (tab === 'practice' ? 'practice' : 'videos') + ' · ' + c.name;
     if (sec === 'book') return 'Your book, page ' + (Number(tab) || store.get(BKEY, 1));
     const m = MORE.find((x) => x.id === sec);
     return m ? m.name : '';
@@ -245,8 +257,8 @@
       label ? el('button', { type: 'button', class: 'lb-btn lb-red lb-cont', onclick: () => go(resume) }, [el('span', { text: 'Continue: ' + label }), el('span', { 'aria-hidden': 'true', text: '→' })])
         : el('button', { type: 'button', class: 'lb-btn lb-red lb-cont', onclick: () => go('ch' + (CH[0] ? CH[0].ch : 1) + '/videos') }, [el('span', { text: 'Begin with Chapter ' + (CH[0] ? CH[0].ch : 1) }), el('span', { 'aria-hidden': 'true', text: '→' })])
     ]));
-    v.appendChild(dashboard());
     const pkSlot = el('div'); v.appendChild(pkSlot); pkCard(pkSlot);
+    v.appendChild(dashboard());
     v.appendChild(el('h2', { class: 'lb-h2', text: 'How it works' }));
     if (IDX.intro) { v.appendChild(p.node); p.load(IDX.intro, 'Intro: how to use your study library', false, false); }
     v.appendChild(el('ol', { class: 'lb-steps' }, [
@@ -256,7 +268,7 @@
       el('li', null, [el('b', { text: 'Finish strong.' }), ' After the chapters, try Next Gen practice and the 85-item practice exam.'])
     ]));
     v.appendChild(el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => tour.start() }, ['Take the tour']));
-    v.appendChild(el('p', { class: 'lb-note', text: 'Your progress saves on this device. For your security, you’re signed out after 30 minutes without activity. On another phone or computer, open statrneducation.com/redeem and select Returning student. You can stay signed in on up to 3 devices.' }));
+    v.appendChild(el('p', { class: 'lb-note', text: 'Your progress is saved on this device only, so it doesn’t show on your other devices. For your security, you’re signed out after 30 minutes without activity. On another phone or computer, open statrneducation.com/redeem and select Returning student. You can stay signed in on up to 3 devices.' }));
     v.appendChild(el('button', { type: 'button', class: 'lb-link', onclick: () => signOut('out'), text: 'Sign out of this device' }));
   }
   /* Progress for each practice set, from this device. */
@@ -265,12 +277,25 @@
       el('span', { class: 'lb-num', 'aria-hidden': 'true', style: color ? '--c:' + color : null, text: badge }),
       el('span', { class: 'lb-tbody' }, [el('span', { class: 'lb-tname', text: name }), el('span', { class: 'lb-tstat', text: stat }),
         el('span', { class: 'lb-tbar', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + Math.round(100 * frac) + '%' })])])])]);
+    const seen = seenSet(); let qAll = 0, qDone = 0, qOk = 0, vAll = 0, vSeen = 0;
+    const answers = (id) => { const st = store.get('statrn-prac-' + id, null); return st && st.a ? Object.values(st.a) : []; };
+    const pct = (ok, n) => Math.round(100 * ok / n) + '% right';
     const stat = (id, n) => {
-      const st = store.get('statrn-prac-' + id, null), a = st && st.a ? Object.values(st.a) : [], ok = a.filter((x) => x.ok).length;
-      return [a.length ? a.length + ' of ' + n + ' done · ' + Math.round(100 * ok / a.length) + '% right' : n + ' questions · not started', a.length / n];
+      const a = answers(id), ok = a.filter((x) => x.ok).length;
+      qAll += n; qDone += a.length; qOk += ok;
+      return [a.length ? a.length + ' of ' + n + ' done · ' + pct(ok, a.length) : n + ' questions · not started', a.length / n];
     };
     const ul = el('ul', { class: 'lb-tiles' });
-    CH.forEach((c) => { if (!c.practice) return; const [t, f] = stat(c.practice.id, c.practice.count); ul.appendChild(tile('#ch' + c.ch + '/practice', String(c.ch), c.color, c.name, t, f)); });
+    /* Chapter tiles: videos watched (recorded when a video actually plays) and questions answered. */
+    CH.forEach((c) => {
+      const vids = c.videos.length, w = c.videos.filter((x) => seen.has(x.id)).length;
+      vAll += vids; vSeen += w;
+      if (!c.practice) return;
+      const n = c.practice.count, a = answers(c.practice.id), ok = a.filter((x) => x.ok).length;
+      qAll += n; qDone += a.length; qOk += ok;
+      const t = (vids ? w + ' of ' + vids + ' videos · ' : '') + a.length + ' of ' + n + ' questions' + (a.length ? ' · ' + pct(ok, a.length) : '');
+      ul.appendChild(tile('#ch' + c.ch + '/practice',String(c.ch), c.color, c.name, t, (w + a.length) / (vids + n)));
+    });
     MORE.forEach((m) => {
       if (m.id === 'exam') {
         const e = store.get('statrn-exam', null), n = m.count || 85;
@@ -278,7 +303,22 @@
         ul.appendChild(tile('#exam', '✓', '#0F1B2D', m.name, t, e && e.done ? 1 : e && e.started ? (Object.keys(e.a || {}).length / n) : 0));
       } else { const [t, f] = stat(m.id, m.count); ul.appendChild(tile('#' + m.id, '+', '#0F1B2D', m.name, t, f)); }
     });
-    return el('section', { class: 'lb-dash', 'aria-labelledby': 'lb-dh' }, [el('h2', { class: 'lb-h2', id: 'lb-dh', text: 'Your progress' }), ul]);
+    const all = 'Overall: ' + qDone + ' of ' + qAll + ' questions answered' + (qDone ? ', ' + pct(qOk, qDone) : '') + (vAll ? ', ' + vSeen + ' of ' + vAll + ' videos watched' : '') + '.';
+    return el('section', { class: 'lb-dash', 'aria-labelledby': 'lb-dh' }, [el('h2', { class: 'lb-h2', id: 'lb-dh', text: 'Your progress' }), el('p', { class: 'lb-overall', text: all }), ul]);
+  }
+  /* Videos watched on this device: an id is added when its video starts playing (not when a topic is selected). */
+  const SEEN = 'statrn-vid-seen';
+  function seenSet() { const a = store.get(SEEN, []); return new Set(Array.isArray(a) ? a : []); }
+  function markSeen(id) {
+    if (!id || id === 'intro' || !VID[id]) return;
+    const s = seenSet(); if (s.has(id)) return;
+    s.add(id); store.set(SEEN, [...s]);
+    document.querySelectorAll('.lb-vbtn').forEach((b) => { if (b.dataset.vid === id) seenMark(b, true); });
+  }
+  function seenMark(b, on) {
+    b.classList.toggle('is-seen', on);
+    b.setAttribute('aria-label', b.dataset.label + (on ? ', watched' : ''));
+    const m = $('.lb-seen', b); if (m) m.hidden = !on;
   }
 
   /* Offer Face ID or fingerprint sign-in on devices that have it. The email code stays as the backup. */
@@ -287,14 +327,19 @@
       if (!ok || !slot.isConnected) return;
       const n = PK.name();
       if (store.get(PKEY, 0)) { slot.appendChild(el('p', { class: 'lb-note lb-pkon', text: '✓ ' + n.charAt(0).toUpperCase() + n.slice(1) + ' sign-in is on for this device.' })); return; }
+      /* "Not now" hides the offer on this device for 30 days. */
+      if (Date.now() - (Number(store.get(PKD, 0)) || 0) < 30 * 864e5) return;
       const pre = PK.prefetch(() => fetch(FN, { method: 'POST', credentials: 'same-origin', headers: JSONH, body: JSON.stringify({ action: 'pk-reg-options' }) })
         .then((r) => r.json().catch(() => ({})).then((d) => { if (!r.ok) throw { s: r.status, d }; return d; })));
       pre.warm();
       const msg = el('p', { class: 'lb-pkmsg', role: 'status' });
-      const btn = el('button', { type: 'button', class: 'lb-btn lb-red', text: 'Turn on ' + n });
-      const card = el('section', { class: 'lb-card lb-pk', 'aria-labelledby': 'lb-pkh' }, [el('h2', { id: 'lb-pkh', text: 'Sign in faster with ' + n }),
-        el('p', { text: 'Skip the email code next time, even after the 15-minute auto sign-out. Your face or fingerprint stays on your device. We never see it.' }), btn, msg]);
-      const fail = (t) => { btn.disabled = false; btn.textContent = 'Turn on ' + n; pre.warm(); msg.textContent = t; };
+      const btn = el('button', { type: 'button', class: 'lb-btn lb-red', 'aria-describedby': 'lb-pkh', text: 'Turn on' });
+      const later = el('button', { type: 'button', class: 'lb-btn lb-ghost', 'aria-describedby': 'lb-pkh', text: 'Not now', onclick: () => { store.set(PKD, Date.now()); slot.textContent = ''; say('Hidden for 30 days.'); const h = $('#lb-dh'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); } } });
+      const card = el('section', { class: 'lb-card lb-pk', 'aria-labelledby': 'lb-pkh' }, [
+        el('div', { class: 'lb-pktxt' }, [el('h2', { id: 'lb-pkh', text: 'Sign in faster next time with ' + n }),
+          el('p', { text: 'Skip the email code, even after you’re signed out for inactivity. Your face or fingerprint stays on your device.' })]),
+        el('div', { class: 'lb-pkbtns' }, [btn, later]), msg]);
+      const fail = (t) => { btn.disabled = false; btn.textContent = 'Turn on'; pre.warm(); msg.textContent = t; };
       const go = (o) => {
         btn.disabled = true; msg.textContent = '';
         PK.create(o).then((resp) => { btn.textContent = 'Saving…'; return fetch(FN, { method: 'POST', credentials: 'same-origin', headers: JSONH, body: JSON.stringify({ action: 'pk-reg-verify', response: resp }) })
@@ -332,9 +377,11 @@
     if (!c.videos.length) { panel.appendChild(el('p', { text: 'Videos for this chapter are coming soon.' })); return; }
     const p = player();
     panel.appendChild(p.node);
-    const ul = el('ul', { class: 'lb-vlist' });
+    const ul = el('ul', { class: 'lb-vlist' }), seen = seenSet();
     c.videos.forEach((x) => {
-      const b = el('button', { type: 'button', class: 'lb-vbtn', 'aria-label': 'Play topic ' + x.k + ': ' + x.name }, [el('span', { class: 'lb-play', 'aria-hidden': 'true', text: '▶' }), el('span', { class: 'lb-vk', 'aria-hidden': 'true', text: String(x.k) }), el('span', { text: x.name })]);
+      const b = el('button', { type: 'button', class: 'lb-vbtn', 'data-vid': x.id, 'data-label': 'Play topic ' + x.k + ': ' + x.name }, [el('span', { class: 'lb-play', 'aria-hidden': 'true', text: '▶' }), el('span', { class: 'lb-vk', 'aria-hidden': 'true', text: String(x.k) }), el('span', { class: 'lb-vn', text: x.name }),
+        el('span', { class: 'lb-seen', 'aria-hidden': 'true', text: '✓ Watched' })]);
+      seenMark(b, seen.has(x.id));
       b.onclick = () => { ul.querySelectorAll('[aria-current]').forEach((n) => n.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); p.play(x.id, 'Topic ' + x.k + ': ' + x.name, true); };
       ul.appendChild(el('li', null, [b]));
     });
@@ -563,7 +610,9 @@
     if (q.trend) list.push({ name: 'Trend', kids: [table([''].concat(q.trend.columns), q.trend.rows.map((r) => [r.label].concat(r.values)), 'Trend over time')] });
     return list.length ? el('div', { class: 'lb-chartcard' }, [el('p', { class: 'lb-charth', text: 'Patient chart' }), tabs(list, start)]) : null;
   }
-  /* A basic calculator, like the one on test day. */
+  /* A basic calculator, like the one on test day. Move puts it on the other side of the screen (desktop) so it
+     doesn't cover answers; the side is kept for the next items. */
+  let calcLeft = false;
   function calcPop(onClose) {
     let cur = '0', acc = null, op = null, fresh = true;
     const out = el('output', { class: 'lb-cdisp', 'aria-live': 'polite', text: '0' });
@@ -583,10 +632,14 @@
     const KEYS = ['C', '⌫', '±', '÷', '7', '8', '9', '×', '4', '5', '6', '−', '1', '2', '3', '+', '0', '.', '='];
     const NAMES = { 'C': 'Clear', '⌫': 'Delete', '±': 'Change sign', '÷': 'Divide', '×': 'Times', '−': 'Minus', '+': 'Plus', '=': 'Equals', '.': 'Point' };
     const pop = el('div', { class: 'lb-calcpop', role: 'dialog', 'aria-label': 'Calculator', tabindex: '-1', onkeydown: (e) => {
+      if (e.target.closest && e.target.closest('.lb-chead') && e.key !== 'Escape') return;   /* Enter/Space on Move or Close press that button, not '=' */
       const m = { '*': '×', '/': '÷', '-': '−', '+': '+', Enter: '=', '=': '=', Backspace: '⌫', Delete: 'C', '.': '.', ',': '.' };
       if (/^[0-9]$/.test(e.key)) { e.preventDefault(); press(e.key); } else if (m[e.key]) { e.preventDefault(); press(m[e.key]); } else if (e.key === 'Escape') { e.preventDefault(); onClose(); }
-    } }, [el('div', { class: 'lb-chead' }, [el('b', { text: 'Calculator' }), el('button', { type: 'button', class: 'lb-cx', 'aria-label': 'Close calculator', onclick: onClose, text: '×' })]), out,
+    } }, [el('div', { class: 'lb-chead' }, [el('b', { text: 'Calculator' }), el('span', { class: 'lb-sp' }),
+        el('button', { type: 'button', class: 'lb-cmove', 'aria-label': 'Move calculator to the other side', onclick: () => { calcLeft = !calcLeft; pop.classList.toggle('is-left', calcLeft); say(calcLeft ? 'Calculator moved to the left.' : 'Calculator moved to the right.'); }, text: 'Move' }),
+        el('button', { type: 'button', class: 'lb-cx', 'aria-label': 'Close calculator', onclick: onClose, text: '×' })]), out,
       el('div', { class: 'lb-ckeys' }, KEYS.map((k) => el('button', { type: 'button', class: (k === '=' ? 'is-eq' : '') + ('+−×÷'.includes(k) ? ' is-op' : '') + (k === '0' ? ' is-zero' : ''), 'aria-label': NAMES[k] || k, onclick: () => press(k), text: k })))]);
+    pop.classList.toggle('is-left', calcLeft);
     return pop;
   }
   /* o: name, set, i, prog (nodes for the top bar), clock (text or null), tools (nodes), nav (nodes), r, locked, onChange, live, showType, err, onExit */
@@ -596,14 +649,17 @@
     let scr = null;
     if (q.case != null && o.set.cases && o.set.cases[q.case]) {
       const same = o.set.items.filter((x) => x.case === q.case), at = same.indexOf(q);
-      scr = el('span', { class: 'lb-tscase' }, [el('span', { text: 'Case study ' + o.set.cases[q.case].n }),
+      /* "Case study 2 · 3 of 6" (desktop) or "3/6" (phones, where the full text is kept for screen readers only). */
+      scr = el('span', { class: 'lb-tscase' }, [el('span', { class: 'lb-tscl', text: 'Case study ' + o.set.cases[q.case].n + ' · ' + (at + 1) + ' of ' + same.length }),
         el('span', { class: 'lb-dots', 'aria-hidden': 'true' }, same.map((_, k) => el('i', { class: k < at ? 'is-past' : k === at ? 'is-now' : '' }))),
-        el('span', { class: 'lb-sr', text: ', step ' + (at + 1) + ' of ' + same.length })]);
+        el('span', { class: 'lb-tscs', 'aria-hidden': 'true', text: (at + 1) + '/' + same.length })]);
     }
     let pop = null;
     const cb = el('button', { type: 'button', class: 'lb-tool', 'aria-expanded': 'false', onclick: () => { if (pop) closeCalc(); else { pop = calcPop(closeCalc); ov.appendChild(pop); cb.setAttribute('aria-expanded', 'true'); pop.focus(); } }, text: 'Calculator' });
     function closeCalc() { if (pop) { pop.remove(); pop = null; cb.setAttribute('aria-expanded', 'false'); cb.focus(); } }
-    const hl = el('button', { type: 'button', class: 'lb-tool lb-hltool', 'aria-pressed': String(tsHL), onclick: () => { tsHL = !tsHL; hl.setAttribute('aria-pressed', String(tsHL)); ov.classList.toggle('is-hl', tsHL); say(tsHL ? 'Highlighter on. Tap or drag across words to highlight them.' : 'Highlighter off.'); }, text: 'Highlighter' });
+    /* Clear highlights: shown only while the highlighter is on. */
+    const clr = el('button', { type: 'button', class: 'lb-tool lb-clrtool', hidden: !tsHL, onclick: () => { ov.querySelectorAll('.lb-w.is-hl').forEach((w) => w.classList.remove('is-hl')); say('Highlights cleared.'); }, text: 'Clear highlights' });
+    const hl = el('button', { type: 'button', class: 'lb-tool lb-hltool', 'aria-pressed': String(tsHL), onclick: () => { tsHL = !tsHL; hl.setAttribute('aria-pressed', String(tsHL)); ov.classList.toggle('is-hl', tsHL); clr.hidden = !tsHL; say(tsHL ? 'Highlighter on. Tap or drag across words to highlight them.' : 'Highlighter off.'); }, text: 'Highlighter' });
     const kind = q.kind === 'trend' ? 'Trend · ' + TYPE[q.type] : TYPE[q.type];
     const art = el('article', { class: 'lb-q lb-tsq', 'aria-labelledby': 'lbq-stem-' + o.i }, [
       o.showType ? el('p', { class: 'lb-meta' }, [el('span', { class: 'lb-chip lb-nv', text: kind }), q.label ? el('span', { class: 'lb-qlabel', text: q.label }) : null]) : null,
@@ -617,7 +673,8 @@
         el('p', { class: 'lb-prog lb-tsr' }, [scr,
           o.clock != null ? el('span', { class: 'lb-tsclock' }, [el('span', { class: 'lb-sr', text: 'Time used ' }), el('span', { id: 'lb-clock', text: o.clock })]) : null].concat(o.prog))]),
       el('div', { class: 'lb-tsline', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + (o.pct || 0) + '%' })]),
-      el('div', { class: 'lb-tstools' }, [hl, cb].concat(o.tools || []).concat([el('button', { type: 'button', class: 'lb-tool lb-tsx', onclick: o.onExit, 'aria-label': o.exitText || 'Save and exit' }, [el('span', { class: 'lb-xl', text: o.exitText || 'Save and exit' }), el('span', { class: 'lb-xs', 'aria-hidden': 'true', text: 'Exit' })])])),
+      /* With no extra tools (exam review) there is room on phones for the full exit label. */
+      el('div', { class: 'lb-tstools' + ((o.tools || []).length ? '' : ' is-roomy') }, [hl, clr, cb].concat(o.tools || []).concat([el('button', { type: 'button', class: 'lb-tool lb-tsx', onclick: o.onExit, 'aria-label': o.exitText || 'Save and exit' }, [el('span', { class: 'lb-xl', text: o.exitText || 'Save and exit' }), el('span', { class: 'lb-xs', 'aria-hidden': 'true', text: o.exitShort || 'Save & exit' })])])),
       o.panel || null, main, el('div', { class: 'lb-nav lb-tsfoot' }, o.nav)]);
     wordify(art.querySelector('.lb-stem')); if (chart) chart.querySelectorAll('.lb-tpanel p').forEach(wordify);
     let paint = null, run = null, from = 0, before = null;
@@ -665,19 +722,23 @@
     function show(i, focus) {
       st.i = Math.max(0, Math.min(n - 1, i)); save();
       const done = Object.keys(st.a).length, right = Object.values(st.a).filter((x) => x.ok).length;
+      /* Phones: "Q9" so the number fits (the top bar already says "Question 9 of 40"). Read again on every item. */
+      const narrow = matchMedia('(max-width: 599px)').matches;
       const pick = el('select', { class: 'lb-tsel', 'aria-label': 'Go to question', onchange: (e) => show(Number(e.target.value), true) },
-        set.items.map((_, k) => el('option', { value: String(k), selected: k === st.i, text: 'Question ' + (k + 1) + (st.a[k] ? (st.a[k].ok ? ' ✓' : ' ✗') : '') })));
+        set.items.map((_, k) => el('option', { value: String(k), selected: k === st.i, text: (narrow ? 'Q' : 'Question ') + (k + 1) + (st.a[k] ? (st.a[k].ok ? ' ✓' : ' ✗') : '') })));
       const saved = st.a[st.i], r = { v: saved ? saved.r : blankResp(set.items[st.i]) };
       const err = el('p', { class: 'lb-err', role: 'alert' });
+      /* The main action is always on the right: [Back, Skip, Check answer], then [Back, Next question]. */
       const nav = [el('button', { type: 'button', class: 'lb-btn lb-ghost', disabled: st.i === 0, onclick: () => show(st.i - 1, true), text: '← Back' })];
+      if (!saved && st.i < n - 1) nav.push(el('button', { type: 'button', class: 'lb-link lb-skipq', onclick: () => show(st.i + 1, true), text: 'Skip' }));
       if (!saved) nav.push(el('button', { type: 'button', class: 'lb-btn lb-red', 'data-check': '1', onclick: () => {
         const q = set.items[st.i];
         if (!complete(q, r.v)) { err.textContent = q.type === 'bowtie' ? 'Choose 1 condition, then ' + q.answer.actions.length + ' actions and ' + q.answer.monitor.length + ' parameters.' : q.type === 'calc' ? 'Enter a number.' : 'Answer the question first.'; return; }
         st.a[st.i] = { r: r.v, ok: grade(q, r.v) }; save(); show(st.i, false);
         const fb = $('.lb-ts .lb-fb'); if (fb) { fb.setAttribute('tabindex', '-1'); fb.focus(); }
       }, text: 'Check answer' }));
-      nav.push(st.i === n - 1 && saved ? el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => { card(); const b = $('.lb-tsgo', box); if (b) b.focus(); }, text: 'Finish' })
-        : el('button', { type: 'button', class: 'lb-btn ' + (saved ? 'lb-red' : 'lb-ghost'), disabled: st.i === n - 1, onclick: () => show(st.i + 1, true), text: saved ? 'Next question →' : 'Skip →' }));
+      if (saved) nav.push(st.i === n - 1 ? el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => { card(); const b = $('.lb-tsgo', box); if (b) b.focus(); }, text: 'Finish' })
+        : el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => show(st.i + 1, true), text: 'Next question →' }));
       const t = tsOpen({ name, set, i: st.i, r, locked: !!saved, live: false, showType: true, err,
         prog: [el('b', { class: 'lb-tsitem', text: 'Question ' + (st.i + 1) + ' of ' + n }), done ? el('span', { class: 'lb-tsscore', text: right + ' of ' + done + ' correct' }) : null],
         clock: null, pct: 100 * done / n, tools: [pick], nav, onChange: () => { err.textContent = ''; }, onExit: () => { card(); const b = $('.lb-tsgo', box); if (b) b.focus(); } });
@@ -697,7 +758,8 @@
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (n) => Math.max(1, Math.min(N, Math.round(Number(n) || 1)));
     let page = clamp(tab || store.get(BKEY, 1)), busy = false, textOn = false, turnId = 0;
-    const spread = (p) => (!wide() ? [p] : p === 1 ? [null, 1] : p % 2 === 0 ? [p, p + 1 <= N ? p + 1 : null] : [p - 1, p]);
+    /* Page 1 (the cover) shows alone, centered; then 2-3, 4-5, ... */
+    const spread = (p) => (!wide() || p === 1 ? [p] : p % 2 === 0 ? [p, p + 1 <= N ? p + 1 : null] : [p - 1, p]);
     const src = (n) => FN + '?page=' + n;
     const img = (n) => n == null ? el('div', { class: 'lb-pg lb-pg-blank', 'aria-hidden': 'true' }) : el('div', { class: 'lb-pg' }, [
       el('img', { src: src(n), alt: 'Page ' + n, draggable: 'false', decoding: 'async', onerror: (e) => { e.target.closest('.lb-pg').classList.add('is-err'); say('Page ' + n + ' didn’t load. If you turned many pages quickly, wait a few minutes.'); } }),
@@ -748,7 +810,8 @@
       if (busy || to === page) { num.value = String(page); return; }
       dir = dir || (to > page ? 1 : -1);
       const old = spread(page), nu = spread(to);
-      if (calm || textOn) { page = to; return draw(); }
+      /* The leaf needs a two-page spread on both sides; to or from the cover, the page just changes. */
+      if (calm || textOn || (wide() && (old.length < 2 || nu.length < 2))) { page = to; return draw(); }
       busy = true;
       if (!wide()) {
         stage.classList.add(dir > 0 ? 'is-out-l' : 'is-out-r');
@@ -827,11 +890,16 @@
         st.a[st.i] = r.v; save();
         if (st.i === n - 1) { st.done = true; save(); tsClose(); results(true); } else item(st.i + 1, true);
       };
+      /* Hide timer: the clock keeps counting, it just isn't shown. The choice is saved with the exam. */
+      const tb = el('button', { type: 'button', class: 'lb-tool lb-clocktool', 'aria-pressed': st.hideClock ? 'true' : 'false', onclick: () => {
+        st.hideClock = !st.hideClock; save(); tb.setAttribute('aria-pressed', String(!!st.hideClock));
+        if (t) t.ov.classList.toggle('is-noclock', !!st.hideClock); say(st.hideClock ? 'Timer hidden. It still counts your time.' : 'Timer shown.'); }, text: 'Hide timer' });
       const t = tsOpen({ name: 'Practice exam', set, i: st.i, r, locked: false, showType: false, err, clock: clock(st.ms), pct: 100 * st.i / n,
-        prog: [el('b', { class: 'lb-tsitem', text: 'Item ' + (st.i + 1) + ' of ' + n })], tools: [],
+        prog: [el('b', { class: 'lb-tsitem', text: 'Item ' + (st.i + 1) + ' of ' + n })], tools: [tb],
         nav: [el('button', { type: 'button', class: 'lb-btn lb-red', onclick: next, text: st.i === n - 1 ? 'Finish exam' : 'Next →' })],
         onChange: () => { err.textContent = ''; st.a[st.i] = r.v; save(); },
         onExit: () => { tsClose(); const b = $('.lb-tsgo', box); if (b) b.focus(); } });
+      t.ov.classList.toggle('is-noclock', !!st.hideClock);
       if (focus) tsFocus(t);
     }
     function results(focus) {
@@ -840,8 +908,24 @@
       set.items.forEach((q, k) => { const ok = grade(q, st.a[k]); if (ok) right++; const c = cats[q.cat] = cats[q.cat] || [0, 0]; c[1]++; if (ok) c[0]++; });
       box.appendChild(el('h2', { class: 'lb-score', tabindex: '-1', text: 'Your score: ' + right + ' of ' + n + ' (' + Math.round(100 * right / n) + '%)' }));
       box.appendChild(el('p', { text: 'Time: ' + clock(st.ms) + '. Each item here is scored right or wrong. The real NCLEX gives partial credit on some Next Gen items.' }));
-      box.appendChild(table(['Category', 'Correct', 'Percent'], Object.keys(cats).sort((x, y) => cats[x][0] / cats[x][1] - cats[y][0] / cats[y][1]).map((c) => [c, cats[c][0] + ' of ' + cats[c][1], Math.round(100 * cats[c][0] / cats[c][1]) + '%']), 'Score by category'));
-      box.appendChild(el('p', { class: 'lb-note', text: 'Your weakest categories are at the top. Go back to those chapters and redo their practice questions.' }));
+      /* Each category links to the chapter that teaches it (case studies: Next Gen practice). */
+      const CAT = { Management: 1, Safety: 2, Promotion: 3, Psychosocial: 4, 'Basic care': 5, Pharm: 6, Risk: 7, Adaptation: 8, 'Case studies': 'nextgen' };
+      const dest = (cat) => {
+        const to = CAT[cat];
+        if (to === 'nextgen') { const m = MORE.find((x) => x.id === 'nextgen'); return m ? ['#nextgen', m.name] : null; }
+        const c = CH.find((x) => x.ch === to); return c ? ['#ch' + c.ch + '/practice', 'Chapter ' + c.ch + ': ' + c.name] : null;
+      };
+      const H = ['Category', 'Correct', 'Percent'];
+      const rows = Object.keys(cats).sort((x, y) => cats[x][0] / cats[x][1] - cats[y][0] / cats[y][1]).map((c) => {
+        const [ok, all] = cats[c], p = Math.round(100 * ok / all), d = dest(c);
+        return el('tr', null, [
+          el('th', { scope: 'row' }, [d ? el('a', { class: 'lb-catlink', href: d[0] }, [el('span', { text: d[1] }), p < 70 ? el('span', { class: 'lb-redo', text: 'Redo these practice questions' }) : null]) : c]),
+          el('td', { 'data-th': H[1], text: ok + ' of ' + all }),
+          el('td', { 'data-th': H[2] }, [el('span', { class: 'lb-pct' }, [el('span', { text: p + '%' }), el('span', { class: 'lb-tbar', 'aria-hidden': 'true' }, [el('span', { style: 'width:' + p + '%' })])])])]);
+      });
+      box.appendChild(el('div', { class: 'lb-tw' }, [el('table', { class: 'lb-table lb-stack lb-cats' }, [el('caption', { text: 'Score by category' }),
+        el('thead', null, [el('tr', null, H.map((h) => el('th', { scope: 'col', text: h })))]), el('tbody', null, rows)])]));
+      box.appendChild(el('p', { class: 'lb-note', text: 'Your weakest categories are at the top. Select a category to redo its chapter’s practice questions.' }));
       box.appendChild(el('div', { class: 'lb-nav' }, [
         el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => review(0, false), text: 'Review answers' }),
         el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => review(0, true), text: 'Review missed items' }),
@@ -856,7 +940,7 @@
         prog: [el('b', { class: 'lb-tsitem', text: 'Reviewing item ' + (k + 1) + ' of ' + n }), missed ? el('span', { class: 'lb-tsscore', text: 'missed item ' + (pos + 1) + ' of ' + list.length }) : null], tools: [],
         nav: [el('button', { type: 'button', class: 'lb-btn lb-ghost', disabled: pos === 0, onclick: () => review(pos - 1, missed), text: '← Back' }),
           el('button', { type: 'button', class: 'lb-btn lb-red', disabled: pos === list.length - 1, onclick: () => review(pos + 1, missed), text: 'Next →' })],
-        exitText: 'Back to your score', onExit: () => { tsClose(); results(true); } });
+        exitText: 'Back to your score', exitShort: 'Back', onExit: () => { tsClose(); results(true); } });
       tsFocus(t);
     }
     ticker = setInterval(tick, 1000);
@@ -867,18 +951,18 @@
   const tour = (function () {
     const STEPS = [
       { menu: true, target: '#lb-menu-list', title: 'Your menu', text: 'Pick a chapter here. Each chapter has its own topic videos and practice questions.' },
-      { go: () => 'ch' + (CH[0] ? CH[0].ch : 1) + '/videos', target: '[data-tab="videos"]', title: 'Topic videos', text: 'One short video for each topic. Select a topic to play it.' },
-      { go: () => 'ch' + (CH[0] ? CH[0].ch : 1) + '/practice', target: '[data-tab="practice"]', title: 'Practice questions', text: 'Answer a question, then select Check answer. You’ll see why each option is right or wrong. Your progress saves on this device.' },
+      /* The topic list and the practice card, not their tabs, so the card sits below them and covers nothing. */
+      { go: () => 'ch' + (CH[0] ? CH[0].ch : 1) + '/videos', target: '.lb-vlist', alt: '[data-tab="videos"]', title: 'Topic videos', text: 'One short video for each topic. Select a topic to play it.' },
+      { go: () => 'ch' + (CH[0] ? CH[0].ch : 1) + '/practice', target: '.lb-tscard', alt: '[data-tab="practice"]', title: 'Practice questions', text: 'Answer a question, then select Check answer. You’ll see why each option is right or wrong. Your progress is saved on this device.' },
       { menu: true, target: '[data-sec="nextgen"]', title: 'Next Gen practice', text: 'Case studies plus bowtie, trend, and highlight items, like the ones on the real exam.' },
       { menu: true, target: '[data-sec="exam"]', title: 'Practice exam', text: '85 items, scored when you finish, with a score for each category. Take it after the chapters.' },
-      { target: '#lb-access', title: 'Your access', text: 'Your access ends on this date. On another device, sign in with your email. We’ll send you a 6-digit code.' },
-      { target: '#lb-help', title: 'Need a refresher?', text: 'Select How to use any time to watch the intro video or take this tour again.' }
+      { target: '#lb-help', title: 'Need a refresher?', text: 'Select How to use any time to watch the intro video or take this tour again. On another device, sign in with your email and we’ll send you a 6-digit code.' }
     ];
-    let k = 0, ov, spot, card, back;
+    let k = 0, ov, spot, card, back, seq = 0, tgt = '';
     const mobile = () => matchMedia('(max-width: 899px)').matches;
     /* The highlight and the card always stay inside the visible screen. */
     function place() {
-      const s = STEPS[k], t = $(s.target);
+      const t = tgt && $(tgt);
       if (!t) return;
       const W = document.documentElement.clientWidth, H = window.visualViewport ? Math.min(innerHeight, visualViewport.height) : innerHeight, M = 12;
       const r = t.getBoundingClientRect(), pad = 6;
@@ -895,11 +979,16 @@
       Object.assign(card.style, { top: top + 'px', left: left + 'px' });
     }
     function step(i) {
-      k = i; const s = STEPS[k];
+      k = i; const s = STEPS[k], n = ++seq;
       if (s.go) { const h = s.go(); if (location.hash.slice(1) !== h) { location.hash = h; } }
       menuOpen(!!s.menu && mobile());
-      setTimeout(() => {
-        const t = $(s.target);
+      let tries = 0;
+      const show = () => {
+        if (!ov || n !== seq) return;
+        /* The practice card appears once its questions load: wait up to 3 seconds, then point at the tab instead. */
+        if (!$(s.target) && s.alt && ++tries < 30) return setTimeout(show, 100);
+        tgt = $(s.target) ? s.target : s.alt || s.target;
+        const t = $(tgt);
         if (!t) { if (k < STEPS.length - 1) return step(k + 1); return end(); }
         t.scrollIntoView({ block: 'center' });
         $('#lb-tt', card).textContent = s.title; $('#lb-tx', card).textContent = s.text;
@@ -907,7 +996,8 @@
         $('[data-t=back]', card).disabled = k === 0;
         $('[data-t=next]', card).textContent = k === STEPS.length - 1 ? 'Done' : 'Next';
         place(); card.focus();
-      }, s.go ? 120 : 30);
+      };
+      setTimeout(show, s.go ? 120 : 30);
     }
     function end() {
       if (!ov) return;
