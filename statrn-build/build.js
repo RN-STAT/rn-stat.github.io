@@ -612,6 +612,7 @@ fs.writeFileSync(path.join(OUT, 'css', 'site.css'), '/* STAT-RN styles, collecte
 /* Social profiles. The footer of every design already links TikTok and Instagram; YouTube is added at build time. */
 const YOUTUBE_URL = 'https://www.youtube.com/@StudywithSTATRN';
 const ORG_LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'Organization', name: 'STAT-RN', url: SITE + '/', logo: SITE + '/icon-512.png', sameAs: ['https://www.tiktok.com/@studywithstatrn', 'https://www.instagram.com/studywithstatrn/', YOUTUBE_URL] }) + '</script>\n';
+const SITE_LD = '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'STAT-RN', alternateName: ['STAT-RN Education', 'statrneducation.com'], url: SITE + '/' }) + '</script>\n';
 function headHtml(p) {
   const url = SITE + '/' + p.path;
   return `<!doctype html>
@@ -630,7 +631,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${p.ogImage || SITE + '/media/hero-poster2.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-${p.path === '' ? ORG_LD : ''}<meta name="theme-color" content="#C8102E">
+${p.path === '' ? SITE_LD + ORG_LD : ''}<meta name="theme-color" content="#C8102E">
 <link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${p.root}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="${p.root}favicon-96.png" sizes="96x96" type="image/png">
