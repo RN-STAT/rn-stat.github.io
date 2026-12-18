@@ -1585,6 +1585,8 @@ function writeMeta() {
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening the video…</title><link rel="canonical" href="https://www.statrneducation.com/pathopharm/"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">Open the video</a></p></body></html>`);
   });
+  // Real watch pages (indexable, VideoObject data) replace the redirect stubs for every video in the gallery.
+  require('./watch-pages.js').run(OUT, SITE);
   fs.writeFileSync(path.join(OUT, '_redirects'), '# Pathopharm in motion is now Videos (all courses). Media files stay under /pathopharm/media/.\n/pathopharm /videos/  301\n/pathopharm/ /videos/  301\n/pathopharm/index.html /videos/  301\n' + (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   for (const f of fs.readdirSync(path.join(HERE, 'static', 'root'))) fs.copyFileSync(path.join(HERE, 'static', 'root', f), path.join(OUT, f));
