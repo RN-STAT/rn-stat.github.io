@@ -236,6 +236,15 @@ if (AP_ONLY) {
   D.Shop.body = s;
 }
 
+/* Launch promo (Dec 2026): one line under the shop intro. The code itself lives in Stripe (promotion code LAUNCH).
+   Set LAUNCH_PROMO to false to take the line down when the promo ends. */
+const LAUNCH_PROMO = true;
+if (LAUNCH_PROMO) {
+  const end = 'One topic per page, with the traps and memory hooks that stick.</p>';
+  if (D.Shop.body.split(end).length !== 2) throw new Error('Shop: intro paragraph not found once');
+  D.Shop.body = D.Shop.body.replace(end, end + '\n' + '<p class="launch" style="margin: 0; max-width: 620px; padding: 10px 14px; border-radius: 10px; background: #FFE58A; color: #0F1B2D; font-size: 16px; line-height: 1.5; font-weight: 600">Launch price: 40% off the Survival Guides, the Priority Guide, and the Clinical and Complete bundles. Use code <b style="font-family: \'Space Grotesk\', sans-serif; letter-spacing: .5px">LAUNCH</b> at checkout.</p>');
+}
+
 /* ------------------------------------------------------------ template transforms */
 function toTemplate(body) {
   return body
