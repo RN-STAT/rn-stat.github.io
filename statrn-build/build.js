@@ -242,7 +242,7 @@ const LAUNCH_PROMO = true;
 if (LAUNCH_PROMO) {
   const end = 'One topic per page, with the traps and memory hooks that stick.</p>';
   if (D.Shop.body.split(end).length !== 2) throw new Error('Shop: intro paragraph not found once');
-  D.Shop.body = D.Shop.body.replace(end, end + '\n' + '<p class="launch" style="margin: 0; max-width: 620px; padding: 10px 14px; border-radius: 10px; background: #FFE58A; color: #0F1B2D; font-size: 16px; line-height: 1.5; font-weight: 600">Launch price: 40% off the Survival Guides, the Priority Guide, and the Clinical and Complete bundles. Use code <b style="font-family: \'Space Grotesk\', sans-serif; letter-spacing: .5px">LAUNCH</b> at checkout.</p>');
+  D.Shop.body = D.Shop.body.replace(end, end + '\n' + '<p class="launch" style="margin: 0; max-width: 620px; padding: 10px 14px; border-radius: 10px; background: #FFE58A; color: #0F1B2D; font-size: 16px; line-height: 1.5; font-weight: 600">Launch price: 40% off everything in the shop through December 24. Use code <b style="font-family: \'Space Grotesk\', sans-serif; letter-spacing: .5px">LAUNCH</b> at checkout.</p>');
 }
 
 /* ------------------------------------------------------------ template transforms */
@@ -1586,6 +1586,7 @@ function writeMeta() {
     fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opening the video…</title><link rel="canonical" href="https://www.statrneducation.com/pathopharm/"><meta http-equiv="refresh" content="0; url=${to}"><script>location.replace(${JSON.stringify(to)})</script></head><body><p><a href="${to}">Open the video</a></p></body></html>`);
   });
   // Real watch pages (indexable, VideoObject data) replace the redirect stubs for every video in the gallery.
+  if (LAUNCH_PROMO) { const f = path.join(OUT, 'shop', 'index.html'); let h = fs.readFileSync(f, 'utf8'); if (h.split('</head>').length !== 2) throw new Error('Shop: </head> not found once'); fs.writeFileSync(f, h.replace('</head>', '<script>/* launch promo ends Dec 25, 2026 12:00 AM ET (Stripe redeem_by) */if(Date.now()>=1798174800000){var s=document.createElement("style");s.textContent=".launch{display:none!important}";document.head.appendChild(s)}</script>' + '</head>')); }
   require('./watch-pages.js').run(OUT, SITE);
   fs.writeFileSync(path.join(OUT, '_redirects'), '# Pathopharm in motion is now Videos (all courses). Media files stay under /pathopharm/media/.\n/pathopharm /videos/  301\n/pathopharm/ /videos/  301\n/pathopharm/index.html /videos/  301\n' + (SHOP ? '' : '# Shop hidden for now: its old addresses go to the home page.\n/shop /  302\n/shop/* /  302\n/cart /  302\n/cart/* /  302\n/order-complete /  302\n/order-complete/* /  302\n/checkout /  302\n/checkout/* /  302\n') + (DONATE ? '' : '# Donations hidden for now.\n/donate /  302\n/donate/* /  302\n') + (SHOP && AP_ONLY ? '# Only the A&P products are listed for now.\n' + HIDDEN_PRODUCTS.map((id) => `/shop/${id} /shop/  302\n/shop/${id}/* /shop/  302\n`).join('') : ''));
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
