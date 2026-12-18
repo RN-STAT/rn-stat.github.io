@@ -131,3 +131,57 @@
     for (var i = 0; i < ms.length; i++) { var t = ms[i].target; if (t && t.nodeType === 1 && (t.classList.contains('nb') || t.closest('.nb') || (ms[i].type === 'childList' && t.querySelector && t.querySelector('.nb')))) { run(); return; } }
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
 })();
+
+/* One quiet line at the very end of each free chapter: the matching printable guide in the shop.
+ * No pop-up, no price, nothing before the student finishes the chapter. */
+(function () {
+  'use strict';
+  var m = /^\/([a-z0-9-]+)\/chapter-(\d+)\/$/.exec(location.pathname);
+  if (!m) return;
+  var G = {
+    disease: ['Disease Survival Guide', 'The 74 most-tested diseases, one page each, made to print.'],
+    pharmguide: ['Pharm Survival Guide', '45 must-know drug classes, one page each, made to print.'],
+    ap1: ['A&P I Lab Booklet', 'Every A&P I lab practical station, one page per lab, plus a mock practical.'],
+    ap2: ['A&P II Lab Booklet', 'Every A&P II lab practical station, one page per lab, plus a mock practical.'],
+    ob: ['OB Survival Guide', '46 must-know OB topics, from first visit to first feed, made to print.'],
+    peds: ['Peds Survival Guide', '47 must-know peds topics by body system, made to print.'],
+    priority: ['Priority Guide for the NCLEX-RN\u00AE', '23 strategy topics: who first, what first, who can do it.']
+  };
+  var BY = {
+    'anatomy-physiology-1': 'ap1', 'anatomy-physiology-2': 'ap2', pathophysiology: 'disease',
+    pharmacology: 'pharmguide', fundamentals: 'disease', 'med-surg-1': 'disease', 'med-surg-2': 'disease',
+    'critical-care': 'priority', 'mental-health': 'priority', 'ob-maternal-newborn': 'ob', pediatrics: 'peds'
+  };
+  var id = BY[m[1]], g = id && G[id];
+  if (!g) return;
+  var CSS = '.chs{max-width:880px;margin:0 auto 48px;padding:0 32px;box-sizing:border-box}' +
+    '.chs p{margin:0;padding:14px 16px;border:1px solid #E1E5EB;border-radius:12px;background:#F7F8FA;font-size:15px;line-height:1.5;color:#4A5566}' +
+    '.chs b{color:#0F1B2D;font-weight:600}' +
+    '.chs a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:#B3192E;text-decoration:underline}' +
+    '.chs a:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
+    '@media (max-width:600px){.chs{padding:0 16px}}';
+  var box = null;
+  function build() {
+    var d = document.createElement('aside'); d.className = 'chs'; d.id = 'chs'; d.setAttribute('aria-label', 'Printable guide');
+    var p = document.createElement('p');
+    p.appendChild(document.createTextNode('Want this course on paper? The '));
+    var b = document.createElement('b'); b.textContent = g[0]; p.appendChild(b);
+    p.appendChild(document.createTextNode(' has ' + g[1].charAt(0).toLowerCase() + g[1].slice(1) + ' '));
+    var a = document.createElement('a'); a.href = '/shop/' + id + '/'; a.textContent = 'See sample pages \u2192'; p.appendChild(a);
+    d.appendChild(p); return d;
+  }
+  function place() {
+    var nav = document.querySelector('#dc-root nav[aria-label="Chapter navigation"]');
+    if (!nav) return;
+    if (!box) box = build();
+    if (nav.nextElementSibling !== box) nav.parentNode.insertBefore(box, nav.nextSibling);
+  }
+  function start() {
+    var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
+    place();
+    var root = document.getElementById('dc-root') || document.body, busy = false;
+    new MutationObserver(function () { if (busy) return; busy = true; setTimeout(function () { busy = false; if (!document.getElementById('chs') || (box && box.previousElementSibling !== document.querySelector('#dc-root nav[aria-label="Chapter navigation"]'))) place(); }, 50); })
+      .observe(root, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
