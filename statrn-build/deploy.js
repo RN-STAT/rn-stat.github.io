@@ -41,6 +41,7 @@ async function api(method, url, body, headers = {}) {
       const dir = path.join(tmp, name); fs.mkdirSync(dir);
       for (const f of [name + '.js', '_stripe.js', 'products.json']) fs.copyFileSync(path.join(FNDIR, f), path.join(dir, f));
       if (name === 'order') fs.cpSync(path.join(FNDIR, 'private'), path.join(dir, 'private'), { recursive: true });
+      if (name === 'vcode' && fs.existsSync(path.join(FNDIR, 'vcode-hls'))) fs.cpSync(path.join(FNDIR, 'vcode-hls'), path.join(dir, 'vcode-hls'), { recursive: true });   // encrypted video keys: private, function only
       if (name === 'vcode' && fs.existsSync(path.join(FNDIR, 'vcode-lib'))) fs.cpSync(path.join(FNDIR, 'vcode-lib'), path.join(dir, 'lib'), { recursive: true });   // private trial drafts only
       const zip = path.join(tmp, name + '.zip');
       execFileSync('zip', ['-qrX', zip, '.'], { cwd: dir });
