@@ -133,25 +133,97 @@
     return { start, expired, out };
   })();
 
+  /* ---------- watch progress (this device) ----------
+     For each video: where the student stopped, its length, and whether they finished it (92% or more, or within the
+     last 15 seconds). A finished video stays finished when it's watched again. */
+  const POS = 'statrn-vid-pos', LASTVID = 'statrn-lib-lastvid', SPEED = 'statrn-lib-speed';
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  const fmt = (s) => { s = Math.max(0, Math.round(Number(s) || 0)); const m = Math.floor(s / 60), x = s % 60; return m + ':' + (x < 10 ? '0' : '') + x; };
+  const spoken = (s) => { s = Math.max(0, Math.round(Number(s) || 0)); const m = Math.floor(s / 60), x = s % 60, w = (n, u) => n + ' ' + u + (n === 1 ? '' : 's');
+    return m && x ? w(m, 'minute') + ' ' + w(x, 'second') : m ? w(m, 'minute') : w(x, 'second'); };
+  function posAll() { const a = store.get(POS, {}); return a && typeof a === 'object' && !Array.isArray(a) ? a : {}; }
+  function posOf(id) { const p = posAll()[id]; return Array.isArray(p) ? { t: Number(p[0]) || 0, d: Number(p[1]) || 0, done: p[2] === 1, at: Number(p[3]) || 0 } : { t: 0, d: 0, done: false, at: 0 }; }
+  const durOf = (x) => (x && (Number(x.dur) || posOf(x.id).d)) || 0;
+  let posWrote = 0;
+  function posSave(id, t, d, force) {
+    if (!id || id === 'intro' || !VID[id] || !(t >= 0)) return;
+    const now = Date.now();
+    if (!force && now - posWrote < 4000) return;
+    posWrote = now;
+    const a = posAll(), was = posOf(id), dd = Number(d) > 0 ? Number(d) : was.d;
+    const fin = was.done || (dd > 0 && (t >= dd * 0.92 || t >= dd - 15));
+    a[id] = [Math.round(t), Math.round(dd), fin ? 1 : 0, now];
+    store.set(POS, a);
+    if (fin && !was.done) say('Finished: ' + (VID[id].name || 'this video') + '.');
+    document.querySelectorAll('.lb-vbtn').forEach((b) => { if (b.dataset.vid === id) cardState(b); });
+  }
+  /* Where to pick up: the saved spot, unless it's near the start or the end. */
+  function resumeAt(id) { const p = posOf(id); return p.t > 5 && (!p.d || p.t < p.d - 15) ? p.t : 0; }
+  function fracOf(id) { const p = posOf(id); return p.done ? 1 : p.d ? Math.min(1, p.t / p.d) : 0; }
+
   /* ---------- video player ----------
-     Videos are hosted files; the list gives each one's URL. Nothing plays until the student taps play or a topic,
-     and playsinline keeps iPhone Safari from forcing full screen. */
-  function player() {
+     Videos are hosted files or Bunny Stream; the list gives each one's URL or marks it streamed. Nothing plays until
+     the student taps play or a topic, and playsinline keeps iPhone Safari from forcing full screen.
+     o.onTime(id, seconds) and o.onEnd(id) let the lesson view follow along. */
+  function player(o) {
+    o = o || {};
     const h = el('h2', { class: 'lb-ph', tabindex: '-1' }), st = el('p', { class: 'lb-pst', role: 'status' });
     const v = el('video', { controls: true, playsinline: true, 'webkit-playsinline': true, preload: 'metadata', class: 'lb-video' });
     v.playsInline = true;
-    let vidNow = '';
-    v.addEventListener('timeupdate', () => { if (v.currentTime > 1) markSeen(vidNow); });   /* watched once it has really played, not on a tap */
+    let vidNow = '', pending = 0, seekTo = null;
+    /* Speed (files only; the Bunny player has its own speed menu). Kept for next time on this device. */
+    const sp = el('select', { class: 'lb-spsel', 'aria-label': 'Playback speed' }, SPEEDS.map((s) => el('option', { value: String(s), text: s === 1 ? 'Normal (1×)' : s + '×' })));
+    const rate = () => { const r = Number(store.get(SPEED, 1)); return SPEEDS.includes(r) ? r : 1; };
+    sp.value = String(rate());
+    sp.onchange = () => { const r = Number(sp.value); store.set(SPEED, r); v.playbackRate = r; v.defaultPlaybackRate = r; say('Speed ' + (r === 1 ? 'normal' : r + ' times') + '.'); };
+    const again = el('button', { type: 'button', class: 'lb-link lb-again', hidden: true, text: 'Start from the beginning', onclick: () => { again.hidden = true; note.textContent = ''; seek(0, true); } });
+    const note = el('span', { class: 'lb-pnote' });
+    const tools = el('div', { class: 'lb-ptools' }, [el('span', { class: 'lb-resume' }, [note, again]), el('label', { class: 'lb-speed' }, [el('span', { text: 'Speed' }), sp])]);
+    const resumed = (t) => { if (t > 0) { note.textContent = 'Picking up at ' + fmt(t) + '. '; again.hidden = false; } else { note.textContent = ''; again.hidden = true; } };
+    const wide = (on) => box.classList.toggle('is-wide', !!on);
+    v.addEventListener('loadedmetadata', () => {
+      if (v.videoWidth && v.videoHeight) wide(v.videoWidth > v.videoHeight);
+      v.playbackRate = v.defaultPlaybackRate = rate();
+      if (seekTo != null) { v.currentTime = seekTo; seekTo = null; } else if (pending) { v.currentTime = pending; }
+      pending = 0;
+    });
+    v.addEventListener('play', () => { v.playbackRate = rate(); });
+    v.addEventListener('timeupdate', () => {
+      if (v.currentTime > 1) markSeen(vidNow);   /* watched once it has really played, not on a tap */
+      if (!v.paused) posSave(vidNow, v.currentTime, v.duration);
+      if (o.onTime) o.onTime(vidNow, v.currentTime);
+    });
+    v.addEventListener('pause', () => { if (v.currentTime > 0) posSave(vidNow, v.currentTime, v.duration, true); });
+    v.addEventListener('ended', () => { posSave(vidNow, v.duration, v.duration, true); if (o.onEnd) o.onEnd(vidNow); });
     v.addEventListener('error', () => { if (v.getAttribute('src')) st.textContent = 'This video didn’t load. Check your connection and try again.'; });
     /* Streamed videos (Bunny Stream): the server signs a player link that works for 5 minutes, asked for only when the
-       student taps. The page shows a poster and play button until then. */
+       student taps. The page shows a poster and play button until then. Bunny's player speaks player.js, so this page
+       can follow the time (to save the spot) and jump to a part. */
     const SP = 'https://player.mediadelivery.net';
     const fw = el('div', { class: 'lb-frame', hidden: true });
     let want = 0, cur = '';
     const clearFrame = () => { fw.textContent = ''; fw.hidden = true; cur = ''; };
+    const frame = () => $('iframe', fw);
+    const tell = (method, value) => { const f = frame(); if (f && f.contentWindow) try { f.contentWindow.postMessage(JSON.stringify(value === undefined ? { context: 'player.js', method } : { context: 'player.js', method, value }), SP); } catch (e) {} };
+    function onMsg(e) {
+      if (!box.isConnected) { removeEventListener('message', onMsg); return; }
+      const f = frame();
+      if (e.origin !== SP || !f || e.source !== f.contentWindow) return;
+      let m = e.data; if (typeof m === 'string') { try { m = JSON.parse(m); } catch (x) { return; } }
+      if (!m || m.context !== 'player.js') return;
+      if (m.event === 'ready') {
+        ['play', 'pause', 'timeupdate', 'ended'].forEach((ev) => tell('addEventListener', ev));
+        const t = seekTo != null ? seekTo : pending; seekTo = null; pending = 0;
+        if (t) { tell('setCurrentTime', t); tell('play'); }
+      } else if (m.event === 'timeupdate' && m.value) {
+        const t = Number(m.value.seconds != null ? m.value.seconds : m.value.currentTime), d = Number(m.value.duration) || 0;
+        if (t >= 0) { posSave(cur, t, d); if (o.onTime) o.onTime(cur, t); }
+      } else if (m.event === 'ended') { const x = VID[cur]; const d = durOf(x); posSave(cur, d, d, true); if (o.onEnd) o.onEnd(cur); }
+    }
+    addEventListener('message', onMsg);
     function stream(id, x, start) {
-      v.pause(); v.hidden = true; v.removeAttribute('src'); fw.hidden = false;
-      if (cur === id && $('iframe', fw)) return;
+      v.pause(); v.hidden = true; v.removeAttribute('src'); fw.hidden = false; wide(true);
+      if (cur === id && frame()) return;
       fw.textContent = ''; cur = id; const n = ++want;
       const go = () => {
         fw.textContent = ''; st.textContent = 'Loading video…';
@@ -161,30 +233,47 @@
           st.textContent = '';
           const f = el('iframe', { title: 'Video: ' + h.textContent, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true,
             referrerpolicy: 'no-referrer', class: 'lb-iframe', 'data-vid': id });
-          f.addEventListener('load', () => { ['play', 'timeupdate'].forEach((ev) => { try { f.contentWindow.postMessage(JSON.stringify({ context: 'player.js', method: 'addEventListener', value: ev }), SP); } catch (e) {} }); });
+          f.addEventListener('load', () => { ['ready', 'play', 'timeupdate', 'ended'].forEach((ev) => { try { f.contentWindow.postMessage(JSON.stringify({ context: 'player.js', method: 'addEventListener', value: ev }), SP); } catch (e) {} }); });
           f.src = d.embed; fw.appendChild(f);
         }).catch((e) => { if (n === want && !denied(e)) st.textContent = (e && e.s === 429) ? e.d.error : 'This video didn’t load. Check your connection and try again.'; });
       };
       if (start) return go();
-      fw.appendChild(el('button', { type: 'button', class: 'lb-tap', 'aria-label': 'Play video', onclick: () => { start = true; go(); } }, [
+      fw.appendChild(el('button', { type: 'button', class: 'lb-tap', 'aria-label': 'Play video' + (pending ? ' from ' + fmt(pending) : ''), onclick: () => { start = true; go(); } }, [
         x.poster ? el('img', { src: x.poster, alt: '' }) : null, el('span', { class: 'lb-tapbtn', 'aria-hidden': 'true', text: '▶' })]));
+      fw.lbGo = () => { start = true; go(); };
     }
-    const box = el('section', { class: 'lb-player', hidden: true }, [h, st, v, fw]);
+    /* Jump to a time (a part of the video) and play. From a tap, so playing is allowed. */
+    function seek(t, play) {
+      if (cur) {
+        if (frame()) { tell('setCurrentTime', t); if (play) tell('play'); }
+        else { seekTo = t; pending = 0; if (fw.lbGo) fw.lbGo(); }
+        return;
+      }
+      if (!v.getAttribute('src')) return;
+      if (v.readyState >= 1) { v.currentTime = t; pending = 0; } else seekTo = t;
+      if (play) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+    }
+    const stage = el('div', { class: 'lb-stage' }, [v, fw]);
+    const box = el('section', { class: 'lb-player', hidden: true, 'aria-label': 'Video player' }, [h, st, stage, tools]);
     return {
       node: box,
-      /* load(id): show the video ready to play. play(): also start it, only from a tap (a user gesture). */
+      /* load(id): show the video ready to play, at the student's saved spot. play(): also start it, only from a tap. */
       load(id, title, focus, start) {
         const x = VID[id]; box.hidden = false; h.textContent = title; st.textContent = '';
-        if (x && x.stream) { stream(id, x, start); if (focus) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); h.focus({ preventScroll: true }); } return; }
+        pending = id === 'intro' ? 0 : resumeAt(id); seekTo = null; resumed(pending);
+        if (x && x.wide != null) wide(x.wide);
+        if (x && x.stream) { tools.classList.add('is-stream'); stream(id, x, start); if (focus) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); h.focus({ preventScroll: true }); } return; }
+        tools.classList.remove('is-stream');
         clearFrame(); want++; v.hidden = false; vidNow = id;
-        if (!x || !x.url) { v.removeAttribute('src'); v.load(); st.textContent = 'This video isn’t available yet.'; return; }
+        if (!x || !x.url) { v.removeAttribute('src'); v.load(); st.textContent = 'This video isn’t available yet.'; resumed(0); return; }
         if (x.poster) v.poster = x.poster; else v.removeAttribute('poster');
-        if (v.getAttribute('src') !== x.url) { v.src = x.url; v.load(); }
+        if (v.getAttribute('src') !== x.url) { v.src = x.url; v.load(); } else if (pending && v.readyState >= 1) { v.currentTime = pending; pending = 0; }
         if (start) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
         if (focus) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); h.focus({ preventScroll: true }); }
       },
       play(id, title, focus) { this.load(id, title, focus, true); },
-      stop() { v.pause(); if (cur) clearFrame(); want++; }
+      seek,
+      stop() { if (!v.paused && vidNow) posSave(vidNow, v.currentTime, v.duration, true); v.pause(); if (cur) clearFrame(); want++; }
     };
   }
 
@@ -235,17 +324,18 @@
     clearInterval(ticker); ticker = null; tsClose();
     let h = decodeURIComponent(location.hash.slice(1));
     if (!h) h = store.get(LAST, 'start');
-    let [sec, tab] = h.split('/');
-    if (!secOk(sec)) { sec = 'start'; tab = ''; }
-    store.set(LAST, sec + (tab ? '/' + tab : ''));
-    if (sec !== 'start') store.set(RESUME, sec + (tab ? '/' + tab : ''));
+    let [sec, tab, vid] = h.split('/');
+    if (!secOk(sec)) { sec = 'start'; tab = ''; vid = ''; }
+    const at = sec + (tab ? '/' + tab : '') + (vid && tab === 'videos' ? '/' + vid : '');
+    store.set(LAST, at);
+    if (sec !== 'start') store.set(RESUME, at);
     document.querySelectorAll('.lb-mi').forEach((a) => { if (a.dataset.sec === sec) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     const cur = $('.lb-mi[aria-current]');
     $('#lb-menu-now').textContent = cur ? cur.dataset.label : 'Menu';
     menuOpen(false);
     const v = $('#lb-view'); v.textContent = '';
     if (sec === 'start') renderStart(v);
-    else if (/^ch\d+$/.test(sec)) renderChapter(v, CH.find((c) => 'ch' + c.ch === sec), tab === 'practice' ? 'practice' : 'videos');
+    else if (/^ch\d+$/.test(sec)) renderChapter(v, CH.find((c) => 'ch' + c.ch === sec), tab === 'practice' ? 'practice' : 'videos', vid);
     else if (sec === 'exam') renderExam(v);
     else if (sec === 'book') renderBook(v, tab);
     else renderPractice(v, sec, null);
@@ -256,8 +346,9 @@
   /* ---------- start here ---------- */
   /* Where the student was last (not Start here), for the Continue button. */
   function where(h) {
-    const [sec, tab] = (h || '').split('/');
-    const c = CH.find((x) => 'ch' + x.ch === sec);
+    const [sec, tab, vid] = (h || '').split('/');
+    const c = CH.find((x) => 'ch' + x.ch === sec), x = vid && c ? c.videos.find((y) => y.id === vid) : null;
+    if (x) return 'Chapter ' + c.ch + ' · Topic ' + x.k + ': ' + x.name;
     if (c) return 'Chapter ' + c.ch + ' ' + (tab === 'practice' ? 'practice' : 'videos') + ' · ' + c.name;
     if (sec === 'book') return 'Your book, page ' + (Number(tab) || store.get(BKEY, 1));
     const m = MORE.find((x) => x.id === sec);
@@ -273,6 +364,7 @@
         : el('button', { type: 'button', class: 'lb-btn lb-red lb-cont', onclick: () => go('ch' + (CH[0] ? CH[0].ch : 1) + '/videos') }, [el('span', { text: 'Begin with Chapter ' + (CH[0] ? CH[0].ch : 1) }), el('span', { 'aria-hidden': 'true', text: '→' })])
     ]));
     const pkSlot = el('div'); v.appendChild(pkSlot); pkCard(pkSlot);
+    const cw = keepWatching(); if (cw) v.appendChild(cw);
     v.appendChild(dashboard());
     v.appendChild(el('h2', { class: 'lb-h2', text: 'How it works' }));
     if (IDX.intro) { v.appendChild(p.node); p.load(IDX.intro, 'Intro: how to use your study library', false, false); }
@@ -285,6 +377,24 @@
     v.appendChild(el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => tour.start() }, ['Take the tour']));
     v.appendChild(el('p', { class: 'lb-note', text: 'Your progress is saved on this device only, so it doesn’t show on your other devices. For your security, you’re signed out after 30 minutes without activity. On another phone or computer, open statrneducation.com/redeem and select Returning student. You can stay signed in on up to 3 devices.' }));
     v.appendChild(el('button', { type: 'button', class: 'lb-link', onclick: () => signOut('out'), text: 'Sign out of this device' }));
+  }
+  /* The video watched most recently and not finished, to pick up in one tap. */
+  function keepWatching() {
+    let best = null;
+    Object.keys(posAll()).forEach((id) => {
+      const x = VID[id], pr = posOf(id);
+      if (!x || id === 'intro' || pr.done || !resumeAt(id)) return;
+      if (!best || pr.at > best.pr.at) best = { x, pr };
+    });
+    if (!best) return null;
+    const { x, pr } = best, c = CH.find((y) => y.videos.includes(x)), d = durOf(x);
+    if (!c) return null;
+    return el('section', { class: 'lb-card lb-cw', 'aria-labelledby': 'lb-cwh' }, [el('h2', { class: 'lb-h2', id: 'lb-cwh', text: 'Continue watching' }),
+      el('a', { class: 'lb-cwbtn', href: '#ch' + c.ch + '/videos/' + x.id, 'aria-label': 'Resume topic ' + x.k + ': ' + x.name + ', at ' + spoken(pr.t) + (d ? ' of ' + spoken(d) : '') }, [
+        el('span', { class: 'lb-thumb', 'aria-hidden': 'true' }, [x.poster ? el('img', { src: x.poster, alt: '' }) : el('span', { class: 'lb-tnum', text: String(x.k) }),
+          el('span', { class: 'lb-thbar' }, [el('span', { style: 'width:' + Math.round(100 * fracOf(x.id)) + '%' })])]),
+        el('span', { class: 'lb-vtxt', 'aria-hidden': 'true' }, [el('span', { class: 'lb-vk', text: 'Chapter ' + c.ch + ' · Topic ' + x.k }), el('span', { class: 'lb-vn', text: x.name }),
+          el('span', { class: 'lb-vst is-on', text: '▶ Resume at ' + fmt(pr.t) + (d ? ' of ' + fmt(d) : '') })])])]);
   }
   /* Progress for each practice set, from this device. */
   function dashboard() {
@@ -328,12 +438,7 @@
     if (!id || id === 'intro' || !VID[id]) return;
     const s = seenSet(); if (s.has(id)) return;
     s.add(id); store.set(SEEN, [...s]);
-    document.querySelectorAll('.lb-vbtn').forEach((b) => { if (b.dataset.vid === id) seenMark(b, true); });
-  }
-  function seenMark(b, on) {
-    b.classList.toggle('is-seen', on);
-    b.setAttribute('aria-label', b.dataset.label + (on ? ', watched' : ''));
-    const m = $('.lb-seen', b); if (m) m.hidden = !on;
+    document.querySelectorAll('.lb-vbtn').forEach((b) => { if (b.dataset.vid === id) cardState(b); });
   }
 
   /* Offer Face ID or fingerprint sign-in on devices that have it. The email code stays as the backup. */
@@ -372,7 +477,7 @@
   }
 
   /* ---------- chapter: videos and practice ---------- */
-  function renderChapter(v, c, tab) {
+  function renderChapter(v, c, tab, want) {
     v.appendChild(el('h1', { class: 'lb-chh' }, [el('span', { class: 'lb-num lb-big', 'aria-hidden': 'true', style: c.color ? '--c:' + c.color : null, text: String(c.ch) }), 'Chapter ' + c.ch + ': ' + c.name]));
     const tabs = [['videos', 'Videos', c.videos.length], ['practice', 'Practice questions', c.practice ? c.practice.count : 0]];
     const tl = el('div', { role: 'tablist', 'aria-label': 'Chapter ' + c.ch, class: 'lb-tabs' });
@@ -390,17 +495,112 @@
       return;
     }
     if (!c.videos.length) { panel.appendChild(el('p', { text: 'Videos for this chapter are coming soon.' })); return; }
-    const p = player();
-    panel.appendChild(p.node);
-    const ul = el('ul', { class: 'lb-vlist' }), seen = seenSet();
-    c.videos.forEach((x) => {
-      const b = el('button', { type: 'button', class: 'lb-vbtn', 'data-vid': x.id, 'data-label': 'Play topic ' + x.k + ': ' + x.name }, [el('span', { class: 'lb-play', 'aria-hidden': 'true', text: '▶' }), el('span', { class: 'lb-vk', 'aria-hidden': 'true', text: String(x.k) }), el('span', { class: 'lb-vn', text: x.name }),
-        el('span', { class: 'lb-seen', 'aria-hidden': 'true', text: '✓ Watched' })]);
-      seenMark(b, seen.has(x.id));
-      b.onclick = () => { ul.querySelectorAll('[aria-current]').forEach((n) => n.removeAttribute('aria-current')); b.setAttribute('aria-current', 'true'); p.play(x.id, 'Topic ' + x.k + ': ' + x.name, true); };
-      ul.appendChild(el('li', null, [b]));
+    renderLesson(panel, c, want);
+  }
+
+  /* ---------- chapter videos: the lesson view ----------
+     The player with the topic's parts (jump to any part), its memory hook and Previous/Next; beside it on wide
+     screens (below it on phones), the chapter's topics with a picture, length, and how much of each is watched.
+     Opens on the topic named in the address, else the last one watched in this chapter, else the first unfinished. */
+  function renderLesson(panel, c, want) {
+    const vids = c.videos, n = vids.length;
+    const lastMap = store.get(LASTVID, {}) || {};
+    const byId = (id) => vids.find((x) => x.id === id);
+    let cur = byId(want) || byId(lastMap[c.ch]) || vids.find((x) => !posOf(x.id).done) || vids[0];
+    let partNow = -1;
+    const p = player({
+      onTime(id, t) {
+        if (!cur || id !== cur.id || !cur.parts) return;
+        let k = -1; cur.parts.forEach((pt, i) => { if (t + 0.25 >= pt[0]) k = i; });
+        if (k === partNow) return; partNow = k;
+        parts.querySelectorAll('.lb-part').forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+      },
+      onEnd(id) {
+        if (!cur || id !== cur.id) return;
+        const i = vids.indexOf(cur), nx = vids[i + 1];
+        upnext.textContent = ''; upnext.hidden = false;
+        if (nx) {
+          upnext.append(el('p', { class: 'lb-unk', text: 'Up next' }), el('p', { class: 'lb-unt', text: 'Topic ' + nx.k + ': ' + nx.name }),
+            el('div', { class: 'lb-unb' }, [el('button', { type: 'button', class: 'lb-btn lb-red', onclick: () => pick(nx, true, true), text: 'Play next topic' }),
+              c.practice ? el('a', { class: 'lb-btn lb-ghost', href: '#ch' + c.ch + '/practice', text: 'Practice questions' }) : null]));
+          say('Video finished. Up next: topic ' + nx.k + ', ' + nx.name + '.');
+        } else {
+          upnext.append(el('p', { class: 'lb-unk', text: 'Chapter videos done' }), el('p', { class: 'lb-unt', text: 'You’ve reached the last topic in this chapter.' }),
+            el('div', { class: 'lb-unb' }, [c.practice ? el('a', { class: 'lb-btn lb-red', href: '#ch' + c.ch + '/practice', text: 'Practice questions for this chapter' }) : null,
+              el('button', { type: 'button', class: 'lb-btn lb-ghost', onclick: () => pick(vids[0], true, true), text: 'Back to the first topic' })]));
+          say('Video finished. That was the last topic in this chapter.');
+        }
+      }
     });
-    panel.appendChild(ul);
+    const upnext = el('div', { class: 'lb-upnext', hidden: true, role: 'region', 'aria-label': 'Up next' });
+    const meta = el('p', { class: 'lb-lmeta' });
+    const nav = el('div', { class: 'lb-lnav' });
+    const parts = el('div', { class: 'lb-parts' });
+    const extra = el('div', { class: 'lb-lextra' });
+    const main = el('div', { class: 'lb-lmain' }, [p.node, el('div', { class: 'lb-linfo' }, [meta, upnext, nav, parts, extra])]);
+    const list = el('ol', { class: 'lb-vlist' });
+    const total = vids.reduce((s, x) => s + durOf(x), 0);
+    const sum = el('p', { class: 'lb-plsum' });
+    const side = el('aside', { class: 'lb-pl', 'aria-labelledby': 'lb-plh' }, [el('h2', { class: 'lb-plh', id: 'lb-plh', text: 'Topics in this chapter' }), sum, list]);
+    const doneSum = () => { const f = vids.filter((x) => posOf(x.id).done).length; sum.textContent = n + ' video' + (n === 1 ? '' : 's') + (total ? ' · ' + Math.max(1, Math.round(total / 60)) + ' min' : '') + ' · ' + f + ' finished'; };
+    panel.appendChild(el('div', { class: 'lb-lesson' }, [main, side]));
+
+    vids.forEach((x) => {
+      const thumb = el('span', { class: 'lb-thumb', 'aria-hidden': 'true' }, [x.poster ? el('img', { src: x.poster, alt: '', loading: 'lazy' }) : el('span', { class: 'lb-tnum', text: String(x.k) }),
+        el('span', { class: 'lb-tdur' }), el('span', { class: 'lb-thbar' }, [el('span')])]);
+      const b = el('button', { type: 'button', class: 'lb-vbtn', 'data-vid': x.id }, [thumb,
+        el('span', { class: 'lb-vtxt' }, [el('span', { class: 'lb-vk', text: 'Topic ' + x.k }), el('span', { class: 'lb-vn', text: x.name }), el('span', { class: 'lb-vst' })])]);
+      b.onclick = () => pick(x, true, true);
+      cardState(b);
+      list.appendChild(el('li', null, [b]));
+    });
+    doneSum();
+    list.addEventListener('lbstate', doneSum);
+
+    function pick(x, play, focus) {
+      cur = x; partNow = -1; upnext.hidden = true; upnext.textContent = '';
+      lastMap[c.ch] = x.id; store.set(LASTVID, lastMap);
+      const h = 'ch' + c.ch + '/videos/' + x.id;
+      if (location.hash.slice(1) !== h) { try { history.replaceState(null, '', '#' + h); } catch (e) {} }
+      store.set(LAST, h); store.set(RESUME, h);
+      list.querySelectorAll('.lb-vbtn').forEach((b) => { if (b.dataset.vid === x.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      const i = vids.indexOf(x), d = durOf(x);
+      const title = 'Topic ' + x.k + ': ' + x.name;
+      if (play) p.play(x.id, title, focus); else p.load(x.id, title, false, false);
+      /* Under the video: where this topic sits, its length, and what's inside. */
+      meta.textContent = 'Chapter ' + c.ch + ' · Topic ' + (i + 1) + ' of ' + n + (d ? ' · ' + fmt(d) : '') + (x.qs ? ' · ' + x.qs + ' practice question' + (x.qs === 1 ? '' : 's') + ' inside' : '');
+      nav.textContent = '';
+      const pv = vids[i - 1], nx = vids[i + 1];
+      nav.append(
+        el('button', { type: 'button', class: 'lb-btn lb-ghost lb-prev', disabled: !pv, 'aria-label': pv ? 'Previous topic: ' + pv.name : 'Previous topic', onclick: () => pv && pick(pv, true, true) }, [el('span', { 'aria-hidden': 'true', text: '←' }), ' Previous']),
+        el('button', { type: 'button', class: 'lb-btn lb-ghost lb-next', disabled: !nx, 'aria-label': nx ? 'Next topic: ' + nx.name : 'Next topic', onclick: () => nx && pick(nx, true, true) }, ['Next ', el('span', { 'aria-hidden': 'true', text: '→' })]));
+      parts.textContent = '';
+      if (Array.isArray(x.parts) && x.parts.length) {
+        parts.append(el('h3', { class: 'lb-h3', id: 'lb-parth', text: 'In this video' }),
+          el('ol', { class: 'lb-partl', 'aria-labelledby': 'lb-parth' }, x.parts.map((pt) => el('li', null, [el('button', { type: 'button', class: 'lb-part', 'aria-label': 'Play from ' + spoken(pt[0]) + ': ' + pt[1], onclick: () => p.seek(Number(pt[0]) || 0, true) }, [
+            el('span', { class: 'lb-ptime', text: fmt(pt[0]) }), el('span', { class: 'lb-pname', text: String(pt[1]) })])]))));
+      }
+      extra.textContent = '';
+      if (x.hook) extra.appendChild(el('div', { class: 'lb-hook' }, [el('p', { class: 'lb-hookk', text: 'Memory hook' }), el('p', { class: 'lb-hookt', text: String(x.hook) })]));
+      if (x.about) extra.appendChild(el('p', { class: 'lb-about', text: String(x.about) }));
+      if (c.practice) extra.appendChild(el('a', { class: 'lb-btn lb-ghost lb-topq', href: '#ch' + c.ch + '/practice' }, ['Practice questions for this chapter ', el('span', { class: 'lb-count', text: String(c.practice.count) })]));
+    }
+    pick(cur, false, false);
+  }
+  /* A topic card: picture, length, how much is watched, and the same in words for screen readers. */
+  function cardState(b) {
+    const x = VID[b.dataset.vid]; if (!x) return;
+    const pr = posOf(x.id), d = durOf(x), f = fracOf(x.id), seen = seenSet().has(x.id) || pr.t > 0;
+    const left = pr.done ? 0 : d && pr.t ? Math.max(0, d - pr.t) : 0;
+    const status = pr.done ? '✓ Finished' : left && pr.t > 5 ? fmt(left) + ' left' : seen ? 'Started' : 'Not started';
+    $('.lb-tdur', b).textContent = d ? fmt(d) : '';
+    $('.lb-tdur', b).hidden = !d;
+    $('.lb-thbar > span', b).style.width = Math.round(100 * f) + '%';
+    $('.lb-thbar', b).hidden = !(f > 0);
+    const s = $('.lb-vst', b); s.textContent = status; s.className = 'lb-vst' + (pr.done ? ' is-done' : seen ? ' is-on' : '');
+    b.classList.toggle('is-seen', seen);
+    b.setAttribute('aria-label', 'Topic ' + x.k + ': ' + x.name + (d ? ', ' + spoken(d) : '') + ', ' + (pr.done ? 'finished' : left && pr.t > 5 ? spoken(left) + ' left' : seen ? 'started' : 'not started'));
+    const l = b.closest('.lb-vlist'); if (l) l.dispatchEvent(new Event('lbstate'));
   }
 
   /* ---------- questions ---------- */
