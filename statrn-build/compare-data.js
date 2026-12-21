@@ -222,5 +222,120 @@ module.exports = [
     trap: 'A sudden change in a client with dementia is delirium until proven otherwise. Look for a cause like infection or a new drug.',
     quiz: { q: 'A client with mild dementia becomes suddenly confused and agitated overnight. What should the nurse do first?', opts: ['Look for a cause, such as infection or a new drug', 'Document it as worsening dementia', 'Ask for a sedative', 'Apply restraints'], ans: 0,
       why: 'A sudden change is delirium until proven otherwise. Delirium has a cause that can often be treated.' }
+  },
+  /* Batch 1 of the next 20 pairs (Dec 2026). */
+  {
+    slug: 'hypoglycemia-vs-hyperglycemia', a: 'Hypoglycemia', b: 'Hyperglycemia', aFull: 'Low blood glucose (below 70 mg/dL)', bFull: 'High blood glucose',
+    course: 'Med-Surg II', ch: ['med-surg-2', 1], video: 'insulin',
+    title: 'Hypoglycemia vs hyperglycemia: signs and what to do first',
+    desc: 'Hypoglycemia vs hyperglycemia side by side: glucose level, onset, skin, key signs, causes and treatment, plus the 15-15 rule and 2 NCLEX-style practice questions.',
+    quick: 'Hypoglycemia is a blood glucose below 70 mg/dL. It comes on in minutes: cool, sweaty skin, shakiness, hunger, a fast heart rate and confusion. Hyperglycemia is a glucose above target. It builds over hours to days: thirst, frequent urination, blurred vision and warm, dry skin. Low glucose is treated first and fast: 15 grams of fast-acting carbohydrate if the client can swallow, glucagon or IV dextrose if not.',
+    intro: 'Low glucose is fast and dangerous now. High glucose is slow and dangerous later. When in doubt, treat for low.',
+    rows: [
+      ['Glucose', 'Below 70 mg/dL; below 54 mg/dL is serious', 'Above target: over 130 mg/dL before meals or over 180 mg/dL 1 to 2 hours after a meal'],
+      ['Onset', 'Sudden: minutes', 'Gradual: hours to days'],
+      ['Skin', 'Cool, pale, sweaty', 'Warm, dry, flushed'],
+      ['Key signs', 'Shakiness, hunger, fast heart rate, irritability, headache, confusion; seizures or coma if severe', 'Thirst, frequent urination, hunger, blurred vision, fatigue; fruity breath if ketones build up'],
+      ['Common causes', 'Too much insulin or a sulfonylurea, a late or missed meal, extra exercise, alcohol', 'Missed diabetes medicine, illness or infection, stress, steroids, more carbohydrate than planned'],
+      ['Treatment', 'Can swallow: 15 g of fast-acting carbohydrate, recheck in 15 minutes, repeat if still low. Cannot swallow: glucagon or IV dextrose', 'Insulin as ordered, fluids, treat the cause; check ketones in type 1 diabetes'],
+      ['Nursing priority', 'Treat first, then look for the cause; give a snack or meal once glucose is normal', 'Monitor glucose and hydration; watch for DKA or HHS']
+    ],
+    trap: 'Beta blockers can hide the fast heart rate and shakiness of low glucose. Sweating usually still shows.',
+    quiz: { q: 'A client with type 1 diabetes is sweaty and shaky but can swallow. The glucose is 58 mg/dL. What does the nurse do first?', opts: ['Give 4 oz (120 mL) of fruit juice', 'Give the scheduled insulin', 'Give a peanut butter sandwich', 'Recheck the glucose in 1 hour'], ans: 0,
+      why: 'A glucose below 70 mg/dL in a client who can swallow is treated with about 15 g of fast-acting carbohydrate, then rechecked in 15 minutes. Foods high in fat or protein are not used to treat a low, because fat slows the rise. The sandwich comes after the glucose is back to normal.' },
+    quiz2: { q: 'A client with diabetes is unresponsive with a glucose of 38 mg/dL and has no IV access. What does the nurse do?', opts: ['Pour juice into the client\'s mouth', 'Give glucagon and turn the client on the side', 'Give regular insulin', 'Wait 15 minutes and recheck'], ans: 1,
+      why: 'An unresponsive client cannot swallow safely, so nothing goes in the mouth. Glucagon raises the glucose without an IV. It can cause vomiting, so the client is placed on the side.' }
+  },
+  {
+    slug: 'type-1-vs-type-2-diabetes', a: 'Type 1 diabetes', b: 'Type 2 diabetes', aFull: 'Type 1 diabetes mellitus', bFull: 'Type 2 diabetes mellitus',
+    course: 'Med-Surg II', ch: ['med-surg-2', 1], video: 'insulin', ngn: 'dka',
+    title: 'Type 1 vs type 2 diabetes: cause, onset and treatment',
+    desc: 'Type 1 vs type 2 diabetes side by side: cause, usual onset, body weight, ketones, treatment and prevention, plus a sick-day trap and 2 NCLEX-style practice questions.',
+    quick: 'Type 1 diabetes is an autoimmune loss of the cells that make insulin, so the body makes little or none and the client needs insulin for life. Type 2 diabetes is insulin resistance with a slow loss of insulin production; it is far more common and is treated with lifestyle changes, oral or injectable drugs and sometimes insulin. Classic test answer: metformin is the first drug for type 2. Current ADA guidance still uses metformin often, but recommends a GLP-1 receptor agonist or SGLT2 inhibitor for clients with heart or kidney disease, whether or not they take metformin.',
+    intro: 'Type 1 makes little or no insulin. Type 2 makes insulin but the body resists it.',
+    rows: [
+      ['Problem', 'Autoimmune destruction of beta cells; little or no insulin', 'Insulin resistance, then a slow drop in insulin production'],
+      ['Share of cases', 'About 5% to 10%', 'About 90% to 95%'],
+      ['Usual onset', 'Often in children and young adults, but any age; fast (weeks to months)', 'Usually adults, now also teens; slow (years), often no symptoms at first'],
+      ['Body weight', 'Often thin or recent weight loss', 'Often overweight, but not always'],
+      ['Emergency', 'DKA', 'HHS more often; DKA is possible'],
+      ['Treatment', 'Insulin always: injections or a pump', 'Healthy eating, activity and weight loss; metformin and other drugs; insulin if needed'],
+      ['Prevention', 'Cannot be prevented at this time', 'Often prevented or delayed with weight loss and activity'],
+      ['Nursing priority', 'Insulin and glucose monitoring, sick-day rules, low glucose safety', 'Lifestyle teaching, taking medicine as ordered, foot, eye and kidney checks']
+    ],
+    trap: 'A client with type 1 diabetes still needs basal insulin when sick or not eating. The dose may be adjusted, but stopping it can cause DKA.',
+    quiz: { q: 'Which statement by a client with type 1 diabetes shows a need for more teaching?', opts: ['"I will skip my insulin on days when I am sick and not eating."', '"I will check my glucose more often when I am sick."', '"I will test for ketones when my glucose stays high."', '"I will keep drinking fluids when I am sick."'], ans: 0,
+      why: 'Illness raises glucose even without food. Skipping insulin can lead to DKA. The other 3 statements are correct sick-day rules.' },
+    quiz2: { q: 'Which client most likely has type 2 diabetes rather than type 1?', opts: ['A 12-year-old with weight loss and ketones in the urine', 'A 24-year-old with sudden thirst and positive islet autoantibodies', 'A 58-year-old with obesity whose high glucose was found on a routine screening', 'A 9-year-old admitted with DKA as the first sign'], ans: 2,
+      why: 'Type 2 usually starts slowly in adults, often with obesity and no symptoms, and is found on screening. Fast onset, ketones, DKA and autoantibodies point to type 1.' }
+  },
+  {
+    slug: 'crohns-vs-ulcerative-colitis', a: 'Crohn\'s disease', b: 'Ulcerative colitis', aFull: 'Crohn\'s disease', bFull: 'Ulcerative colitis (UC)',
+    course: 'Med-Surg I', ch: ['med-surg-1', 10], video: 'organ-large-intestine',
+    title: 'Crohn\'s disease vs ulcerative colitis: key differences',
+    desc: 'Crohn\'s disease vs ulcerative colitis side by side: location, depth, stool, pain, complications, surgery and nursing priorities, plus 2 NCLEX-style practice questions.',
+    quick: 'Crohn\'s disease can affect any part of the GI tract from mouth to anus, most often the end of the small intestine, in patches that go through the full bowel wall; it causes cramping, diarrhea, fistulas and strictures. Ulcerative colitis affects only the colon and rectum, starts at the rectum and spreads upward without gaps, and involves only the inner layers of the wall; it causes frequent bloody diarrhea with urgency. Removing the colon and rectum can cure ulcerative colitis, but Crohn\'s disease can come back after surgery.',
+    intro: 'Both are inflammatory bowel disease. Crohn\'s is patchy and deep, anywhere in the gut. UC is continuous and shallow, colon only.',
+    rows: [
+      ['Location', 'Anywhere from mouth to anus; most often the end of the ileum', 'Colon and rectum only; starts at the rectum'],
+      ['Pattern', 'Patchy ("skip" areas) with healthy bowel between', 'Continuous, with no gaps'],
+      ['Depth', 'Full thickness of the bowel wall', 'Inner layers only (mucosa and submucosa)'],
+      ['Stool', 'Diarrhea, usually without visible blood; may be fatty', 'Frequent bloody diarrhea with mucus; urgency'],
+      ['Pain', 'Cramping, often in the right lower abdomen', 'Cramping, often in the left lower abdomen'],
+      ['Complications', 'Fistulas, strictures, abscesses, bowel obstruction, poor absorption (such as vitamin B12)', 'Toxic megacolon, perforation, heavy bleeding, higher colon cancer risk'],
+      ['Surgery', 'Not a cure; disease often returns', 'Removing the colon and rectum cures the bowel disease'],
+      ['Nursing priority', 'Nutrition, fluids and electrolytes, skin care around the anus; watch for obstruction and fistulas', 'Fluid and blood loss, stool count; watch for toxic megacolon']
+    ],
+    trap: 'In ulcerative colitis, a swollen abdomen with fever and a fast heart rate can mean toxic megacolon. It is an emergency. Do not give antidiarrheal drugs.',
+    quiz: { q: 'Which finding points to Crohn\'s disease rather than ulcerative colitis?', opts: ['A fistula between the bowel and the bladder', 'Bloody diarrhea 15 times a day', 'Inflammation that starts at the rectum with no gaps', 'A cure after removal of the colon and rectum'], ans: 0,
+      why: 'Crohn\'s disease goes through the full bowel wall, so it can tunnel into nearby organs and form fistulas. The other 3 fit ulcerative colitis.' },
+    quiz2: { q: 'A client with ulcerative colitis has a suddenly swollen abdomen, a temperature of 102.6°F (39.2°C), a heart rate of 124/min and severe abdominal pain. What does the nurse do first?', opts: ['Give the PRN loperamide', 'Offer a high-fiber meal', 'Notify the provider right away', 'Give a tap water enema'], ans: 2,
+      why: 'Distention, fever and a fast heart rate suggest toxic megacolon, which can perforate. It needs urgent treatment. Antidiarrheals can trigger or worsen it, and an enema or a high-fiber meal is not appropriate.' }
+  },
+  {
+    slug: 'respiratory-vs-metabolic-acidosis', a: 'Respiratory acidosis', b: 'Metabolic acidosis', aFull: 'Respiratory acidosis', bFull: 'Metabolic acidosis',
+    course: 'Med-Surg I', ch: ['med-surg-1', 2], video: 'abg-steps',
+    title: 'Respiratory vs metabolic acidosis: ABG values and causes',
+    desc: 'Respiratory vs metabolic acidosis side by side: ABG values, compensation, causes, breathing pattern, treatment and nursing priorities, plus ROME and 2 NCLEX-style practice questions.',
+    quick: 'Both have a pH below 7.35. In respiratory acidosis the lungs hold on to carbon dioxide, so PaCO2 is above 45 mm Hg; common causes are COPD, opioid overdose and anything that slows breathing. In metabolic acidosis the body gains acid or loses bicarbonate, so HCO3 is below 22 mEq/L; common causes are DKA, lactic acidosis, kidney failure and severe diarrhea. Memory aid ROME: Respiratory Opposite (pH down, PaCO2 up), Metabolic Equal (pH down, HCO3 down).',
+    intro: 'Normal ABG: pH 7.35–7.45, PaCO2 35–45 mm Hg, HCO3 22–26 mEq/L (ranges vary a little by lab). Look at which value matches the low pH.',
+    rows: [
+      ['Problem', 'The lungs keep too much CO2 (breathing too little)', 'Too much acid, or too little bicarbonate'],
+      ['ABG', 'pH below 7.35; PaCO2 above 45 mm Hg', 'pH below 7.35; HCO3 below 22 mEq/L'],
+      ['Compensation', 'Kidneys keep bicarbonate (slow: days)', 'Lungs blow off CO2 (fast: minutes to hours)'],
+      ['Common causes', 'COPD, opioid or sedative overdose, severe pneumonia, airway blockage, weak breathing muscles, chest injury', 'DKA, lactic acidosis (shock, sepsis), kidney failure, severe diarrhea, aspirin overdose'],
+      ['Breathing', 'Slow or shallow (this is the cause)', 'Deep, often fast: Kussmaul breathing (this is the body compensating)'],
+      ['Other signs', 'Headache, drowsiness, confusion', 'Confusion, nausea and vomiting, low blood pressure, dysrhythmias; blood potassium is often high at first, even when body stores are low'],
+      ['Treatment', 'Improve breathing: open the airway, raise the head of the bed, bronchodilators, naloxone for opioids, BiPAP or a ventilator', 'Treat the cause: insulin and fluids for DKA, fluids for shock, dialysis for kidney failure; bicarbonate only if severe'],
+      ['Nursing priority', 'Airway, breathing rate and depth, level of consciousness', 'Cardiac monitor, potassium, intake and output, level of consciousness']
+    ],
+    trap: 'Kussmaul breathing is how the body fights metabolic acidosis. Treat the cause; do not try to slow the breathing.',
+    quiz: { q: 'A client\'s ABG is pH 7.28, PaCO2 58 mm Hg, HCO3 25 mEq/L. How does the nurse read it?', opts: ['Respiratory acidosis', 'Metabolic acidosis', 'Respiratory alkalosis', 'Metabolic alkalosis'], ans: 0,
+      why: 'The pH is low (acidosis) and the PaCO2 is high, moving the opposite way from the pH, so the cause is respiratory. The HCO3 is normal, so there is no compensation yet.' },
+    quiz2: { q: 'A client on a morphine PCA is hard to wake, with respirations of 8/min. The ABG is pH 7.30 and PaCO2 55 mm Hg. What does the nurse do first?', opts: ['Give IV sodium bicarbonate', 'Stop the PCA and rouse the client to breathe', 'Document the result and recheck in 1 hour', 'Lay the client flat'], ans: 1,
+      why: 'The opioid is slowing breathing, so CO2 is building up. Stopping the opioid and stimulating breathing treats the cause; naloxone is next if the client does not respond. Bicarbonate does not fix a breathing problem.' }
+  },
+  {
+    slug: 'hyponatremia-vs-hypernatremia', a: 'Hyponatremia', b: 'Hypernatremia', aFull: 'Low sodium (below 135 mEq/L)', bFull: 'High sodium (above 145 mEq/L)',
+    course: 'Med-Surg I', ch: ['med-surg-1', 1], video: 'siadh-vs-di',
+    title: 'Hyponatremia vs hypernatremia: signs, causes, treatment',
+    desc: 'Hyponatremia vs hypernatremia side by side: sodium level, causes, what happens to brain cells, key signs, treatment and safe correction speed, plus 2 NCLEX-style practice questions.',
+    quick: 'Normal sodium is 135 to 145 mEq/L. Hyponatremia (below 135) usually means too much water for the amount of sodium; brain cells swell, causing headache, nausea, confusion and seizures. Hypernatremia (above 145) usually means too little water; brain cells shrink, causing thirst, restlessness, confusion and seizures. Both are corrected slowly, because a fast change in either direction can damage the brain. Severe symptoms such as seizures get a small, quick rise with 3% saline first, and the total change for the day still stays within the limit.',
+    intro: 'Sodium problems are really water problems, and the brain shows it first.',
+    rows: [
+      ['Level', 'Below 135 mEq/L', 'Above 145 mEq/L'],
+      ['Usual problem', 'Too much water for the amount of sodium', 'Too little water for the amount of sodium'],
+      ['Common causes', 'SIADH, thiazide diuretics, heart failure, cirrhosis, vomiting or diarrhea replaced with plain water, drinking too much water', 'Not drinking enough (older adults, tube feeding without enough water), fever, diarrhea, diabetes insipidus'],
+      ['Brain cells', 'Swell', 'Shrink'],
+      ['Key signs', 'Headache, nausea, weakness, confusion, lethargy; seizures and coma if severe', 'Thirst, dry mouth, restlessness, irritability, confusion; seizures and coma if severe'],
+      ['Treatment', 'Depends on the cause: fluid restriction (SIADH), 0.9% saline if volume is low, 3% saline for severe symptoms', 'Replace water slowly: oral water or hypotonic IV fluids (such as D5W or 0.45% saline)'],
+      ['Correct too fast', 'Osmotic demyelination (can cause permanent brain damage)', 'Brain swelling (cerebral edema)'],
+      ['Nursing priority', 'Seizure precautions, neuro checks, intake and output, daily weight; 3% saline by pump with frequent sodium checks', 'Neuro checks, intake and output, offer water, frequent sodium checks']
+    ],
+    trap: 'Classic test answer: raise a low sodium no more than 10 to 12 mEq/L in 24 hours. Many current sources use a tighter limit of about 8 mEq/L in 24 hours.',
+    quiz: { q: 'Which client is at greatest risk for hypernatremia?', opts: ['An older adult on tube feedings who gets very little added water', 'A client with small cell lung cancer and SIADH', 'A client taking hydrochlorothiazide', 'A client who drinks 6 L of water a day'], ans: 0,
+      why: 'Concentrated tube feeding without enough water, in a client who cannot ask for a drink, leads to water loss and a high sodium. The other 3 are at risk for a low sodium.' },
+    quiz2: { q: 'A client with a sodium of 118 mEq/L has a seizure. Which order does the nurse expect?', opts: ['0.45% sodium chloride IV', 'Fluid restriction alone', '3% sodium chloride IV by infusion pump', 'Free water by mouth'], ans: 2,
+      why: 'A seizure with very low sodium is a severe symptom, treated with small amounts of 3% (hypertonic) saline by pump and frequent sodium checks. Hypotonic fluid or water would lower the sodium more.' }
   }
 ];

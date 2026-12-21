@@ -17,7 +17,8 @@ const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-ma
 
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage();
-  for (const c of CMP) {
+  const ONLY = (process.env.ONLY || '').split(',').filter(Boolean); /* ONLY=slug,slug writes just those sheets */
+  for (const c of CMP.filter((x) => !ONLY.length || ONLY.includes(x.slug))) {
     const url1 = `${SITE}/study-tools/compare/${c.slug}/`;
     const second = c.ngn ? [`${SITE}/study-tools/next-gen/#case-${c.ngn}`, 'Try the case study']
       : c.video ? [`${SITE}/v/${c.video}/`, 'Watch the 1-minute video']
