@@ -1,9 +1,8 @@
-// One-page printable cheat sheet PDF per compare table, with QR codes.
+// One-page printable cheat sheet PDF per compare table (no QR codes).
 // usage: node cheatsheets.js   -> writes b4/static/cheat-sheets/<slug>.pdf
 const fs = require('fs');
 const path = require('path');
 const S = process.env.STATRN_WORK || '/tmp/claude-0/s/414127098523/scratchpad'; /* work folder with qrlib/ and yt/fonts */
-const QR = require(S + '/qrlib/node_modules/qrcode');
 const { chromium } = require('playwright');
 const CMP = require('./compare-data.js');
 const SITE = 'https://www.statrneducation.com';
@@ -23,7 +22,6 @@ const SHORTC = { 'med-surg-1': 'Med-Surg I', 'med-surg-2': 'Med-Surg II', 'ob-ma
     const second = c.ngn ? [`${SITE}/study-tools/next-gen/#case-${c.ngn}`, 'Try the case study']
       : c.video ? [`${SITE}/v/${c.video}/`, 'Watch the 1-minute video']
         : [`${SITE}/${c.ch[0]}/chapter-${String(c.ch[1]).padStart(2, '0')}/`, `Study ${SHORTC[c.ch[0]]} Ch. ${c.ch[1]}`];
-    const qr = async (u) => QR.toString(u, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0F1B2D', light: '#FFFFFF' } });
     const L = 'ABCD';
     const n = c.rows.reduce((a, r) => a + r.join(' ').length, 0);
     const fs1 = n > 900 ? 10 : n > 700 ? 10.5 : 11.5;
@@ -57,9 +55,8 @@ ${c.rows.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2
 </tbody></table>
 <p class="trap"><b>⚠ Test trap:</b> ${esc(c.trap)}</p>
 <div class="bot"><div class="q"><h2>Quick check</h2><p><b>${esc(c.quiz.q)}</b></p>${c.quiz.opts.map((o, i) => `<p>${L[i]}. ${esc(o)}</p>`).join('')}
-<p class="ans">Answer: <b>${L[c.quiz.ans]}</b>. ${esc(c.quiz.why)}</p></div>
-<div class="codes"><div class="code">${await qr(url1)}This table online</div><div class="code">${await qr(second[0])}${esc(second[1])}</div></div></div>
-<div class="foot"><span>Scan a code with your phone camera. Free at statrneducation.com</span><span>STAT-RN is a study aid, not medical advice. Follow your instructors and current guidelines.</span></div>
+<p class="ans">Answer: <b>${L[c.quiz.ans]}</b>. ${esc(c.quiz.why)}</p></div></div>
+<div class="foot"><span>Free at statrneducation.com</span><span>STAT-RN is a study aid, not medical advice. Follow your instructors and current guidelines.</span></div>
 </body></html>`;
     fs.writeFileSync(TMP + '/page.html', html);
     await p.goto('file://' + TMP + '/page.html'); await p.evaluate(() => document.fonts.ready);
