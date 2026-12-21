@@ -2,7 +2,7 @@
 // usage: node cheatsheets.js   -> writes b4/static/cheat-sheets/<slug>.pdf
 const fs = require('fs');
 const path = require('path');
-const S = '/tmp/claude-0/s/414127098523/scratchpad';
+const S = process.env.STATRN_WORK || '/tmp/claude-0/s/414127098523/scratchpad'; /* work folder with qrlib/ and yt/fonts */
 const QR = require(S + '/qrlib/node_modules/qrcode');
 const { chromium } = require('playwright');
 const CMP = require('./compare-data.js');
