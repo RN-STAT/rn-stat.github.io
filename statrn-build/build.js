@@ -640,7 +640,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonic
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${p.ogImage || SITE + '/media/hero-poster2.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-${p.path === '' ? SITE_LD + ORG_LD : ''}<meta name="theme-color" content="#C8102E">
+${p.path === '' ? SITE_LD + ORG_LD : ''}${p.extraHead || ''}<meta name="theme-color" content="#C8102E">
 <link rel="icon" href="${p.root}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${p.root}favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="${p.root}favicon-96.png" sizes="96x96" type="image/png">
@@ -998,6 +998,17 @@ ${p.catalog ? `<script defer src="${p.root}js/catalog.js"></script>\n<script def
   return vals;
 }
 
+/* Search title and description for chapters that already rank for a question students type (the page itself is unchanged). */
+const CHAPTER_SEO = {
+  'mental-health/chapter-02/': {
+    title: 'Mental health safety measures: suicide, restraints, rights | STAT-RN',
+    desc: 'What are the safety measures in mental health nursing? Free notes on suicide risk and precautions, keeping a suicidal client safe, aggression, restraints and seclusion, and client legal rights, with flashcards and an NCLEX-style quiz.'
+  },
+  'pediatrics/chapter-27/': {
+    title: 'Pediatric cerebral dysfunction: ICP, meningitis and seizures | STAT-RN',
+    desc: 'Free pediatric cerebral dysfunction notes for nursing students: increased ICP, neuro checks, head injury, drowning, bacterial meningitis, Reye syndrome, seizures and hydrocephalus, with flashcards and an NCLEX-style quiz.'
+  }
+};
 function page(design, pth, title, desc, extra) {
   return Object.assign({ design, path: pth, root: depthRoot(pth), title, desc }, extra || {});
 }
@@ -1059,16 +1070,21 @@ function main() {
       const tbody = '<tbody>' + c.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') + '</tbody>';
       const cards = '<div class="cmp-c">' + c.rows.map((r) => `<section class="cmp-row"><h3>${esc(r[0])}</h3><div><b>${esc(c.a)}</b>${esc(r[1])}</div><div><b>${esc(c.b)}</b>${esc(r[2])}</div></section>`).join('') + '</div>';
       const L = 'ABCD';
-      const quiz = `<section class="cmp-q" aria-labelledby="cmp-qh"><h2 id="cmp-qh">Quick check</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(c.quiz.q)}</p><ol>${c.quiz.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[c.quiz.ans]}. ${esc(c.quiz.opts[c.quiz.ans])}</strong> ${esc(c.quiz.why)}</p></details></section>`;
+      const quizBox = (z, id, h) => `<section class="cmp-q" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(z.q)}</p><ol>${z.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[z.ans]}. ${esc(z.opts[z.ans])}</strong> ${esc(z.why)}</p></details></section>`;
+      const quiz = quizBox(c.quiz, 'cmp-qh', 'Quick check') + (c.quiz2 ? quizBox(c.quiz2, 'cmp-qh2', 'Quick check 2') : '');
+      /* Search extras (optional per pair): a direct answer above the table, and the same answer as FAQ structured data. */
+      const quick = c.quick ? `<style>.cmp-quick{padding:16px 18px;border-radius:12px;border:1px solid #B9CBE6;border-left:5px solid #0F1B2D;background:#fff;display:flex;flex-direction:column;gap:6px}.cmp-quick h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:20px}.cmp-quick p{margin:0;font-size:16.5px;line-height:1.6}</style><section class="cmp-quick" aria-labelledby="cmp-quick-h"><h2 id="cmp-quick-h">Quick answer: ${esc(c.a)} vs ${esc(c.b)}</h2><p>${esc(c.quick)}</p></section>` : '';
+      const faqName = (n) => (/^(Cushing|Addison)|^[A-Z]{2}/.test(n) ? n : n[0].toLowerCase() + n.slice(1)).replace(/\bHF\b/, 'heart failure');
+      const faqLd = c.quick ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `What is the difference between ${faqName(c.a)} and ${faqName(c.b)}?`, acceptedAnswer: { '@type': 'Answer', text: c.quick } }] }).replace(/</g, '\\u003c') + '</script>\n' : '';
       const links = [`<a class="go" href="/${c.ch[0]}/chapter-${String(c.ch[1]).padStart(2, '0')}/">Study it: ${esc(SHORTC[c.ch[0]] || c.course)} Ch. ${c.ch[1]} →</a>`];
       links.push(`<a href="/files/cheat-sheets/${c.slug}.pdf" download="STAT-RN ${esc(c.a)} vs ${esc(c.b)} cheat sheet.pdf">⤓ Printable cheat sheet (PDF)</a>`);
       if (c.video) links.push(`<a href="/v/${c.video}/">Watch the 1-minute video</a>`);
       if (c.ngn) links.push(`<a href="/study-tools/next-gen/#case-${c.ngn}">Try the case study</a>`);
       const more = `<section class="cmp-more" style="display:flex;flex-direction:column;gap:12px"><h2>More compare tables</h2><div class="cmp-grid">${CMP.filter((x) => x !== c).map(card).join('')}</div></section>`;
-      const body = `<p style="margin:0;font-size:15px;color:#5B6676"><strong style="color:#0F1B2D">${esc(c.a)}:</strong> ${esc(c.aFull)} · <strong style="color:#0F1B2D">${esc(c.b)}:</strong> ${esc(c.bFull)}</p><table class="cmp-t"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(c.a)} compared with ${esc(c.b)}</caption>${thead}${tbody}</table>${cards}<p class="cmp-trap"><strong>Test trap:</strong> ${esc(c.trap)}</p>${quiz}<div class="cmp-links">${links.join('')}</div>${more}`;
-      writePage(page('Compare', pth, `${c.a} vs ${c.b}: nursing comparison table | STAT-RN`,
-        `${c.a} vs ${c.b} side by side for nursing students: ${c.rows.slice(0, 4).map((r) => r[0].toLowerCase()).join(', ')}, treatment and nursing priorities, plus an NCLEX test trap.`,
-        { template: fill(depthRoot(pth), `${esc(c.a)} vs ${esc(c.b)}`, esc(c.intro), body) }));
+      const body = `<p style="margin:0;font-size:15px;color:#5B6676"><strong style="color:#0F1B2D">${esc(c.a)}:</strong> ${esc(c.aFull)} · <strong style="color:#0F1B2D">${esc(c.b)}:</strong> ${esc(c.bFull)}</p>${quick}<table class="cmp-t"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(c.a)} compared with ${esc(c.b)}</caption>${thead}${tbody}</table>${cards}<p class="cmp-trap"><strong>Test trap:</strong> ${esc(c.trap)}</p>${quiz}<div class="cmp-links">${links.join('')}</div>${more}`;
+      writePage(page('Compare', pth, c.title || `${c.a} vs ${c.b}: nursing comparison table | STAT-RN`,
+        c.desc || `${c.a} vs ${c.b} side by side for nursing students: ${c.rows.slice(0, 4).map((r) => r[0].toLowerCase()).join(', ')}, treatment and nursing priorities, plus an NCLEX test trap.`,
+        { template: fill(depthRoot(pth), `${esc(c.a)} vs ${esc(c.b)}`, esc(c.intro), body), extraHead: faqLd }));
     }
     console.log('compare pages', CMP.length + 1);
   }
@@ -1114,8 +1130,9 @@ function main() {
       const box = tdom.window.document.createElement('div'); box.appendChild(frag);
       const short = { 'Anatomy & Physiology I': 'A&P I', 'Anatomy & Physiology II': 'A&P II' }[course] || course;
       const ready = !v.noNotes;
-      writePage(page(design, pth, `${ch.num}: ${ch.title} | ${course} | STAT-RN`,
-        ready ? `Free ${short} ${ch.num} notes on ${ch.title}: notebook-style notes by section, slides, downloads, flashcards and an NCLEX-style quiz with rationales.`
+      const seo = (ready && CHAPTER_SEO[pth]) || {};
+      writePage(page(design, pth, seo.title || `${ch.num}: ${ch.title} | ${course} | STAT-RN`,
+        seo.desc ? seo.desc : ready ? `Free ${short} ${ch.num} notes on ${ch.title}: notebook-style notes by section, slides, downloads, flashcards and an NCLEX-style quiz with rationales.`
           : `${short} ${ch.num}, ${ch.title}: free STAT-RN study notes and an NCLEX-style quiz are coming soon.`,
         { identity, template: box.innerHTML, extraBody: NGN_LINKS + (ready ? CHAPTER_EXTRAS : '') }));
     }
