@@ -61,8 +61,8 @@ DC.define('Downloads', class Component extends DCLogic {
               pdf: f ? abs(f[0]) : '', pptx: f ? abs(f[1]) : '',
               savePdf: saveFile(f ? abs(f[0]) : '', 'STAT-RN ' + fn + ' Student Notes.pdf'),
               savePptx: saveFile(f ? abs(f[1]) : '', 'STAT-RN ' + fn + ' Instructor Slides.pptx'),
-              ws: wsU ? abs(wsU) : '', saveWs: saveFile(wsU ? abs(wsU) : '', 'STAT-RN ' + fn + ' Worksheet.pdf'), wsLabel: x.num + ' worksheet PDF',
-              pdfLabel: x.num + ' student notes PDF', pptxLabel: x.num + ' instructor slides PowerPoint',
+              ws: wsU ? abs(wsU) : '', saveWs: saveFile(wsU ? abs(wsU) : '', 'STAT-RN ' + fn + ' Worksheet.pdf'), wsLabel: 'Worksheet, ' + x.num + ' PDF',
+              pdfLabel: 'PDF notes, ' + x.num + ' student notes', pptxLabel: 'PowerPoint, ' + x.num + ' instructor slides',
               open: () => { try { window.localStorage.setItem('statrn-course', co.course); window.localStorage.setItem('statrn-chapter', x.num); } catch (e) {} }
             };
           })
