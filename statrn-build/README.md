@@ -23,15 +23,9 @@ The shop is hidden by default: no Shop button, no home-page shop section, no /sh
 
 The site's auto-publish is locked, so publish each deploy with `POST /sites/<siteId>/deploys/<deployId>/restore`.
 
-## Video QR pages ("Watch it move")
+## QR codes (retired)
 
-`notespdf.js` and `worksheets.js` write plain PDFs. After you regenerate notes or worksheets, run the stamp step, or the video QR pages are lost:
-
-```
-python3 qr/stamp.py <built Pathopharm page html> $(python3 -c "import json;print(' '.join(repr(x) for x in json.load(open('qr/chapter-rels.json'))))")
-```
-
-`qr/map.json` lists which videos go on which chapter; `qr/chapter-rels.json` lists the 166 notes and worksheets that carry a video page. The stamp always starts from the plain copy, so it is safe to run twice.
+No QR codes are stamped into any PDF any more (notes, worksheets, cheat sheets). `cheatsheets.js` writes one-page sheets without codes, and `notespdf.js` / `worksheets.js` output is used as written. Do not run `qr/stamp.py`, `tools/qrstamp.py` or `tools/qrpages/stamp.py`; they only add the "Watch it move" pages and codes that were removed. The NCLEX prep textbook is the only product that keeps its QR codes, and it is not built from this folder.
 
 ## Shop images and caching
 
