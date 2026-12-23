@@ -1,3 +1,6 @@
+# Public video files are served from Cloudflare Pages (free bandwidth).
+/pathopharm/media/*  https://statrn-media.pages.dev/pathopharm/media/:splat  301!
+/media/hero2.mp4  https://statrn-media.pages.dev/pathopharm/media/hero2.mp4  301!
 # Pathopharm in motion is now Videos (all courses). Media files stay under /pathopharm/media/.
 /pathopharm /videos/  301
 /pathopharm/ /videos/  301

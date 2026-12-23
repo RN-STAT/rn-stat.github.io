@@ -33,3 +33,6 @@ Files under `/files/` are cached by browsers for 7 days. Shop preview images (co
 
 Check: `node chk/shopimages.js https://www.statrneducation.com/` (run from the build tools folder) loads the home page, the shop, every product page and the cart on desktop and phone, and reports broken images, links without a version, and sideways overflow.
 
+
+## Public video hosting (Dec 23, 2026)
+Public videos and posters (`/pathopharm/media/*`, plus `media/hero2.mp4`) are served from the free Cloudflare Pages project `statrn-media` (https://statrn-media.pages.dev/pathopharm/media/...) so they don't use Netlify bandwidth credits. A small `_worker.js` there answers byte-range requests, which iPhone Safari needs to play video. The live pages link there directly, and `_redirects` sends any old `/pathopharm/media/*` URL to Cloudflare with a 301. After a full rebuild, keep both: rewrite `"/pathopharm/media/` to the Cloudflare URL and keep the redirect lines at the top of `_redirects`. New public videos must be uploaded to `statrn-media` too.
