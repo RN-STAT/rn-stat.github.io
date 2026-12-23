@@ -145,14 +145,17 @@
     ap2: ['A&P II Lab Booklet', 'Every A&P II lab practical station, one page per lab, plus a mock practical.'],
     ob: ['OB Survival Guide', '46 must-know OB topics, from first visit to first feed, made to print.'],
     peds: ['Peds Survival Guide', '47 must-know peds topics by body system, made to print.'],
-    priority: ['Priority Guide for the NCLEX-RN\u00AE', '23 strategy topics: who first, what first, who can do it.']
+    priority: ['Priority Guide for the NCLEX-RN\u00AE', '23 strategy topics: who first, what first, who can do it.'],
+    templates: ['Clinical Templates pack', '11 fill-in sheets for clinical days: brain sheets, SBAR, head-to-toe and care plans.', 'Heading to clinical? The ']
   };
+  /* Chapters where the clinical-day sheets fit better than the course guide. */
+  var OV = { fundamentals: { 1: 'templates', 2: 'templates', 6: 'templates', 7: 'templates' } };
   var BY = {
     'anatomy-physiology-1': 'ap1', 'anatomy-physiology-2': 'ap2', pathophysiology: 'disease',
     pharmacology: 'pharmguide', fundamentals: 'disease', 'med-surg-1': 'disease', 'med-surg-2': 'disease',
     'critical-care': 'priority', 'mental-health': 'priority', 'ob-maternal-newborn': 'ob', pediatrics: 'peds'
   };
-  var id = BY[m[1]], g = id && G[id];
+  var id = (OV[m[1]] && OV[m[1]][+m[2]]) || BY[m[1]], g = id && G[id];
   if (!g) return;
   var CSS = '.chs{max-width:880px;margin:0 auto 48px;padding:0 32px;box-sizing:border-box}' +
     '.chs p{margin:0;padding:14px 16px;border:1px solid #E1E5EB;border-radius:12px;background:#F7F8FA;font-size:15px;line-height:1.5;color:#4A5566}' +
@@ -164,7 +167,7 @@
   function build() {
     var d = document.createElement('aside'); d.className = 'chs'; d.id = 'chs'; d.setAttribute('aria-label', 'Printable guide');
     var p = document.createElement('p');
-    p.appendChild(document.createTextNode('Want this course on paper? The '));
+    p.appendChild(document.createTextNode(g[2] || 'Want this course on paper? The '));
     var b = document.createElement('b'); b.textContent = g[0]; p.appendChild(b);
     p.appendChild(document.createTextNode(' has ' + g[1].charAt(0).toLowerCase() + g[1].slice(1) + ' '));
     var a = document.createElement('a'); a.href = '/shop/' + id + '/'; a.textContent = 'See sample pages \u2192'; p.appendChild(a);
