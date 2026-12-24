@@ -77,11 +77,11 @@ body.calm{cursor:none}
 <div class="card">
 <p class="brand">STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup> · zen room</p>
 <h1>Your quiet corner</h1>
-<p class="lead">Keep this open in another tab or on a second screen while you study. Pick a sound, press Begin, and scroll to change the scene.</p>
+<p class="lead">Keep this open in another tab or on a second screen while you study. Pick a sound, <span id="howgo">press Begin, and scroll to change the scene.</span></p>
 <div class="pick" role="group" aria-label="Choose a sound" id="pick1"></div>
 <p class="phone">On a phone? Turn on Do Not Disturb first, so only calm comes through.</p>
 <button type="button" class="begin" id="begin">Begin</button>
-<p class="small">No ads, no sign-up. Move the mouse or press Esc to see the controls. <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>
+<p class="small">No ads, no sign-up. <span id="howbar">Move the mouse or press Esc to see the controls.</span> <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>
 </div>
 </main>
 
@@ -5008,12 +5008,23 @@ body.calm{cursor:none}
   /* ---------- The calm fade ---------- */
   var started = false, veil = document.getElementById('veil'), bar = document.getElementById('bar'), hint = document.getElementById('hint'), idle;
   /* on a touch screen there is no Esc key or wheel: a swipe up or down changes the scene and a tap shows the controls */
-  if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) hint.textContent = 'Swipe up or down to drift · Tap for controls';
-  function showBar() { if (!started) return; bar.classList.add('show'); document.body.classList.remove('calm'); clearTimeout(idle); idle = setTimeout(function () { if (bar.contains(document.activeElement)) return; bar.classList.remove('show'); document.body.classList.add('calm'); }, 3500); }
+  if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    hint.textContent = 'Swipe up or down to drift · Tap for controls';
+    document.getElementById('howgo').textContent = 'tap Begin, and swipe up or down to change the scene.';
+    document.getElementById('howbar').textContent = 'Tap the screen to see the controls.';
+  }
+  /* autoFocus: focus sits on Next scene only because Begin put it there, so the bar may still fade when idle.
+     Once the person moves focus themselves (Tab or a click), focus inside the bar keeps it on screen again.
+     Coming back to the tab or window also fires focusin on Next, but with no relatedTarget, so that does not count. */
+  var autoFocus = false;
+  bar.addEventListener('focusin', function (e) { if (e.relatedTarget) autoFocus = false; });
+  bar.addEventListener('pointerdown', function () { autoFocus = false; });
+  addEventListener('keydown', function (e) { if (e.key === 'Tab') autoFocus = false; });
+  function showBar() { if (!started) return; bar.classList.add('show'); document.body.classList.remove('calm'); clearTimeout(idle); idle = setTimeout(function () { if (!autoFocus && bar.contains(document.activeElement)) return; bar.classList.remove('show'); document.body.classList.add('calm'); }, 3500); }
   document.getElementById('begin').addEventListener('click', function () {
     started = true; veil.classList.add('gone'); veil.setAttribute('aria-hidden', 'true');
     startAudio();
-    setTimeout(function () { veil.style.display = 'none'; hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 6000); document.getElementById('next').focus({ preventScroll: true }); showBar(); }, 3200);
+    setTimeout(function () { veil.style.display = 'none'; hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 6000); document.getElementById('next').focus({ preventScroll: true }); autoFocus = true; showBar(); }, 3200);
     setTimeout(function () { sname.textContent = label(SCENES[cur]); sname.classList.add('show'); setTimeout(function () { sname.classList.remove('show'); }, 3600); }, 1800);
   });
   ['mousemove', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, showBar, { passive: true }); });
