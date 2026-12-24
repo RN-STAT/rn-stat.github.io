@@ -128,7 +128,7 @@ body.calm{cursor:none}
 
   function sky(top, bottom) { var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bottom); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
   var SCENES = [
-    { name: 'cozy study room', draw: function (t, dt) {
+    { name: 'cozy study room', snd: ['rain'], draw: function (t, dt) {
       var s = this.s || (this.s = {}), port = W < H, sp = speed, i, d, L;
       if (!s.noise) {
         s.noise = document.createElement('canvas'); s.noise.width = s.noise.height = 128;
@@ -426,7 +426,7 @@ body.calm{cursor:none}
       cx.strokeStyle = 'rgba(24,18,16,.3)'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(-40, 1); cx.lineTo(-39, -3); cx.moveTo(-24, 3); cx.lineTo(-23, -2); cx.moveTo(-8, 3); cx.lineTo(-8, -1); cx.stroke(); cx.lineCap = 'butt';
       cx.restore();
     } },
-    { name: 'tropical lagoon', draw: function (t, dt) {
+    { name: 'tropical lagoon', snd: ['ocean', 'gulls'], draw: function (t, dt) {
       var s = this.s, port = W < H, i, x, y, pp;
       if (!s) {
         s = this.s = { w: 0, h: 0, rip: [], gl: [], birds: [], cl: [], sh: [] };
@@ -662,7 +662,7 @@ body.calm{cursor:none}
       for (i = 0; i < s.mid.length; i++) { var mp = s.mid[i]; s.palm(mp[0], mp[1], mp[2], mp[3], mp[4], mp[5], i % 2 ? '#4C6040' : '#435839', mp[6], t, Math.max(.7, mp[2] / 120), false); }
       for (i = s.near.length - 1; i >= 0; i--) { var np = s.near[i]; s.palm(np[0], np[1], np[2], np[3], np[4], np[5], np[6], np[7], t, np[8], true); }
     } },
-    { name: 'waterfall garden', draw: function (t, dt) {
+    { name: 'waterfall garden', snd: ['waterfall', 'birds'], draw: function (t, dt) {
       var s = this.s || (this.s = { M: 22 });
       if (s.w !== W || s.h !== H || s.dpr !== DPR) { s.w = W; s.h = H; s.dpr = DPR; this.build(); }
       var g = s.g, M = s.M, sp = speed, PI = Math.PI, i;
@@ -913,7 +913,7 @@ body.calm{cursor:none}
       s.motes = []; for (i = 0; i < 40; i++) s.motes.push({ x: rr(0, W * .7), y: rr(H * .05, H * .7), d: rr(10, 40), v: rr(.03, .08), o: rnd() });
     }
 },
-    { name: 'blossom garden', draw: function (t, dt) {
+    { name: 'blossom garden', snd: ['lapping', 'birds'], draw: function (t, dt) {
       var s = this.s || (this.s = { w: 0, h: 0 });
       if (s.w !== W || s.h !== H) this.build(s);
       var M = s.M, hy = s.hy, by = s.by, sc = s.sc, sp = speed, i, p, a, x, y, k;
@@ -1152,7 +1152,7 @@ body.calm{cursor:none}
       s.rip = []; s.rt = 2;
       s.P = []; for (i = 0; i < (port ? 60 : 105); i++) { var pp = {}; this.np(s, pp, true); s.P.push(pp); }
     } },
-    { name: 'floating light', draw: function (t, dt) {
+    { name: 'floating light', snd: ['birds', 'wind'], draw: function (t, dt) {
       var s = this.s || (this.s = { w: 0, h: 0, k: 0 });
       if (s.w !== W || s.h !== H) this.build(s);
       s.k += dt * speed; var k = s.k, P = s.pad;
@@ -1281,7 +1281,7 @@ body.calm{cursor:none}
       var nz = document.createElement('canvas'); nz.width = nz.height = 128; var ng = nz.getContext('2d'), id = ng.createImageData(128, 128);
       for (i = 0; i < id.data.length; i += 4) { var v = rnd() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 12; } ng.putImageData(id, 0, 0); s.noise = nz;
     } },
-    { name: 'ocean at night', draw: function (t, dt) {
+    { name: 'ocean at night', snd: ['ocean'], draw: function (t, dt) {
       var s = this.s || (this.s = {}), key = W + 'x' + H + 'x' + DPR, i, x, y, a, p, c;
       if (s.key !== key) { this.build(s); s.key = key; }
       var hy = s.hy, sh = s.sh, mx = s.mx;
@@ -1437,7 +1437,7 @@ body.calm{cursor:none}
       s.gl = []; for (i = 0; i < 130; i++) { var rr = Math.pow(rn(), .8); s.gl.push({ r: rr, o: (rn() + rn() + rn() - 1.5) / 1.5, p: rn() * 6.283, f: .6 + rn() * 1.6, a: .35 + rn() * .5 }); }
       s.wv = []; for (i = 0; i < 14; i++) { var pp = (i + 1) / 15; s.wv.push({ p: pp, k: .045 * (1.15 - pp) + .006, ws: .35 + .35 * pp, sp: (6 + pp * 26) * (i % 2 ? 1 : -1), d: [3 + pp * 46 + rn() * 14 * pp, 14 + pp * 70 + rn() * 40, 2 + pp * 14 * rn(), 10 + rn() * 30] }); }
     } },
-    { name: 'aurora', draw: function (t, dt) {
+    { name: 'aurora', snd: ['wind'], draw: function (t, dt) {
       var s = this.s || (this.s = { W: -1, H: -1 }), port = W < H, i, k, g, tt = t * speed;
       if (s.W !== W || s.H !== H) {
         s.W = W; s.H = H;
@@ -1582,7 +1582,7 @@ body.calm{cursor:none}
         cx.drawImage(s.puff, s.chx + fx + pad + ph * u * 1.4 + Math.sin(ph * 5 + i) * u * .12 - pr, s.chy - ph * u * 3.6 - pr, pr * 2, pr * 2); }
       cx.globalAlpha = 1;
     } },
-    { name: 'starry sky', draw: function (t, dt) {
+    { name: 'starry sky', snd: ['crickets', 'wind'], draw: function (t, dt) {
       var s = this.s || (this.s = { w: 0, h: 0, k: 0, next: 14 });
       if (s.w !== W || s.h !== H) this.build(s);
       s.k += dt * speed; var k = s.k, A = .2 + k * .0012, ca = Math.cos(A), sa = Math.sin(A), px = s.px, py = s.py, hz = s.hz, i, x, y, L, c;
@@ -1716,7 +1716,7 @@ body.calm{cursor:none}
       var nz = document.createElement('canvas'); nz.width = nz.height = 128; var nn = nz.getContext('2d'), id = nn.createImageData(128, 128);
       for (i = 0; i < id.data.length; i += 4) { var vv = rnd() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = vv; id.data[i + 3] = 10; } nn.putImageData(id, 0, 0); s.noise = nz;
     } },
-    { name: 'rain on the window', build: function () {
+    { name: 'rain on the window', snd: ['rain'], build: function () {
       var s = this.s, port = W < H, D = DPR, i, k;
       s.W = W; s.H = H; s.D = D;
       function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * D)); c.height = Math.max(1, Math.ceil(h * D)); var x = c.getContext('2d'); x.setTransform(D, 0, 0, D, 0, 0); return [c, x]; }
@@ -1894,7 +1894,7 @@ body.calm{cursor:none}
       cx.strokeStyle = 'rgba(22,28,36,' + (.16 * a) + ')'; cx.lineWidth = w; cx.stroke();
       cx.strokeStyle = 'rgba(214,220,226,' + (.08 * a) + ')'; cx.lineWidth = Math.max(1, w * .25); cx.stroke();
     } },
-    { name: 'snowfall', draw: function (t, dt) {
+    { name: 'snowfall', snd: ['wind'], draw: function (t, dt) {
       var s = this.s || (this.s = { W: -1, H: -1 }), port = W < H, i, k, g;
       if (s.W !== W || s.H !== H) {
         s.W = W; s.H = H;
@@ -2052,7 +2052,7 @@ body.calm{cursor:none}
       fall(s.f3, 1.6);
       cx.globalAlpha = 1;
     } },
-    { name: 'fireflies', build: function () {
+    { name: 'fireflies', snd: ['crickets'], build: function () {
       var s = this.s, port = W < H, D = DPR, m = 34, LW = W + m * 2, i, k;
       s.W = W; s.H = H; s.D = D; s.m = m;
       function mk(w, h) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w * D)); c.height = Math.max(1, Math.ceil(h * D)); var x = c.getContext('2d'); x.setTransform(D, 0, 0, D, 0, 0); return [c, x]; }
@@ -2160,7 +2160,7 @@ body.calm{cursor:none}
       }
       cx.globalAlpha = 1; cx.globalCompositeOperation = 'source-over';
     } },
-    { name: 'warm sunset', draw: function (t, dt) {
+    { name: 'warm sunset', snd: ['lapping', 'birds'], draw: function (t, dt) {
       var s = this.s || (this.s = {}), key = W + 'x' + H + 'x' + DPR, i, x, y, a, c, n;
       if (s.key !== key) { this.build(s); s.key = key; }
       var hy = s.hy, lb = s.lb, sx = s.sx;
@@ -2278,7 +2278,7 @@ body.calm{cursor:none}
       s.gl = []; for (i = 0; i < 90; i++) s.gl.push({ r: rn(), o: (rn() + rn() + rn() - 1.5) / 1.5, p: rn() * 6.283, f: .5 + rn() * 1.4, a: .3 + rn() * .5 });
       s.mo = []; for (i = 0; i < 18; i++) s.mo.push({ x: rn(), y: .45 + rn() * .3, v: 3 + rn() * 5, p: rn() * 6.283, a: .25 + rn() * .35 });
     } },
-    { name: 'paper lanterns', draw: function (t, dt) {
+    { name: 'paper lanterns', snd: ['lapping'], draw: function (t, dt) {
       var s = this.s || (this.s = { k: '', L: [], seed: Math.floor(Math.random() * 1e9) });
       var port = W < H, hy = Math.round(H * (port ? .6 : .63)), bx = W * (port ? .64 : .7), by = hy + Math.min(H - hy - 175, (H - hy) * .24), bs = port ? .8 : 1;
       dt = dt || .016;
@@ -2410,7 +2410,7 @@ body.calm{cursor:none}
       /* foreground with gentle parallax */
       cx.drawImage(s.fg, -20 + Math.sin(t * .05 * speed) * 6, 0, s.fw, H);
     } },
-    { name: 'breathe with me', draw: function (t, dt) {
+    { name: 'breathe with me', snd: ['drops'], draw: function (t, dt) {
       var s = this.s || (this.s = { k: '', seed: Math.floor(Math.random() * 1e9) });
       var port = W < H, m = Math.min(W, H), X0 = W / 2, cy = H * (port ? .4 : .41);
       var r0 = Math.max(m * .1, 62), r1 = Math.max(m * .245, r0 + 46), bh = r1 + (port ? 22 : 32);
@@ -2529,6 +2529,7 @@ body.calm{cursor:none}
     sname.textContent = SCENES[cur].name; sname.classList.add('show'); live.textContent = 'Scene: ' + SCENES[cur].name;
     clearTimeout(nameT); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3200);
     try { localStorage.setItem('statrn-zen-scene', cur); } catch (e) {}
+    if (typeof sceneSound === 'function') sceneSound();
   }
   try { var s0 = +localStorage.getItem('statrn-zen-scene'); if (s0 > 0 && s0 < SCENES.length) cur = s0; } catch (e) {}
   var wheelLock = 0;
@@ -2539,8 +2540,8 @@ body.calm{cursor:none}
 
   /* ---------- Sound (made live with Web Audio; no files) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
-  var SOUNDS = [['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
-  var sound = 'drops'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
+  var SOUNDS = [['scene', 'Scene sounds'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
+  var sound = 'scene'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
   function noiseBuf(kind) {
     var len = ac.sampleRate * 4, b = ac.createBuffer(2, len, ac.sampleRate);
     for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch), last = 0; for (var n = 0; n < len; n++) { var w = Math.random() * 2 - 1; if (kind === 'brown') { last = (last + 0.02 * w) / 1.02; d[n] = last * 3.2; } else if (kind === 'pink') { last = 0.97 * last + 0.03 * w; d[n] = (last * 2.5 + w * .15); } else d[n] = w; } }
@@ -2618,6 +2619,35 @@ body.calm{cursor:none}
         for (var q = 0; q < n; q++) { var o = ac.createOscillator(), e = ac.createGain(), s0 = t0 + q * R(.08, .16); o.frequency.setValueAtTime(base, s0); o.frequency.exponentialRampToValueAtTime(base * R(1.2, 1.6), s0 + .05); e.gain.setValueAtTime(.0001, s0); e.gain.exponentialRampToValueAtTime(.025, s0 + .01); e.gain.exponentialRampToValueAtTime(.0001, s0 + .07); o.connect(e); e.connect(out); e.connect(wet); o.start(s0); o.stop(s0 + .08); }
         timers.push(setTimeout(chirp, R(1500, 6000))); };
       timers.push(setTimeout(chirp, 500));
+    } else if (kind === 'gulls') {
+      var gcall = function () { var t0 = ac.currentTime, n = Math.floor(R(1, 4)), pan = ac.createStereoPanner ? ac.createStereoPanner() : null, bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1500; bp.Q.value = 2;
+        if (pan) { pan.pan.value = R(-.8, .8); bp.connect(pan); pan.connect(out); pan.connect(wet); } else { bp.connect(out); bp.connect(wet); }
+        for (var q = 0; q < n; q++) { var o = ac.createOscillator(), e = ac.createGain(), vb = ac.createOscillator(), vg = ac.createGain(), s0 = t0 + q * R(.35, .6), f0 = R(1500, 2100);
+          o.type = 'triangle'; o.frequency.setValueAtTime(f0, s0); o.frequency.linearRampToValueAtTime(f0 * 1.15, s0 + .08); o.frequency.exponentialRampToValueAtTime(f0 * .62, s0 + .32);
+          vb.frequency.value = R(18, 26); vg.gain.value = 40; vb.connect(vg); vg.connect(o.frequency);
+          e.gain.setValueAtTime(.0001, s0); e.gain.exponentialRampToValueAtTime(.05, s0 + .03); e.gain.exponentialRampToValueAtTime(.0001, s0 + .34);
+          o.connect(e); e.connect(bp); o.start(s0); vb.start(s0); o.stop(s0 + .36); vb.stop(s0 + .36); }
+        timers.push(setTimeout(gcall, R(3500, 11000))); };
+      timers.push(setTimeout(gcall, 1200));
+    } else if (kind === 'crickets') {
+      var cn = ac.createBiquadFilter(); cn.type = 'lowpass'; cn.frequency.value = 500; var cng = ac.createGain(); cng.gain.value = .06; cn.connect(cng); cng.connect(out); stop.push(loop(noiseBuf('pink'), cn));
+      var trill = function () { var t0 = ac.currentTime, f = R(4200, 5200), o = ac.createOscillator(), e = ac.createGain(), am = ac.createOscillator(), amg = ac.createGain(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null, len = R(.4, 1.4);
+        o.frequency.value = f; am.frequency.value = R(28, 40); amg.gain.value = .5; am.connect(amg); amg.connect(e.gain);
+        e.gain.setValueAtTime(.0001, t0); e.gain.linearRampToValueAtTime(.012, t0 + .05); e.gain.setValueAtTime(.012, t0 + len); e.gain.linearRampToValueAtTime(.0001, t0 + len + .08);
+        o.connect(e); if (pan) { pan.pan.value = R(-.9, .9); e.connect(pan); pan.connect(out); } else e.connect(out);
+        o.start(t0); am.start(t0); o.stop(t0 + len + .1); am.stop(t0 + len + .1); timers.push(setTimeout(trill, R(250, 1400))); };
+      trill(); timers.push(setTimeout(trill, 600));
+    } else if (kind === 'lapping') {
+      var ll = ac.createBiquadFilter(); ll.type = 'lowpass'; ll.frequency.value = 380; var llg = ac.createGain(); llg.gain.value = .08; ll.connect(llg); llg.connect(out); stop.push(loop(noiseBuf('brown'), ll));
+      var lap = function () { var s = ac.createBufferSource(), f = ac.createBiquadFilter(), e = ac.createGain(), t0 = ac.currentTime, len = R(.6, 1.3);
+        s.buffer = noiseBuf('pink'); f.type = 'bandpass'; f.frequency.setValueAtTime(R(500, 900), t0); f.frequency.exponentialRampToValueAtTime(R(250, 400), t0 + len); f.Q.value = .8;
+        e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime(R(.08, .16), t0 + len * .25); e.gain.exponentialRampToValueAtTime(.0001, t0 + len);
+        s.connect(f); f.connect(e); e.connect(out); e.connect(wet); s.start(t0); s.stop(t0 + len + .05); timers.push(setTimeout(lap, R(1300, 3200))); };
+      timers.push(setTimeout(lap, 300));
+    } else if (kind === 'waterfall') {
+      var wfl = ac.createBiquadFilter(); wfl.type = 'lowpass'; wfl.frequency.value = 2200; var wfg = ac.createGain(); wfg.gain.value = .22; wfl.connect(wfg); wfg.connect(out); wfg.connect(wet); stop.push(loop(noiseBuf('pink'), wfl));
+      var wfb = ac.createBiquadFilter(); wfb.type = 'lowpass'; wfb.frequency.value = 300; var wfbg = ac.createGain(); wfbg.gain.value = .25; wfb.connect(wfbg); wfbg.connect(out); stop.push(loop(noiseBuf('brown'), wfb));
+      var wfo = ac.createOscillator(), wfog = ac.createGain(); wfo.frequency.value = .11; wfog.gain.value = .05; wfo.connect(wfog); wfog.connect(wfg.gain); wfo.start(); stop.push(wfo);
     }
     return { out: out, end: function () { timers.forEach(clearTimeout); var t0 = ac.currentTime; out.gain.cancelScheduledValues(t0); out.gain.setTargetAtTime(0, t0, 1.2); setTimeout(function () { stop.forEach(function (s) { try { s.stop(); } catch (e) {} }); out.disconnect(); }, 5000); } };
   }
@@ -2665,6 +2695,12 @@ body.calm{cursor:none}
   var volEl = document.getElementById('vol');
   try { var vv = localStorage.getItem('statrn-zen-vol'); if (vv !== null) volEl.value = vv; } catch (e) {}
   function vol() { return Math.pow(volEl.value / 100, 2) * 0.9; }
+  function sceneKinds() { var k = SCENES[cur].snd; return (k && k.length) ? k : ['drops']; }
+  function buildMix(kinds) {
+    var parts = kinds.map(function (k, i) { var p = build(k); p.lv = i ? .65 : 1; return p; });
+    return { kinds: kinds.join(','), out: { gain: { setTargetAtTime: function (v, a, b) { parts.forEach(function (p) { p.out.gain.setTargetAtTime(v * p.lv, a, b); }); } } }, end: function () { parts.forEach(function (p) { p.end(); }); } };
+  }
+  function sceneSound() { if (!ac || sound !== 'scene') return; var ks = sceneKinds(); if (layer && layer.kinds === ks.join(',')) return; if (layer) layer.end(); layer = buildMix(ks); layer.out.gain.setTargetAtTime(1, ac.currentTime + .3, 2.5); }
   function setSound(kind) {
     sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
     var sb = document.getElementById('sndbtn'); if (sb) { var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; sb.textContent = 'Sound: ' + (nm ? nm[1] : ''); }
@@ -2672,6 +2708,7 @@ body.calm{cursor:none}
     if (!ac) return;
     clearTimeout(trackTimer); if (instLayer) { instLayer.end(); instLayer = null; } track = -1; var pp = document.getElementById('playp'); if (pp) pp.textContent = 'Play'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (layer) { layer.end(); layer = null; }
+    if (kind === 'scene') { sceneSound(); return; }
     if (kind !== 'none') { layer = build(kind); layer.out.gain.setTargetAtTime(1, ac.currentTime + .1, 2.2); }
   }
   function startAudio() {
