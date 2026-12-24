@@ -146,6 +146,7 @@
     ob: ['OB Survival Guide', '46 must-know OB topics, from first visit to first feed, made to print.'],
     peds: ['Peds Survival Guide', '47 must-know peds topics by body system, made to print.'],
     priority: ['Priority Guide for the NCLEX-RN\u00AE', '23 strategy topics: who first, what first, who can do it.'],
+    mh: ['Mental Health Survival Guide', '12 must-know disorders, psych meds, safety and 6 NGN cases, each disorder on one page.'],
     templates: ['Clinical Templates pack', '11 fill-in sheets for clinical days: brain sheets, SBAR, head-to-toe and care plans.', 'Heading to clinical? The ']
   };
   /* Chapters where the clinical-day sheets fit better than the course guide. */
@@ -153,7 +154,7 @@
   var BY = {
     'anatomy-physiology-1': 'ap1', 'anatomy-physiology-2': 'ap2', pathophysiology: 'disease',
     pharmacology: 'pharmguide', fundamentals: 'disease', 'med-surg-1': 'disease', 'med-surg-2': 'disease',
-    'critical-care': 'priority', 'mental-health': 'priority', 'ob-maternal-newborn': 'ob', pediatrics: 'peds'
+    'critical-care': 'priority', 'mental-health': 'mh', 'ob-maternal-newborn': 'ob', pediatrics: 'peds'
   };
   var id = (OV[m[1]] && OV[m[1]][+m[2]]) || BY[m[1]], g = id && G[id];
   if (!g) return;
