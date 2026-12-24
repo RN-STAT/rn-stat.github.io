@@ -149,7 +149,7 @@
     templates: ['Clinical Templates pack', '11 fill-in sheets for clinical days: brain sheets, SBAR, head-to-toe and care plans.', 'Heading to clinical? The ']
   };
   /* Chapters where the clinical-day sheets fit better than the course guide. */
-  var OV = { fundamentals: { 1: 'templates', 2: 'templates', 6: 'templates', 7: 'templates' } };
+  var OV = { fundamentals: { 1: 'templates', 2: 'templates', 6: 'templates', 7: 'templates' }, 'med-surg-1': { 3: 'templates' }, 'ob-maternal-newborn': { 9: 'templates', 11: 'templates' }, pediatrics: { 4: 'templates', 19: 'templates', 20: 'templates' } };
   var BY = {
     'anatomy-physiology-1': 'ap1', 'anatomy-physiology-2': 'ap2', pathophysiology: 'disease',
     pharmacology: 'pharmguide', fundamentals: 'disease', 'med-surg-1': 'disease', 'med-surg-2': 'disease',

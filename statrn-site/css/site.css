@@ -556,3 +556,6 @@ footer > div > div > div { justify-content: center; }
 body .hp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:760px){body .hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body .hp-c b,body .hp-c span{overflow-wrap:anywhere;hyphens:auto}
+
+/* Product pages on phones: show title, tagline, price line and Add to cart before the long description */
+@media (max-width:640px){.pd-sec>div:last-child{display:flex;flex-direction:column}.pd-sec>div:last-child>*{order:2}.pd-sec>div:last-child>div:first-child,.pd-sec>div:last-child>h1,.pd-sec>div:last-child>h1+p{order:0}.pd-sec>div:last-child>.srn-own,.pd-sec>div:last-child>div:has(>button){order:1}}
