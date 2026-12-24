@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Zen Room: calm study scenes, sounds and timer | STAT-RN™</title>
-<meta name="description" content="A calm screen to keep open while you study: 14 slow scenes, 12 soft sounds, a breathing guide and a study timer. Nothing to read. Just breathe and study.">
+<meta name="description" content="A calm screen to keep open while you study: 14 slow scenes, nature sounds with soft music, a breathing guide and a study timer. Nothing to read. Just breathe and study.">
 <link rel="canonical" href="https://www.statrneducation.com/zen/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="STAT-RN™">
@@ -2511,6 +2511,16 @@ body.calm{cursor:none}
       cx.textAlign = 'start';
     } }
   ];
+  var LABEL = {
+    'cozy study room': 'Night shift, no call lights', 'tropical lagoon': 'PTO at the lagoon', 'waterfall garden': 'Bolus Falls', 'blossom garden': 'Pink and well perfused',
+    'floating light': 'First light after report', 'ocean at night': 'Sinus rhythm by the sea', 'aurora': 'Northern lights, no alarms', 'starry sky': 'Stars at 0300',
+    'rain on the window': 'Rain on the break room window', 'snowfall': 'Snow day, no clinicals', 'fireflies': 'Fireflies on night shift', 'warm sunset': 'Sunset at shift change',
+    'paper lanterns': 'The lady with the lamps', 'breathe with me': 'Box breathing, nurse approved',
+    'sea cliff': 'Clear breath sounds', 'shoreline bench': 'Bench break, finally', 'moonrise meadow': 'Moonrise after the NCLEX', 'flower hills': 'Full bloom, full pass',
+    'jungle beach': 'Charted and off to the beach', 'golden water': 'Golden hour, vitals stable', 'sunset shore': 'Clocked out at the shore', 'red wall and cat': 'The unit cat on break',
+    'white house': 'Home after a 12', 'stone house by the sea': 'Quiet as a 3 a.m. unit'
+  };
+  function label(sc) { return LABEL[sc.name] || sc.name; }
   var cur = 0, prev = -1, mix = 1, last = performance.now(), off = document.createElement('canvas'), ox = off.getContext('2d');
   function frame(now) {
     var dt = Math.min(.05, (now - last) / 1000); last = now; var t = now / 1000;
@@ -2526,7 +2536,7 @@ body.calm{cursor:none}
   function go(n) {
     n = (n + SCENES.length) % SCENES.length; if (n === cur) return;
     prev = cur; cur = n; mix = 0;
-    sname.textContent = SCENES[cur].name; sname.classList.add('show'); live.textContent = 'Scene: ' + SCENES[cur].name;
+    sname.textContent = label(SCENES[cur]); sname.classList.add('show'); live.textContent = 'Scene: ' + label(SCENES[cur]);
     clearTimeout(nameT); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3200);
     try { localStorage.setItem('statrn-zen-scene', cur); } catch (e) {}
     if (typeof sceneSound === 'function') sceneSound();
@@ -2540,7 +2550,7 @@ body.calm{cursor:none}
 
   /* ---------- Sound (made live with Web Audio; no files) ---------- */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
-  var SOUNDS = [['scene', 'Scene sounds'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
+  var SOUNDS = [['scene', 'Scene sounds + music'], ['scenenat', 'Scene sounds only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
   var sound = 'scene'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
   function noiseBuf(kind) {
     var len = ac.sampleRate * 4, b = ac.createBuffer(2, len, ac.sampleRate);
@@ -2572,8 +2582,8 @@ body.calm{cursor:none}
       drop(); wet.gain.value = .9;
     } else if (kind === 'rain') {
       var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; f.connect(out);
-      var g = ac.createGain(); g.gain.value = .5; g.connect(f); stop.push(loop(noiseBuf('pink'), g));
-      var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000; var g2 = ac.createGain(); g2.gain.value = .07; hp.connect(g2); g2.connect(out); stop.push(loop(noiseBuf('white'), hp));
+      var g = ac.createGain(); g.gain.value = .27; g.connect(f); stop.push(loop(noiseBuf('pink'), g));
+      var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000; var g2 = ac.createGain(); g2.gain.value = .04; hp.connect(g2); g2.connect(out); stop.push(loop(noiseBuf('white'), hp));
       var drip = function () { var o = ac.createOscillator(), e = ac.createGain(), t0 = ac.currentTime; o.frequency.setValueAtTime(R(1800, 3600), t0); o.frequency.exponentialRampToValueAtTime(R(500, 900), t0 + .08); e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime(.04, t0 + .005); e.gain.exponentialRampToValueAtTime(.0001, t0 + .12); o.connect(e); e.connect(out); e.connect(wet); o.start(t0); o.stop(t0 + .15); timers.push(setTimeout(drip, R(60, 420))); };
       drip();
     } else if (kind === 'ocean') {
@@ -2634,9 +2644,9 @@ body.calm{cursor:none}
     } else if (kind === 'crickets') {
       var cn = ac.createBiquadFilter(); cn.type = 'lowpass'; cn.frequency.value = 500; var cng = ac.createGain(); cng.gain.value = .06; cn.connect(cng); cng.connect(out); stop.push(loop(noiseBuf('pink'), cn));
       var trill = function () { var t0 = ac.currentTime, f = R(4200, 5200), o = ac.createOscillator(), e = ac.createGain(), am = ac.createOscillator(), amg = ac.createGain(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null, len = R(.4, 1.4);
-        o.frequency.value = f; am.frequency.value = R(28, 40); amg.gain.value = .5; am.connect(amg); amg.connect(e.gain);
+        o.frequency.value = f; am.frequency.value = R(28, 40); amg.gain.value = .5; var amv = ac.createGain(); amv.gain.value = .5; am.connect(amg); amg.connect(amv.gain);
         e.gain.setValueAtTime(.0001, t0); e.gain.linearRampToValueAtTime(.012, t0 + .05); e.gain.setValueAtTime(.012, t0 + len); e.gain.linearRampToValueAtTime(.0001, t0 + len + .08);
-        o.connect(e); if (pan) { pan.pan.value = R(-.9, .9); e.connect(pan); pan.connect(out); } else e.connect(out);
+        o.connect(e); e.connect(amv); if (pan) { pan.pan.value = R(-.9, .9); amv.connect(pan); pan.connect(out); } else amv.connect(out);
         o.start(t0); am.start(t0); o.stop(t0 + len + .1); am.stop(t0 + len + .1); timers.push(setTimeout(trill, R(250, 1400))); };
       trill(); timers.push(setTimeout(trill, 600));
     } else if (kind === 'lapping') {
@@ -2697,12 +2707,23 @@ body.calm{cursor:none}
   var volEl = document.getElementById('vol');
   try { var vv = localStorage.getItem('statrn-zen-vol'); if (vv !== null) volEl.value = vv; } catch (e) {}
   function vol() { return Math.pow(volEl.value / 100, 2) * 0.9; }
+  /* Soft music under each scene's nature sound (like a calm study album); nature stays in front */
+  var SCENE_MUSIC = {
+    'cozy study room': ['piano', 261.63], 'tropical lagoon': ['harp', 293.66], 'waterfall garden': ['flute', 329.63], 'blossom garden': ['harp', 261.63],
+    'floating light': ['pad', 220], 'ocean at night': ['pad', 196], 'aurora': ['pad', 174.61], 'starry sky': ['piano', 220], 'rain on the window': ['piano', 246.94],
+    'snowfall': ['bowl', 220], 'fireflies': ['harp', 220], 'warm sunset': ['piano', 246.94], 'paper lanterns': ['bowl', 196], 'breathe with me': ['bowl', 174.61],
+    'sea cliff': ['pad', 220], 'shoreline bench': ['piano', 261.63], 'moonrise meadow': ['harp', 246.94], 'flower hills': ['flute', 293.66], 'jungle beach': ['harp', 293.66],
+    'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'red wall and cat': ['piano', 293.66], 'white house': ['flute', 329.63], 'stone house by the sea': ['pad', 196]
+  };
+  var withMusic = true;
+  function sceneMusic() { var m = SCENE_MUSIC[SCENES[cur].name] || ['pad', 220]; return { inst: m[0], root: m[1] }; }
   function sceneKinds() { var k = SCENES[cur].snd; return (k && k.length) ? k : ['drops']; }
   function buildMix(kinds) {
-    var parts = kinds.map(function (k, i) { var p = build(k); p.lv = i ? .65 : 1; return p; });
-    return { kinds: kinds.join(','), out: { gain: { setTargetAtTime: function (v, a, b) { parts.forEach(function (p) { p.out.gain.setTargetAtTime(v * p.lv, a, b); }); } } }, end: function () { parts.forEach(function (p) { p.end(); }); } };
+    var parts = kinds.map(function (k, i) { var p = build(k); p.lv = i ? .65 : 1; return p; }), mu = withMusic ? sceneMusic() : null;
+    if (mu) { var ip = buildInst(mu); ip.lv = .5; parts.push(ip); }
+    return { kinds: kinds.join(',') + (mu ? '|' + mu.inst + mu.root : ''), out: { gain: { setTargetAtTime: function (v, a, b) { parts.forEach(function (p) { p.out.gain.setTargetAtTime(v * p.lv, a, b); }); } } }, end: function () { parts.forEach(function (p) { p.end(); }); } };
   }
-  function sceneSound() { if (!ac || sound !== 'scene') return; var ks = sceneKinds(); if (layer && layer.kinds === ks.join(',')) return; if (layer) layer.end(); layer = buildMix(ks); layer.out.gain.setTargetAtTime(1, ac.currentTime + .3, 2.5); }
+  function sceneSound() { if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return; withMusic = sound === 'scene'; var ks = sceneKinds(), mu = withMusic ? sceneMusic() : null; if (layer && layer.kinds === ks.join(',') + (mu ? '|' + mu.inst + mu.root : '')) return; if (layer) layer.end(); layer = buildMix(ks); layer.out.gain.setTargetAtTime(1, ac.currentTime + .3, 2.5); }
   function setSound(kind) {
     sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
     var sb = document.getElementById('sndbtn'); if (sb) { var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; sb.textContent = 'Sound: ' + (nm ? nm[1] : ''); }
@@ -2710,7 +2731,7 @@ body.calm{cursor:none}
     if (!ac) return;
     clearTimeout(trackTimer); if (instLayer) { instLayer.end(); instLayer = null; } track = -1; var pp = document.getElementById('playp'); if (pp) pp.textContent = 'Play'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (layer) { layer.end(); layer = null; }
-    if (kind === 'scene') { sceneSound(); return; }
+    if (kind === 'scene' || kind === 'scenenat') { sceneSound(); return; }
     if (kind !== 'none') { layer = build(kind); layer.out.gain.setTargetAtTime(1, ac.currentTime + .1, 2.2); }
   }
   function startAudio() {
@@ -2734,7 +2755,7 @@ body.calm{cursor:none}
     started = true; veil.classList.add('gone'); veil.setAttribute('aria-hidden', 'true');
     startAudio();
     setTimeout(function () { veil.style.display = 'none'; hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 6000); document.getElementById('next').focus({ preventScroll: true }); showBar(); }, 3200);
-    setTimeout(function () { sname.textContent = SCENES[cur].name; sname.classList.add('show'); setTimeout(function () { sname.classList.remove('show'); }, 3600); }, 1800);
+    setTimeout(function () { sname.textContent = label(SCENES[cur]); sname.classList.add('show'); setTimeout(function () { sname.classList.remove('show'); }, 3600); }, 1800);
   });
   ['mousemove', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, showBar, { passive: true }); });
   addEventListener('keydown', function (e) { if (!started) return; if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowUp' || e.key === 'PageUp') go(cur - 1); });
