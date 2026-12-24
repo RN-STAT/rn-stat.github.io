@@ -128,7 +128,7 @@ body.calm{cursor:none}
 
   function sky(top, bottom) { var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bottom); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
   var SCENES = [
-    { name: 'cozy study room', snd: ['rain'], draw: function (t, dt) {
+    { name: 'cozy study room', snd: ['crickets', 'wind'], draw: function (t, dt) {
       var s = this.s || (this.s = {}), port = W < H, sp = speed, i, d, L;
       if (!s.noise) {
         s.noise = document.createElement('canvas'); s.noise.width = s.noise.height = 128;
@@ -1281,7 +1281,7 @@ body.calm{cursor:none}
       var nz = document.createElement('canvas'); nz.width = nz.height = 128; var ng = nz.getContext('2d'), id = ng.createImageData(128, 128);
       for (i = 0; i < id.data.length; i += 4) { var v = rnd() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 12; } ng.putImageData(id, 0, 0); s.noise = nz;
     } },
-    { name: 'ocean at night', snd: ['ocean'], draw: function (t, dt) {
+    { name: 'ocean at night', snd: ['ocean'], surge: function (t) { return .5 + .35 * Math.sin(t * .21 * speed) + .15 * Math.sin(t * .47 * speed + 2); }, draw: function (t, dt) {
       var s = this.s || (this.s = {}), key = W + 'x' + H + 'x' + DPR, i, x, y, a, p, c;
       if (s.key !== key) { this.build(s); s.key = key; }
       var hy = s.hy, sh = s.sh, mx = s.mx;
@@ -2278,7 +2278,7 @@ body.calm{cursor:none}
       s.gl = []; for (i = 0; i < 90; i++) s.gl.push({ r: rn(), o: (rn() + rn() + rn() - 1.5) / 1.5, p: rn() * 6.283, f: .5 + rn() * 1.4, a: .3 + rn() * .5 });
       s.mo = []; for (i = 0; i < 18; i++) s.mo.push({ x: rn(), y: .45 + rn() * .3, v: 3 + rn() * 5, p: rn() * 6.283, a: .25 + rn() * .35 });
     } },
-    { name: 'paper lanterns', snd: ['lapping'], draw: function (t, dt) {
+    { name: 'paper lanterns', snd: ['lapping', 'crickets'], draw: function (t, dt) {
       var s = this.s || (this.s = { k: '', L: [], seed: Math.floor(Math.random() * 1e9) });
       var port = W < H, hy = Math.round(H * (port ? .6 : .63)), bx = W * (port ? .64 : .7), by = hy + Math.min(H - hy - 175, (H - hy) * .24), bs = port ? .8 : 1;
       dt = dt || .016;
@@ -2581,6 +2581,8 @@ body.calm{cursor:none}
       stop.push(loop(noiseBuf('brown'), lp));
       var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.07; lg.gain.value = .12; lfo.connect(lg); lg.connect(sw.gain); lfo.start(); stop.push(lfo);
       var lfo2 = ac.createOscillator(), lg2 = ac.createGain(); lfo2.frequency.value = 0.07; lg2.gain.value = 260; lfo2.connect(lg2); lg2.connect(lp.frequency); lfo2.start(); stop.push(lfo2);
+      var follow = function () { var sc = SCENES[cur]; if (sc && sc.surge) { var v = Math.max(0, Math.min(1, sc.surge(performance.now() / 1000))), t0 = ac.currentTime; lg.gain.setTargetAtTime(0, t0, .5); lg2.gain.setTargetAtTime(0, t0, .5); sw.gain.setTargetAtTime(.17 + .2 * v, t0, .35); lp.frequency.setTargetAtTime(480 + 620 * v, t0, .35); } else { lg.gain.value = .12; lg2.gain.value = 260; } timers[fi] = setTimeout(follow, 120); }, fi = timers.length;
+      follow();
     } else if (kind === 'pad') {
       var chords = [[130.81, 196, 246.94, 329.63], [110, 164.81, 220, 277.18], [146.83, 220, 261.63, 349.23], [123.47, 185, 246.94, 311.13]], ci = 0;
       var voices = [];
