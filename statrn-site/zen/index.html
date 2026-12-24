@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Zen Room: calm study scenes, sounds and timer | STAT-RN™</title>
+<meta name="description" content="A calm screen to keep open while you study: 10 slow scenes, 12 soft sounds, a breathing guide and a study timer. Nothing to read. Just breathe and study.">
+<link rel="canonical" href="https://www.statrneducation.com/zen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STAT-RN™">
+<meta property="og:title" content="Zen Room | STAT-RN™">
+<meta property="og:description" content="A calm screen to keep open while you study: slow moving scenes and soft sounds. Nothing to read.">
+<meta property="og:url" content="https://www.statrneducation.com/zen/">
+<meta property="og:image" content="https://www.statrneducation.com/media/hero-poster2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F1B2D">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
+<link rel="preload" href="../fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css?v=aba330e563">
+<script defer src="../js/analytics.js?v=0d0f461d2f"></script>
+<style>
+html,body{margin:0;height:100%;background:#0B1422;color:#EAF0F7;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+#sky{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;transition:opacity 3.2s ease,filter 3.2s ease,transform 3.2s ease;z-index:3;background:radial-gradient(ellipse at center,rgba(11,20,34,.35),rgba(11,20,34,.82))}
+.veil.gone{opacity:0;filter:blur(14px);transform:scale(1.04);pointer-events:none}
+.card{max-width:560px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center}
+.brand{margin:0;font-size:13px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:#9FB0C6}
+.brand .srn-d{color:#FF8A9A}
+h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(34px,6vw,54px);line-height:1.1;letter-spacing:-.5px;color:#F4F7FB}
+.lead{margin:0;font-size:18px;line-height:1.6;color:#C3CFDD}
+.pick{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(234,240,247,.28);background:rgba(234,240,247,.06);color:#EAF0F7;font:inherit;font-size:15px;cursor:pointer;transition:background .4s,border-color .4s}
+.chip[aria-pressed="true"]{background:rgba(234,240,247,.2);border-color:rgba(234,240,247,.7)}
+.begin{min-height:56px;padding:0 34px;border-radius:999px;border:0;background:#EAF0F7;color:#0F1B2D;font:inherit;font-size:18px;font-weight:600;cursor:pointer;box-shadow:0 0 0 0 rgba(234,240,247,.4);animation:breathe 5.5s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 16px rgba(234,240,247,0)}}
+.small{margin:0;font-size:14px;color:#8FA1B8}
+.small a{color:#C3CFDD}
+.bar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;padding:10px 14px;border-radius:999px;background:rgba(11,20,34,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(234,240,247,.14);z-index:4;opacity:0;transition:opacity 1.6s ease;pointer-events:none;max-width:calc(100vw - 32px);box-sizing:border-box}
+.bar.show{opacity:1;pointer-events:auto}
+.bar #pick2{flex-basis:100%;justify-content:center}
+.bar .chip{min-height:40px;font-size:14px;padding:0 13px}
+.bar label{display:flex;align-items:center;gap:8px;font-size:14px;color:#C3CFDD;padding:0 6px}
+.bar input[type=range]{width:110px;accent-color:#EAF0F7}
+.clock{position:fixed;left:22px;top:20px;font-family:'Space Grotesk',sans-serif;font-size:18px;letter-spacing:1px;color:rgba(234,240,247,.6);z-index:4}
+.sname{position:fixed;left:0;right:0;top:34%;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:22px;letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);opacity:0;transition:opacity 2.4s ease;z-index:2;pointer-events:none}
+.sname.show{opacity:1}
+.hint{position:fixed;right:22px;top:22px;font-size:13px;color:rgba(234,240,247,.55);z-index:4;opacity:0;transition:opacity 1.6s}
+.hint.show{opacity:1}
+body.calm{cursor:none}
+.phone{display:none;margin:0;font-size:15px;color:#FFD84D}@media (max-width:700px){.phone{display:block}}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:640px){.bar{border-radius:20px;bottom:12px}.bar input[type=range]{width:80px}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="sname" id="sname" aria-hidden="true"></div>
+<div class="clock" id="clock" aria-live="off"></div>
+
+<main class="veil" id="veil">
+<div class="card">
+<p class="brand">STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup> · zen room</p>
+<h1>Breathe. Then study.</h1>
+<p class="lead">Leave this open on a second screen or tab while you work. 10 slow scenes, 12 soft sounds, a breathing guide and a study timer. Nothing to read. Scroll to drift to a new scene.</p>
+<div class="pick" role="group" aria-label="Choose a sound" id="pick1"></div>
+<p class="phone">On a phone? Turn on Do Not Disturb first, so only calm comes through.</p>
+<button type="button" class="begin" id="begin">Begin</button>
+<p class="small">Sound is made live on your device. No ads, no sign-up. Press Esc or move the mouse for controls. <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>
+</div>
+</main>
+
+<div class="hint" id="hint">Scroll to drift · Esc for controls</div>
+<div class="bar" id="bar" role="toolbar" aria-label="Zen controls">
+<div class="pick" role="group" aria-label="Sound" id="pick2" hidden></div>
+<button type="button" class="chip" id="sndbtn" aria-expanded="false" aria-controls="pick2">Sound: Water drops</button>
+<label>Volume <input type="range" id="vol" min="0" max="100" value="55" aria-label="Volume"></label>
+<button type="button" class="chip" id="next">Next scene</button>
+<button type="button" class="chip" id="timer" aria-label="Study timer">Timer: off</button>
+<button type="button" class="chip" id="full">Full screen</button>
+<a class="chip" id="exit" href="../" style="display:inline-flex;align-items:center;text-decoration:none">Leave</a>
+</div>
+<p class="sr" aria-live="polite" id="live"></p>
+
+<script>
+(function () {
+  'use strict';
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cv = document.getElementById('sky'), cx = cv.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function size() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  addEventListener('resize', size); size();
+  var R = function (a, b) { return a + Math.random() * (b - a); };
+  var speed = RM ? 0.25 : 1;
+
+  /* ---------- Scenes (all drawn in code) ---------- */
+  var orbs = [], stars = [], drops = [], streaks = [];
+  for (var i = 0; i < 46; i++) orbs.push({ x: Math.random(), y: Math.random(), r: R(18, 90), vx: R(-.006, .006), vy: R(-.01, -.002), h: R(190, 260), a: R(.05, .16), p: R(0, 6.28) });
+  for (i = 0; i < 260; i++) stars.push({ x: Math.random(), y: Math.random() * .85, r: R(.3, 1.6), p: R(0, 6.28), s: R(.3, 1.2) });
+  for (i = 0; i < 140; i++) drops.push({ x: Math.random(), y: Math.random(), r: R(1.5, 4.5), v: R(.02, .09), stick: R(0, 1) });
+  var flakes = [], flies = [], clouds = [];
+  for (i = 0; i < 180; i++) flakes.push({ x: Math.random(), y: Math.random(), r: R(1, 3.4), v: R(.08, .2), a: R(.4, .9), p: R(0, 6.28) });
+  for (i = 0; i < 45; i++) flies.push({ x: Math.random(), y: R(.4, .95), p: R(0, 6.28), s: R(.4, 1.1) });
+  for (i = 0; i < 9; i++) clouds.push({ x: Math.random(), y: R(.15, .55), w: R(120, 300), v: R(.4, 1.2), a: R(.12, .3) });
+  for (i = 0; i < 90; i++) streaks.push({ x: Math.random(), y: Math.random(), l: R(12, 30), v: R(.4, .9) });
+
+  function sky(top, bottom) { var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bottom); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+  var SCENES = [
+    { name: 'floating light', draw: function (t, dt) {
+      sky('#0D1A2E', '#1B2A44');
+      cx.globalCompositeOperation = 'lighter';
+      orbs.forEach(function (o) {
+        o.x += o.vx * dt * speed; o.y += o.vy * dt * speed; if (o.y < -0.2) { o.y = 1.2; o.x = Math.random(); } if (o.x < -.2) o.x = 1.2; if (o.x > 1.2) o.x = -.2;
+        var a = o.a * (0.75 + 0.25 * Math.sin(t * .4 + o.p)), x = o.x * W, y = o.y * H, g = cx.createRadialGradient(x, y, 0, x, y, o.r);
+        g.addColorStop(0, 'hsla(' + o.h + ',70%,78%,' + a + ')'); g.addColorStop(1, 'hsla(' + o.h + ',70%,60%,0)');
+        cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, o.r, 0, 6.283); cx.fill();
+      });
+      cx.globalCompositeOperation = 'source-over';
+    } },
+    { name: 'ocean at night', draw: function (t) {
+      sky('#0A1626', '#233552');
+      var mx = W * .72, my = H * .26, g = cx.createRadialGradient(mx, my, 0, mx, my, H * .22);
+      g.addColorStop(0, 'rgba(244,240,226,.95)'); g.addColorStop(.12, 'rgba(244,240,226,.9)'); g.addColorStop(.13, 'rgba(244,240,226,.18)'); g.addColorStop(1, 'rgba(244,240,226,0)');
+      cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      for (var k = 0; k < 7; k++) {
+        var base = H * (.56 + k * .065), amp = 6 + k * 4, f = .004 - k * .0002, sp = (.25 + k * .08) * speed;
+        cx.beginPath(); cx.moveTo(0, H);
+        for (var x = 0; x <= W; x += 8) cx.lineTo(x, base + Math.sin(x * f + t * sp + k) * amp + Math.sin(x * f * 2.3 - t * sp * .7) * amp * .4);
+        cx.lineTo(W, H); cx.closePath();
+        cx.fillStyle = 'rgba(' + (20 + k * 6) + ',' + (44 + k * 9) + ',' + (78 + k * 10) + ',.55)'; cx.fill();
+      }
+      cx.globalCompositeOperation = 'lighter';
+      for (var j = 0; j < 40; j++) { var yy = H * .58 + j * 7, w = (40 - j) * 2.2 * (0.7 + 0.3 * Math.sin(t * 1.3 * speed + j)); cx.fillStyle = 'rgba(244,240,226,' + (0.05 + 0.04 * Math.sin(t * speed + j * 1.7)) + ')'; cx.fillRect(mx - w / 2, yy, w, 2); }
+      cx.globalCompositeOperation = 'source-over';
+    } },
+    { name: 'aurora', draw: function (t) {
+      sky('#061019', '#10233A');
+      stars.forEach(function (s, n) { if (n % 3) return; cx.fillStyle = 'rgba(234,240,247,' + (0.25 + 0.2 * Math.sin(t * s.s + s.p)) + ')'; cx.fillRect(s.x * W, s.y * H * .7, s.r, s.r); });
+      cx.globalCompositeOperation = 'lighter';
+      var bands = [[150, .5], [175, .38], [205, .3], [280, .18]];
+      bands.forEach(function (b, k) {
+        for (var x = 0; x <= W; x += 6) {
+          var y = H * (.32 + k * .05) + Math.sin(x * .003 + t * .18 * speed + k * 1.3) * H * .07 + Math.sin(x * .0071 - t * .11 * speed) * H * .03;
+          var h = H * (.18 + .08 * Math.sin(x * .002 + t * .2 * speed + k)), g = cx.createLinearGradient(0, y - h, 0, y + 20);
+          g.addColorStop(0, 'hsla(' + b[0] + ',80%,60%,0)'); g.addColorStop(.7, 'hsla(' + b[0] + ',80%,62%,' + b[1] * .16 + ')'); g.addColorStop(1, 'hsla(' + b[0] + ',80%,70%,0)');
+          cx.fillStyle = g; cx.fillRect(x, y - h, 7, h + 20);
+        }
+      });
+      cx.globalCompositeOperation = 'source-over';
+      cx.fillStyle = '#050C14'; cx.beginPath(); cx.moveTo(0, H);
+      for (var x2 = 0; x2 <= W; x2 += 20) cx.lineTo(x2, H * .86 - Math.abs(Math.sin(x2 * .004)) * H * .08 - Math.sin(x2 * .013) * 10);
+      cx.lineTo(W, H); cx.fill();
+    } },
+    { name: 'starry sky', draw: function (t) {
+      sky('#050A14', '#16243B');
+      stars.forEach(function (s) {
+        var a = .35 + .45 * (0.5 + 0.5 * Math.sin(t * s.s * speed + s.p));
+        cx.fillStyle = 'rgba(240,244,250,' + a + ')'; cx.beginPath(); cx.arc((s.x * W + t * 2 * speed) % W, s.y * H, s.r, 0, 6.283); cx.fill();
+      });
+      var g = cx.createLinearGradient(0, H * .8, 0, H); g.addColorStop(0, 'rgba(36,52,80,0)'); g.addColorStop(1, 'rgba(36,52,80,.6)'); cx.fillStyle = g; cx.fillRect(0, H * .8, W, H * .2);
+    } },
+    { name: 'rain on the window', draw: function (t, dt) {
+      sky('#16222F', '#2A3A4C');
+      cx.globalCompositeOperation = 'lighter';
+      for (var k = 0; k < 7; k++) { var x = W * ((k * .17 + .05) % 1), y = H * (.55 + .05 * (k % 3)), r = 60 + k * 18, g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, k % 2 ? 'rgba(255,196,120,.16)' : 'rgba(150,190,255,.12)'); g.addColorStop(1, 'rgba(0,0,0,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, r, 0, 6.283); cx.fill(); }
+      cx.globalCompositeOperation = 'source-over';
+      cx.strokeStyle = 'rgba(200,215,230,.12)'; cx.lineWidth = 1;
+      streaks.forEach(function (s) { s.y += s.v * dt * speed * .9; if (s.y > 1.05) { s.y = -.05; s.x = Math.random(); } cx.beginPath(); cx.moveTo(s.x * W, s.y * H); cx.lineTo(s.x * W - 2, s.y * H + s.l); cx.stroke(); });
+      drops.forEach(function (d) {
+        if (d.stick > .985) { d.y += d.v * dt * speed * .25; } d.stick = d.stick > .985 ? d.stick : Math.min(1, d.stick + R(0, .0016) * dt * 60 * speed);
+        if (d.y > 1.05) { d.y = -.02; d.x = Math.random(); d.stick = R(0, .6); }
+        var x = d.x * W, y = d.y * H; cx.fillStyle = 'rgba(220,232,244,.18)'; cx.beginPath(); cx.ellipse(x, y, d.r * .8, d.r, 0, 0, 6.283); cx.fill();
+        cx.fillStyle = 'rgba(255,255,255,.35)'; cx.beginPath(); cx.arc(x - d.r * .3, y - d.r * .35, d.r * .25, 0, 6.283); cx.fill();
+      });
+    } },
+    { name: 'snowfall', draw: function (t, dt) {
+      sky('#1A2436', '#3A4A63');
+      flakes.forEach(function (f) { f.y += f.v * dt * speed * .25; f.x += Math.sin(t * .5 + f.p) * .0004 * speed; if (f.y > 1.03) { f.y = -.03; f.x = Math.random(); }
+        cx.fillStyle = 'rgba(245,248,252,' + f.a + ')'; cx.beginPath(); cx.arc(f.x * W, f.y * H, f.r, 0, 6.283); cx.fill(); });
+      cx.fillStyle = 'rgba(230,236,245,.9)'; cx.beginPath(); cx.moveTo(0, H);
+      for (var x = 0; x <= W; x += 16) cx.lineTo(x, H * .9 - Math.sin(x * .004) * 18 - Math.sin(x * .011) * 8); cx.lineTo(W, H); cx.fill();
+    } },
+    { name: 'fireflies', draw: function (t, dt) {
+      sky('#07140F', '#12261C');
+      cx.fillStyle = '#04100A';
+      for (var k = 0; k < 9; k++) { var bx = W * (k / 8), bw = W * .07; cx.beginPath(); cx.moveTo(bx - bw, H); cx.lineTo(bx, H * (.35 + (k % 3) * .08)); cx.lineTo(bx + bw, H); cx.fill(); }
+      cx.globalCompositeOperation = 'lighter';
+      flies.forEach(function (f) { f.x += Math.sin(t * .3 + f.p) * .0007 * speed; f.y += Math.cos(t * .23 + f.p) * .0005 * speed;
+        var a = Math.max(0, Math.sin(t * f.s * speed + f.p)) * .9, x = f.x * W, y = f.y * H, g = cx.createRadialGradient(x, y, 0, x, y, 14);
+        g.addColorStop(0, 'rgba(230,255,150,' + a + ')'); g.addColorStop(1, 'rgba(230,255,150,0)'); cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, 14, 0, 6.283); cx.fill(); });
+      cx.globalCompositeOperation = 'source-over';
+    } },
+    { name: 'warm sunset', draw: function (t) {
+      var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2B2350'); g.addColorStop(.5, '#B5577A'); g.addColorStop(.75, '#F2A365'); g.addColorStop(1, '#F6D2A0'); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      var sy = H * (.7 + .02 * Math.sin(t * .05)); cx.fillStyle = 'rgba(255,230,180,.85)'; cx.beginPath(); cx.arc(W * .5, sy, H * .09, 0, 6.283); cx.fill();
+      clouds.forEach(function (c) { var x = ((c.x * W + t * c.v * 12 * speed) % (W + 400)) - 200; cx.fillStyle = 'rgba(255,235,225,' + c.a + ')'; cx.beginPath(); cx.ellipse(x, c.y * H, c.w, c.w * .22, 0, 0, 6.283); cx.fill(); });
+      cx.fillStyle = 'rgba(40,30,60,.75)'; cx.fillRect(0, H * .82, W, H * .18);
+    } },
+    { name: 'soft glow', draw: function (t) {
+      sky('#1C1430', '#2A1E44');
+      cx.globalCompositeOperation = 'lighter';
+      for (var k = 0; k < 6; k++) { var x = W * (.5 + .32 * Math.sin(t * .05 * speed * (k + 1) + k)), y = H * (.5 + .3 * Math.cos(t * .043 * speed * (k + 2) + k * 2)), r = Math.min(W, H) * (.25 + .05 * k), gg = cx.createRadialGradient(x, y, 0, x, y, r);
+        gg.addColorStop(0, 'hsla(' + (260 + k * 25) + ',70%,62%,.22)'); gg.addColorStop(1, 'hsla(' + (260 + k * 25) + ',70%,50%,0)'); cx.fillStyle = gg; cx.fillRect(0, 0, W, H); }
+      cx.globalCompositeOperation = 'source-over';
+    } },
+    { name: 'breathe with me', draw: function (t) {
+      sky('#0F1B2D', '#1E3350');
+      var c = (t % 16), r0 = Math.min(W, H) * .1, r1 = Math.min(W, H) * .26, r, word;
+      if (c < 4) { r = r0 + (r1 - r0) * (c / 4); word = 'breathe in'; } else if (c < 8) { r = r1; word = 'hold'; } else if (c < 12) { r = r1 - (r1 - r0) * ((c - 8) / 4); word = 'breathe out'; } else { r = r0; word = 'hold'; }
+      var g = cx.createRadialGradient(W / 2, H / 2, r * .2, W / 2, H / 2, r); g.addColorStop(0, 'rgba(191,215,255,.5)'); g.addColorStop(1, 'rgba(191,215,255,.06)');
+      cx.fillStyle = g; cx.beginPath(); cx.arc(W / 2, H / 2, r, 0, 6.283); cx.fill(); cx.strokeStyle = 'rgba(234,240,247,.5)'; cx.lineWidth = 2; cx.stroke();
+      cx.fillStyle = 'rgba(234,240,247,.85)'; cx.font = '600 22px "Space Grotesk", sans-serif'; cx.textAlign = 'center'; cx.fillText(word, W / 2, H / 2 + 8);
+      cx.font = '15px Inter, sans-serif'; cx.fillStyle = 'rgba(234,240,247,.55)'; cx.fillText('box breathing: 4 in, 4 hold, 4 out, 4 hold', W / 2, H / 2 + r1 + 48);
+    } }
+  ];
+  var cur = 0, prev = -1, mix = 1, last = performance.now(), off = document.createElement('canvas'), ox = off.getContext('2d');
+  function frame(now) {
+    var dt = Math.min(.05, (now - last) / 1000); last = now; var t = now / 1000;
+    if (prev >= 0 && mix < 1) {
+      off.width = cv.width; off.height = cv.height; var save = cx; cx = ox; cx.setTransform(DPR, 0, 0, DPR, 0, 0); SCENES[prev].draw(t, dt); cx = save;
+      SCENES[cur].draw(t, dt); cx.save(); cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1 - mix; cx.drawImage(off, 0, 0); cx.restore();
+      mix = Math.min(1, mix + dt / 3.5);
+    } else SCENES[cur].draw(t, dt);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  var sname = document.getElementById('sname'), live = document.getElementById('live'), nameT;
+  function go(n) {
+    n = (n + SCENES.length) % SCENES.length; if (n === cur) return;
+    prev = cur; cur = n; mix = 0;
+    sname.textContent = SCENES[cur].name; sname.classList.add('show'); live.textContent = 'Scene: ' + SCENES[cur].name;
+    clearTimeout(nameT); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3200);
+    try { localStorage.setItem('statrn-zen-scene', cur); } catch (e) {}
+  }
+  try { var s0 = +localStorage.getItem('statrn-zen-scene'); if (s0 > 0 && s0 < SCENES.length) cur = s0; } catch (e) {}
+  var wheelLock = 0;
+  addEventListener('wheel', function (e) { if (!started) return; var n = Date.now(); if (n < wheelLock || Math.abs(e.deltaY) < 12) return; wheelLock = n + 1800; go(cur + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+  var ty = null;
+  addEventListener('touchstart', function (e) { ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', function (e) { if (!started || ty === null) return; var d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 50) go(cur + (d > 0 ? 1 : -1)); ty = null; }, { passive: true });
+
+  /* ---------- Sound (made live with Web Audio; no files) ---------- */
+  var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
+  var SOUNDS = [['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
+  var sound = 'drops'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
+  function noiseBuf(kind) {
+    var len = ac.sampleRate * 4, b = ac.createBuffer(2, len, ac.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch), last = 0; for (var n = 0; n < len; n++) { var w = Math.random() * 2 - 1; if (kind === 'brown') { last = (last + 0.02 * w) / 1.02; d[n] = last * 3.2; } else if (kind === 'pink') { last = 0.97 * last + 0.03 * w; d[n] = (last * 2.5 + w * .15); } else d[n] = w; } }
+    return b;
+  }
+  function reverb() {
+    var len = ac.sampleRate * 4.5, b = ac.createBuffer(2, len, ac.sampleRate);
+    for (var ch = 0; ch < 2; ch++) { var d = b.getChannelData(ch); for (var n = 0; n < len; n++) d[n] = (Math.random() * 2 - 1) * Math.pow(1 - n / len, 3); }
+    var c = ac.createConvolver(); c.buffer = b; return c;
+  }
+  var clickBuf;
+  function loop(buf, dest) { var s = ac.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(dest); s.start(); return s; }
+  function build(kind) {
+    var out = ac.createGain(); out.gain.value = 0; out.connect(master); var stop = [], timers = [];
+    var wet = ac.createGain(); wet.gain.value = .35; wet.connect(verb);
+    if (kind === 'drops') {
+      var padC = [130.81, 196, 261.63, 329.63];
+      padC.forEach(function (f, k) { var o = ac.createOscillator(), g0 = ac.createGain(); o.type = 'sine'; o.frequency.value = f; o.detune.value = k * 3; g0.gain.value = .018; o.connect(g0); g0.connect(out); g0.connect(wet); o.start(); stop.push(o); });
+      var plinkLfo = ac.createOscillator(); plinkLfo.frequency.value = .05; plinkLfo.start(); stop.push(plinkLfo);
+      var drop = function () { var t0 = ac.currentTime, f0 = [523.25, 587.33, 659.25, 783.99, 880, 1046.5][Math.floor(Math.random() * 6)] * R(.98, 1.02);
+        var o = ac.createOscillator(), e = ac.createGain(), pan = ac.createStereoPanner ? ac.createStereoPanner() : null;
+        o.type = 'sine'; o.frequency.setValueAtTime(f0 * .7, t0); o.frequency.exponentialRampToValueAtTime(f0, t0 + .035);
+        e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime(.09, t0 + .008); e.gain.exponentialRampToValueAtTime(.0001, t0 + R(.5, 1.1));
+        o.connect(e); if (pan) { pan.pan.value = R(-.7, .7); e.connect(pan); pan.connect(out); pan.connect(wet); } else { e.connect(out); e.connect(wet); }
+        o.start(t0); o.stop(t0 + 1.2);
+        if (Math.random() < .35) { var r2 = ac.createOscillator(), e2 = ac.createGain(), t1 = t0 + R(.12, .25); r2.frequency.setValueAtTime(f0 * 1.5 * .7, t1); r2.frequency.exponentialRampToValueAtTime(f0 * 1.5, t1 + .03); e2.gain.setValueAtTime(.0001, t1); e2.gain.exponentialRampToValueAtTime(.03, t1 + .006); e2.gain.exponentialRampToValueAtTime(.0001, t1 + .4); r2.connect(e2); e2.connect(wet); e2.connect(out); r2.start(t1); r2.stop(t1 + .5); }
+        timers.push(setTimeout(drop, R(700, 2600))); };
+      drop(); wet.gain.value = .9;
+    } else if (kind === 'rain') {
+      var f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; f.connect(out);
+      var g = ac.createGain(); g.gain.value = .5; g.connect(f); stop.push(loop(noiseBuf('pink'), g));
+      var hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 3000; var g2 = ac.createGain(); g2.gain.value = .07; hp.connect(g2); g2.connect(out); stop.push(loop(noiseBuf('white'), hp));
+      var drip = function () { var o = ac.createOscillator(), e = ac.createGain(), t0 = ac.currentTime; o.frequency.setValueAtTime(R(1800, 3600), t0); o.frequency.exponentialRampToValueAtTime(R(500, 900), t0 + .08); e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime(.04, t0 + .005); e.gain.exponentialRampToValueAtTime(.0001, t0 + .12); o.connect(e); e.connect(out); e.connect(wet); o.start(t0); o.stop(t0 + .15); timers.push(setTimeout(drip, R(60, 420))); };
+      drip();
+    } else if (kind === 'ocean') {
+      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 700; var sw = ac.createGain(); sw.gain.value = .2; lp.connect(sw); sw.connect(out); sw.connect(wet);
+      stop.push(loop(noiseBuf('brown'), lp));
+      var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 0.085; lg.gain.value = .55; lfo.connect(lg); lg.connect(sw.gain); lfo.start(); stop.push(lfo);
+      var lfo2 = ac.createOscillator(), lg2 = ac.createGain(); lfo2.frequency.value = 0.085; lg2.gain.value = 500; lfo2.connect(lg2); lg2.connect(lp.frequency); lfo2.start(); stop.push(lfo2);
+    } else if (kind === 'pad') {
+      var chords = [[130.81, 196, 246.94, 329.63], [110, 164.81, 220, 277.18], [146.83, 220, 261.63, 349.23], [123.47, 185, 246.94, 311.13]], ci = 0;
+      var voices = [];
+      for (var v = 0; v < 4; v++) { var o1 = ac.createOscillator(), o2 = ac.createOscillator(), vg = ac.createGain(); o1.type = 'sine'; o2.type = 'triangle'; o2.detune.value = 7; vg.gain.value = .045; o1.connect(vg); o2.connect(vg); vg.connect(out); vg.connect(wet); o1.start(); o2.start(); stop.push(o1, o2); voices.push([o1, o2]); }
+      var setC = function () { var c = chords[ci++ % chords.length], t0 = ac.currentTime; voices.forEach(function (p, k) { p[0].frequency.setTargetAtTime(c[k], t0, 2.5); p[1].frequency.setTargetAtTime(c[k] * 2, t0, 2.5); }); timers.push(setTimeout(setC, 12000)); };
+      setC(); wet.gain.value = .6;
+    } else if (kind === 'bowls') {
+      var hum = ac.createOscillator(), hg = ac.createGain(); hum.frequency.value = 110; hg.gain.value = .015; hum.connect(hg); hg.connect(out); hum.start(); stop.push(hum);
+      var ring = function () { var base = [196, 220, 261.63, 293.66, 329.63][Math.floor(Math.random() * 5)], t0 = ac.currentTime;
+        [1, 2.76, 5.4].forEach(function (m, k) { var o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = base * m; o.detune.value = R(-4, 4); e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime([.09, .035, .012][k], t0 + .04); e.gain.exponentialRampToValueAtTime(.0001, t0 + [9, 6, 3.5][k]); o.connect(e); e.connect(out); e.connect(wet); o.start(t0); o.stop(t0 + 9.5); });
+        timers.push(setTimeout(ring, R(7000, 13000))); };
+      timers.push(setTimeout(ring, 600)); wet.gain.value = .7;
+    } else if (kind === 'focus') {
+      var lp2 = ac.createBiquadFilter(); lp2.type = 'lowpass'; lp2.frequency.value = 900; var fg = ac.createGain(); fg.gain.value = .55; lp2.connect(fg); fg.connect(out); stop.push(loop(noiseBuf('brown'), lp2));
+    } else if (kind === 'stream') {
+      var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = .6; var sg = ac.createGain(); sg.gain.value = .5; bp.connect(sg); sg.connect(out); stop.push(loop(noiseBuf('pink'), bp));
+      var bub = function () { var o = ac.createOscillator(), e = ac.createGain(), t0 = ac.currentTime, f0 = R(300, 900); o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f0 * 1.8, t0 + .06); e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime(.03, t0 + .01); e.gain.exponentialRampToValueAtTime(.0001, t0 + .07); o.connect(e); e.connect(out); o.start(t0); o.stop(t0 + .08); timers.push(setTimeout(bub, R(40, 260))); };
+      bub();
+    } else if (kind === 'fire') {
+      var lpf = ac.createBiquadFilter(); lpf.type = 'lowpass'; lpf.frequency.value = 500; var fg2 = ac.createGain(); fg2.gain.value = .5; lpf.connect(fg2); fg2.connect(out); stop.push(loop(noiseBuf('brown'), lpf));
+      var cr = function () { var s = ac.createBufferSource(), e = ac.createGain(), hp2 = ac.createBiquadFilter(), t0 = ac.currentTime; s.buffer = clickBuf; hp2.type = 'highpass'; hp2.frequency.value = R(1200, 3000); e.gain.value = R(.05, .2); s.connect(hp2); hp2.connect(e); e.connect(out); s.start(t0); timers.push(setTimeout(cr, R(30, 500))); };
+      cr();
+    } else if (kind === 'wind') {
+      var wf = ac.createBiquadFilter(); wf.type = 'bandpass'; wf.frequency.value = 500; wf.Q.value = 1.2; var wg = ac.createGain(); wg.gain.value = .35; wf.connect(wg); wg.connect(out); wg.connect(wet); stop.push(loop(noiseBuf('pink'), wf));
+      var wl = ac.createOscillator(), wlg = ac.createGain(); wl.frequency.value = .05; wlg.gain.value = 300; wl.connect(wlg); wlg.connect(wf.frequency); wl.start(); stop.push(wl);
+      var wl2 = ac.createOscillator(), wlg2 = ac.createGain(); wl2.frequency.value = .07; wlg2.gain.value = .25; wl2.connect(wlg2); wlg2.connect(wg.gain); wl2.start(); stop.push(wl2);
+    } else if (kind === 'chimes' || kind === 'piano') {
+      var scale = kind === 'chimes' ? [1046.5, 1174.7, 1318.5, 1568, 1760, 2093] : [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25];
+      var note = function () { var f = scale[Math.floor(Math.random() * scale.length)], t0 = ac.currentTime, len = kind === 'chimes' ? 5 : 3.5;
+        [1, 2, 3].forEach(function (m, k) { var o = ac.createOscillator(), e = ac.createGain(); o.type = 'sine'; o.frequency.value = f * (kind === 'chimes' ? [1, 2.76, 5.4][k] : m); e.gain.setValueAtTime(.0001, t0); e.gain.exponentialRampToValueAtTime([.06, .02, .008][k], t0 + .01); e.gain.exponentialRampToValueAtTime(.0001, t0 + len / (k + 1)); o.connect(e); e.connect(out); e.connect(wet); o.start(t0); o.stop(t0 + len); });
+        timers.push(setTimeout(note, kind === 'chimes' ? R(900, 3800) : R(1400, 3200))); };
+      note(); wet.gain.value = .7;
+    } else if (kind === 'birds') {
+      var amb = ac.createBiquadFilter(); amb.type = 'lowpass'; amb.frequency.value = 600; var ag = ac.createGain(); ag.gain.value = .12; amb.connect(ag); ag.connect(out); stop.push(loop(noiseBuf('pink'), amb));
+      var chirp = function () { var t0 = ac.currentTime, n = Math.floor(R(2, 6)), base = R(2500, 4200);
+        for (var q = 0; q < n; q++) { var o = ac.createOscillator(), e = ac.createGain(), s0 = t0 + q * R(.08, .16); o.frequency.setValueAtTime(base, s0); o.frequency.exponentialRampToValueAtTime(base * R(1.2, 1.6), s0 + .05); e.gain.setValueAtTime(.0001, s0); e.gain.exponentialRampToValueAtTime(.025, s0 + .01); e.gain.exponentialRampToValueAtTime(.0001, s0 + .07); o.connect(e); e.connect(out); e.connect(wet); o.start(s0); o.stop(s0 + .08); }
+        timers.push(setTimeout(chirp, R(1500, 6000))); };
+      timers.push(setTimeout(chirp, 500));
+    }
+    return { out: out, end: function () { timers.forEach(clearTimeout); var t0 = ac.currentTime; out.gain.cancelScheduledValues(t0); out.gain.setTargetAtTime(0, t0, 1.2); setTimeout(function () { stop.forEach(function (s) { try { s.stop(); } catch (e) {} }); out.disconnect(); }, 5000); } };
+  }
+  var volEl = document.getElementById('vol');
+  try { var vv = localStorage.getItem('statrn-zen-vol'); if (vv !== null) volEl.value = vv; } catch (e) {}
+  function vol() { return Math.pow(volEl.value / 100, 2) * 0.9; }
+  function setSound(kind) {
+    sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
+    var sb = document.getElementById('sndbtn'); if (sb) { var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; sb.textContent = 'Sound: ' + (nm ? nm[1] : ''); }
+    document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
+    if (!ac) return;
+    if (layer) { layer.end(); layer = null; }
+    if (kind !== 'none') { layer = build(kind); layer.out.gain.setTargetAtTime(1, ac.currentTime + .1, 2.2); }
+  }
+  function startAudio() {
+    if (!AC) return;
+    ac = ac || new AC(); if (ac.state === 'suspended') ac.resume();
+    if (!clickBuf) { clickBuf = ac.createBuffer(1, 400, ac.sampleRate); var cd = clickBuf.getChannelData(0); for (var z = 0; z < 400; z++) cd[z] = (Math.random() * 2 - 1) * Math.pow(1 - z / 400, 4); }
+    if (!master) { master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); verb = reverb(); var vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(master); }
+    master.gain.setTargetAtTime(vol(), ac.currentTime, 1.5);
+    setSound(sound);
+  }
+  volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol(), ac.currentTime, .2); });
+  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; b.addEventListener('click', function () { setSound(s[0]); }); box.appendChild(b); }); });
+
+  /* Start the droplets as the Zen Room opens, where the browser allows it */
+  if (AC) { try { var probe = new AC(); if (probe.state === 'running') { ac = probe; startAudio(); } else { probe.close && probe.close(); } } catch (e) {} }
+
+  /* ---------- The calm fade ---------- */
+  var started = false, veil = document.getElementById('veil'), bar = document.getElementById('bar'), hint = document.getElementById('hint'), idle;
+  function showBar() { if (!started) return; bar.classList.add('show'); document.body.classList.remove('calm'); clearTimeout(idle); idle = setTimeout(function () { if (bar.contains(document.activeElement)) return; bar.classList.remove('show'); document.body.classList.add('calm'); }, 3500); }
+  document.getElementById('begin').addEventListener('click', function () {
+    started = true; veil.classList.add('gone'); veil.setAttribute('aria-hidden', 'true');
+    startAudio();
+    setTimeout(function () { veil.style.display = 'none'; hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 6000); document.getElementById('next').focus({ preventScroll: true }); showBar(); }, 3200);
+    setTimeout(function () { sname.textContent = SCENES[cur].name; sname.classList.add('show'); setTimeout(function () { sname.classList.remove('show'); }, 3600); }, 1800);
+  });
+  ['mousemove', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, showBar, { passive: true }); });
+  addEventListener('keydown', function (e) { if (!started) return; if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowUp' || e.key === 'PageUp') go(cur - 1); });
+  document.getElementById('sndbtn').addEventListener('click', function () { var pk = document.getElementById('pick2'), open = pk.hidden; pk.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  document.getElementById('next').addEventListener('click', function () { go(cur + 1); });
+  var full = document.getElementById('full');
+  if (!document.documentElement.requestFullscreen) full.style.display = 'none';
+  full.addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(function () {}); });
+  document.addEventListener('fullscreenchange', function () { full.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; });
+  document.addEventListener('visibilitychange', function () { if (!ac || !master) return; if (document.hidden) return; if (ac.state === 'suspended') ac.resume(); });
+  /* ---------- Study timer: off, 25, 50 minutes, then a 5-minute break ---------- */
+  var tb = document.getElementById('timer'), clock = document.getElementById('clock'), modes = [0, 25, 50], mi = 0, endAt = 0, onBreak = false, tick;
+  function bell() { if (!ac) return; var t0 = ac.currentTime; [523.25, 659.25, 783.99].forEach(function (f, k) { var o = ac.createOscillator(), e = ac.createGain(); o.frequency.value = f; e.gain.setValueAtTime(.0001, t0 + k * .35); e.gain.exponentialRampToValueAtTime(.12, t0 + k * .35 + .02); e.gain.exponentialRampToValueAtTime(.0001, t0 + k * .35 + 2.5); o.connect(e); e.connect(ac.destination); o.start(t0 + k * .35); o.stop(t0 + k * .35 + 2.6); }); }
+  function show() { if (!endAt) { clock.textContent = ''; return; } var s = Math.max(0, Math.round((endAt - Date.now()) / 1000)); clock.textContent = (onBreak ? 'break ' : 'study ') + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    if (s === 0) { bell(); onBreak = !onBreak; endAt = Date.now() + (onBreak ? 5 : modes[mi]) * 60000; live.textContent = onBreak ? 'Time for a 5-minute break. Stand up and stretch.' : 'Break over. Back to studying.'; } }
+  tb.addEventListener('click', function () { mi = (mi + 1) % modes.length; onBreak = false; clearInterval(tick);
+    if (modes[mi]) { endAt = Date.now() + modes[mi] * 60000; tb.textContent = 'Timer: ' + modes[mi] + ' min'; tick = setInterval(show, 1000); } else { endAt = 0; tb.textContent = 'Timer: off'; } show(); });
+})();
+</script>
+</body>
+</html>
