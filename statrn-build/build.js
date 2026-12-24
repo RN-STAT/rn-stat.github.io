@@ -155,7 +155,7 @@ if (AP_ONLY) {
       c = must(n, c, "bundle_all: bun('b-all'),", "bundle_all: bun('b-all'),\n      bundle_cs: bun('bundle-clinical-survival'),\n      bundle_cmp: bun('bundle-complete'),");
     }
     if (n === 'Product') {
-      c = must(n, c, "x.items.includes(p.id) && x.id !== 'b-all')[0] || BUNDLES.find((x) => x.id === 'b-all');", "x.items.includes(p.id) && x.id !== 'bundle-complete')[0] || BUNDLES.find((x) => x.id === 'bundle-complete');");
+      c = must(n, c, "x.items.includes(p.id) && x.id !== 'b-all')[0] || BUNDLES.find((x) => x.id === 'b-all');", "x.items.includes(p.id) && x.id !== 'bundle-complete')[0] || BUNDLES.find((x) => x.id === 'bundle-complete' && x.items.includes(p.id));");
       c = must(n, c, "b.id === 'b-all' ? 'All 17 STAT-RN products'", "b.id === 'bundle-complete' ? 'All 10 STAT-RN PDFs'");
       c = must(n, c, "wasText: '$' + b.was,", "wasText: '$' + Number(b.was).toFixed(2),");
     }

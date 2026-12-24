@@ -25,7 +25,7 @@ DC.define('Product', class Component extends DCLogic {
     const img = st.img || 'cover';
     const open = (nid) => () => { try { window.localStorage.setItem('statrn-product', nid); } catch (e) {} this.setState({ id: nid, img: 'cover' }); };
     const added = cart.includes(p.id) || covered(cart, p.id);
-    const b = BUNDLES.filter((x) => x.items.includes(p.id) && x.id !== 'bundle-complete')[0] || BUNDLES.find((x) => x.id === 'bundle-complete');
+    const b = BUNDLES.filter((x) => x.items.includes(p.id) && x.id !== 'bundle-complete')[0] || BUNDLES.find((x) => x.id === 'bundle-complete' && x.items.includes(p.id));
     const names = !b ? [] : b.items.map((i) => (CATALOG.find((x) => x.id === i) || {}).name).filter(Boolean);
     const bAdded = !!b && cart.includes(b.id);
     const stages = p.stage.split(' ');
