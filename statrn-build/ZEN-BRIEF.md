@@ -53,6 +53,12 @@ The shoreline bench lamp post gets a green street sign that reads exactly "FUTUR
 
 - Previous scene button: "There is no button for the previous scene."
 - Controls drawer: "the open bar should be able to hide under and pull up." Tap or drag the handle, and a drag must never change the scene.
+- Auto-hide: "Hide menu in 10 sec on used and hide under and with a pull up arrow so the screen are clean and calm."
+  - After 10 seconds with no touch, click, key or mouse movement on the controls, the drawer slides fully down out of sight, in a slow, soft motion.
+  - Only a small, quiet pull-up arrow (chevron) stays at the bottom centre, low contrast, no glow, clear of the iPhone home bar, with a 44px+ tap area and the accessible name "Show controls".
+  - Tap the arrow, swipe up from the bottom edge, or press any key to bring the drawer back. Using any control restarts the 10-second timer.
+  - The drawer stays open while a picker is open, while the keyboard focus is inside it, and while the mouse is over it.
+  - The scene name and the hint text fade out with it, so the screen shows only the scene and the arrow.
 - Pickers (sound choices and the scene or playlist list) scroll side to side on phones: "should be scroll able from side to side". Snap each item into place and let the next item peek in at the edge. The main control buttons stay visible without scrolling.
 - Smooth transitions: "Smooth transition between screen no broken live scene or audio."
   - The picture never goes blank, flashes, freezes, half-draws or jumps.
