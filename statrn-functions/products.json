@@ -13,22 +13,26 @@
     "ap1": {
       "name": "A&P I Lab Booklet",
       "price": 5.99,
-      "file": "STAT-RN A&P I Lab Booklet.pdf"
+      "file": "STAT-RN A&P I Lab Booklet.pdf",
+      "fn": "order3"
     },
     "ap2": {
       "name": "A&P II Lab Booklet",
       "price": 5.99,
-      "file": "STAT-RN A&P II Lab Booklet.pdf"
+      "file": "STAT-RN A&P II Lab Booklet.pdf",
+      "fn": "order2"
     },
     "apcards": {
       "name": "A&P Lab Practical Cards",
       "price": 4.99,
-      "file": "STAT-RN A&P Lab Practical Cards.pdf"
+      "file": "STAT-RN A&P Lab Practical Cards.pdf",
+      "fn": "order2"
     },
     "apwork": {
       "name": "A&P Lab Workbook",
       "price": 6.99,
-      "file": "STAT-RN A&P Lab Workbook.pdf"
+      "file": "STAT-RN A&P Lab Workbook.pdf",
+      "fn": "order3"
     },
     "ob": {
       "name": "OB Survival Guide",
@@ -48,17 +52,20 @@
     "dose": {
       "name": "Dosage Calculations Workbook",
       "price": 9.99,
-      "file": "STAT-RN Dosage Calculations Workbook.pdf"
+      "file": "STAT-RN Dosage Calculations Workbook.pdf",
+      "fn": "order3"
     },
     "priority": {
       "name": "Priority Guide for the NCLEX-RN®",
       "price": 12.99,
-      "file": "STAT-RN Priority Guide for the NCLEX-RN.pdf"
+      "file": "STAT-RN Priority Guide for the NCLEX-RN.pdf",
+      "fn": "order2"
     },
     "mh": {
       "name": "Mental Health Survival Guide",
       "price": 9.99,
-      "file": "STAT-RN Mental Health Survival Guide.pdf"
+      "file": "STAT-RN Mental Health Survival Guide.pdf",
+      "fn": "order3"
     }
   },
   "bundles": {

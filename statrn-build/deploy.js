@@ -8,8 +8,10 @@ const API = 'https://api.netlify.com/api/v1';
 const H = { Authorization: 'Bearer proxy-injected' };
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
-/* Functions that send files: streamed so responses can exceed the 6 MB buffered limit. */
-const STREAM = new Set(['order', 'dltest']);
+/* Functions that send files: streamed so responses can exceed the 6 MB buffered limit (order, order2, ...). */
+const STREAM = (n) => /^order\d*$/.test(n) || n === 'dltest';
+/* Netlify allows 50 MB per function zip: refuse anything over 45 MB. */
+const MAX_ZIP = 45e6;
 async function api(method, url, body, headers = {}) {
   for (let i = 0; i < 5; i++) {
     try {
@@ -33,27 +35,47 @@ async function api(method, url, body, headers = {}) {
     files[rel] = sha; (byHash[sha] = byHash[sha] || []).push(rel);
   }
   console.log('files', Object.keys(files).length);
-  // Functions: one zip each, with the shared helper and product data; order also gets the private PDFs.
+  // Functions: one zip each, with the shared helper and product data. The paid PDFs are split over
+  // order, order2, order3 (products.json "fn", default "order"): each runs order.js as <name>.js,
+  // knows its own name from _fn.json and holds only its own PDFs; order redirects to the others.
   const functions = {}, fnZip = {};
   if (FNDIR) {
     const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fn-'));
-    for (const name of ['checkout', 'order', 'dltest', 'room', 'vcode'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js')))) {
+    process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }));   // also when a check below fails
+    const PROD = JSON.parse(fs.readFileSync(path.join(FNDIR, 'products.json'), 'utf8')).products, fnOf = (p) => p.fn || 'order';
+    const ORDER = fs.existsSync(path.join(FNDIR, 'order.js')) ? [...new Set(['order', ...Object.values(PROD).filter((p) => p.file).map(fnOf)])] : [];
+    for (const n of ORDER) if (!/^order\d*$/.test(n)) throw new Error('products.json: bad "fn" ' + n);
+    for (const name of ['checkout', 'dltest', 'room', 'vcode'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js'))).concat(ORDER)) {
+      const src = ORDER.includes(name) ? 'order' : name;
       const dir = path.join(tmp, name); fs.mkdirSync(dir);
-      for (const f of [name + '.js', '_stripe.js', 'products.json']) fs.copyFileSync(path.join(FNDIR, f), path.join(dir, f));
-      if (name === 'order') fs.cpSync(path.join(FNDIR, 'private'), path.join(dir, 'private'), { recursive: true });
+      fs.copyFileSync(path.join(FNDIR, src + '.js'), path.join(dir, name + '.js'));
+      for (const f of ['_stripe.js', 'products.json']) fs.copyFileSync(path.join(FNDIR, f), path.join(dir, f));
+      if (src === 'order') {
+        fs.writeFileSync(path.join(dir, '_fn.json'), JSON.stringify({ name }) + '\n');
+        fs.mkdirSync(path.join(dir, 'private'));
+        for (const p of Object.values(PROD)) {
+          if (!p.file || fnOf(p) !== name) continue;
+          const s = path.join(FNDIR, 'private', p.file);
+          if (!fs.existsSync(s)) throw new Error('missing PDF ' + s);
+          fs.copyFileSync(s, path.join(dir, 'private', p.file));
+        }
+      }
       if (name === 'vcode' && fs.existsSync(path.join(FNDIR, 'vcode-hls'))) fs.cpSync(path.join(FNDIR, 'vcode-hls'), path.join(dir, 'vcode-hls'), { recursive: true });   // encrypted video keys: private, function only
       if (name === 'vcode' && fs.existsSync(path.join(FNDIR, 'vcode-lib'))) fs.cpSync(path.join(FNDIR, 'vcode-lib'), path.join(dir, 'lib'), { recursive: true });   // private trial drafts only
       const zip = path.join(tmp, name + '.zip');
       execFileSync('zip', ['-qrX', zip, '.'], { cwd: dir });
       fnZip[name] = fs.readFileSync(zip);
       functions[name] = crypto.createHash('sha256').update(fnZip[name]).digest('hex');
+      if (fnZip[name].length > MAX_ZIP) throw new Error('function ' + name + ' zip is ' + (fnZip[name].length / 1e6).toFixed(1) + ' MB, over the 45 MB limit: move a PDF to another order function ("fn" in products.json). Nothing deployed.');
     }
+    fs.rmSync(tmp, { recursive: true, force: true });
     console.log('functions', Object.keys(functions).map((n) => n + ' ' + (fnZip[n].length / 1e6).toFixed(1) + 'MB').join(', '));
   }
   const dep = await api('POST', `/sites/${SITE}/deploys`, JSON.stringify(Object.assign({ files, functions, async: false }, process.env.DRAFT === '1' ? Object.assign({ draft: true }, process.env.BRANCH ? { branch: process.env.BRANCH } : {}) : {})), { 'Content-Type': 'application/json' });
   for (const name of Object.keys(functions)) {
     if ((dep.required_functions || []).includes(functions[name])) {
-      await api('PUT', `/deploys/${dep.id}/functions/${name}?runtime=js${STREAM.has(name) ? '&invocation_mode=stream' : ''}`, fnZip[name], { 'Content-Type': 'application/octet-stream' });
+      if (fnZip[name].length > MAX_ZIP) throw new Error('refusing to upload ' + name + ': over 45 MB');
+      await api('PUT', `/deploys/${dep.id}/functions/${name}?runtime=js${STREAM(name) ? '&invocation_mode=stream' : ''}`, fnZip[name], { 'Content-Type': 'application/octet-stream' });
       console.log('uploaded function', name);
     }
   }

@@ -141,13 +141,13 @@
   var G = {
     disease: ['Disease Survival Guide', 'The 74 most-tested diseases, one page each, made to print.'],
     pharmguide: ['Pharm Survival Guide', '45 must-know drug classes, one page each, made to print.'],
-    ap1: ['A&P I Lab Booklet', 'Every A&P I lab practical station, one page per lab, plus a mock practical.'],
-    ap2: ['A&P II Lab Booklet', 'Every A&P II lab practical station, one page per lab, plus a mock practical.'],
-    ob: ['OB Survival Guide', '46 must-know OB topics, from first visit to first feed, made to print.'],
-    peds: ['Peds Survival Guide', '47 must-know peds topics by body system, made to print.'],
+    ap1: ['A&P I Lab Booklet', 'All 12 A&P I labs, 223 structures to find, plus a mock practical.'],
+    ap2: ['A&P II Lab Booklet', 'All 12 A&P II labs, 183 structures to find, plus a mock practical.'],
+    ob: ['OB Survival Guide', '73 must-know OB topics, from first visit to first feed, made to print.'],
+    peds: ['Peds Survival Guide', '86 must-know peds topics by body system, made to print.'],
     priority: ['Priority Guide for the NCLEX-RN\u00AE', '31 strategy topics: who first, what first, who can do it.'],
-    mh: ['Mental Health Survival Guide', '12 must-know disorders, psych meds, safety and 6 NGN cases, each disorder on one page.'],
-    templates: ['Clinical Templates pack', '11 fill-in sheets for clinical days: brain sheets, SBAR, head-to-toe and care plans.', 'Heading to clinical? The ']
+    mh: ['Mental Health Survival Guide', '51 must-know psych topics, one page each, plus 8 NGN cases.'],
+    templates: ['Clinical Templates pack', '23 fill-in sheets for clinical days: brain sheets, SBAR, head-to-toe and care plans.', 'Heading to clinical? The ']
   };
   /* Chapters where the clinical-day sheets fit better than the course guide. */
   var OV = { fundamentals: { 1: 'templates', 2: 'templates', 6: 'templates', 7: 'templates' }, 'med-surg-1': { 3: 'templates' }, 'ob-maternal-newborn': { 9: 'templates', 11: 'templates' }, pediatrics: { 4: 'templates', 19: 'templates', 20: 'templates' } };

@@ -45,6 +45,7 @@ global.fetch = async (u, o = {}) => {
   return res(404, { error: { message: 'unmocked ' + p.pathname } });
 };
 const fns = { checkout: require(path.join(FN, 'checkout.js')), order: require(path.join(FN, 'order.js')) };
+fns.order2 = fns.order3 = fns.order;   // deployed, the PDFs are split over order, order2, order3; locally order holds them all
 if (fs.existsSync(path.join(FN, 'vcode.js'))) fns.vcode = require(path.join(FN, 'vcode.js')); // needs VCODE_FILE_STORE=<dir>
 
 /* The site's _headers rules (like Netlify applies them), so local tests see the same security headers. */

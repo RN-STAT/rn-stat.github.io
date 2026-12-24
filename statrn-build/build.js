@@ -30,6 +30,9 @@ const LIBRARY_DIR = process.env.LIBRARY_DIR || '', LIBRARY_VIDEO_PATH = process.
 const LIBRARY_TEST_INBOX = process.env.LIBRARY_TEST_INBOX === '1';
 let LV_FILES = [];
 let FN_DATA = null;
+/* Which order function holds each paid PDF (Netlify allows 50 MB per function zip; deploy refuses zips over 45 MB).
+   Not listed: "order". The others run the same order.js; "order" redirects to them. */
+const FN_SPLIT = { apcards: 'order2', ap2: 'order2', priority: 'order2', apwork: 'order3', ap1: 'order3', mh: 'order3', dose: 'order3' };
 const ASSETS = JSON.parse(fs.readFileSync(path.join(SRC, 'assets-map.json'), 'utf8'));
 
 const COURSES = ['Anatomy & Physiology I', 'Anatomy & Physiology II', 'Pathophysiology', 'Pharmacology', 'Fundamentals', 'OB / Maternal-Newborn', 'Med-Surg I', 'Med-Surg II', 'Critical Care', 'Pediatrics', 'Mental Health'];
@@ -179,8 +182,8 @@ if (AP_ONLY) {
   s = must('Shop', s, 'Save up to $184 with a bundle', 'Save up to $42.91 with a bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
-  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>10</span><span style="font-size: 13px; color: #D5DBE3">printable guides');
-  s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>259</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
+  s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>12</span><span style="font-size: 13px; color: #D5DBE3">printable guides');
+  s = must('Shop', s, '>261</span><span style="font-size: 13px; color: #D5DBE3">practice questions', '>406</span><span style="font-size: 13px; color: #D5DBE3">lab structures');
   s = must('Shop', s, '>664</span><span style="font-size: 13px; color: #D5DBE3">flashcards', '>74</span><span style="font-size: 13px; color: #D5DBE3">diseases covered');
   s = must('Shop', s, 'Pick where you are in nursing school.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and everything for the A&amp;P lab practical, ready to print.');
   const b0 = s.indexOf('<section id="bundles"'), b1 = s.indexOf('</section>', b0);
@@ -201,11 +204,11 @@ if (AP_ONLY) {
   let m = D.Main.body;
   m = must('Main', m, '17 study products made by a nursing student for nursing students. Instant PDF, print at home.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and A&amp;P lab study tools, made by a nursing student for nursing students. Instant PDF, print at home. More guides are coming soon (we’re still in clinicals too).');
   m = must('Main', m, 'src="/_blob/527d94142bbe8776634eaf945a2e87d7" alt="An open STAT-RN book with the rest of the STAT-RN products fanned out around it"', 'src="/_blob/c95d83c328de31a5388868fec96cf813" alt="The STAT-RN A&amp;P I Lab Booklet on a laptop, tablet and phone"');
-  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Disease (74 diseases), Pharm (45 drug classes), OB (46 topics), and Peds (47 topics), one page each. Plus the NCLEX® Priority Guide (31 strategy topics) and A&amp;P I and II lab booklets.');
+  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Disease (74 diseases), Pharm (45 drug classes), OB (73 topics), and Peds (86 topics), one page each. Plus the NCLEX® Priority Guide (31 strategy topics) and A&amp;P I and II lab booklets.');
   m = must('Main', m, '>Flashcards</h3>', '>Practical cards</h3>');
-  m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 flashcards, one 3 × 5 card per page. Quiz yourself before the practical.');
+  m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '300 picture flashcards, one 3 × 5 card per page. Quiz yourself before the practical.');
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
-  m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with a full answer key.');
+  m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with every answer on the back.');
   m = must('Main', m, 'From $17 →', '$9.99 →');
   m = must('Main', m, '>Clinical tools</h3>', '>A&amp;P Lab Bundle</h3>');
   m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'All four A&amp;P lab guides in one download. Save $10.97.');
@@ -545,7 +548,7 @@ function writeCatalog() {
     const rel = o.file ? decodeURIComponent(fixBlobs(o.file, '')) : '';
     const has = !!rel && fs.existsSync(path.join(SRC, rel));
     if (rel) PAID.add(rel);
-    fnProducts[o.id] = Object.assign({ name: o.name, price: o.price, file: has ? path.basename(rel) : null }, o.sale ? { sale: o.sale } : {}, o.available ? { available: o.available } : {});
+    fnProducts[o.id] = Object.assign({ name: o.name, price: o.price, file: has ? path.basename(rel) : null }, FN_SPLIT[o.id] ? { fn: FN_SPLIT[o.id] } : {}, o.sale ? { sale: o.sale } : {}, o.available ? { available: o.available } : {});
     const r = strip(o); delete r.file; r.deliverable = has; return r;
   });
   for (const f of HIDDEN_FILES) { const rel = decodeURIComponent(fixBlobs(f, '')); if (rel) HIDDEN_PAID.add(rel); }

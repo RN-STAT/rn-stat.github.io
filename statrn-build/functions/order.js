@@ -2,10 +2,20 @@
  * GET /.netlify/functions/order?session_id=cs_...        -> { email, items, paidIds }
  * GET /.netlify/functions/order?session_id=cs_...&id=ap1 -> the PDF (only if that order paid for it)
  * What a buyer may download is worked out from Stripe's record of the paid line items.
+ *
+ * The PDFs are split over several functions running this same file (order, order2, order3), because
+ * Netlify allows 50 MB per function. products.json says which one holds each PDF ("fn", default
+ * "order"). Asked for a PDF it doesn't hold, a function answers 302 to the one that does, and that
+ * function checks the payment with Stripe again: the redirect itself proves nothing.
  */
 const fs = require('fs');
 const path = require('path');
 const S = require('./_stripe');
+
+/* This function's own name: the deploy script writes _fn.json into each zip. Without it (local tests), "order". */
+let SELF = 'order';
+try { SELF = require('./_fn.json').name || SELF; } catch (e) { /* no _fn.json: "order" */ }
+const fnOf = (id) => { const f = S.data.products[id].fn; return /^order\d*$/.test(f || '') ? f : 'order'; };
 
 /* Download links work for 14 days after purchase, the same as the refund window. */
 const DAYS = 14;
@@ -41,6 +51,17 @@ const core = async (event) => {
     if (!ids.includes(q.id)) return S.json(403, { error: 'That file isn’t part of this order.' });
     const file = S.data.products[q.id].file;
     const full = path.join(__dirname, 'private', file);
+    if (!fs.existsSync(full) && fnOf(q.id) !== SELF) {
+      return {
+        statusCode: 302,
+        headers: {
+          Location: '/.netlify/functions/' + fnOf(q.id) + '?session_id=' + encodeURIComponent(sid) + '&id=' + encodeURIComponent(q.id),
+          'Cache-Control': 'private, no-store',
+          'X-Robots-Tag': 'noindex'
+        },
+        body: ''
+      };
+    }
     return {
       statusCode: 200,
       headers: {
