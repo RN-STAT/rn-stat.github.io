@@ -5007,6 +5007,8 @@ body.calm{cursor:none}
 
   /* ---------- The calm fade ---------- */
   var started = false, veil = document.getElementById('veil'), bar = document.getElementById('bar'), hint = document.getElementById('hint'), idle;
+  /* on a touch screen there is no Esc key or wheel: a swipe up or down changes the scene and a tap shows the controls */
+  if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) hint.textContent = 'Swipe up or down to drift · Tap for controls';
   function showBar() { if (!started) return; bar.classList.add('show'); document.body.classList.remove('calm'); clearTimeout(idle); idle = setTimeout(function () { if (bar.contains(document.activeElement)) return; bar.classList.remove('show'); document.body.classList.add('calm'); }, 3500); }
   document.getElementById('begin').addEventListener('click', function () {
     started = true; veil.classList.add('gone'); veil.setAttribute('aria-hidden', 'true');
