@@ -1,0 +1,1230 @@
+{
+ "placenta-previa-vs-abruption": {
+  "title": "Placenta previa vs placental abruption: NCLEX comparison",
+  "desc": "Placenta previa vs placental abruption in a side-by-side table: bleeding, pain, uterine tone, key differences, 5 NCLEX-style practice questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client at 33 weeks with a suspected placental abruption has heavy bleeding, a blood pressure of 86/50 mm Hg and a heart rate of 128/min. Which action does the nurse take first?",
+    "opts": [
+     "Perform a digital cervical exam to check dilation",
+     "Give terbutaline to stop the contractions",
+     "Lay the client flat on her back for the ultrasound",
+     "Start a large-bore IV and prepare to give fluids and blood"
+    ],
+    "ans": 3,
+    "why": "Low blood pressure and a fast heart rate mean hypovolemic shock, so restoring circulating volume comes first. Tocolytics are avoided in an abruption with an unstable mother, and lying flat lets the uterus press on the vena cava and lowers blood pressure further."
+   },
+   {
+    "q": "A client at 35 weeks fell down several stairs 4 hours ago. She has no vaginal bleeding. Which finding is most concerning for a hidden (concealed) placental abruption?",
+    "opts": [
+     "A soft uterus that relaxes fully between contractions",
+     "A uterus that is tender to touch and a fundal height that is rising",
+     "A fetal heart rate of 140/min with moderate variability",
+     "Occasional painless tightening of the abdomen"
+    ],
+    "ans": 1,
+    "why": "In a concealed abruption, blood collects behind the placenta, so the uterus becomes tender and the fundus rises even with no visible bleeding. A relaxed uterus and a reassuring fetal heart rate are expected findings after a minor fall, but trauma still calls for several hours of fetal monitoring."
+   },
+   {
+    "q": "A client with a placental abruption has these lab results. Which result does the nurse report to the provider right away?",
+    "opts": [
+     "Hemoglobin 11.2 g/dL",
+     "White blood cell count 13,000/mm3",
+     "Fibrinogen 130 mg/dL",
+     "Platelets 210,000/mm3"
+    ],
+    "ans": 2,
+    "why": "Fibrinogen normally rises in pregnancy, so a level below about 200 mg/dL signals clotting factors are being used up, an early sign of DIC and a predictor of severe bleeding. Mild leukocytosis and this hemoglobin and platelet count are within the expected range for late pregnancy."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can placenta previa cause placental abruption?",
+    "a": "Not directly. They are separate problems: previa is about where the placenta implants, and abruption is a normally placed placenta that separates early. A previa bleeds when the lower uterus stretches and pulls on the placenta, but that bleeding is still classified as previa. The two can rarely happen together, and they share risk factors such as smoking, cocaine use, older age and a prior cesarean birth."
+   },
+   {
+    "q": "Which is more dangerous, placenta previa or placental abruption?",
+    "a": "Abruption is usually more dangerous for the fetus and is more likely to cause sudden shock and DIC in the mother. Previa bleeding is often lighter at first but can turn heavy without warning, and the risk is highest when previa occurs with placenta accreta. Treat any bleeding in late pregnancy as urgent."
+   },
+   {
+    "q": "Can a low-lying placenta or placenta previa move away from the cervix?",
+    "a": "Often, yes. Many low-lying placentas seen on a second-trimester ultrasound appear to move up as the lower uterus grows, so a repeat ultrasound is usually done around 32 weeks. If the previa is still there, a planned cesarean birth is usually scheduled at about 36 to 37 weeks."
+   }
+  ],
+  "faqSources": [
+   "ACOG Committee Opinion 831: Medically indicated late-preterm and early-term deliveries (previa timing)",
+   "ACOG Obstetric Care Consensus: Placenta accreta spectrum",
+   "SMFM guidance on placenta previa follow-up ultrasound",
+   "ACOG guidance on trauma in pregnancy (fetal monitoring after trauma)",
+   "Merck Manual Professional: Placenta Previa",
+   "Merck Manual Professional: Placental Abruption (Abruptio Placentae)",
+   "Merck Manual Professional: Disseminated Intravascular Coagulation"
+  ]
+ },
+ "hyperthyroidism-vs-hypothyroidism": {
+  "title": "Hyperthyroidism vs hypothyroidism: NCLEX comparison",
+  "desc": "Hyperthyroidism vs hypothyroidism in a side-by-side table: TSH and T4, symptoms, drugs, key differences, 5 NCLEX-style practice questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client with Graves' disease is in thyroid storm with a temperature of 104°F (40°C) and a heart rate of 152/min. Which order should the nurse question?",
+    "opts": [
+     "Propylthiouracil (PTU) by mouth",
+     "Propranolol IV",
+     "Aspirin for fever",
+     "Hydrocortisone IV"
+    ],
+    "ans": 2,
+    "why": "Aspirin and other salicylates push thyroid hormone off its carrier proteins, raising free hormone and worsening the storm; acetaminophen and cooling are used instead. A beta blocker, PTU (which also blocks conversion of T4 to T3) and a steroid are standard thyroid storm treatment."
+   },
+   {
+    "q": "Which set of lab results confirms primary hypothyroidism?",
+    "opts": [
+     "Low TSH, high free T4",
+     "Low TSH, low free T4",
+     "Normal TSH, normal free T4",
+     "High TSH, low free T4"
+    ],
+    "ans": 3,
+    "why": "When the thyroid gland itself fails, the pituitary raises TSH to push a gland that cannot respond, so TSH is high and free T4 is low. Low TSH with high T4 fits hyperthyroidism, and low TSH with low T4 points to a pituitary (central) cause."
+   },
+   {
+    "q": "A client starts methimazole for hyperthyroidism. Which symptom does the nurse teach the client to report right away?",
+    "opts": [
+     "Sore throat and fever",
+     "Mild weight gain after a few weeks",
+     "Feeling less shaky and anxious",
+     "Needing a sweater more often than before"
+    ],
+    "ans": 0,
+    "why": "Methimazole can cause agranulocytosis, so a sore throat or fever means stopping the drug and getting a CBC right away. Weight gain and calmer nerves show the drug is working; new cold intolerance should be mentioned at the next visit because it can mean the dose is now too high."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Which is worse, hypothyroidism or hyperthyroidism?",
+    "a": "Neither is worse in every case, and both are usually well controlled with treatment. Untreated hyperthyroidism can cause atrial fibrillation, bone loss and thyroid storm, while untreated hypothyroidism can lead to high cholesterol, heart problems and myxedema coma. Both emergencies can be fatal, so each one needs quick treatment."
+   },
+   {
+    "q": "Can hyperthyroidism turn into hypothyroidism?",
+    "a": "Yes. Radioactive iodine and thyroid surgery often leave the gland underactive on purpose, so many clients take levothyroxine afterward. Thyroiditis can also cause a short hyperthyroid phase followed by a hypothyroid phase. That is why your provider checks thyroid labs regularly after treatment."
+   },
+   {
+    "q": "Why is PTU used in early pregnancy instead of methimazole?",
+    "a": "Methimazole taken in the first trimester is linked to birth defects, so PTU is usually preferred during those weeks. PTU carries an FDA boxed warning for severe liver injury, so some providers switch to methimazole after the first trimester. If you take PTU, report dark urine, yellow skin or eyes, or pain in the upper right abdomen."
+   }
+  ],
+  "faqSources": [
+   "American Thyroid Association 2016 guidelines for hyperthyroidism and other causes of thyrotoxicosis",
+   "American Thyroid Association 2017 guidelines for thyroid disease during pregnancy and the postpartum (PTU vs methimazole, switching after first trimester)",
+   "FDA label: methimazole (agranulocytosis, pregnancy)",
+   "FDA label: propylthiouracil (boxed warning, hepatotoxicity)",
+   "Merck Manual Professional: Hyperthyroidism",
+   "Merck Manual Professional: Thyroid Storm",
+   "Merck Manual Professional: Hypothyroidism"
+  ]
+ },
+ "left-vs-right-heart-failure": {
+  "title": "Left-sided vs right-sided heart failure: NCLEX comparison",
+  "desc": "Left-sided vs right-sided heart failure in a side-by-side table: where fluid backs up, signs, causes, key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "The nurse receives report on 4 clients with heart failure. Which client does the nurse assess first?",
+    "opts": [
+     "A client with left-sided failure who has new crackles halfway up both lungs and an oxygen saturation of 88%",
+     "A client with right-sided failure who has 2+ pitting edema in both ankles",
+     "A client with right-sided failure who has an enlarged liver and a poor appetite",
+     "A client with left-sided failure who gained 1 lb (0.45 kg) since yesterday"
+    ],
+    "ans": 0,
+    "why": "New crackles with low oxygen saturation mean fluid is filling the lungs, a breathing problem that can quickly become pulmonary edema. Ankle edema and an enlarged liver are expected right-sided findings, and a 1 lb gain is below the 2 to 3 lb call threshold, so those clients can wait."
+   },
+   {
+    "q": "A client with heart failure takes furosemide and digoxin. Which lab result does the nurse report before giving the next dose?",
+    "opts": [
+     "Sodium 138 mEq/L",
+     "BUN 18 mg/dL",
+     "Magnesium 2.0 mg/dL",
+     "Potassium 3.1 mEq/L"
+    ],
+    "ans": 3,
+    "why": "Loop diuretics waste potassium, and low potassium makes digoxin toxicity more likely. The other values are within normal range. Digoxin is now an add-on rather than a first-line heart failure drug, but you still see it on the NCLEX and in practice."
+   },
+   {
+    "q": "Which statement by a client with heart failure shows correct understanding of daily weights?",
+    "opts": [
+     "\"I will weigh myself after dinner, when I am most likely to hold fluid.\"",
+     "\"I only need to weigh myself when my ankles look swollen.\"",
+     "\"I will weigh myself each morning after I urinate and before I eat, on the same scale.\"",
+     "\"A gain of 5 pounds in a month is an emergency.\""
+    ],
+    "ans": 2,
+    "why": "Weighing at the same time, after voiding, before eating and on the same scale makes day-to-day changes reliable. Fluid gain often shows on the scale before swelling is visible, and the call thresholds are about 2 to 3 lb in a day or 5 lb in a week."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is congestive heart failure left-sided or right-sided?",
+    "a": "Congestive heart failure is a general term for heart failure with fluid overload, and it can involve either side or both. Left-sided failure causes congestion in the lungs, and right-sided failure causes congestion in the body. Current guidelines usually just say heart failure and sort it by ejection fraction."
+   },
+   {
+    "q": "Can you have left-sided and right-sided heart failure at the same time?",
+    "a": "Yes. The most common cause of right-sided failure is left-sided failure, because pressure backs up through the lungs into the right ventricle. When both sides fail, it is called biventricular failure, and you see lung signs plus body signs such as jugular vein distention and leg edema."
+   },
+   {
+    "q": "What is cor pulmonale?",
+    "a": "Cor pulmonale is right-sided heart failure caused by a lung problem, such as COPD, pulmonary hypertension or a large pulmonary embolism. High pressure in the lung arteries makes the right ventricle work harder until it weakens. Treatment focuses on the lung disease, oxygen for low oxygen levels and diuretics for edema."
+   }
+  ],
+  "faqSources": [
+   "2022 AHA/ACC/HFSA Guideline for the Management of Heart Failure (EF categories, guideline-directed medical therapy, digoxin role, daily weight self-care)",
+   "FDA label: digoxin (hypokalemia and toxicity)",
+   "FDA label: furosemide",
+   "Merck Manual Professional: Heart Failure",
+   "Merck Manual Professional: Pulmonary Edema",
+   "Merck Manual Professional: Cor Pulmonale"
+  ]
+ },
+ "crohns-vs-ulcerative-colitis": {
+  "title": "Crohn's disease vs ulcerative colitis: NCLEX comparison",
+  "desc": "Crohn's disease vs ulcerative colitis in a side-by-side table: location, depth, stool, complications, key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client with Crohn's disease had the terminal ileum removed. Which teaching does the nurse include?",
+    "opts": [
+     "\"Your disease is cured now that the diseased bowel is gone.\"",
+     "\"You will likely need vitamin B12 shots or nasal spray for life.\"",
+     "\"Eat plenty of nuts, seeds and raw vegetables to prevent constipation.\"",
+     "\"Take your iron pills with a glass of milk.\""
+    ],
+    "ans": 1,
+    "why": "Vitamin B12 is absorbed in the terminal ileum, so losing it means B12 must be given another way. Crohn's disease often comes back after surgery, high-fiber foods can block a narrowed bowel, and milk reduces iron absorption."
+   },
+   {
+    "q": "A client with Crohn's disease reports crampy abdominal pain, vomiting, a swollen abdomen and no stool or gas for 2 days. What does the nurse do first?",
+    "opts": [
+     "Encourage the client to drink clear liquids",
+     "Give the PRN oral stool softener",
+     "Help the client walk in the hall to stimulate the bowel",
+     "Keep the client NPO and notify the provider"
+    ],
+    "ans": 3,
+    "why": "These signs suggest bowel obstruction from a stricture, which needs bowel rest and urgent evaluation, often with a nasogastric tube to decompress the bowel. Anything by mouth adds to the vomiting and distention, and a stool softener or walking will not open a blocked bowel."
+   },
+   {
+    "q": "A client with moderate to severe Crohn's disease is scheduled to start infliximab. Which result must the nurse confirm is in the chart before the first infusion?",
+    "opts": [
+     "Tuberculosis screening",
+     "Lipid panel",
+     "Hemoglobin A1C",
+     "Bone density scan"
+    ],
+    "ans": 0,
+    "why": "TNF blockers such as infliximab carry a boxed warning for serious infections, including reactivation of latent tuberculosis, so TB screening (and hepatitis B testing) is done before the first dose. The other tests are not required before starting."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does smoking affect Crohn's disease and ulcerative colitis differently?",
+    "a": "Yes. Smoking raises the risk of Crohn's disease and makes flares, complications and repeat surgery more likely. In ulcerative colitis, smoking appears protective and people who quit sometimes flare, but it is never recommended as a treatment. Teach every client with IBD to quit smoking."
+   },
+   {
+    "q": "Which one raises the risk of colon cancer?",
+    "a": "Both can. Ulcerative colitis raises colon cancer risk, and so does Crohn's disease that involves a large part of the colon. Risk grows with how long you have had the disease and how much of the colon is inflamed. Screening colonoscopies usually start about 8 years after symptoms begin."
+   },
+   {
+    "q": "What should you eat during an IBD flare?",
+    "a": "No single diet works for everyone, so the goal is to stay nourished and hydrated. During a flare, many clients do better with small, frequent meals and a low-fiber (low-residue) diet, especially with a stricture. Keeping a food diary can help you spot personal trigger foods, and a dietitian can help prevent weight loss."
+   }
+  ],
+  "faqSources": [
+   "ACG Clinical Guideline: Management of Crohn's Disease in Adults (2025 update of the 2018 guideline)",
+   "ACG Clinical Guideline Update: Ulcerative Colitis in Adults (2025)",
+   "FDA label: infliximab (boxed warning, TB and hepatitis B screening)",
+   "Merck Manual Professional: Crohn Disease",
+   "Merck Manual Professional: Ulcerative Colitis",
+   "Merck Manual Professional: Overview of Inflammatory Bowel Disease",
+   "Merck Manual Professional: Mechanical Intestinal Obstruction",
+   "PAGE NOTE: The complications row lists higher colon cancer risk only under ulcerative colitis; Crohn's disease involving much of the colon carries a similar raised risk."
+  ]
+ },
+ "osteoarthritis-vs-rheumatoid-arthritis": {
+  "title": "Osteoarthritis vs rheumatoid arthritis: NCLEX comparison",
+  "desc": "Osteoarthritis vs rheumatoid arthritis in a side-by-side table: joints, stiffness, labs, treatment, key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "Which hand finding points to osteoarthritis rather than rheumatoid arthritis?",
+    "opts": [
+     "Warm, spongy swelling of the knuckles on both hands",
+     "Fingers drifting toward the little finger",
+     "Hard, bony enlargement of the joints closest to the fingertips",
+     "Firm, painless nodules over the elbows"
+    ],
+    "ans": 2,
+    "why": "Heberden nodes, bony growths at the joints closest to the fingertips (DIP joints), are classic for osteoarthritis. RA usually spares those joints and causes warm swelling of the knuckles, ulnar drift and rheumatoid nodules."
+   },
+   {
+    "q": "A client with rheumatoid arthritis takes adalimumab. Which vaccine should the client avoid?",
+    "opts": [
+     "Recombinant zoster vaccine (Shingrix)",
+     "Flu shot (injection)",
+     "Pneumococcal vaccine",
+     "Nasal spray flu vaccine"
+    ],
+    "ans": 3,
+    "why": "The nasal spray flu vaccine contains live virus, and live vaccines are avoided in clients on biologic immunosuppressants. The recombinant zoster, injectable flu and pneumococcal vaccines are inactivated and are recommended."
+   },
+   {
+    "q": "An older adult with osteoarthritis takes over-the-counter naproxen every day and now reports black, tarry stools. What does the nurse do first?",
+    "opts": [
+     "Tell the client to stop the naproxen and arrange prompt evaluation for GI bleeding",
+     "Tell the client to take the naproxen with milk",
+     "Add acetaminophen for better pain control",
+     "Teach the client to increase fiber and fluids"
+    ],
+    "ans": 0,
+    "why": "Black, tarry stools suggest upper GI bleeding, a known risk of daily oral NSAIDs, especially in older adults. Taking it with milk or adding another pain reliever does not address the bleeding. Current guidelines favor topical NSAIDs for knee and hand OA partly for this reason, while classic NCLEX teaching lists acetaminophen first."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can you have osteoarthritis and rheumatoid arthritis at the same time?",
+    "a": "Yes. RA damages cartilage over time, so many people with long-standing RA also develop osteoarthritis in the affected joints. OA is also common with age, so an older adult with RA may have both. Blood tests, imaging and the pattern of joints help the provider sort out which problem is causing the pain."
+   },
+   {
+    "q": "Why is folic acid given with methotrexate?",
+    "a": "Methotrexate blocks folate, which causes many of its side effects. Taking folic acid lowers the risk of mouth sores, nausea and liver enzyme rises without meaningfully reducing how well methotrexate controls RA. Take the folic acid exactly as prescribed, and keep the methotrexate to its once-weekly schedule."
+   },
+   {
+    "q": "Should you use heat or cold for arthritis pain?",
+    "a": "Both can help, depending on the problem. Heat, such as a warm shower or warm pack, eases stiffness and is useful before exercise or in the morning with RA. Cold packs help reduce swelling and pain during an RA flare or after activity with OA. Protect your skin with a cloth layer and limit each use to about 20 minutes."
+   }
+  ],
+  "faqSources": [
+   "2019 ACR/Arthritis Foundation Guideline for the Management of Osteoarthritis of the Hand, Hip, and Knee",
+   "2021 ACR Guideline for the Treatment of Rheumatoid Arthritis",
+   "FDA label: methotrexate (weekly dosing, folate antagonism)",
+   "FDA label: adalimumab (live vaccine warning)",
+   "FDA label: naproxen (boxed warning, GI bleeding)",
+   "CDC adult immunization schedule (live vaccines and immunosuppression)",
+   "Merck Manual Professional: Osteoarthritis",
+   "Merck Manual Professional: Rheumatoid Arthritis"
+  ]
+ },
+ "hyperkalemia-vs-hypokalemia": {
+  "title": "Hyperkalemia vs hypokalemia: ECG, signs and NCLEX table",
+  "desc": "Hyperkalemia vs hypokalemia in a side-by-side table: causes, ECG changes, muscle and GI signs, treatment, key differences, 5 NCLEX-style questions and FAQ.",
+  "more": [
+   {
+    "q": "A client with chronic kidney disease has a potassium of 7.1 mEq/L. The monitor shows peaked T waves and a widening QRS. Which order does the nurse carry out first?",
+    "opts": [
+     "Give regular insulin 10 units IV with dextrose",
+     "Give a potassium binder by mouth",
+     "Give calcium gluconate IV",
+     "Give furosemide IV"
+    ],
+    "ans": 2,
+    "why": "When the ECG shows changes, calcium protects the heart muscle within minutes, so it comes first. Calcium does not lower potassium. Insulin with dextrose, binders and diuretics do lower it, but they act more slowly and come next."
+   },
+   {
+    "q": "Which assessment finding points to hypokalemia rather than hyperkalemia?",
+    "opts": [
+     "Muscle weakness in the legs",
+     "Diarrhea with intestinal cramping",
+     "Tall, peaked T waves",
+     "Hypoactive bowel sounds with abdominal distention"
+    ],
+    "ans": 3,
+    "why": "Low potassium slows the smooth muscle of the gut, which causes constipation, hypoactive bowel sounds and ileus. Muscle weakness happens with both. Diarrhea, cramping and peaked T waves go with high potassium."
+   },
+   {
+    "q": "A client is starting lisinopril and spironolactone for heart failure. Which teaching point does the nurse include?",
+    "opts": [
+     "\"Use a salt substitute in place of table salt.\"",
+     "\"Avoid salt substitutes, because most contain potassium.\"",
+     "\"Eat a banana each day to replace the potassium you lose.\"",
+     "\"Take an over-the-counter potassium supplement with breakfast.\""
+    ],
+    "ans": 1,
+    "why": "ACE inhibitors and potassium-sparing diuretics both raise potassium. Most salt substitutes are potassium chloride, so they add to the risk of hyperkalemia. Extra bananas or supplements would raise potassium further."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can a high potassium result be wrong?",
+    "a": "Yes. A hemolyzed sample, a tourniquet left on too long, or fist clenching during the draw can release potassium from cells and give a falsely high result. If the client has no symptoms and a normal ECG, expect a redraw. If the ECG shows changes, treat the result as real and do not wait."
+   },
+   {
+    "q": "Why give calcium gluconate if it does not lower potassium?",
+    "a": "Calcium steadies the heart's electrical activity, so a dangerous rhythm is less likely while other treatments work. Its effect lasts only about 30 to 60 minutes. You still need insulin with dextrose, albuterol, binders or dialysis to move or remove the potassium."
+   },
+   {
+    "q": "Which foods are high in potassium?",
+    "a": "Bananas, oranges and orange juice, potatoes, tomatoes, spinach, avocados, beans and dried fruit are all high. Salt substitutes are also a hidden source. Teach clients with high potassium to limit these foods. Teach clients on loop or thiazide diuretics that these foods help keep potassium up."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Hyperkalemia",
+   "Merck Manual Professional: Hypokalemia",
+   "FDA label: Potassium Chloride Injection (concentrate; dilute before use)",
+   "FDA labels: spironolactone and lisinopril (hyperkalemia warnings)",
+   "UK Kidney Association clinical practice guideline: Treatment of acute hyperkalaemia in adults (2023)"
+  ]
+ },
+ "dka-vs-hhs": {
+  "title": "DKA vs HHS (HHNS): labs, treatment and NCLEX comparison",
+  "desc": "DKA vs HHS side by side: who gets it, onset, glucose, ketones, pH, treatment and the potassium rule, plus key differences, 5 NCLEX-style questions and FAQ.",
+  "more": [
+   {
+    "q": "An older adult with type 2 diabetes has a glucose of 1,050 mg/dL, BP 84/50 mm Hg, dry mucous membranes and new confusion. Urine ketones are negative. Which order does the nurse start first?",
+    "opts": [
+     "Regular insulin IV infusion at 0.1 units/kg/h",
+     "0.45% sodium chloride at 75 mL/h",
+     "0.9% sodium chloride IV bolus",
+     "Sodium bicarbonate IV"
+    ],
+    "ans": 2,
+    "why": "This is HHS with severe dehydration and low blood pressure, so isotonic fluid comes first to restore volume. Insulin given before fluids can drop the blood pressure further as glucose and water move into cells. Half-normal saline comes later, and bicarbonate has no role without acidosis."
+   },
+   {
+    "q": "A client with DKA is on an insulin infusion. The glucose has fallen to 220 mg/dL, but the anion gap is still 18 and ketones are present. What does the nurse expect?",
+    "opts": [
+     "Stop the insulin infusion",
+     "Switch to subcutaneous insulin now",
+     "Give IV sodium bicarbonate",
+     "Add dextrose to the IV fluids and continue the insulin"
+    ],
+    "ans": 3,
+    "why": "Insulin is what clears the ketones, so the drip continues until the DKA has resolved. Dextrose is added when glucose falls below about 250 mg/dL to prevent hypoglycemia. Stopping the drip or switching too early lets ketoacidosis come back."
+   },
+   {
+    "q": "A client who takes empagliflozin has nausea, vomiting, abdominal pain and deep, rapid breathing. The glucose is 190 mg/dL. What does the nurse do?",
+    "opts": [
+     "Reassure the client that the glucose is too low for DKA",
+     "Report the findings and expect blood ketones and a blood gas",
+     "Encourage oral fluids and recheck the glucose tomorrow",
+     "Give the next dose of empagliflozin"
+    ],
+    "ans": 1,
+    "why": "SGLT2 inhibitors can cause DKA with a near-normal glucose (euglycemic DKA). Kussmaul breathing and vomiting need ketone and pH testing right away. The classic test rule that DKA glucose is above 250 mg/dL misses these clients."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is HHNS the same as HHS?",
+    "a": "Yes. HHNS (hyperosmolar hyperglycemic nonketotic syndrome) and HHNK are older names for HHS. The name changed because some clients have mild ketosis and many are not in a coma. You may still see the old names on exams."
+   },
+   {
+    "q": "Why is dextrose added to the IV when the glucose is already high?",
+    "a": "In DKA, glucose drops faster than ketones clear. Adding dextrose once glucose falls below about 250 mg/dL lets the insulin drip keep running to fix the acidosis without causing hypoglycemia. In HHS, dextrose is added at about 250 to 300 mg/dL so glucose and osmolality do not fall too fast."
+   },
+   {
+    "q": "When can the insulin drip be stopped?",
+    "a": "In DKA, the drip stops after the ketoacidosis has resolved and the client can eat. The 2024 ADA report defines resolution as ketones below 0.6 mmol/L and a venous pH of at least 7.30 or bicarbonate of at least 18 mEq/L. In HHS, osmolality and mental status should be back to near normal. Give subcutaneous basal insulin at least 1 to 2 hours before you stop the drip (the ADA hospital standards say 2 to 4 hours), so glucose does not rebound."
+   }
+  ],
+  "faqSources": [
+   "ADA/EASD/JBDS/AACE/DTS consensus report: Hyperglycemic crises in adults with diabetes (2024): resolution criteria, dextrose, IV-to-subcutaneous transition (1 to 2 h overlap)",
+   "ADA Standards of Care in Diabetes (2026), Section 16: Diabetes Care in the Hospital (basal insulin 2 to 4 h before stopping IV insulin)",
+   "Merck Manual Professional: Diabetic Ketoacidosis (DKA)",
+   "Merck Manual Professional: Hyperosmolar Hyperglycemic State (HHS) (dextrose at 250 to 300 mg/dL)",
+   "JBDS guideline: Management of HHS in adults (2023)",
+   "FDA Drug Safety Communication and labels: SGLT2 inhibitors (ketoacidosis warning; empagliflozin)"
+  ]
+ },
+ "arterial-vs-venous-insufficiency": {
+  "title": "Arterial vs venous insufficiency: NCLEX ulcer comparison",
+  "desc": "Arterial vs venous insufficiency side by side: pain, pulses, skin, edema, ulcers, leg position, key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client with peripheral arterial disease suddenly has severe pain in the right foot. The foot is cold and pale, and the pedal pulse cannot be found by Doppler. What does the nurse do first?",
+    "opts": [
+     "Raise the leg above the heart",
+     "Apply a warm pack to the foot",
+     "Notify the provider immediately",
+     "Have the client walk to improve circulation"
+    ],
+    "ans": 2,
+    "why": "Sudden pain, pallor, coldness and a lost pulse point to acute limb ischemia. This is an emergency that needs treatment within hours to save the limb. Raising the leg lowers blood flow further, and heat can burn skin with poor circulation."
+   },
+   {
+    "q": "Which result supports arterial insufficiency?",
+    "opts": [
+     "Ankle-brachial index of 0.6",
+     "Ankle-brachial index of 1.1",
+     "Brown staining of the skin around the ankles",
+     "Pitting ankle edema that is worse at the end of the day"
+    ],
+    "ans": 0,
+    "why": "An ankle-brachial index of 0.90 or lower means peripheral arterial disease, and 0.6 is moderate disease. An index of 1.1 is normal. Brown staining and end-of-day edema are venous signs."
+   },
+   {
+    "q": "Which statement by a client with intermittent claudication shows correct understanding of self-care?",
+    "opts": [
+     "\"I'll use a heating pad on my feet when they feel cold.\"",
+     "\"I'll sleep with my legs raised on 2 pillows.\"",
+     "\"I'll cut down to 5 cigarettes a day.\"",
+     "\"I'll walk until the cramping starts, rest until it eases, then keep walking.\""
+    ],
+    "ans": 3,
+    "why": "A regular walk-rest-walk program builds collateral circulation and increases walking distance. Heat can burn feet with poor sensation and flow, and raising the legs reduces arterial flow. Any smoking keeps damaging the arteries, so the goal is to quit completely."
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is a normal ankle-brachial index?",
+    "a": "A normal ankle-brachial index (ABI) is 1.0 to 1.4. A value of 0.90 or lower means peripheral arterial disease, and about 0.4 or lower means severe disease. A value above 1.4 means the arteries are too stiff to compress, which is common in diabetes. That result is not reliable, so a toe pressure test may be needed."
+   },
+   {
+    "q": "Why does an arterial leg turn red when it hangs down?",
+    "a": "This is dependent rubor. When the leg is raised, gravity drains what little blood reaches it, so it turns pale. When it hangs down, gravity helps fill the widened small vessels, so it turns dusky red. This is also why many clients with arterial disease sleep with the leg hanging off the bed."
+   },
+   {
+    "q": "Can a client have both arterial and venous disease?",
+    "a": "Yes. Mixed ulcers are common, so check the ABI before you apply compression to any leg ulcer. Many wound guidelines allow full compression only when the ABI is about 0.8 or higher, with reduced compression and specialist input for lower values."
+   }
+  ],
+  "faqSources": [
+   "ACC/AHA/multisociety guideline for the management of lower extremity peripheral artery disease (2024)",
+   "Society for Vascular Surgery and American Venous Forum guideline: Management of venous leg ulcers (2014)",
+   "Merck Manual Professional: Peripheral Arterial Disease",
+   "Merck Manual Professional: Acute Peripheral Arterial Occlusion",
+   "Merck Manual Professional: Chronic Venous Insufficiency and Postphlebitic Syndrome"
+  ]
+ },
+ "hypoglycemia-vs-hyperglycemia": {
+  "title": "Hypoglycemia vs hyperglycemia: signs, treatment, NCLEX",
+  "desc": "Hypoglycemia vs hyperglycemia in a side-by-side table: glucose levels, onset, signs and treatment, plus key differences, 5 NCLEX-style questions and FAQ.",
+  "more": [
+   {
+    "q": "A client with diabetes who takes insulin becomes confused and sweaty but can still swallow. The glucose meter is not working. What does the nurse do first?",
+    "opts": [
+     "Give regular insulin per the sliding scale",
+     "Give 15 g of fast-acting carbohydrate",
+     "Wait for the lab glucose result",
+     "Give a large glass of water"
+    ],
+    "ans": 1,
+    "why": "Sudden confusion with cool, sweaty skin suggests low glucose, which can injure the brain within minutes. When you cannot check, treat for low. A little sugar will not hurt a client whose glucose is high, but insulin given to a client who is low can be fatal."
+   },
+   {
+    "q": "A client with type 1 diabetes has the flu and is not eating much. Which statement shows correct understanding of sick-day care?",
+    "opts": [
+     "\"I'll keep taking my basal insulin and check my glucose and ketones about every 4 hours.\"",
+     "\"I'll skip my insulin until I can eat normal meals.\"",
+     "\"I'll drink only water so my glucose doesn't go up.\"",
+     "\"I only need to call if my glucose goes below 70.\""
+    ],
+    "ans": 0,
+    "why": "Illness raises stress hormones and glucose, so basal insulin continues even when the client eats less. Checking ketones catches early DKA. Skipping insulin is a common cause of DKA in type 1 diabetes."
+   },
+   {
+    "q": "A client who takes acarbose with a sulfonylurea has a glucose of 62 mg/dL and can swallow. Which treatment does the nurse give?",
+    "opts": [
+     "Table sugar dissolved in water",
+     "Hard candy",
+     "Crackers with peanut butter",
+     "Glucose tablets"
+    ],
+    "ans": 3,
+    "why": "Acarbose slows the breakdown of table sugar (sucrose) and starches in the gut, so sugar and candy raise glucose too slowly. Glucose (dextrose) does not need to be broken down and is absorbed quickly. Crackers with peanut butter are too slow and contain fat."
+   }
+  ],
+  "faq": [
+   {
+    "q": "What counts as 15 grams of fast-acting carbohydrate?",
+    "a": "About 4 oz (120 mL) of fruit juice or regular soda, 3 to 4 glucose tablets, or 1 tablespoon of sugar or honey equals about 15 g. Recheck the glucose in 15 minutes and repeat if it is still below 70 mg/dL. Avoid chocolate, milk or other foods high in fat or protein for the first treatment."
+   },
+   {
+    "q": "What is the difference between the Somogyi effect and the dawn phenomenon?",
+    "a": "Both cause a high morning glucose. The dawn phenomenon is a normal early-morning rise in hormones, treated by adjusting evening insulin or its timing. The Somogyi effect is a rebound high after an unnoticed low during the night, classically checked with a 2 to 3 a.m. glucose. Classic NCLEX teaching still tests Somogyi, but continuous glucose monitor studies show true rebound highs are uncommon."
+   },
+   {
+    "q": "Can a family member give glucagon?",
+    "a": "Yes. Teach family members to give glucagon when the client cannot swallow or is unresponsive. Ready-to-use forms such as nasal glucagon and prefilled autoinjectors are easier to use than mix-and-inject kits. Right after giving it, call for emergency help and turn the client on the side, because glucagon can cause vomiting. Once the client wakes and can swallow, give fast-acting sugar and then a snack."
+   }
+  ],
+  "faqSources": [
+   "ADA Standards of Care in Diabetes (2026): Glycemic Goals and Hypoglycemia",
+   "ADA sick-day guidance (glucose and ketone checks during illness)",
+   "FDA label: acarbose (Precose): treat hypoglycemia with oral glucose (dextrose), not sucrose",
+   "FDA labels: nasal glucagon (Baqsimi) and glucagon injection/autoinjector (call for emergency help right after giving; side-lying for vomiting)",
+   "Merck Manual Professional: Hypoglycemia",
+   "Merck Manual Professional: Diabetes Mellitus (DM)"
+  ]
+ },
+ "siadh-vs-diabetes-insipidus": {
+  "title": "SIADH vs diabetes insipidus: sodium, urine, NCLEX comparison",
+  "desc": "SIADH vs diabetes insipidus side by side: ADH, urine output, specific gravity, sodium and treatment, plus key differences, 5 NCLEX-style questions and FAQ.",
+  "more": [
+   {
+    "q": "A client with SIADH has a sodium of 116 mEq/L, becomes confused and has a seizure. Which order does the nurse expect?",
+    "opts": [
+     "0.45% sodium chloride IV",
+     "Desmopressin (DDAVP)",
+     "3% sodium chloride IV in a small bolus",
+     "Tolvaptan by mouth"
+    ],
+    "ans": 2,
+    "why": "Severe low sodium with seizures is an emergency, and small boluses of hypertonic saline raise sodium fast enough to stop brain swelling. The total rise is then limited, usually to no more than 8 to 10 mEq/L in the first 24 hours, to avoid osmotic demyelination. Tolvaptan is too slow for an emergency, and hypotonic fluid or desmopressin would lower sodium further."
+   },
+   {
+    "q": "Which lab result pattern points to diabetes insipidus rather than SIADH?",
+    "opts": [
+     "Serum osmolality 310 mOsm/kg with urine osmolality 120 mOsm/kg",
+     "Serum osmolality 255 mOsm/kg with urine osmolality 600 mOsm/kg",
+     "Serum sodium 126 mEq/L with urine specific gravity 1.030",
+     "Serum sodium 128 mEq/L with low urine output"
+    ],
+    "ans": 0,
+    "why": "In DI, the blood is concentrated while the urine stays dilute, because the kidneys cannot hold water. The other 3 show low sodium or low serum osmolality with concentrated or scant urine, which is the SIADH pattern."
+   },
+   {
+    "q": "A client is going home on desmopressin for central diabetes insipidus. Which teaching point does the nurse include?",
+    "opts": [
+     "\"Drink at least 3 liters of water a day even if you aren't thirsty.\"",
+     "\"Expect your urine output to increase over the first week.\"",
+     "\"Stop the medicine if your urine becomes darker.\"",
+     "\"Weigh yourself daily and report a sudden weight gain, headache or confusion.\""
+    ],
+    "ans": 3,
+    "why": "Desmopressin makes the kidneys hold water, so drinking more than thirst asks for can cause water retention and low sodium. Weight gain, headache and confusion are early warning signs. Urine output should go down, not up, and darker, more concentrated urine means the drug is working."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is diabetes insipidus related to diabetes mellitus?",
+    "a": "No. Both cause a lot of urine and thirst, which is where the shared name comes from. DI is a problem with ADH (vasopressin), and diabetes mellitus is a problem with insulin and glucose. In DI, the urine has no glucose and is very dilute, and DI is now also called arginine vasopressin deficiency or resistance."
+   },
+   {
+    "q": "What is a water deprivation test?",
+    "a": "It tells DI apart from drinking too much water and shows which type of DI the client has. Fluids are held under close watch while you track weight, urine output, urine osmolality and serum sodium. Desmopressin is then given: urine concentrates in central DI but not in nephrogenic DI. Stop the test and notify the provider if the client loses about 3% to 5% of body weight or sodium rises too high."
+   },
+   {
+    "q": "Why are thiazide diuretics used for nephrogenic diabetes insipidus?",
+    "a": "In nephrogenic DI, the kidneys do not respond to ADH, so desmopressin does not help much. A thiazide causes mild volume loss, which makes the kidneys reabsorb more sodium and water earlier in the nephron, so less urine is made. A low-salt diet helps too. For lithium-related DI, the provider may also change or stop the lithium."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Syndrome of Inappropriate Antidiuretic Hormone Secretion (SIADH)",
+   "Merck Manual Professional: Arginine Vasopressin Deficiency (Central Diabetes Insipidus)",
+   "Merck Manual Professional: Arginine Vasopressin Resistance (Nephrogenic Diabetes Insipidus)",
+   "Merck Manual Professional: Hyponatremia",
+   "FDA label: tolvaptan (Samsca), boxed warning on too-rapid sodium correction",
+   "FDA labels: desmopressin acetate (hyponatremia warning)",
+   "European clinical practice guideline on diagnosis and treatment of hyponatraemia (2014)",
+   "International working group nomenclature change for diabetes insipidus (2022)"
+  ]
+ },
+ "ischemic-vs-hemorrhagic-stroke": {
+  "title": "Ischemic vs hemorrhagic stroke: key differences for NCLEX",
+  "desc": "Ischemic vs hemorrhagic stroke side by side: causes, signs, CT, treatment and BP goals, with key differences, 5 NCLEX-style practice questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client with an ischemic stroke qualifies for IV alteplase. The blood pressure is 196/112 mm Hg. What should the nurse do first?",
+    "opts": [
+     "Start the alteplase infusion now to stay inside the time window",
+     "Give the prescribed IV labetalol and recheck the blood pressure",
+     "Hold all blood pressure drugs to protect blood flow to the brain",
+     "Place the client flat with the legs raised"
+    ],
+    "ans": 1,
+    "why": "Blood pressure must be below 185/110 before a clot-buster, because higher pressure raises the risk of a brain bleed. Holding blood pressure drugs (permissive hypertension) applies only to clients who are not getting a clot-buster."
+   },
+   {
+    "q": "Four clients arrive with sudden stroke signs. Which finding makes a hemorrhagic stroke more likely?",
+    "opts": [
+     "Brief episodes of one-sided weakness over the past week that went away",
+     "An irregularly irregular pulse from atrial fibrillation",
+     "Right arm weakness that was present when the client woke up",
+     "A sudden severe headache, vomiting and a quick drop in consciousness"
+    ],
+    "ans": 3,
+    "why": "Sudden severe headache, vomiting and falling consciousness point toward bleeding and rising pressure in the skull. Earlier TIAs and atrial fibrillation point toward a clot. A noncontrast CT is still needed to confirm the type."
+   },
+   {
+    "q": "A client received IV alteplase for an ischemic stroke 3 hours ago and has not had a swallow screen. Which prescription should the nurse clarify?",
+    "opts": [
+     "Aspirin 325 mg by mouth now",
+     "Neuro checks and blood pressure every 15 minutes",
+     "Keep the client NPO until the swallow screen is passed",
+     "Report any new headache, nausea or vomiting right away"
+    ],
+    "ans": 0,
+    "why": "Antiplatelet and anticoagulant drugs are usually held for 24 hours after a clot-buster, until a follow-up scan shows no bleeding. The client also has not passed a swallow screen, so nothing goes by mouth. The other 3 orders are correct care after a clot-buster."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Which is more deadly, an ischemic or a hemorrhagic stroke?",
+    "a": "Hemorrhagic stroke has a much higher death rate in the first month; about a third to half of clients with a bleed inside the brain die within 30 days. Ischemic stroke is far more common, so it accounts for most strokes overall. For either type, fast treatment improves the outcome."
+   },
+   {
+    "q": "Why is blood pressure allowed to stay high after some ischemic strokes?",
+    "a": "Brain tissue around the clot depends on blood pressure to stay alive. If the client gets no clot-buster or clot removal and the pressure is below 220/120, current guidelines say starting blood pressure drugs in the first 48 to 72 hours does not help, unless another problem such as a heart attack needs it. If the client gets a clot-buster, you keep it below 185/110 before the drug and below 180/105 for at least 24 hours after."
+   },
+   {
+    "q": "Can an ischemic stroke turn into a hemorrhagic stroke?",
+    "a": "Yes. Damaged brain tissue can bleed after a clot, which is called hemorrhagic transformation. The risk is higher after a clot-buster, with large strokes and with very high blood pressure. Report a new headache, vomiting, rising blood pressure or worse neuro checks right away, and expect a stat CT."
+   }
+  ],
+  "faqSources": [
+   "AHA/ASA 2026 guideline for the early management of patients with acute ischemic stroke (BP thresholds, antiplatelet timing after IV thrombolysis)",
+   "AHA/ASA 2022 guideline for spontaneous intracerebral hemorrhage",
+   "Alteplase (Activase) FDA prescribing information",
+   "Merck Manual Professional: Ischemic stroke",
+   "Merck Manual Professional: Intracerebral hemorrhage"
+  ]
+ },
+ "croup-vs-epiglottitis": {
+  "title": "Croup vs epiglottitis: key differences for NCLEX",
+  "desc": "Croup vs epiglottitis side by side: cause, age, onset, cough, airway signs and treatment, with key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "An unvaccinated 5-year-old has a sudden fever of 39.8 C (103.6 F), is drooling and sits leaning forward. What should the nurse do first?",
+    "opts": [
+     "Get a throat culture to confirm the cause",
+     "Lay the child flat to look at the throat",
+     "Keep the child upright on the parent's lap and call for airway support",
+     "Start an IV right away for antibiotics"
+    ],
+    "ans": 2,
+    "why": "These signs suggest epiglottitis, and upsetting the child can close the airway. Keep the child calm and upright and get the airway team; a throat exam, culture or IV can wait until the airway is secure."
+   },
+   {
+    "q": "Which finding points to croup rather than epiglottitis?",
+    "opts": [
+     "A barking cough that started 2 nights after a runny nose",
+     "Drooling and refusing to swallow",
+     "A muffled voice with a high fever that came on over hours",
+     "Sitting forward with the chin pushed out"
+    ],
+    "ans": 0,
+    "why": "Croup starts slowly after a cold and causes a barking, seal-like cough. Drooling, a muffled voice, sudden high fever and tripod positioning fit epiglottitis, which usually has no cough."
+   },
+   {
+    "q": "The nurse teaches the parent of a 2-year-old going home after dexamethasone for croup. Which statement shows the parent needs more teaching?",
+    "opts": [
+     "\"Crying can make his breathing worse, so I will keep him calm.\"",
+     "\"His cough may get worse at night.\"",
+     "\"I will come back if he has noisy breathing while resting or his chest pulls in.\"",
+     "\"I will give him an over-the-counter cough and cold medicine tonight.\""
+    ],
+    "ans": 3,
+    "why": "The FDA advises against cough and cold medicines in children under 2, and labels say not to use them under 4; they do not help croup. Stridor at rest or retractions mean the airway is getting worse and need care right away."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Are croup and epiglottitis contagious?",
+    "a": "Croup is caused by viruses that spread through coughs, sneezes and touch, so handwashing and keeping a sick child home help. Epiglottitis caused by Hib needs droplet precautions until the child has had 24 hours of antibiotics. Close contacts in a home with a young child who is not fully vaccinated, or a child with a weak immune system, are usually given rifampin to prevent illness."
+   },
+   {
+    "q": "What are the steeple sign and the thumb sign on X-ray?",
+    "a": "A steeple sign is a narrowing below the vocal cords that looks like a church steeple, seen in croup. A thumb sign is a swollen epiglottis that looks like a thumb, seen in epiglottitis. Never send a child with suspected epiglottitis to X-ray without someone who can manage the airway, and never delay airway care for imaging."
+   },
+   {
+    "q": "How is bronchiolitis different from croup and epiglottitis?",
+    "a": "Bronchiolitis affects the small lower airways, usually in infants under 2, and RSV is the most common cause. You hear wheezes and crackles, not stridor or a barking cough. Care is mostly supportive: suctioning the nose, fluids and oxygen if saturation is low."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Croup",
+   "Merck Manual Professional: Epiglottitis",
+   "Merck Manual Professional: Bronchiolitis",
+   "AAP clinical practice guideline: diagnosis, management and prevention of bronchiolitis",
+   "FDA consumer guidance on cough and cold medicines in children",
+   "CDC Haemophilus influenzae disease guidance (chemoprophylaxis and droplet precautions)"
+  ]
+ },
+ "angina-vs-myocardial-infarction": {
+  "title": "Angina vs myocardial infarction (MI): NCLEX comparison",
+  "desc": "Stable angina vs myocardial infarction side by side: triggers, pain, ECG, troponin and treatment, with key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client has had chest pressure at rest for 30 minutes. BP is 132/80 mm Hg and oxygen saturation is 95% on room air. Which action is the priority?",
+    "opts": [
+     "Apply oxygen at 4 L/min by nasal cannula",
+     "Give morphine 4 mg IV",
+     "Get a 12-lead ECG",
+     "Draw a fasting lipid panel"
+    ],
+    "ans": 2,
+    "why": "A 12-lead ECG within 10 minutes tells the team whether this is a STEMI that needs the artery opened fast. Oxygen is only needed if saturation is below 90%, and morphine is not routine."
+   },
+   {
+    "q": "Which finding tells the nurse the client is having an MI and not stable angina?",
+    "opts": [
+     "A troponin that is higher on the repeat draw than on the first",
+     "Chest pressure that started on the stairs and stopped after 3 minutes of rest",
+     "ST depression during pain that goes back to normal afterward",
+     "Pain that goes away after 1 nitroglycerin tablet"
+    ],
+    "ans": 0,
+    "why": "A rising troponin means heart muscle is dying, which defines an MI. Brief pain with exertion that goes away with rest or nitroglycerin, with ECG changes only during pain, fits stable angina."
+   },
+   {
+    "q": "A client with chest pain says he took tadalafil for erectile dysfunction yesterday. Which prescription should the nurse question?",
+    "opts": [
+     "Chew aspirin 324 mg now",
+     "Get a 12-lead ECG",
+     "Start continuous cardiac monitoring",
+     "Give nitroglycerin 0.4 mg under the tongue"
+    ],
+    "ans": 3,
+    "why": "Nitrates taken within 48 hours of tadalafil (24 hours for sildenafil) can cause a severe drop in blood pressure. Aspirin, an ECG and monitoring are safe and still needed."
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is unstable angina?",
+    "a": "Unstable angina is chest pain that is new, happens at rest, or is getting worse or more frequent. It is part of acute coronary syndrome, like an MI, but troponin stays normal because heart muscle has not died yet. You treat it as an emergency because it can turn into an MI."
+   },
+   {
+    "q": "How long does troponin stay elevated after an MI?",
+    "a": "Troponin starts to rise within a few hours after the heart muscle is injured, and high-sensitivity tests can detect it sooner. It peaks around 24 hours and can stay high for 7 to 14 days. That is why a single normal early result does not rule out an MI, and the test is repeated."
+   },
+   {
+    "q": "What is Prinzmetal (variant) angina?",
+    "a": "Prinzmetal angina is caused by spasm of a coronary artery, not exertion. Pain often comes at rest, at night or in the early morning, and the ECG may show ST elevation that goes away when the spasm stops. It is treated with calcium channel blockers and nitrates; avoiding smoking and stimulants such as cocaine also helps."
+   }
+  ],
+  "faqSources": [
+   "2025 ACC/AHA guideline for acute coronary syndromes",
+   "2023 AHA/ACC guideline for chronic coronary disease",
+   "Fourth universal definition of myocardial infarction",
+   "Nitroglycerin sublingual and tadalafil (Cialis) FDA prescribing information",
+   "Merck Manual Professional: Angina pectoris",
+   "Merck Manual Professional: Acute myocardial infarction",
+   "Merck Manual Professional: Variant angina"
+  ]
+ },
+ "hypocalcemia-vs-hypercalcemia": {
+  "title": "Hypocalcemia vs hypercalcemia: NCLEX comparison",
+  "desc": "Hypocalcemia vs hypercalcemia side by side: causes, signs, Chvostek and Trousseau, ECG and treatment, key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client who had a total thyroidectomy yesterday reports tingling around the mouth and in the fingertips. What should the nurse do first?",
+    "opts": [
+     "Check for stridor and for Chvostek and Trousseau signs, then call the provider",
+     "Have the client breathe into a paper bag",
+     "Give oral calcium carbonate from unit stock",
+     "Document it as an expected finding after surgery"
+    ],
+    "ans": 0,
+    "why": "Damage to the parathyroid glands during surgery can cause low calcium, which can lead to laryngospasm. Check the airway and nerve signs, then get an order for a calcium level and IV calcium if needed. A paper bag treats hyperventilation, not low calcium."
+   },
+   {
+    "q": "A client taking digoxin has a calcium of 12.8 mg/dL and reports nausea and yellow halos around lights. What should the nurse do?",
+    "opts": [
+     "Give the scheduled digoxin dose with food",
+     "Hold the digoxin and report possible toxicity",
+     "Give IV calcium gluconate",
+     "Encourage foods high in calcium"
+    ],
+    "ans": 1,
+    "why": "High calcium increases the effects of digoxin and raises the risk of toxicity and dysrhythmias. Nausea and vision changes are classic toxicity signs, so hold the dose and report it. Adding calcium would make it worse."
+   },
+   {
+    "q": "The nurse is giving IV calcium gluconate to a client with low calcium and muscle spasms. Which action is correct?",
+    "opts": [
+     "Push it undiluted over 30 seconds",
+     "Give it through the same IV line as sodium bicarbonate",
+     "Give it slowly with the client on a cardiac monitor and check the IV site often",
+     "Inject it into the deltoid muscle"
+    ],
+    "ans": 2,
+    "why": "Giving calcium too fast can cause dysrhythmias and low blood pressure, and it irritates tissue if it leaks out of the vein. It also forms a precipitate with sodium bicarbonate, and it is not given into the muscle."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why does albumin matter when reading a calcium level?",
+    "a": "About 40 percent of the calcium in blood is bound to albumin, so low albumin makes total calcium look low when the active (ionized) calcium may be normal. A common estimate adds 0.8 mg/dL to the calcium for every 1 g/dL that albumin is below 4. An ionized calcium level measures the active calcium directly and is more accurate, especially in very ill clients."
+   },
+   {
+    "q": "Why won't calcium go up until magnesium is replaced?",
+    "a": "Low magnesium stops the parathyroid glands from releasing enough hormone and makes the body respond poorly to it. Without that hormone, calcium stays low even when you give calcium. That is why you check magnesium in any client with low calcium and replace it first or at the same time."
+   },
+   {
+    "q": "When is hypocalcemia most likely after thyroid surgery?",
+    "a": "It usually shows up in the first 24 to 72 hours after surgery, when the parathyroid glands may be bruised or removed. Watch for tingling around the mouth, muscle cramps, and Chvostek or Trousseau signs. Keep IV calcium gluconate available and report symptoms right away."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Hypocalcemia",
+   "Merck Manual Professional: Hypercalcemia",
+   "Merck Manual Professional: Overview of disorders of calcium concentration (protein binding, albumin correction)",
+   "Calcium gluconate injection FDA prescribing information",
+   "Digoxin (Lanoxin) FDA prescribing information",
+   "American Thyroid Association statement on postoperative hypoparathyroidism"
+  ]
+ },
+ "respiratory-vs-metabolic-acidosis": {
+  "title": "Respiratory vs metabolic acidosis: ABGs and NCLEX tips",
+  "desc": "Respiratory vs metabolic acidosis side by side: ABGs, causes, compensation and treatment, with key differences, 5 NCLEX-style questions and an FAQ.",
+  "more": [
+   {
+    "q": "A client in diabetic ketoacidosis (DKA) has an admission potassium of 5.6 mEq/L. An insulin infusion is started. What does the nurse watch most closely?",
+    "opts": [
+     "Respiratory rate, giving oxygen to slow the deep breathing",
+     "Serum calcium, because insulin lowers it",
+     "Blood glucose only, since potassium is already high",
+     "Serum potassium, because it will fall as insulin moves it into cells"
+    ],
+    "ans": 3,
+    "why": "Insulin and fixing the acidosis move potassium back into cells, so the level can drop fast and cause dysrhythmias; it is checked often, about every 2 hours. Potassium is added to the IV fluids once it falls below about 5.0 mEq/L. The deep breathing is compensation and should not be slowed."
+   },
+   {
+    "q": "A client with DKA has deep, fast breathing. The ABG is pH 7.18, PaCO2 24 mm Hg, HCO3 10 mEq/L. How does the nurse read it?",
+    "opts": [
+     "Metabolic acidosis with partial respiratory compensation",
+     "Respiratory acidosis with no compensation",
+     "Respiratory alkalosis with metabolic compensation",
+     "Fully compensated metabolic acidosis"
+    ],
+    "ans": 0,
+    "why": "The pH and HCO3 are both low, so the problem is metabolic. The low PaCO2 shows the lungs are blowing off CO2 to help, but the pH is still low, so compensation is only partial."
+   },
+   {
+    "q": "A client with a COPD flare is getting drowsier. The ABG is pH 7.29, PaCO2 64 mm Hg, HCO3 30 mEq/L, and saturation is 87%. Which action does the nurse anticipate?",
+    "opts": [
+     "Give IV sodium bicarbonate",
+     "Prepare for noninvasive ventilation (BiPAP)",
+     "Give a sedative to ease the client's anxiety",
+     "Remove all oxygen to protect the drive to breathe"
+    ],
+    "ans": 1,
+    "why": "Rising CO2 with drowsiness means breathing is failing, and BiPAP helps the client move air and blow off CO2. Classic teaching warns against oxygen in COPD; current practice gives controlled oxygen to a goal of 88 to 92% rather than removing it. Sedatives would slow breathing further."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How do I tell if an ABG is compensated?",
+    "a": "Start with the pH, then find the value that matches it: PaCO2 for a respiratory problem, HCO3 for a metabolic one. If the other value is normal, there is no compensation yet. If the other value has moved in the direction that pulls the pH back toward normal but the pH is still abnormal, compensation is partial; if the pH is back in the normal range, it is fully compensated."
+   },
+   {
+    "q": "What is the anion gap, and why does it matter?",
+    "a": "The anion gap is sodium minus the sum of chloride and bicarbonate, and the normal range is about 3 to 11 mEq/L (it varies by lab). A high gap means an added acid, such as ketones in DKA, lactic acid, kidney failure or a toxin. A normal gap usually means bicarbonate loss, such as from severe diarrhea."
+   },
+   {
+    "q": "Why is potassium often high in acidosis?",
+    "a": "In some types of metabolic acidosis, extra hydrogen ions move into cells and potassium moves out into the blood; classic teaching applies this to all acidosis, but the shift is small in respiratory acidosis. In DKA, the high potassium comes mainly from the lack of insulin and very high glucose, and total body potassium is usually low. Once insulin starts, potassium moves back into cells and can drop fast, so watch the level closely."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Acid-base disorders",
+   "Merck Manual Professional: Metabolic acidosis",
+   "Merck Manual Professional: Respiratory acidosis",
+   "Merck Manual Professional: Hyperkalemia (potassium shifts in acidosis)",
+   "ADA 2024 consensus report on hyperglycemic crises in adults (DKA potassium management)",
+   "GOLD report on COPD exacerbation management (target saturation 88 to 92%, noninvasive ventilation)"
+  ]
+ },
+ "cushings-vs-addisons": {
+  "title": "Cushing's syndrome vs Addison's disease: NCLEX comparison",
+  "desc": "Cushing's syndrome vs Addison's disease side by side: cortisol, look, glucose, electrolytes, BP and treatment, 5 NCLEX-style practice questions and a FAQ.",
+  "more": [
+   {
+    "q": "A client with Cushing's syndrome has these findings. Which one does the nurse report to the provider first?",
+    "opts": [
+     "Fasting glucose of 182 mg/dL",
+     "Potassium of 2.9 mEq/L with a new irregular pulse",
+     "Purple stretch marks on the abdomen",
+     "Weight gain of 1 kg over the past week"
+    ],
+    "ans": 1,
+    "why": "A low potassium with a new irregular pulse can lead to a dangerous arrhythmia, so it comes first. High glucose, stretch marks and weight gain are expected in Cushing's and are not immediately life-threatening."
+   },
+   {
+    "q": "Which assessment finding points to primary Addison's disease rather than Cushing's syndrome?",
+    "opts": [
+     "Muscle weakness and fatigue",
+     "Thin, fragile skin that bruises easily",
+     "Fat pad between the shoulders",
+     "Salt craving and darkened skin in the palm creases and on the gums"
+    ],
+    "ans": 3,
+    "why": "High ACTH in primary adrenal failure darkens the skin, and losing aldosterone causes salt craving. Weakness can occur in both conditions, while thin skin and a buffalo hump fit Cushing's."
+   },
+   {
+    "q": "The nurse teaches a client with Addison's disease who takes hydrocortisone and fludrocortisone. Which statement shows the client understands?",
+    "opts": [
+     "\"When I have a fever or the flu, I will raise my hydrocortisone dose as my sick-day plan says and use my emergency injection if I keep vomiting.\"",
+     "\"I will take my hydrocortisone at bedtime so it does not keep me awake.\"",
+     "\"I can skip my pills on days when I feel well.\"",
+     "\"If my ankles swell, I will stop the fludrocortisone on my own.\""
+    ],
+    "ans": 0,
+    "why": "Illness raises the body's need for cortisol, so the dose goes up, and an injection is used if pills cannot stay down. Most of the daily hydrocortisone is taken in the morning to match the body's natural rhythm, and doses are never skipped or stopped without the provider."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is Cushing's disease the same as Cushing's syndrome?",
+    "a": "No. Cushing's syndrome means too much cortisol from any cause, and the most common cause is long-term steroid medicine. Cushing's disease is one specific cause: a pituitary tumor that makes too much ACTH. On exams, the signs and nursing care are the same for both."
+   },
+   {
+    "q": "Can a client with Cushing's from steroid medicine end up with adrenal insufficiency?",
+    "a": "Yes. Long-term steroid use causes Cushing's features and also shuts down the body's own cortisol production. If the steroid is stopped suddenly, the client can go into adrenal crisis. This is secondary adrenal insufficiency, not true Addison's disease, so the skin does not darken and potassium is usually normal; a client who has both adrenal glands removed does have primary failure and needs replacement for life."
+   },
+   {
+    "q": "How do I remember the electrolytes for Cushing's and Addison's?",
+    "a": "Think of Addison's as needing salt and steroid added back: sodium, glucose and blood pressure are low, and potassium is high. Cushing's is the opposite: glucose and blood pressure are high and potassium is low. High potassium is typical of primary Addison's; when the cause is in the pituitary, aldosterone still works, so potassium is often normal."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Cushing Syndrome",
+   "Merck Manual Professional: Addison Disease",
+   "Merck Manual Professional: Secondary Adrenal Insufficiency",
+   "Endocrine Society Clinical Practice Guideline: Diagnosis and Treatment of Primary Adrenal Insufficiency (2016)",
+   "European Society of Endocrinology and Endocrine Society guideline: Glucocorticoid-Induced Adrenal Insufficiency (2024)"
+  ]
+ },
+ "delirium-vs-dementia": {
+  "title": "Delirium vs dementia: NCLEX comparison for nursing students",
+  "desc": "Delirium vs dementia side by side: onset, course, attention, causes and nursing priorities, a test trap, 5 NCLEX-style practice questions and a short FAQ.",
+  "more": [
+   {
+    "q": "An older adult client with delirium keeps trying to climb out of bed, saying, \"I have to go home.\" Which action does the nurse take first?",
+    "opts": [
+     "Apply soft wrist restraints to keep the client in bed",
+     "Raise all 4 side rails",
+     "Stay with the client, speak calmly in short sentences and lower the bed to its lowest position",
+     "Give the PRN lorazepam ordered for anxiety"
+    ],
+    "ans": 2,
+    "why": "Staying with the client and using calm, simple words keeps the client safe without making delirium worse, and a low bed limits injury if the client gets up. Restraints and 4 raised rails raise the risk of injury and agitation, and benzodiazepines can deepen delirium unless the cause is alcohol or benzodiazepine withdrawal."
+   },
+   {
+    "q": "Which finding should the nurse recognize as possible hypoactive delirium?",
+    "opts": [
+     "A client who was alert and talkative 2 days ago is now quiet, drowsy and cannot follow a conversation",
+     "A client with Alzheimer's disease who has misplaced items for 3 years",
+     "A client who has felt sad and withdrawn for 3 weeks but pays attention normally",
+     "A client who naps after a poor night's sleep but is fully oriented and attentive when awake"
+    ],
+    "ans": 0,
+    "why": "Hypoactive delirium looks like quiet drowsiness, but the sudden change and poor attention give it away. It is often missed or mistaken for depression, which develops more slowly and leaves attention intact."
+   },
+   {
+    "q": "An 84-year-old client with delirium has these orders. Which order does the nurse question?",
+    "opts": [
+     "Acetaminophen 650 mg by mouth every 6 hours for pain",
+     "Polyethylene glycol daily for constipation",
+     "Oxygen to keep saturation at or above 92%",
+     "Diphenhydramine 50 mg by mouth at bedtime for sleep"
+    ],
+    "ans": 3,
+    "why": "Diphenhydramine is strongly anticholinergic and is on the Beers Criteria list of drugs older adults should avoid, especially with delirium. Treating pain, constipation and low oxygen helps remove common causes of delirium."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can delirium become permanent or turn into dementia?",
+    "a": "Most delirium improves once the cause is treated, but it can take weeks to months to clear. Some older adults never fully return to how they were before. An episode of delirium also raises the risk of later decline and dementia, so report it and follow up."
+   },
+   {
+    "q": "How do I use the CAM to screen for delirium?",
+    "a": "The Confusion Assessment Method looks for 4 features. A positive screen needs a sudden onset or fluctuating course plus inattention, along with either disorganized thinking or a changed level of consciousness. In the ICU, you use the CAM-ICU, which works for clients on a ventilator."
+   },
+   {
+    "q": "Should antipsychotics like haloperidol be used to treat delirium?",
+    "a": "Classic test items may list haloperidol, but current guidelines do not support routine antipsychotics, because studies show they do not shorten delirium. You start with non-drug care: treat the cause, reorient, and provide sleep, glasses, hearing aids and early mobility. A short, low dose is kept for severe distress or danger, and benzodiazepines are avoided except in alcohol or benzodiazepine withdrawal."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Delirium",
+   "Merck Manual Professional: Dementia",
+   "American Geriatrics Society Beers Criteria (2023 update)",
+   "SCCM PADIS guideline (2018) and its focused update (2025): no recommendation for or against antipsychotics to treat ICU delirium",
+   "NICE guideline CG103: Delirium: prevention, diagnosis and management"
+  ]
+ },
+ "asthma-vs-copd": {
+  "title": "Asthma vs COPD: NCLEX comparison of signs and treatment",
+  "desc": "Asthma vs COPD side by side: cause, onset, spirometry, inhalers, oxygen targets and nursing priorities, 5 NCLEX-style practice questions and a FAQ.",
+  "more": [
+   {
+    "q": "A client having an asthma attack uses neck muscles to breathe, speaks in single words and has a saturation of 89%. Which action does the nurse take first?",
+    "opts": [
+     "Measure the peak expiratory flow",
+     "Give the prescribed oral prednisone",
+     "Teach pursed-lip breathing",
+     "Give the prescribed inhaled short-acting bronchodilator and apply oxygen"
+    ],
+    "ans": 3,
+    "why": "A severe attack with low oxygen needs a fast-acting bronchodilator and oxygen right away. A peak flow measurement can wait, and oral steroids take hours to work."
+   },
+   {
+    "q": "Which arterial blood gas result fits a client with stable COPD who chronically retains CO2?",
+    "opts": [
+     "pH 7.48, PaCO2 30 mm Hg, HCO3 24 mEq/L",
+     "pH 7.36, PaCO2 54 mm Hg, HCO3 30 mEq/L",
+     "pH 7.30, PaCO2 40 mm Hg, HCO3 18 mEq/L",
+     "pH 7.40, PaCO2 40 mm Hg, HCO3 24 mEq/L"
+    ],
+    "ans": 1,
+    "why": "Chronic CO2 retention with a raised bicarbonate and a near-normal pH is compensated respiratory acidosis, typical of COPD. An early asthma attack usually shows a low CO2 from fast breathing, and a normal or rising CO2 during an attack means the client is tiring."
+   },
+   {
+    "q": "A client with asthma is prescribed a fluticasone inhaler twice daily. Which statement shows a need for more teaching?",
+    "opts": [
+     "\"I will rinse my mouth and spit after each dose.\"",
+     "\"I will use it every day, even when I feel fine.\"",
+     "\"I will use it when I start to wheeze.\"",
+     "\"It may take a week or more before I feel the full effect.\""
+    ],
+    "ans": 2,
+    "why": "An inhaled steroid alone is a controller and does not open the airways fast enough to rescue an attack. Only a fast-acting reliever, such as albuterol or a budesonide-formoterol inhaler if prescribed, is used for symptoms."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can a client have both asthma and COPD?",
+    "a": "Yes. Some adults, often smokers with a history of asthma, have features of both, often called asthma-COPD overlap. These clients need an inhaled corticosteroid as part of treatment and should not use a long-acting bronchodilator alone."
+   },
+   {
+    "q": "Why should a client with asthma never use a long-acting beta agonist (LABA) alone?",
+    "a": "A LABA alone does not treat airway inflammation, and in asthma it has been linked to severe attacks and asthma deaths. In asthma, a LABA is always paired with an inhaled corticosteroid, often in one inhaler. In COPD, a long-acting bronchodilator alone is an accepted option, though a LABA plus a LAMA is preferred for most clients with ongoing symptoms."
+   },
+   {
+    "q": "Does every client with COPD need an oxygen target of 88% to 92%?",
+    "a": "No. The 88% to 92% target is for clients who retain CO2 or are at risk of it, which you confirm with a blood gas. Clients with COPD who do not retain CO2 may have a standard target set by the provider. In either case, never withhold oxygen from a client who has low oxygen."
+   }
+  ],
+  "faqSources": [
+   "GINA Global Strategy for Asthma Management and Prevention (2026 update)",
+   "GOLD Global Strategy for the Prevention, Diagnosis and Management of COPD (2026 report)",
+   "NHLBI 2020 Focused Updates to the Asthma Management Guidelines",
+   "British Thoracic Society guideline for oxygen use in adults (2017)",
+   "FDA Drug Safety Communication: LABA asthma medicines (2017)",
+   "Merck Manual Professional: Asthma",
+   "Merck Manual Professional: Chronic Obstructive Pulmonary Disease (COPD)"
+  ]
+ },
+ "hyponatremia-vs-hypernatremia": {
+  "title": "Hyponatremia vs hypernatremia: NCLEX comparison",
+  "desc": "Hyponatremia vs hypernatremia side by side: causes, brain cell changes, signs, treatment and safe correction speed, 5 NCLEX-style questions and a FAQ.",
+  "more": [
+   {
+    "q": "A client with a starting sodium of 116 mEq/L is receiving 3% sodium chloride for confusion and vomiting. Six hours later the sodium is 124 mEq/L and the client is alert. What does the nurse do?",
+    "opts": [
+     "Increase the infusion rate because the client is improving",
+     "Notify the provider right away and expect the 3% saline to be stopped",
+     "Continue the infusion and recheck the sodium in 12 hours",
+     "Switch to 0.9% sodium chloride at the same rate"
+    ],
+    "ans": 1,
+    "why": "The sodium has already risen 8 mEq/L in 6 hours, the 24-hour limit many current sources use (classic teaching allows 10 to 12), so any further rise risks osmotic demyelination. The provider needs to know now; waiting 12 hours or giving more sodium could overshoot."
+   },
+   {
+    "q": "After a head injury, a client puts out 400 mL of urine an hour with a specific gravity of 1.002. Which lab change does the nurse anticipate?",
+    "opts": [
+     "Sodium of 152 mEq/L with a rising serum osmolality",
+     "Sodium of 128 mEq/L with weight gain",
+     "Potassium of 6.0 mEq/L",
+     "Sodium of 140 mEq/L with no change in osmolality"
+    ],
+    "ans": 0,
+    "why": "Large amounts of very dilute urine after a head injury suggest diabetes insipidus, which loses water and raises sodium. A low sodium with weight gain fits SIADH, the opposite problem."
+   },
+   {
+    "q": "A client with hyponatremia from SIADH is starting tolvaptan. Which nursing action is correct?",
+    "opts": [
+     "Restrict fluids to 800 mL during the first 24 hours",
+     "Give each dose with grapefruit juice",
+     "Plan for the client to take it for several months",
+     "Start it in the hospital and check sodium levels closely"
+    ],
+    "ans": 3,
+    "why": "Tolvaptan can raise sodium too fast, so it is started in the hospital with close sodium checks. The label says not to restrict fluids in the first 24 hours, to avoid grapefruit juice, and to limit use to 30 days because of liver injury risk."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why do older adults get hypernatremia so easily?",
+    "a": "Older adults feel less thirst, their kidneys hold on to water less well, and many depend on others to give them drinks. Fever, diuretics and tube feedings add to the risk. Offer water on a schedule and track intake and output for clients who cannot ask for a drink."
+   },
+   {
+    "q": "What is the difference between SIADH and diabetes insipidus?",
+    "a": "In SIADH, too much antidiuretic hormone makes the body hold water, so urine is scant and concentrated and sodium drops. In diabetes insipidus, there is too little hormone or the kidneys ignore it, so the client passes large amounts of dilute urine and sodium rises. Diabetes insipidus has been renamed arginine vasopressin deficiency or resistance, but most exams still use the old name."
+   },
+   {
+    "q": "How do I remember whether brain cells swell or shrink?",
+    "a": "Water moves toward the side with more sodium. With low blood sodium, water moves into brain cells and they swell; with high blood sodium, water leaves and they shrink. Correcting too fast reverses the shift, which is why fast correction of low sodium damages the brain's myelin and fast correction of high sodium causes brain swelling."
+   }
+  ],
+  "faqSources": [
+   "Merck Manual Professional: Hyponatremia",
+   "Merck Manual Professional: Hypernatremia",
+   "Merck Manual Professional: Arginine Vasopressin Deficiency (Central Diabetes Insipidus)",
+   "European Clinical Practice Guideline on Diagnosis and Treatment of Hyponatraemia (2014)",
+   "Expert panel recommendations on hyponatremia (Verbalis et al., 2013)",
+   "FDA prescribing information: tolvaptan (Samsca), boxed warning and 30-day limit",
+   "International consensus statement on renaming diabetes insipidus (2022)"
+  ]
+ },
+ "type-1-vs-type-2-diabetes": {
+  "title": "Type 1 vs type 2 diabetes: NCLEX comparison and quiz",
+  "desc": "Type 1 vs type 2 diabetes side by side: cause, onset, weight, emergencies, treatment and prevention, a sick-day trap, 5 NCLEX-style questions and a FAQ.",
+  "more": [
+   {
+    "q": "A client with type 1 diabetes is shaky and sweaty, with a glucose of 54 mg/dL. The client is awake and can swallow. What does the nurse do first?",
+    "opts": [
+     "Give glucagon 1 mg IM",
+     "Give 15 to 20 g of fast-acting carbohydrate, such as 4 oz of juice",
+     "Give the scheduled rapid-acting insulin with the meal tray",
+     "Recheck the glucose in 1 hour"
+    ],
+    "ans": 1,
+    "why": "An awake client who can swallow is treated by mouth with fast sugar, then rechecked in 15 minutes. Glucagon is for a client who cannot safely swallow, and insulin would drop the glucose further."
+   },
+   {
+    "q": "Which finding points to hyperosmolar hyperglycemic state (HHS) rather than diabetic ketoacidosis (DKA)?",
+    "opts": [
+     "Deep, rapid breathing with a fruity breath odor",
+     "Arterial pH of 7.12 with a bicarbonate of 10 mEq/L",
+     "Large serum ketones",
+     "Glucose of 920 mg/dL, serum osmolality of 345 mOsm/kg and little or no ketones"
+    ],
+    "ans": 3,
+    "why": "HHS, more common in type 2, causes extreme glucose, high osmolality and severe dehydration with few ketones, because some insulin is still made. Kussmaul breathing, acidosis and large ketones point to DKA."
+   },
+   {
+    "q": "A client with type 2 diabetes who takes metformin is scheduled for a CT scan with IV iodinated contrast. The eGFR is 40 mL/min/1.73 m2. What does the nurse expect?",
+    "opts": [
+     "Hold metformin at the time of the scan and restart it only after kidney function is rechecked about 48 hours later",
+     "Double the metformin dose the night before the scan",
+     "Continue metformin as usual, because contrast does not affect it",
+     "Stop metformin permanently after the scan"
+    ],
+    "ans": 0,
+    "why": "Contrast can stress the kidneys, and metformin that builds up can cause lactic acidosis. The FDA label says to stop it at or before the scan when eGFR is 30 to 60 and restart only once kidney function is stable, not to stop it for good; some radiology policies no longer hold it at this eGFR, so follow your facility."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can type 2 diabetes turn into type 1?",
+    "a": "No. They have different causes, so one does not become the other. Many people with type 2 need insulin over time as their insulin-making cells wear out. Some adults first labeled type 2 actually have a slow autoimmune form called latent autoimmune diabetes in adults (LADA)."
+   },
+   {
+    "q": "Can type 2 diabetes be reversed?",
+    "a": "Type 2 diabetes can go into remission, defined as an A1C below 6.5% for at least 3 months without glucose-lowering drugs. Remission is most likely with major weight loss early in the disease. It is not a cure, so the client still needs yearly A1C checks and eye, foot and kidney screening."
+   },
+   {
+    "q": "How do I tell DKA from HHS on an exam?",
+    "a": "Look for acid and ketones. DKA, usually in type 1, has ketones, a pH below 7.30 or bicarbonate below 18, and Kussmaul breathing; current criteria use a glucose of 200 mg/dL or higher (classic test answer: above 250), and glucose can be near normal with SGLT2 inhibitors. HHS, usually in type 2, has glucose of 600 mg/dL or higher, very high osmolality, severe dehydration and confusion, with few ketones."
+   }
+  ],
+  "faqSources": [
+   "ADA Standards of Care in Diabetes (2026): Classification and Diagnosis; Glycemic Goals and Hypoglycemia; Pharmacologic Approaches",
+   "ADA/EASD/JBDS/AACE/DTS consensus report: Hyperglycemic Crises in Adults with Diabetes (2024)",
+   "ADA consensus report: Definition and Interpretation of Remission in Type 2 Diabetes (2021)",
+   "FDA prescribing information: metformin hydrochloride (iodinated contrast and renal function sections)",
+   "ACR Manual on Contrast Media: metformin section",
+   "Merck Manual Professional: Diabetes Mellitus (DM)",
+   "Merck Manual Professional: Diabetic Ketoacidosis (DKA)",
+   "Merck Manual Professional: Hyperosmolar Hyperglycemic State (HHS)"
+  ]
+ }
+}

@@ -1071,18 +1071,20 @@ function main() {
       const cards = '<div class="cmp-c">' + c.rows.map((r) => `<section class="cmp-row"><h3>${esc(r[0])}</h3><div><b>${esc(c.a)}</b>${esc(r[1])}</div><div><b>${esc(c.b)}</b>${esc(r[2])}</div></section>`).join('') + '</div>';
       const L = 'ABCD';
       const quizBox = (z, id, h) => `<section class="cmp-q" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(z.q)}</p><ol>${z.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[z.ans]}. ${esc(z.opts[z.ans])}</strong> ${esc(z.why)}</p></details></section>`;
-      const quiz = quizBox(c.quiz, 'cmp-qh', 'Quick check') + (c.quiz2 ? quizBox(c.quiz2, 'cmp-qh2', 'Quick check 2') : '');
+      const quiz = quizBox(c.quiz, 'cmp-qh', 'Quick check') + (c.quiz2 ? quizBox(c.quiz2, 'cmp-qh2', 'Quick check 2') : '') + (c.more || []).map((z, k) => quizBox(z, 'cmp-qh' + (k + 3), 'Quick check ' + (k + 3))).join('');
+      /* FAQ (optional): visible questions plus FAQPage structured data. */
+      const faqHtml = c.faq && c.faq.length ? `<section class="cmp-faq" aria-labelledby="cmp-faqh" style="display:flex;flex-direction:column;gap:10px"><h2 id="cmp-faqh">Common questions</h2>${c.faq.map((x) => `<details style="border:1px solid #E1E5EB;border-radius:12px;background:#fff;padding:12px 16px"><summary style="font-weight:600;cursor:pointer;font-size:16.5px">${esc(x.q)}</summary><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#3A4657">${esc(x.a)}</p></details>`).join('')}</section>` : '';
       /* Search extras (optional per pair): a direct answer above the table, and the same answer as FAQ structured data. */
       const quick = c.quick ? `<style>.cmp-quick{padding:16px 18px;border-radius:12px;border:1px solid #B9CBE6;border-left:5px solid #0F1B2D;background:#fff;display:flex;flex-direction:column;gap:6px}.cmp-quick h2{margin:0;font-family:"Space Grotesk",sans-serif;font-size:20px}.cmp-quick p{margin:0;font-size:16.5px;line-height:1.6}</style><section class="cmp-quick" aria-labelledby="cmp-quick-h"><h2 id="cmp-quick-h">Quick answer: ${esc(c.a)} vs ${esc(c.b)}</h2><p>${esc(c.quick)}</p></section>` : '';
       const reviewed = c.reviewed ? `<p style="margin:0;font-size:14.5px;line-height:1.5;color:#5B6676"><strong style="color:#0F1B2D">Last reviewed:</strong> ${esc(c.reviewed)}.${c.sources && c.sources.length ? ` Checked against: ${esc(c.sources.join(', '))}.` : ''}</p>` : '';
       const faqName = (n) => (/^(Cushing|Addison)|^[A-Z]{2}/.test(n) ? n : n[0].toLowerCase() + n.slice(1)).replace(/\bHF\b/, 'heart failure');
-      const faqLd = c.quick ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `What is the difference between ${faqName(c.a)} and ${faqName(c.b)}?`, acceptedAnswer: { '@type': 'Answer', text: c.quick } }] }).replace(/</g, '\\u003c') + '</script>\n' : '';
+      const faqLd = c.quick ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `What is the difference between ${faqName(c.a)} and ${faqName(c.b)}?`, acceptedAnswer: { '@type': 'Answer', text: c.quick } }].concat((c.faq || []).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }))) }).replace(/</g, '\\u003c') + '</script>\n' : '';
       const links = [`<a class="go" href="/${c.ch[0]}/chapter-${String(c.ch[1]).padStart(2, '0')}/">Study it: ${esc(SHORTC[c.ch[0]] || c.course)} Ch. ${c.ch[1]} →</a>`];
       links.push(`<a href="/files/cheat-sheets/${c.slug}.pdf" download="STAT-RN ${esc(c.a)} vs ${esc(c.b)} cheat sheet.pdf">⤓ Printable cheat sheet (PDF)</a>`);
       if (c.video) links.push(`<a href="/v/${c.video}/">Watch the 1-minute video</a>`);
       if (c.ngn) links.push(`<a href="/study-tools/next-gen/#case-${c.ngn}">Try the case study</a>`);
       const more = `<section class="cmp-more" style="display:flex;flex-direction:column;gap:12px"><h2>More compare tables</h2><div class="cmp-grid">${CMP.filter((x) => x !== c).map(card).join('')}</div></section>`;
-      const body = `<p style="margin:0;font-size:15px;color:#5B6676"><strong style="color:#0F1B2D">${esc(c.a)}:</strong> ${esc(c.aFull)} · <strong style="color:#0F1B2D">${esc(c.b)}:</strong> ${esc(c.bFull)}</p>${quick}<table class="cmp-t"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(c.a)} compared with ${esc(c.b)}</caption>${thead}${tbody}</table>${cards}<p class="cmp-trap"><strong>Test trap:</strong> ${esc(c.trap)}</p>${quiz}${reviewed}<div class="cmp-links">${links.join('')}</div>${more}`;
+      const body = `<p style="margin:0;font-size:15px;color:#5B6676"><strong style="color:#0F1B2D">${esc(c.a)}:</strong> ${esc(c.aFull)} · <strong style="color:#0F1B2D">${esc(c.b)}:</strong> ${esc(c.bFull)}</p>${quick}<table class="cmp-t"><caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${esc(c.a)} compared with ${esc(c.b)}</caption>${thead}${tbody}</table>${cards}<p class="cmp-trap"><strong>Test trap:</strong> ${esc(c.trap)}</p>${quiz}${faqHtml}${reviewed}<div class="cmp-links">${links.join('')}</div>${more}`;
       writePage(page('Compare', pth, c.title || `${c.a} vs ${c.b}: nursing comparison table | STAT-RN`,
         c.desc || `${c.a} vs ${c.b} side by side for nursing students: ${c.rows.slice(0, 4).map((r) => r[0].toLowerCase()).join(', ')}, treatment and nursing priorities, plus an NCLEX test trap.`,
         { template: fill(depthRoot(pth), `${esc(c.a)} vs ${esc(c.b)}`, esc(c.intro), body), extraHead: faqLd }));
@@ -1135,7 +1137,7 @@ function main() {
       writePage(page(design, pth, seo.title || `${ch.num}: ${ch.title} | ${course} | STAT-RN`,
         seo.desc ? seo.desc : ready ? `Free ${short} ${ch.num} notes on ${ch.title}: notebook-style notes by section, slides, downloads, flashcards and an NCLEX-style quiz with rationales.`
           : `${short} ${ch.num}, ${ch.title}: free STAT-RN study notes and an NCLEX-style quiz are coming soon.`,
-        { identity, template: box.innerHTML, extraBody: NGN_LINKS + (ready ? CHAPTER_EXTRAS : '') }));
+        { identity, template: cmpBox(slug, ch.num, box.innerHTML), extraBody: NGN_LINKS + (ready ? CHAPTER_EXTRAS : '') }));
     }
     console.log(course, flat.length, 'chapters');
   }
@@ -1699,3 +1701,14 @@ function versionAssets() {
 }
 
 main();
+
+/* Chapter pages link to their compare tables, in a box just above the chapter quiz (static HTML, so search engines see the link). */
+function cmpBox(courseSlug, chNum, html) {
+  const n = parseInt(String(chNum).replace(/\D/g, ''), 10);
+  const list = require('./compare-data.js').filter((c) => c.ch && c.ch[0] === courseSlug && c.ch[1] === n);
+  if (!list.length || html.indexOf('<section id="quiz"') < 0) return html;
+  const e = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const links = list.map((c) => `<a href="/study-tools/compare/${c.slug}/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1.5px solid #C5CCD6;border-radius:10px;background:#FFFFFF;color:#0F1B2D;font-size:15px;font-weight:600;text-decoration:none">${e(c.a)} vs ${e(c.b)} →</a>`).join('');
+  const sec = `<section class="ch-cmp" aria-labelledby="ch-cmp-h" style="max-width:880px;margin:0 auto 32px;padding:0 32px;box-sizing:border-box"><div style="padding:20px 22px;border:1px solid #E1E5EB;border-left:5px solid #0F1B2D;border-radius:14px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px"><h2 id="ch-cmp-h" style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:21px;line-height:1.25;color:#0F1B2D">Compare look-alikes from this chapter</h2><p style="margin:0;font-size:15px;line-height:1.55;color:#3D4757">See the differences side by side, then try 5 NCLEX-style questions.</p><div style="display:flex;flex-wrap:wrap;gap:10px">${links}</div></div></section>\n`;
+  return html.replace('<section id="quiz"', sec + '<section id="quiz"');
+}

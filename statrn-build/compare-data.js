@@ -296,7 +296,7 @@ module.exports = [
       ['Depth', 'Full thickness of the bowel wall', 'Inner layers only (mucosa and submucosa)'],
       ['Stool', 'Diarrhea, usually without visible blood; may be fatty', 'Frequent bloody diarrhea with mucus; urgency'],
       ['Pain', 'Cramping, often in the right lower abdomen', 'Cramping, often in the left lower abdomen'],
-      ['Complications', 'Fistulas, strictures, abscesses, bowel obstruction, poor absorption (such as vitamin B12)', 'Toxic megacolon, perforation, heavy bleeding, higher colon cancer risk'],
+      ['Complications', 'Fistulas, strictures, abscesses, bowel obstruction, poor absorption (such as vitamin B12); higher colon cancer risk when much of the colon is involved', 'Toxic megacolon, perforation, heavy bleeding, higher colon cancer risk'],
       ['Surgery', 'Not a cure; disease often returns', 'Removing the colon and rectum cures the bowel disease'],
       ['Nursing priority', 'Nutrition, fluids and electrolytes, skin care around the anus; watch for obstruction and fistulas', 'Fluid and blood loss, stool count; watch for toxic megacolon']
     ],
@@ -481,3 +481,7 @@ module.exports = [
       why: 'Methotrexate for RA is taken once a week. Daily dosing is a known, sometimes fatal, error. Lab checks, reporting signs of infection and limiting or avoiding alcohol (to protect the liver) are all correct.' }
   }
 ];
+
+/* Search upgrades (Dec 2026): better titles, 3 more practice questions (more) and a visible FAQ (faq) per pair. */
+const UPGRADES = require('./compare-upgrades.json');
+module.exports.forEach((c) => Object.assign(c, UPGRADES[c.slug] || {}));
