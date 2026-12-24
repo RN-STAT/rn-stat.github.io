@@ -130,9 +130,9 @@ ${o.note ? '<p style="margin: -4px 0 0; font-size: 14px; line-height: 1.5; color
 </article>`;
   const grid = `<style>.tiers{container-type:inline-size;padding-top:14px}.tiers>div{display:grid;grid-template-columns:1fr;gap:26px}.tiers .tier-pop{order:-1}@container (min-width: 720px){.tiers>div{grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}.tiers .tier-pop{order:0;transform:scale(1.035);z-index:1}}</style>
 <div class="tiers"><div>
-${card({ key: 'b-aplab', bind: 'bundle_aplab', tag: 'PRE-NURSING · 4 PDFs', name: 'A&amp;P Lab Bundle', items: ['A&amp;P I Lab Booklet', 'A&amp;P II Lab Booklet', 'A&amp;P Lab Practical Cards', 'A&amp;P Lab Workbook'], price: '$24.99', was: '$35.96', save: '$10.97' })}
-${card({ key: 'b-clinical', bind: 'bundle_cs', pop: true, tag: 'OUR PICK · 4 PDFs', name: 'Clinical Survival Bundle', items: ['Disease Survival Guide', 'Pharm Survival Guide', 'OB Survival Guide', 'Peds Survival Guide'], price: '$54.99', was: '$86.96', save: '$31.97', note: 'Just $8.01 more than buying Disease + Pharm alone.' })}
-${card({ key: 'b-complete', bind: 'bundle_cmp', tag: 'BEST VALUE · ALL 10 PDFs', name: 'Complete STAT-RN Bundle', items: ['All 4 Clinical Survival Guides', 'All 4 A&amp;P Lab Guides', 'Dosage Calculations Workbook', 'Priority Guide for the NCLEX-RN®'], price: '$79.99', was: '$157.90', save: '$77.91' })}
+${card({ key: 'b-aplab', bind: 'bundle_aplab', tag: 'PRE-NURSING · 4 PDFs', name: 'A&amp;P Lab Bundle', items: ['A&amp;P I Lab Booklet', 'A&amp;P II Lab Booklet', 'A&amp;P Lab Practical Cards', 'A&amp;P Lab Workbook'], price: '$17.99', was: '$23.96', save: '$5.97' })}
+${card({ key: 'b-clinical', bind: 'bundle_cs', pop: true, tag: 'OUR PICK · 4 PDFs', name: 'Clinical Survival Bundle', items: ['Disease Survival Guide', 'Pharm Survival Guide', 'OB Survival Guide', 'Peds Survival Guide'], price: '$39.99', was: '$55.96', save: '$15.97', note: 'Just $10.01 more than buying Disease + Pharm alone.' })}
+${card({ key: 'b-complete', bind: 'bundle_cmp', tag: 'BEST VALUE · ALL 10 PDFs', name: 'Complete STAT-RN Bundle', items: ['All 4 Clinical Survival Guides', 'All 4 A&amp;P Lab Guides', 'Dosage Calculations Workbook', 'Priority Guide for the NCLEX-RN®'], price: '$59.99', was: '$102.90', save: '$42.91' })}
 </div></div>
 `;
   /* the grid div runs to the end of the section body: replace it and its articles */
@@ -176,7 +176,7 @@ if (AP_ONLY) {
   let s = D.Shop.body;
   s = must('Shop', s, '>The big idea, the numbers, what the nurse does first, and red flags.</p>', '>Every disease, drug class, topic, and lab station gets one page, laid out the same way.</p>');
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
-  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save up to $77.91 with a bundle');
+  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save up to $42.91 with a bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
   s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>10</span><span style="font-size: 13px; color: #D5DBE3">printable guides');
@@ -209,9 +209,9 @@ if (AP_ONLY) {
   m = must('Main', m, 'From $17 →', '$9.99 →');
   m = must('Main', m, '>Clinical tools</h3>', '>A&amp;P Lab Bundle</h3>');
   m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'All four A&amp;P lab guides in one download. Save $10.97.');
-  m = must('Main', m, 'From $10 →', '$24.99 →');
+  m = must('Main', m, 'From $10 →', '$17.99 →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
-  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>Complete STAT-RN Bundle</a> is $79.99 for all 10 PDFs (you save $77.91).');
+  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>Complete STAT-RN Bundle</a> is $59.99 for all 10 PDFs (you save $42.91).');
   /* textbook promo (INCOMING SHIFT 2028) removed in the Dec 2026 cleanup; restore from bk/build.pre-cleanup.js line 135 near launch */
   m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>)/, (x, r) => '<a href="Shop.dc.html#bundles"' + r);
   if (!/<a href="Shop\.dc\.html#bundles"[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>/.test(m)) throw new Error('Main: bundle card link not set');
@@ -242,7 +242,7 @@ const LAUNCH_PROMO = true;
 if (LAUNCH_PROMO) {
   const end = 'One topic per page, with the traps and memory hooks that stick.</p>';
   if (D.Shop.body.split(end).length !== 2) throw new Error('Shop: intro paragraph not found once');
-  D.Shop.body = D.Shop.body.replace(end, end + '\n' + '<p class="launch" style="margin: 0; max-width: 620px; padding: 10px 14px; border-radius: 10px; background: #FFE58A; color: #0F1B2D; font-size: 16px; line-height: 1.5; font-weight: 600">Launch price: 40% off everything in the shop through December 24. Use code <b style="font-family: \'Space Grotesk\', sans-serif; letter-spacing: .5px">LAUNCH</b> at checkout.</p>');
+  // Launch banner removed Dec 24, 2026 (student prices are the regular prices now).
 }
 
 /* ------------------------------------------------------------ template transforms */
