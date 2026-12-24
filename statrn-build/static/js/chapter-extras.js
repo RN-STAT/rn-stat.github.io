@@ -145,7 +145,7 @@
     ap2: ['A&P II Lab Booklet', 'Every A&P II lab practical station, one page per lab, plus a mock practical.'],
     ob: ['OB Survival Guide', '46 must-know OB topics, from first visit to first feed, made to print.'],
     peds: ['Peds Survival Guide', '47 must-know peds topics by body system, made to print.'],
-    priority: ['Priority Guide for the NCLEX-RN\u00AE', '23 strategy topics: who first, what first, who can do it.']
+    priority: ['Priority Guide for the NCLEX-RN\u00AE', '31 strategy topics: who first, what first, who can do it.']
   };
   var BY = {
     'anatomy-physiology-1': 'ap1', 'anatomy-physiology-2': 'ap2', pathophysiology: 'disease',

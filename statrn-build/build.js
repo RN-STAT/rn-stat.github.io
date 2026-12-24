@@ -201,7 +201,7 @@ if (AP_ONLY) {
   let m = D.Main.body;
   m = must('Main', m, '17 study products made by a nursing student for nursing students. Instant PDF, print at home.', 'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, and A&amp;P lab study tools, made by a nursing student for nursing students. Instant PDF, print at home. More guides are coming soon (we’re still in clinicals too).');
   m = must('Main', m, 'src="/_blob/527d94142bbe8776634eaf945a2e87d7" alt="An open STAT-RN book with the rest of the STAT-RN products fanned out around it"', 'src="/_blob/c95d83c328de31a5388868fec96cf813" alt="The STAT-RN A&amp;P I Lab Booklet on a laptop, tablet and phone"');
-  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Disease (74 diseases), Pharm (45 drug classes), OB (46 topics), and Peds (47 topics), one page each. Plus the NCLEX® Priority Guide (23 strategy topics) and A&amp;P I and II lab booklets.');
+  m = must('Main', m, 'Disease, Pharm, OB, and Peds guides, plus A&amp;P lab booklets.', 'Disease (74 diseases), Pharm (45 drug classes), OB (46 topics), and Peds (47 topics), one page each. Plus the NCLEX® Priority Guide (31 strategy topics) and A&amp;P I and II lab booklets.');
   m = must('Main', m, '>Flashcards</h3>', '>Practical cards</h3>');
   m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '259 flashcards, one 3 × 5 card per page. Quiz yourself before the practical.');
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
