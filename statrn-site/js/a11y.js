@@ -17,3 +17,24 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(add, 0); });
   else setTimeout(add, 0);
 })();
+
+/* Landmark: mark the page content (around the h1, outside header and footer) as main (WCAG 1.3.1). */
+(function () {
+  function mark() {
+    if (document.querySelector('main,[role="main"]')) return;
+    var h = document.querySelector('h1'); if (!h) return;
+    var hd = document.querySelector('header'), ft = document.querySelector('footer'), n = h;
+    while (n.parentElement && n.parentElement !== document.body && !(hd && n.parentElement.contains(hd)) && !(ft && n.parentElement.contains(ft))) n = n.parentElement;
+    if (n !== document.body && !(hd && n.contains(hd)) && !(ft && n.contains(ft))) n.setAttribute('role', 'main');
+  }
+  /* Enter or Space works on custom buttons (role=button), like the cart alarm. */
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('role') === 'button' && !/^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(t.tagName)) {
+      e.preventDefault(); t.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    }
+  });
+  function go() { mark(); var r = document.getElementById('dc-root'); if (r && window.MutationObserver) { var q; new MutationObserver(function () { clearTimeout(q); q = setTimeout(mark, 50); }).observe(r, { childList: true, subtree: false }); } }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 0); });
+  else setTimeout(go, 0);
+})();

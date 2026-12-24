@@ -106,7 +106,7 @@ const AP_ONLY = process.env.ALL_PRODUCTS !== '1';
 /* Cleanup (Dec 2026): the NCLEX textbook is hidden until it is close to launch (after May 2028). */
 const AP_IDS = ['disease', 'pharmguide', 'ob', 'peds', 'priority', 'ap1', 'ap2', 'apcards', 'apwork', 'dose', 'templates'], AP_BUNDLES = ['b-aplab', 'bundle-clinical-survival', 'bundle-complete'];
 const NEW_BUNDLES = [{ id: 'bundle-clinical-survival', name: 'Clinical Survival Bundle', price: 54.99, was: 86.96, items: ['disease', 'pharmguide', 'ob', 'peds'] },
-  { id: 'bundle-complete', name: 'Complete STAT-RN Bundle', price: 79.99, was: 157.9, items: ['disease', 'pharmguide', 'ob', 'peds', 'ap1', 'ap2', 'apcards', 'apwork', 'dose', 'priority'] }];
+  { id: 'bundle-complete', name: 'Complete STAT-RN Bundle', price: 79.99, was: 157.9, items: ['disease', 'pharmguide', 'ob', 'peds', 'ap1', 'ap2', 'apcards', 'apwork', 'dose', 'priority', 'mh', 'templates'] }];
 const HIDDEN_PRODUCTS = [];
 /* Files of products hidden from the shop: still paid, so they must never be copied to the public site. */
 const HIDDEN_FILES = [];
@@ -132,7 +132,7 @@ ${o.note ? '<p style="margin: -4px 0 0; font-size: 14px; line-height: 1.5; color
 <div class="tiers"><div>
 ${card({ key: 'b-aplab', bind: 'bundle_aplab', tag: 'PRE-NURSING · 4 PDFs', name: 'A&amp;P Lab Bundle', items: ['A&amp;P I Lab Booklet', 'A&amp;P II Lab Booklet', 'A&amp;P Lab Practical Cards', 'A&amp;P Lab Workbook'], price: '$17.99', was: '$23.96', save: '$5.97' })}
 ${card({ key: 'b-clinical', bind: 'bundle_cs', pop: true, tag: 'OUR PICK · 4 PDFs', name: 'Clinical Survival Bundle', items: ['Disease Survival Guide', 'Pharm Survival Guide', 'OB Survival Guide', 'Peds Survival Guide'], price: '$39.99', was: '$55.96', save: '$15.97', note: 'Just $10.01 more than buying Disease + Pharm alone.' })}
-${card({ key: 'b-complete', bind: 'bundle_cmp', tag: 'BEST VALUE · ALL 10 PDFs', name: 'Complete STAT-RN Bundle', items: ['All 4 Clinical Survival Guides', 'All 4 A&amp;P Lab Guides', 'Dosage Calculations Workbook', 'Priority Guide for the NCLEX-RN®'], price: '$59.99', was: '$102.90', save: '$42.91' })}
+${card({ key: 'b-complete', bind: 'bundle_cmp', tag: 'BEST VALUE · ALL 12 PDFs', name: 'Complete STAT-RN Bundle', items: ['All 5 Clinical Survival Guides', 'All 4 A&amp;P Lab Guides', 'Dosage Calculations Workbook', 'Priority Guide for the NCLEX-RN®', 'Clinical Templates'], price: '$59.99', was: '$122.89', save: '$62.90' })}
 </div></div>
 `;
   /* the grid div runs to the end of the section body: replace it and its articles */
@@ -1233,7 +1233,9 @@ function writeThanks() {
   fs.writeFileSync(path.join(OUT, 'thanks', 'index.html'), html);
   const nf = html.replace(/\.\.\//g, '/').replace('Thanks! It went through.', 'This page called in sick.')
     .replace("We got your message. If you joined a waitlist, we'll email you when it opens.", 'The link may be old, or the page moved. Try the home page or pick a course from the menu.')
-    .replace('Charted and timed. Because if it isn’t documented, it didn’t happen.', 'Don’t worry, it’s not a code. Just a lost link that needs a little reorientation to time and place.').replace('Back to STAT-RN', 'Go to the home page').replace(/<title>[^<]*/, '<title>Page not found | STAT-RN').replace(/<link rel="canonical"[^\n]*\n/, '');
+    .replace('Charted and timed. Because if it isn’t documented, it didn’t happen.', 'Don’t worry, it’s not a code. Just a lost link that needs a little reorientation to time and place.').replace('Back to STAT-RN', 'Go to the home page').replace(/<title>[^<]*/, '<title>Page not found | STAT-RN').replace(/<link rel="canonical"[^\n]*\n/, '')
+    .replace(/content="Your message was sent."/g, 'content="That page moved or doesn’t exist. Find your course, videos and free downloads from here."').replace('content="Thank you | STAT-RN™"', 'content="Page not found | STAT-RN™"').replace(/<meta property="og:url"[^\n]*\n/, '')
+    .replace('Try the home page or pick a course from the menu.', 'Try the home page or one of these:').replace('font-weight: 600; text-decoration: none">Go to the home page</a>\n', 'font-weight: 600; text-decoration: none">Go to the home page</a>\n<nav aria-label="Popular pages" style="display: flex; flex-wrap: wrap; gap: 10px 18px; font-size: 16px; font-weight: 600"><a href="/#courses" style="color: #B3192E">Courses</a><a href="/videos/" style="color: #B3192E">Videos</a><a href="/study-tools/" style="color: #B3192E">Study tools</a><a href="/downloads/" style="color: #B3192E">Free downloads</a><a href="/shop/" style="color: #B3192E">Shop</a></nav>\n');
   fs.writeFileSync(path.join(OUT, '404.html'), nf);
 }
 

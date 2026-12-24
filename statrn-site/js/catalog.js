@@ -47,7 +47,7 @@
   var BUNDLES = [
   {"id":"b-aplab","name":"A&P Lab Bundle","price":17.99,"was":23.96,"items":["ap1","ap2","apcards","apwork"],"deliverable":true},
   {"id":"bundle-clinical-survival","name":"Clinical Survival Bundle","price":39.99,"was":55.96,"items":["disease","pharmguide","ob","peds"],"deliverable":true},
-  {"id":"bundle-complete","name":"Complete STAT-RN Bundle","price":59.99,"was":102.9,"items":["disease","pharmguide","ob","peds","ap1","ap2","apcards","apwork","dose","priority"],"deliverable":true},
+  {"id":"bundle-complete","name":"Complete STAT-RN Bundle","price":59.99,"was":122.89,"items":["disease","pharmguide","ob","peds","ap1","ap2","apcards","apwork","dose","priority","mh","templates"],"deliverable":true},
   ];
   /* Scheduled launch and sale: before "available" the product shows as coming soon; during "sale" it shows the
      sale price next to the regular price. Checkout charges whatever the server's clock says. */

@@ -24,6 +24,7 @@ DC.define('Cart', class Component extends DCLogic {
     const lines = cart.map(find).filter(Boolean);
     const total = lines.reduce((s, x) => s + x.price, 0);
     const codeBlue = () => {
+      return; /* Owner: no sound in the shop or cart. */
       try {
         if (window.localStorage.getItem('statrn-sound') === '0') return;
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;

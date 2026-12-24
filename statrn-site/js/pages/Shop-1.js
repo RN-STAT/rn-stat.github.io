@@ -26,6 +26,7 @@ DC.define('Shop', class Component extends DCLogic {
     const open = (id) => () => { try { window.localStorage.setItem('statrn-product', id); } catch (e) {} };
     const bun = (id) => { const inCart = cart.includes(id); const b = BUNDLES.find((x) => x.id === id); return { added: inCart, label: inCart ? 'In your crash cart' : 'Add bundle to cart', add: () => this.setState({ cart: addToCart(cart, id) }) }; };
     const codeBlue = () => {
+      return; /* Owner: no sound in the shop or cart. */
       try {
         if (window.localStorage.getItem('statrn-sound') === '0') return;
         const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;

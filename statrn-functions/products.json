@@ -1,35 +1,103 @@
 {
   "products": {
+    "disease": {
+      "name": "Disease Survival Guide",
+      "price": 14.99,
+      "file": "STAT-RN Disease Survival Guide.pdf"
+    },
+    "pharmguide": {
+      "name": "Pharm Survival Guide",
+      "price": 14.99,
+      "file": "STAT-RN Pharm Survival Guide.pdf"
+    },
     "ap1": {
       "name": "A&P I Lab Booklet",
-      "price": 8.99,
+      "price": 5.99,
       "file": "STAT-RN A&P I Lab Booklet.pdf"
     },
     "ap2": {
       "name": "A&P II Lab Booklet",
-      "price": 8.99,
+      "price": 5.99,
       "file": "STAT-RN A&P II Lab Booklet.pdf"
     },
     "apcards": {
       "name": "A&P Lab Practical Cards",
-      "price": 7.99,
+      "price": 4.99,
       "file": "STAT-RN A&P Lab Practical Cards.pdf"
     },
     "apwork": {
       "name": "A&P Lab Workbook",
-      "price": 9.99,
+      "price": 6.99,
       "file": "STAT-RN A&P Lab Workbook.pdf"
+    },
+    "ob": {
+      "name": "OB Survival Guide",
+      "price": 12.99,
+      "file": "STAT-RN OB Survival Guide.pdf"
+    },
+    "peds": {
+      "name": "Peds Survival Guide",
+      "price": 12.99,
+      "file": "STAT-RN Peds Survival Guide.pdf"
+    },
+    "templates": {
+      "name": "Clinical Templates",
+      "price": 10,
+      "file": "STAT-RN Clinical Templates.pdf"
+    },
+    "dose": {
+      "name": "Dosage Calculations Workbook",
+      "price": 9.99,
+      "file": "STAT-RN Dosage Calculations Workbook.pdf"
+    },
+    "priority": {
+      "name": "Priority Guide for the NCLEX-RN®",
+      "price": 12.99,
+      "file": "STAT-RN Priority Guide for the NCLEX-RN.pdf"
+    },
+    "mh": {
+      "name": "Mental Health Survival Guide",
+      "price": 9.99,
+      "file": "STAT-RN Mental Health Survival Guide.pdf"
     }
   },
   "bundles": {
     "b-aplab": {
       "name": "A&P Lab Bundle",
-      "price": 24.99,
+      "price": 17.99,
       "items": [
         "ap1",
         "ap2",
         "apcards",
         "apwork"
+      ]
+    },
+    "bundle-clinical-survival": {
+      "name": "Clinical Survival Bundle",
+      "price": 39.99,
+      "items": [
+        "disease",
+        "pharmguide",
+        "ob",
+        "peds"
+      ]
+    },
+    "bundle-complete": {
+      "name": "Complete STAT-RN Bundle",
+      "price": 59.99,
+      "items": [
+        "disease",
+        "pharmguide",
+        "ob",
+        "peds",
+        "ap1",
+        "ap2",
+        "apcards",
+        "apwork",
+        "dose",
+        "priority",
+        "mh",
+        "templates"
       ]
     }
   }

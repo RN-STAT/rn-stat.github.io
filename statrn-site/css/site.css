@@ -561,3 +561,6 @@ body .hp-c b,body .hp-c span{overflow-wrap:anywhere;hyphens:auto}
 @media (max-width:640px){.pd-sec>div:last-child{display:flex;flex-direction:column}.pd-sec>div:last-child>*{order:2}.pd-sec>div:last-child>div:first-child,.pd-sec>div:last-child>h1,.pd-sec>div:last-child>h1+p{order:0}.pd-sec>div:last-child>.srn-own,.pd-sec>div:last-child>div:has(>button){order:1}}
 /* Product pages on phones: title, price and buttons, then the preview pictures, then the long description */
 @media (max-width:640px){.pd-sec>div:last-child{display:contents!important}.pd-sec>div:last-child>*{order:3!important}.pd-sec>div:last-child>div:first-child,.pd-sec>div:last-child>h1,.pd-sec>div:last-child>h1+p{order:0!important}.pd-sec>div:last-child>.srn-own,.pd-sec>div:last-child>div:has(>button){order:1!important}.pd-sec>div:first-child{order:2!important}}
+/* Dark areas: a light focus ring that shows on navy (WCAG 1.4.11). */
+footer a:focus-visible,footer button:focus-visible,footer input:focus-visible{outline-color:#FFD84D}
+footer .srn-d{color:#FF8A9A!important}

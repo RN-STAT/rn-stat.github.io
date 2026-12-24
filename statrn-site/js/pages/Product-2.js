@@ -49,7 +49,7 @@ DC.define('Product', class Component extends DCLogic {
       addStyle: 'min-height: 52px; padding: 0 28px; border-radius: 12px; border: 0; font: inherit; font-size: 17px; font-weight: 600; cursor: pointer; ' + (added ? 'background: #E1E5EB; color: #3D4757' : 'background: #C8102E; color: #FFFFFF'),
       add: () => this.setState({ cart: addToCart(cart, p.id) }),
       hasBundle: !!b,
-      bundle: !b ? { add: () => {} } : { name: b.name, priceText: '$' + b.price, wasText: '$' + Number(b.was).toFixed(2), list: b.id === 'bundle-complete' ? 'All 10 STAT-RN PDFs' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
+      bundle: !b ? { add: () => {} } : { name: b.name, priceText: '$' + b.price, wasText: '$' + Number(b.was).toFixed(2), list: b.id === 'bundle-complete' ? 'All 12 STAT-RN PDFs' : names.join(', '), label: bAdded ? 'Bundle in cart' : 'Add bundle', add: () => this.setState({ cart: addToCart(cart, b.id) }) },
       related: related.map((x) => ({ name: x.name, cover: x.cover, priceText: '$' + x.price, open: open(x.id) }))
     };
   }
