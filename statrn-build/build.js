@@ -981,7 +981,7 @@ function writePage(p) {
 ${templatesHtml}
 ${p.extraBody || ''}<script defer src="${p.root}js/dc-runtime.js"></script>
 ${p.catalog ? `<script defer src="${p.root}js/catalog.js"></script>\n<script defer src="${p.root}js/checkout.js"></script>\n` : ''}<script defer src="${p.root}js/pages/${hdrName}"></script>
-<script defer src="${p.root}js/pages/${jsName}"></script>
+${jsName === 'Main.js' ? `<script defer src="${p.root}js/dq-bank.js"></script>\n` : ''}<script defer src="${p.root}js/pages/${jsName}"></script>
 <script defer src="${p.root}js/forms.js"></script>
 <script defer src="${p.root}js/partner.js"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>

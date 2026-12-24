@@ -17,16 +17,16 @@ DC.define('Qotd', class Component extends DCLogic {
     const right = (a) => multi ? (Array.isArray(a) && a.length === dq[3].length && a.every((x) => dq[3].includes(x))) : a === dq[3];
     const log = ls('statrn-daily', {});
     const prac = ls('statrn-daily-practice', {});
-    const rec = off === 0 ? log[dayKey] : prac[dayKey];
+    const rec0 = off === 0 ? log[dayKey] : prac[dayKey]; const rec = rec0 && (!rec0.p || rec0.p === dq[1]) ? rec0 : null;
     const done = !!rec;
     const sel = st.sel || [];
     const L = ['A', 'B', 'C', 'D', 'E', 'F'];
     const record = (a) => {
       if (off === 0) {
         const l = ls('statrn-daily', {});
-        if (!l[dayKey]) { l[dayKey] = { a, right: right(a) }; lsSet('statrn-daily', l);
+        if (!l[dayKey] || (l[dayKey].p && l[dayKey].p !== dq[1])) { l[dayKey] = { a, right: right(a), p: dq[1] }; lsSet('statrn-daily', l);
           if (!right(a)) { const mm = ls('statrn-missed', []); if (!mm.some((m) => m.n === dq[0] && m.p === dq[1])) { mm.push({ n: dq[0], p: dq[1] }); lsSet('statrn-missed', mm); } } }
-      } else { const p = ls('statrn-daily-practice', {}); p[dayKey] = { a, right: right(a) }; lsSet('statrn-daily-practice', p); }
+      } else { const p = ls('statrn-daily-practice', {}); p[dayKey] = { a, right: right(a), p: dq[1] }; lsSet('statrn-daily-practice', p); }
       this.setState({ sel: [], tick: (st.tick || 0) + 1 });
     };
     const streak = (() => { let n = 0; const d = new Date(now.getFullYear(), now.getMonth(), now.getDate()); if (!log[key(d)]) d.setDate(d.getDate() - 1); for (;;) { if (!log[key(d)]) break; n++; d.setDate(d.getDate() - 1); } return n; })();
@@ -34,7 +34,7 @@ DC.define('Qotd', class Component extends DCLogic {
     const course = (c) => c.startsWith('Peds') ? ['Pediatrics', 'pediatrics', c.slice(9)] : c.startsWith('Patho') ? ['Pathophysiology', 'pathophysiology', c.slice(10)]
       : c.startsWith('Pharm') ? ['Pharmacology', 'pharmacology', c.slice(10)] : c.startsWith('OB') ? ['OB', 'ob-maternal-newborn', c.slice(7)]
       : c.startsWith('MS1') ? ['Med-Surg I', 'med-surg-1', c.slice(8)] : c.startsWith('MS2') ? ['Med-Surg II', 'med-surg-2', c.slice(8)]
-      : c.startsWith('CC') ? ['Critical Care', 'critical-care', c.slice(7)] : c === 'Atlas A' ? ['A&P I', 'anatomy-physiology-1', 'A']
+      : c.startsWith('CC') ? ['Critical Care', 'critical-care', c.slice(7)] : c.startsWith('Fund') ? ['Fundamentals', 'fundamentals', c.slice(9)] : c.startsWith('MH') ? ['Mental Health', 'mental-health', c.slice(7)] : c === 'Atlas A' ? ['A&P I', 'anatomy-physiology-1', 'A']
       : (+c.split(' ')[1] <= 12 ? ['A&P I', 'anatomy-physiology-1', c.split(' ')[1]] : ['A&P II', 'anatomy-physiology-2', c.split(' ')[1]]);
     const [cName, cPath, cNum] = course(dq[0]);
     const href = '/' + cPath + '/' + (cNum === 'A' ? 'atlas-a' : 'chapter-' + String(cNum).padStart(2, '0')) + '/';
@@ -51,7 +51,7 @@ DC.define('Qotd', class Component extends DCLogic {
       qReady: true, qLoading: false,
       qDate: off === 0 ? fmt(day) : 'Practice · ' + fmt(day),
       qIsPast: off > 0, qBack: () => this.setState({ off: 0, sel: [] }),
-      qTag: cName + ' · ' + dq[0].replace(/^(Peds|Patho|Pharm|OB|MS1|MS2|CC) /, '') + (multi ? ' · Select all that apply' : ''),
+      qTag: cName + ' · ' + dq[0].replace(/^(Peds|Patho|Pharm|OB|MS1|MS2|CC|Fund|MH) /, '') + (multi ? ' · Select all that apply' : ''),
       qPrompt: dq[1],
       qOptions: dq[2].map((text, i) => {
         const chosen = done ? (multi ? ans.includes(i) : ans === i) : sel.includes(i);
