@@ -55,6 +55,15 @@ h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:cla
 body.calm{cursor:none}
 .phone{display:none;margin:0;font-size:15px;color:#FFD84D}@media (max-width:700px){.phone{display:block}}
 [hidden]{display:none!important}
+.plist{flex-basis:100%;max-width:460px;margin:4px auto 0;padding:12px 14px;border-radius:16px;background:rgba(234,240,247,.06);border:1px solid rgba(234,240,247,.14);text-align:left}
+.plhead{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.plhead b{font-size:15px}.plhead span{font-size:13px;color:#A9B7CA}
+.plctl{display:flex;gap:8px;margin-bottom:8px}
+#trks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+#trks button{width:100%;text-align:left;min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid transparent;background:transparent;color:#EAF0F7;font:inherit;font-size:14px;cursor:pointer}
+#trks button[aria-pressed="true"]{background:rgba(234,240,247,.14);border-color:rgba(234,240,247,.3)}
+#trks small{display:block;color:#A9B7CA;font-size:12px}
+.plsp{margin:8px 0 0;font-size:12.5px;color:#A9B7CA}.plsp a{color:#EAF0F7}
+
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:640px){.bar{border-radius:20px;bottom:12px}.bar input[type=range]{width:80px}}
 </style>
@@ -79,6 +88,10 @@ body.calm{cursor:none}
 <div class="hint" id="hint">Scroll to drift · Esc for controls</div>
 <div class="bar" id="bar" role="toolbar" aria-label="Zen controls">
 <div class="pick" role="group" aria-label="Sound" id="pick2" hidden></div>
+<button type="button" class="chip" id="plbtn" aria-expanded="false" aria-controls="plist">Playlist</button>
+<div class="plist" id="plist" hidden><div class="plhead"><b>STAT-RN study mix</b><span id="nowp">6 calm tracks, about 4 minutes each</span></div>
+<div class="plctl"><button type="button" class="chip" id="prevp" aria-label="Previous track">Prev</button><button type="button" class="chip" id="playp">Play</button><button type="button" class="chip" id="nextp" aria-label="Next track">Next</button></div>
+<ol id="trks"></ol><p class="plsp">Prefer Spotify? <a href="https://open.spotify.com/album/6P1fz6f2eJdTTXMo1OgwKe" target="_blank" rel="noopener noreferrer">Open this calm album there</a>. Spotify loads only if you tap.</p></div>
 <button type="button" class="chip" id="sndbtn" aria-expanded="false" aria-controls="pick2">Sound: Water drops</button>
 <label>Volume <input type="range" id="vol" min="0" max="100" value="55" aria-label="Volume"></label>
 <button type="button" class="chip" id="next">Next scene</button>
@@ -383,6 +396,47 @@ body.calm{cursor:none}
     }
     return { out: out, end: function () { timers.forEach(clearTimeout); var t0 = ac.currentTime; out.gain.cancelScheduledValues(t0); out.gain.setTargetAtTime(0, t0, 1.2); setTimeout(function () { stop.forEach(function (s) { try { s.stop(); } catch (e) {} }); out.disconnect(); }, 5000); } };
   }
+
+  /* ---------- Playlist: soft instrument over a nature sound, made in code ---------- */
+  var TRACKS = [
+    { name: 'Morning stream', by: 'piano with a forest stream', inst: 'piano', nature: 'stream', root: 261.63 },
+    { name: 'Rain on the roof', by: 'harp with soft rain', inst: 'harp', nature: 'rain', root: 293.66 },
+    { name: 'Low tide', by: 'warm pad with the ocean', inst: 'pad', nature: 'ocean', root: 220 },
+    { name: 'Garden at dawn', by: 'flute with dawn birds', inst: 'flute', nature: 'birds', root: 329.63 },
+    { name: 'Still water', by: 'singing bowls with water drops', inst: 'bowl', nature: 'drops', root: 196 },
+    { name: 'Evening breeze', by: 'piano with a gentle wind', inst: 'piano', nature: 'wind', root: 246.94 }
+  ];
+  var PENTA = [1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2, 9 / 4];
+  function buildInst(tr) {
+    var out = ac.createGain(); out.gain.value = 0; out.connect(master); var wet = ac.createGain(); wet.gain.value = .6; wet.connect(verb); var stop = [], timers = [];
+    var dr = ac.createOscillator(), dg = ac.createGain(); dr.frequency.value = tr.root / 2; dg.gain.value = .02; dr.connect(dg); dg.connect(out); dr.start(); stop.push(dr);
+    function tone(f, at, len, type, vol, vib) { var o = ac.createOscillator(), e = ac.createGain(); o.type = type; o.frequency.value = f;
+      if (vib) { var v = ac.createOscillator(), vg = ac.createGain(); v.frequency.value = 5; vg.gain.value = f * .006; v.connect(vg); vg.connect(o.frequency); v.start(at); v.stop(at + len + .1); }
+      var att = type === 'sine' && vib ? .35 : .01; e.gain.setValueAtTime(.0001, at); e.gain.exponentialRampToValueAtTime(vol, at + att); e.gain.exponentialRampToValueAtTime(.0001, at + len);
+      o.connect(e); e.connect(out); e.connect(wet); o.start(at); o.stop(at + len + .05); }
+    var step = 0;
+    function play() { var t0 = ac.currentTime + .05, n = PENTA[Math.floor(Math.random() * PENTA.length)], f = tr.root * n;
+      if (tr.inst === 'piano') { tone(f, t0, 3.2, 'sine', .07); tone(f * 2, t0, 1.6, 'sine', .015); if (step % 4 === 0) tone(tr.root / 2 * PENTA[step % 3], t0, 4, 'sine', .04); timers.push(setTimeout(play, R(900, 2200))); }
+      else if (tr.inst === 'harp') { for (var k = 0; k < 3; k++) tone(tr.root * PENTA[(step + k * 2) % PENTA.length], t0 + k * .14, 2.4, 'triangle', .035); timers.push(setTimeout(play, R(1800, 3200))); }
+      else if (tr.inst === 'flute') { tone(f, t0, R(2.5, 4), 'sine', .05, true); timers.push(setTimeout(play, R(2600, 4200))); }
+      else if (tr.inst === 'bowl') { [1, 2.76].forEach(function (m, k) { tone(f / 2 * m, t0, [8, 5][k], 'sine', [.07, .02][k]); }); timers.push(setTimeout(play, R(6000, 10000))); }
+      else { [1, 5 / 4, 3 / 2].forEach(function (m) { tone(tr.root * m * PENTA[step % 4], t0, 9, 'triangle', .022); }); timers.push(setTimeout(play, 8000)); }
+      step++; }
+    play();
+    return { out: out, end: function () { timers.forEach(clearTimeout); var t0 = ac.currentTime; out.gain.cancelScheduledValues(t0); out.gain.setTargetAtTime(0, t0, 1.2); setTimeout(function () { stop.forEach(function (s) { try { s.stop(); } catch (e) {} }); out.disconnect(); }, 5000); } };
+  }
+  var track = -1, trackTimer, instLayer = null;
+  function playTrack(i) {
+    if (!ac) return; i = (i + TRACKS.length) % TRACKS.length; track = i;
+    if (layer) { layer.end(); layer = null; } if (instLayer) { instLayer.end(); instLayer = null; }
+    var tr = TRACKS[i]; layer = build(tr.nature); layer.out.gain.setTargetAtTime(.55, ac.currentTime + .1, 2); instLayer = buildInst(tr); instLayer.out.gain.setTargetAtTime(1, ac.currentTime + .1, 2.5);
+    sound = 'playlist'; document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    var sb = document.getElementById('sndbtn'); if (sb) sb.textContent = 'Sound: Playlist';
+    document.getElementById('nowp').textContent = (i + 1) + '. ' + tr.name; document.getElementById('playp').textContent = 'Pause';
+    document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', +b.getAttribute('data-trk') === i ? 'true' : 'false'); });
+    live.textContent = 'Now playing: ' + tr.name; clearTimeout(trackTimer); trackTimer = setTimeout(function () { playTrack(track + 1); }, 240000);
+  }
+  function stopTrack() { clearTimeout(trackTimer); if (instLayer) { instLayer.end(); instLayer = null; } if (layer && sound === 'playlist') { layer.end(); layer = null; } document.getElementById('playp').textContent = 'Play'; }
   var volEl = document.getElementById('vol');
   try { var vv = localStorage.getItem('statrn-zen-vol'); if (vv !== null) volEl.value = vv; } catch (e) {}
   function vol() { return Math.pow(volEl.value / 100, 2) * 0.9; }
@@ -391,6 +445,7 @@ body.calm{cursor:none}
     var sb = document.getElementById('sndbtn'); if (sb) { var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; sb.textContent = 'Sound: ' + (nm ? nm[1] : ''); }
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
     if (!ac) return;
+    clearTimeout(trackTimer); if (instLayer) { instLayer.end(); instLayer = null; } track = -1; var pp = document.getElementById('playp'); if (pp) pp.textContent = 'Play'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (layer) { layer.end(); layer = null; }
     if (kind !== 'none') { layer = build(kind); layer.out.gain.setTargetAtTime(1, ac.currentTime + .1, 2.2); }
   }
@@ -400,7 +455,7 @@ body.calm{cursor:none}
     if (!clickBuf) { clickBuf = ac.createBuffer(1, 400, ac.sampleRate); var cd = clickBuf.getChannelData(0); for (var z = 0; z < 400; z++) cd[z] = (Math.random() * 2 - 1) * Math.pow(1 - z / 400, 4); }
     if (!master) { master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); verb = reverb(); var vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(master); }
     master.gain.setTargetAtTime(vol(), ac.currentTime, 1.5);
-    setSound(sound);
+    if (sound !== 'playlist' && !layer) setSound(sound);
   }
   volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol(), ac.currentTime, .2); });
   ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; b.addEventListener('click', function () { setSound(s[0]); }); box.appendChild(b); }); });
@@ -419,6 +474,14 @@ body.calm{cursor:none}
   });
   ['mousemove', 'keydown', 'touchstart'].forEach(function (ev) { addEventListener(ev, showBar, { passive: true }); });
   addEventListener('keydown', function (e) { if (!started) return; if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1); if (e.key === 'ArrowUp' || e.key === 'PageUp') go(cur - 1); });
+
+  (function () { var ol = document.getElementById('trks'); TRACKS.forEach(function (tr, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-trk', i); b.setAttribute('aria-pressed', 'false'); b.innerHTML = (i + 1) + '. ' + tr.name + '<small>' + tr.by + '</small>'; b.addEventListener('click', function () { startAudio(); playTrack(i); }); li.appendChild(b); ol.appendChild(li); });
+    document.getElementById('plbtn').addEventListener('click', function () { var pl = document.getElementById('plist'), open = pl.hidden; pl.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false'); if (open) { document.getElementById('pick2').hidden = true; document.getElementById('sndbtn').setAttribute('aria-expanded', 'false'); } });
+    document.getElementById('playp').addEventListener('click', function () { if (track >= 0 && instLayer) stopTrack(); else { startAudio(); playTrack(track >= 0 ? track : 0); } });
+    document.getElementById('prevp').addEventListener('click', function () { startAudio(); playTrack((track < 0 ? 0 : track) - 1); });
+    document.getElementById('nextp').addEventListener('click', function () { startAudio(); playTrack(track + 1); });
+  })();
+  document.getElementById('sndbtn').addEventListener('click', function () { document.getElementById('plist').hidden = true; document.getElementById('plbtn').setAttribute('aria-expanded', 'false'); });
   document.getElementById('sndbtn').addEventListener('click', function () { var pk = document.getElementById('pick2'), open = pk.hidden; pk.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false'); });
   document.getElementById('next').addEventListener('click', function () { go(cur + 1); });
   var full = document.getElementById('full');
