@@ -1000,6 +1000,34 @@ ${p.catalog ? `<script defer src="${p.root}js/catalog.js"></script>\n<script def
 
 /* Search title and description for chapters that already rank for a question students type (the page itself is unchanged). */
 const CHAPTER_SEO = {
+  'med-surg-1/chapter-05/': {
+    title: "Chest tube nursing care, plus pneumonia, PE and pneumothorax | STAT-RN",
+    desc: "Chest tube care: drainage system, tidaling vs. air leak, and what to do if it disconnects. Free notes, flashcards and an NCLEX-style quiz with rationales."
+  },
+  'anatomy-physiology-1/chapter-07/': {
+    title: "How many bones in the axial skeleton? Atlas, axis (C2) notes | STAT-RN",
+    desc: "The axial skeleton has 80 bones: skull, ossicles, hyoid, spine and thoracic cage. Free notes on atlas vs. axis (C2), flashcards and an NCLEX-style quiz."
+  },
+  'anatomy-physiology-2/chapter-22/': {
+    title: "Lymphatic system and immunity: lymph flow, spleen, appendix | STAT-RN",
+    desc: "How lymph flows, what spleen white pulp holds, why the appendix is lymphatic tissue, and where dendritic cells act. Free notes, flashcards, NCLEX-style quiz."
+  },
+  'med-surg-2/chapter-10/': {
+    title: "Different types of shock, sepsis and emergencies | STAT-RN",
+    desc: "The 6 types of shock, from hypovolemic and cardiogenic to septic and obstructive, plus sepsis and poisoning. Free notes, flashcards and an NCLEX-style quiz."
+  },
+  'ob-maternal-newborn/chapter-07/': {
+    title: "Late and variable decelerations: fetal heart monitoring | STAT-RN",
+    desc: "See what late, variable and early decelerations mean for the baby, what to do first, and strip categories I-III. Free notes, flashcards and NCLEX-style quiz."
+  },
+  'pediatrics/chapter-05/': {
+    title: "Pain assessment tools for children: FLACC, FACES and more | STAT-RN",
+    desc: "Choose the right pain assessment tool for each child's age. Free notes on FLACC, FACES, CRIES and pain management, plus flashcards and an NCLEX-style quiz."
+  },
+  'pharmacology/chapter-02/': {
+    title: "Autonomic nervous system pharmacology: nursing notes | STAT-RN",
+    desc: "Free autonomic nervous system pharmacology notes: adrenergic agonists and blockers, cholinergic and anticholinergic drugs, flashcards and an NCLEX-style quiz."
+  },
   'mental-health/chapter-02/': {
     title: 'Mental health safety measures: suicide, restraints, rights | STAT-RN',
     desc: 'What are the safety measures in mental health nursing? Free notes on suicide risk and precautions, keeping a suicidal client safe, aggression, restraints and seclusion, and client legal rights, with flashcards and an NCLEX-style quiz.'
