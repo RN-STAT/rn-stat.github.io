@@ -185,7 +185,7 @@ const bar = (l, r) => `<div style="width:100%;font-family:Arial,Helvetica,sans-s
         await pp.setContent(wsHtml(m), { waitUntil: 'load' }); await pp.evaluate(() => document.fonts.ready);
         await pp.pdf({ path: dest, width: '816px', height: '1056px', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
           headerTemplate: bar(`<b style="color:#0F1B2D;font-size:9px">STAT-RN™</b>&nbsp; ${esc(meta.course)} · ${esc(meta.chapter)} worksheet`, 'statrneducation.com'),
-          footerTemplate: bar('Study aid only, not medical advice.', 'Page <span class="pageNumber"></span> of <span class="totalPages"></span>') });
+          footerTemplate: bar('Study aid only, not medical advice. Use your facility’s lab ranges. NCLEX® is a registered trademark of NCSBN.', 'Page <span class="pageNumber"></span> of <span class="totalPages"></span>') });
         m.issues = iss; manifest.push(m);
       } catch (e) { problems.push(u + ': ERROR ' + String(e).slice(0, 200)); }
       if (++done % 25 === 0) console.log('done', done, '/', list.length);

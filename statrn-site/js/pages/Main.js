@@ -11,7 +11,8 @@ DC.define('Main', class Component extends DCLogic {
         try {
           el.muted = true;
           const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if (reduce) { el.pause(); } else { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
+          const c = navigator.connection || {}; const lite = reduce || c.saveData || /(^|-)2g|3g/.test(c.effectiveType || '') || c.type === 'cellular' || !window.matchMedia || window.matchMedia('(max-width: 760px)').matches;
+          if (lite) { el.pause(); } else { if (!el.getAttribute('src') && el.dataset.src) el.src = el.dataset.src; const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
         } catch (e) {}
       };
     }

@@ -56,7 +56,7 @@ ${c.rows.map((r) => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2
 <p class="trap"><b>⚠ Test trap:</b> ${esc(c.trap)}</p>
 <div class="bot"><div class="q"><h2>Quick check</h2><p><b>${esc(c.quiz.q)}</b></p>${c.quiz.opts.map((o, i) => `<p>${L[i]}. ${esc(o)}</p>`).join('')}
 <p class="ans">Answer: <b>${L[c.quiz.ans]}</b>. ${esc(c.quiz.why)}</p></div></div>
-<div class="foot"><span>Free at statrneducation.com</span><span>STAT-RN is a study aid, not medical advice. Follow your instructors and current guidelines.</span></div>
+<div class="foot"><span>Free at statrneducation.com</span><span>STAT-RN is a study aid, not medical advice. Follow your instructors and current guidelines. Lab values vary: use your facility’s reference ranges.</span></div>
 </body></html>`;
     fs.writeFileSync(TMP + '/page.html', html);
     await p.goto('file://' + TMP + '/page.html'); await p.evaluate(() => document.fonts.ready);

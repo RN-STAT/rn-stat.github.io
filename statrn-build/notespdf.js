@@ -139,7 +139,7 @@ const bar = (l, r) => `<div style="width:100%;font-family:Arial,Helvetica,sans-s
         const dest = path.join(SRC, rel); fs.mkdirSync(path.dirname(dest), { recursive: true });
         await p.pdf({ path: dest, width: '816px', height: '1056px', printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true,
           headerTemplate: bar(`<b style="color:#0F1B2D;font-size:9px">STAT-RN™</b>&nbsp; ${esc(meta.course)} · ${esc(meta.chapter)} notes`, 'statrneducation.com'),
-          footerTemplate: bar('Study aid only, not medical advice.', 'Page <span class="pageNumber"></span> of <span class="totalPages"></span>') });
+          footerTemplate: bar('Study aid only, not medical advice. Use your facility’s lab ranges. NCLEX® is a registered trademark of NCSBN.', 'Page <span class="pageNumber"></span> of <span class="totalPages"></span>') });
         if (HTML_OUT) fs.writeFileSync(path.join(HTML_OUT, u.replace(/\//g, '_') + '.html'), await p.content());
         report.push({ u, rel, lines: r2.lines, bad: r2.bad });
         if (r2.bad.length) console.log('OFFGRID', u, r2.bad.slice(0, 4).join(' | '));
