@@ -926,6 +926,7 @@ fs.writeFileSync(path.join(OUT, 'js', 'dc-runtime.js'), RUNTIME);
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'forms.js'), path.join(OUT, 'js', 'forms.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'ngn.js'), path.join(OUT, 'js', 'ngn.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'backup.js'), path.join(OUT, 'js', 'backup.js'));
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'qr.js'), path.join(OUT, 'js', 'qr.js'));
 { /* case list for course, chapter and video links, read from the NGN engine */
   const vm = require('vm'); const win = { addEventListener() {} };
   const sb = { window: win, document: { readyState: 'complete', getElementById() { return null; }, documentElement: {} }, MutationObserver: function () { this.observe = () => {}; }, setTimeout() {}, localStorage: null };

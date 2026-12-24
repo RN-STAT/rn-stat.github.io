@@ -1040,6 +1040,13 @@
       else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { msg.textContent = 'Link copied.'; });
     }));
     w.appendChild(row);
+    /* A QR code of the join link, so the partner can scan it with their phone camera */
+    var qbox = el('div', 'pq-qr'); qbox.setAttribute('role', 'img'); qbox.setAttribute('aria-label', 'QR code that opens this game. Scan it with your partner\u2019s phone camera.');
+    qbox.style.cssText = 'width:176px;max-width:60%;margin:14px auto 4px;padding:10px;background:#fff;border-radius:12px;border:1px solid rgba(0,0,0,.12);line-height:0';
+    w.appendChild(qbox);
+    var qcap = el('p', 'pq-note', 'Your partner can scan this with their phone camera.'); qcap.style.textAlign = 'center'; w.appendChild(qcap);
+    var drawQr = function () { try { var q = window.qrcode(0, 'M'); q.addData(link); q.make(); qbox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace(/fill="black"/g, 'fill="#0F1B2D"'); var sv = qbox.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); sv.setAttribute('aria-hidden', 'true'); } } catch (e) { qbox.style.display = 'none'; qcap.style.display = 'none'; } };
+    if (window.qrcode) drawQr(); else { var qs = document.createElement('script'); qs.src = '/js/qr.js?v=a55c11a85f'; qs.onload = drawQr; qs.onerror = function () { qbox.style.display = 'none'; qcap.style.display = 'none'; }; document.head.appendChild(qs); }
     var msg = el('p', 'pq-note', 'Or they can open any page on the site, tap the game button at the top, and type the code.'); msg.setAttribute('role', 'status'); w.appendChild(msg);
     w.appendChild(el('p', null, s.label + ' · ' + s.style + ' · ' + s.items.length + ' questions'));
     w.appendChild(el('p', 'pq-note', (s.ch === 'survival' ? 'Survival, 3 lives each · ' : '') + (s.mode === 'h2h' ? 'Head to head' : 'Take turns') + (s.timer ? ' · ' + s.timer + ' s per question' : ' · No timer') + (s.lifeOn ? ' · Lifelines on' : '')));
