@@ -22,7 +22,7 @@
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})</script>
 <link rel="preload" href="../fonts/inter-85f3b60b.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/spacegrotesk-a57c9413.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/site.css?v=aba330e563">
+<link rel="stylesheet" href="../css/site.css?v=200135e53f">
 <script defer src="../js/analytics.js?v=0d0f461d2f"></script>
 <style>
 html,body{margin:0;height:100%;background:#0B1422;color:#EAF0F7;font-family:Inter,system-ui,sans-serif;overflow:hidden}
@@ -67,12 +67,12 @@ body.calm{cursor:none}
 <main class="veil" id="veil">
 <div class="card">
 <p class="brand">STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup> · zen room</p>
-<h1>Breathe. Then study.</h1>
-<p class="lead">Leave this open on a second screen or tab while you work. 10 slow scenes, 12 soft sounds, a breathing guide and a study timer. Nothing to read. Scroll to drift to a new scene.</p>
+<h1>Your quiet corner</h1>
+<p class="lead">Keep this open in another tab or on a second screen while you study. Pick a sound, press Begin, and scroll to change the scene.</p>
 <div class="pick" role="group" aria-label="Choose a sound" id="pick1"></div>
 <p class="phone">On a phone? Turn on Do Not Disturb first, so only calm comes through.</p>
 <button type="button" class="begin" id="begin">Begin</button>
-<p class="small">Sound is made live on your device. No ads, no sign-up. Press Esc or move the mouse for controls. <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>
+<p class="small">No ads, no sign-up. Move the mouse or press Esc to see the controls. <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>
 </div>
 </main>
 
@@ -101,10 +101,11 @@ body.calm{cursor:none}
 
   /* ---------- Scenes (all drawn in code) ---------- */
   var orbs = [], stars = [], drops = [], streaks = [];
-  for (var i = 0; i < 46; i++) orbs.push({ x: Math.random(), y: Math.random(), r: R(18, 90), vx: R(-.006, .006), vy: R(-.01, -.002), h: R(190, 260), a: R(.05, .16), p: R(0, 6.28) });
+  for (var i = 0; i < 46; i++) orbs.push({ x: Math.random(), y: Math.random(), r: R(18, 90), vx: R(-.006, .006), vy: R(-.01, -.002), h: R(30, 45), a: R(.04, .1), p: R(0, 6.28) });
   for (i = 0; i < 260; i++) stars.push({ x: Math.random(), y: Math.random() * .85, r: R(.3, 1.6), p: R(0, 6.28), s: R(.3, 1.2) });
   for (i = 0; i < 140; i++) drops.push({ x: Math.random(), y: Math.random(), r: R(1.5, 4.5), v: R(.02, .09), stick: R(0, 1) });
-  var flakes = [], flies = [], clouds = [];
+  var flakes = [], flies = [], clouds = [], lanterns = [];
+  for (i = 0; i < 16; i++) lanterns.push({ x: Math.random(), y: Math.random(), v: R(.4, 1.1), s: R(10, 22), p: R(0, 6.28) });
   for (i = 0; i < 180; i++) flakes.push({ x: Math.random(), y: Math.random(), r: R(1, 3.4), v: R(.08, .2), a: R(.4, .9), p: R(0, 6.28) });
   for (i = 0; i < 45; i++) flies.push({ x: Math.random(), y: R(.4, .95), p: R(0, 6.28), s: R(.4, 1.1) });
   for (i = 0; i < 9; i++) clouds.push({ x: Math.random(), y: R(.15, .55), w: R(120, 300), v: R(.4, 1.2), a: R(.12, .3) });
@@ -113,12 +114,12 @@ body.calm{cursor:none}
   function sky(top, bottom) { var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, top); g.addColorStop(1, bottom); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
   var SCENES = [
     { name: 'floating light', draw: function (t, dt) {
-      sky('#0D1A2E', '#1B2A44');
+      sky('#14181F', '#262A33');
       cx.globalCompositeOperation = 'lighter';
       orbs.forEach(function (o) {
         o.x += o.vx * dt * speed; o.y += o.vy * dt * speed; if (o.y < -0.2) { o.y = 1.2; o.x = Math.random(); } if (o.x < -.2) o.x = 1.2; if (o.x > 1.2) o.x = -.2;
         var a = o.a * (0.75 + 0.25 * Math.sin(t * .4 + o.p)), x = o.x * W, y = o.y * H, g = cx.createRadialGradient(x, y, 0, x, y, o.r);
-        g.addColorStop(0, 'hsla(' + o.h + ',70%,78%,' + a + ')'); g.addColorStop(1, 'hsla(' + o.h + ',70%,60%,0)');
+        g.addColorStop(0, 'hsla(' + o.h + ',60%,72%,' + a + ')'); g.addColorStop(1, 'hsla(' + o.h + ',60%,60%,0)');
         cx.fillStyle = g; cx.beginPath(); cx.arc(x, y, o.r, 0, 6.283); cx.fill();
       });
       cx.globalCompositeOperation = 'source-over';
@@ -202,12 +203,14 @@ body.calm{cursor:none}
       clouds.forEach(function (c) { var x = ((c.x * W + t * c.v * 12 * speed) % (W + 400)) - 200; cx.fillStyle = 'rgba(255,235,225,' + c.a + ')'; cx.beginPath(); cx.ellipse(x, c.y * H, c.w, c.w * .22, 0, 0, 6.283); cx.fill(); });
       cx.fillStyle = 'rgba(40,30,60,.75)'; cx.fillRect(0, H * .82, W, H * .18);
     } },
-    { name: 'soft glow', draw: function (t) {
-      sky('#1C1430', '#2A1E44');
-      cx.globalCompositeOperation = 'lighter';
-      for (var k = 0; k < 6; k++) { var x = W * (.5 + .32 * Math.sin(t * .05 * speed * (k + 1) + k)), y = H * (.5 + .3 * Math.cos(t * .043 * speed * (k + 2) + k * 2)), r = Math.min(W, H) * (.25 + .05 * k), gg = cx.createRadialGradient(x, y, 0, x, y, r);
-        gg.addColorStop(0, 'hsla(' + (260 + k * 25) + ',70%,62%,.22)'); gg.addColorStop(1, 'hsla(' + (260 + k * 25) + ',70%,50%,0)'); cx.fillStyle = gg; cx.fillRect(0, 0, W, H); }
-      cx.globalCompositeOperation = 'source-over';
+    { name: 'paper lanterns', draw: function (t) {
+      sky('#1A1D26', '#2C2B33');
+      lanterns.forEach(function (l) { l.y -= l.v * .00025 * speed; if (l.y < -.1) { l.y = 1.1; l.x = Math.random(); }
+        var x = l.x * W + Math.sin(t * .2 + l.p) * 14, y = l.y * H, w = l.s, hgt = l.s * 1.25, fl = .85 + .15 * Math.sin(t * 2.1 + l.p);
+        var g = cx.createRadialGradient(x, y, 0, x, y, w * 2.2); g.addColorStop(0, 'rgba(240,170,90,' + (.18 * fl) + ')'); g.addColorStop(1, 'rgba(240,170,90,0)'); cx.fillStyle = g; cx.fillRect(x - w * 2.2, y - w * 2.2, w * 4.4, w * 4.4);
+        cx.fillStyle = 'rgba(' + Math.round(225 * fl) + ',' + Math.round(150 * fl) + ',80,.85)'; cx.beginPath(); cx.moveTo(x - w * .4, y - hgt / 2); cx.lineTo(x + w * .4, y - hgt / 2); cx.lineTo(x + w * .5, y + hgt / 2); cx.lineTo(x - w * .5, y + hgt / 2); cx.closePath(); cx.fill();
+        cx.fillStyle = 'rgba(60,40,30,.6)'; cx.fillRect(x - w * .42, y - hgt / 2, w * .84, 2); cx.fillRect(x - w * .5, y + hgt / 2 - 2, w, 2); });
+      cx.fillStyle = 'rgba(20,20,26,.9)'; cx.fillRect(0, H * .9, W, H * .1);
     } },
     { name: 'breathe with me', draw: function (t) {
       sky('#0F1B2D', '#1E3350');

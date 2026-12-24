@@ -570,11 +570,11 @@ footer .srn-d{color:#FF8A9A!important}
 .zen-tv:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,27,45,.32)}
 .zen-tv:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}
 .zen-tv-screen{position:relative;width:78px;height:48px;border-radius:8px;overflow:hidden;border:2px solid #3A4A63;background:linear-gradient(180deg,#0D1A2E,#24395A);box-shadow:inset 0 0 12px rgba(0,0,0,.6)}
-.zen-tv-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.18),transparent 60%);pointer-events:none}
-.zen-o{position:absolute;border-radius:50%;filter:blur(2px);opacity:.85}
-.zen-o1{width:22px;height:22px;left:8px;top:22px;background:radial-gradient(circle,#BFD7FF,rgba(191,215,255,0) 70%);animation:zenFloat 9s ease-in-out infinite}
-.zen-o2{width:16px;height:16px;left:44px;top:8px;background:radial-gradient(circle,#D9C6FF,rgba(217,198,255,0) 70%);animation:zenFloat 11s ease-in-out -3s infinite reverse}
-.zen-o3{width:12px;height:12px;left:58px;top:28px;background:radial-gradient(circle,#A8F0E0,rgba(168,240,224,0) 70%);animation:zenFloat 13s ease-in-out -6s infinite}
+.zen-tv-screen::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.12),transparent 55%);pointer-events:none}
+.zen-o{position:absolute;border-radius:50%;opacity:.55}
+.zen-o1{width:22px;height:22px;left:8px;top:22px;background:radial-gradient(circle,#F3D9A4,rgba(243,217,164,0) 70%);animation:zenFloat 9s ease-in-out infinite}
+.zen-o2{width:16px;height:16px;left:44px;top:8px;background:radial-gradient(circle,#E9C08A,rgba(233,192,138,0) 70%);animation:zenFloat 11s ease-in-out -3s infinite reverse}
+.zen-o3{width:12px;height:12px;left:58px;top:28px;background:radial-gradient(circle,#F6E6C8,rgba(246,230,200,0) 70%);animation:zenFloat 13s ease-in-out -6s infinite}
 .zen-wave{position:absolute;left:-20%;right:-20%;bottom:-6px;height:16px;border-radius:50%;background:rgba(80,130,190,.45);animation:zenWave 6s ease-in-out infinite}
 @keyframes zenFloat{0%,100%{transform:translate(0,0)}33%{transform:translate(8px,-10px)}66%{transform:translate(-6px,-4px)}}
 @keyframes zenWave{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
@@ -582,5 +582,5 @@ footer .srn-d{color:#FF8A9A!important}
 .zen-tv-text b{font-size:16px;font-weight:600}
 .zen-tv-text span{font-size:13px;color:#A9B7CA}
 @media (prefers-reduced-motion:reduce){.zen-o,.zen-wave{animation:none}.zen-tv{transition:none}}
-.zen-tv-name{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;color:rgba(234,240,247,.92);text-shadow:0 0 8px rgba(191,215,255,.9);z-index:1}
-@media (min-width:700px){div:has(> .zen-tv){width:fit-content}.zen-tv{margin-left:auto;margin-right:auto}}
+.zen-tv-name{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:"Space Grotesk",sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;color:rgba(244,239,228,.95);z-index:1}
+@media (min-width:700px){div:has(> .zen-tv){display:grid!important;grid-template-columns:auto auto;width:fit-content;column-gap:12px;row-gap:12px}.zen-tv{grid-column:1 / -1;justify-self:center}}
