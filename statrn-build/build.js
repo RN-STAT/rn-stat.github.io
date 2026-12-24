@@ -1227,6 +1227,7 @@ ${VIDEO_CODES.length ? `<section id="o-vcode" hidden aria-labelledby="o-vh" styl
 <a id="o-vgo" href="../redeem/" style="${btn}; align-self: flex-start; gap: 8px; background: #C8102E; color: #FFFFFF">Redeem my code <span aria-hidden="true">→</span></a>
 </section>
 ` : ''}<p id="o-note" hidden style="margin: 0; font-size: 15px; line-height: 1.6; color: #3A4657">Save your files to your device now. Your download links work for 14 days after purchase<span id="o-until"></span>, the same as the refund window. Stripe emails your receipt. Lost this page or trouble downloading? Email <a href="mailto:help@statrneducation.com" style="color: #B3192E">help@statrneducation.com</a> with your receipt.</p>
+<div style="padding: 16px 18px; border-radius: 12px; background: #EAF0F8; border: 1px solid #B9CBE6; font-size: 16px; line-height: 1.55"><strong>Help the next student.</strong> After you've studied with it, tell us what helped and what we should add. Your note shapes the next edition. <a href="../about/#feedback" style="color: #B3192E; font-weight: 600">Tell us what helped →</a></div>
 <a id="o-shop" href="../shop/" style="${btn}; background: #C8102E; color: #FFFFFF">Back to the shop</a>
 </main>
 <script>
