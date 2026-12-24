@@ -551,3 +551,8 @@ footer > div > div > div { justify-content: center; }
 .srn-own{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:#1F6B45}.srn-own-d{color:#9FE3BC}
 @media (max-width:640px){.pd-sec{padding:12px 20px 48px!important;gap:20px!important}.pd-main{aspect-ratio:auto!important;height:32vh!important;padding:10px!important}.pd-sec>div{gap:12px!important}}
 @media (max-width:640px){.pd-sec{flex-direction:column}.pd-sec>div:first-child{order:2}.pd-sec>div:last-child{order:1}}
+
+/* a11y: no sideways scroll at 320px (WCAG 1.4.10) */
+body .hp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:760px){body .hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body .hp-c b,body .hp-c span{overflow-wrap:anywhere;hyphens:auto}
