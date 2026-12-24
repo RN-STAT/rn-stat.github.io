@@ -1651,7 +1651,7 @@ function buildQuizBank() {
   const ordered = {}; for (const c of COURSES) { if (!bank[c]) throw new Error('quiz bank: missing ' + c); ordered[c] = bank[c]; }
   const json = JSON.stringify(ordered); fs.writeFileSync(path.join(OUT, 'js', 'quizbank.json'), json);
   const h = crypto.createHash('md5').update(json).digest('hex').slice(0, 10);
-  const js = PARTNER.split('__BANK_URL__').join('/js/quizbank.json?v=' + h).split('__COURSE_SLUG__').join(JSON.stringify(COURSE_SLUG));
+  const js = PARTNER.split('__BANK_URL__').join('/js/quizbank.json?v=cf86171536' + h).split('__COURSE_SLUG__').join(JSON.stringify(COURSE_SLUG));
   fs.writeFileSync(path.join(OUT, 'js', 'partner.js'), js);
   let q = 0, k = 0; for (const c in ordered) ordered[c].forEach((x) => { q += x.qs.length; k += x.cards.length; });
   console.log('quiz bank', Object.keys(ordered).length, 'courses', q, 'questions', k, 'cards', Math.round(json.length / 1024) + ' KB');

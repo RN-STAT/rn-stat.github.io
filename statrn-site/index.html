@@ -407,6 +407,7 @@
 <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
 <a href="{{dqHref}}" onClick="{{dqOpen}}" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 8px; background: #C8102E; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Review {{dqChapter}} →</a>
 <button type="button" onClick="{{dqShare}}" style="min-height: 48px; padding: 0 18px; border-radius: 8px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D">Share</button>
+<a href="/study-tools/question-of-the-day/" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 6px; color: #0F1B2D; font-size: 15px; font-weight: 600">More daily practice →</a>
 <template data-sc="if" value="{{dqHasMsg}}">
 <span role="status" style="font-size: 14px; font-weight: 600; color: #1F7A4D">{{dqMsg}}</span>
 </template>
@@ -531,9 +532,9 @@
 </div>
 <script defer src="js/dc-runtime.js?v=852c90ad22"></script>
 <script defer src="js/pages/Header.js?v=ddc1aed084"></script>
-<script defer src="js/pages/Main.js?v=a3c11ae0e9"></script>
+<script defer src="js/pages/Main.js?v=4f143fa518"></script>
 <script defer src="js/forms.js?v=c5bf4f46a0"></script>
-<script defer src="js/partner.js?v=914a8527a2"></script>
+<script defer src="js/partner.js?v=96a5651839"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script><script defer src="/js/a11y.js?v=394cae7297"></script></body>
 </html>
