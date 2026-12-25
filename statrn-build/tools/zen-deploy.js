@@ -9,12 +9,12 @@ async function api(m,u,b,h={}){const r=await fetch(API+u,{method:m,headers:{...H
  const files={};for(let p=1;;p++){const a=await api('GET',`/deploys/${pub}/files?page=${p}&per_page=100`);if(!a.length)break;for(const f of a)files[f.id]=f.sha}
  const functions={};for(const f of old.available_functions)functions[f.n]=f.d;
  console.log('live',pub,'files',Object.keys(files).length,'functions',Object.keys(functions).join(','));
- const want={};for(const p of PATHS){const buf=fs.readFileSync(ROOT+p),s=crypto.createHash('sha1').update(buf).digest('hex');console.log(p in files?(files[p]===s?'SAME':'CHANGED'):'NEW',p,buf.length+'B');files[p]=s;want[s]=p}
+ const want={};const src={};for(const a of PATHS){/* Netlify lists file names in lower case */const p=!(a in files)&&a.toLowerCase() in files?a.toLowerCase():a;src[p]=a;const buf=fs.readFileSync(ROOT+a),s=crypto.createHash('sha1').update(buf).digest('hex');console.log(p in files?(files[p]===s?'SAME':'CHANGED'):'NEW',p,buf.length+'B');files[p]=s;want[s]=p}
  if(!GO)return console.log('dry run, nothing deployed');
  const dep=await api('POST',`/sites/${SITE}/deploys`,JSON.stringify({files,functions,async:false}),{'Content-Type':'application/json'});
  const req=dep.required||[],rf=dep.required_functions||[];console.log('deploy',dep.id,'required files',req.length,'required functions',rf.length);
  if(rf.length||req.some(s=>!want[s])){console.log('UNEXPECTED upload request, cancelling');await api('POST',`/deploys/${dep.id}/cancel`);return}
- for(const s of req)await api('PUT',`/deploys/${dep.id}/files${encodeURI(want[s])}`,fs.readFileSync(ROOT+want[s]),{'Content-Type':'application/octet-stream'});
+ for(const s of req)await api('PUT',`/deploys/${dep.id}/files${encodeURI(want[s])}`,fs.readFileSync(ROOT+src[want[s]]),{'Content-Type':'application/octet-stream'});
  for(let i=0;i<60;i++){const d=await api('GET',`/deploys/${dep.id}`);if(d.state==='ready'){await api('POST',`/sites/${SITE}/deploys/${dep.id}/restore`);return console.log('PUBLISHED',dep.id,'rollback to',pub)}if(d.state==='error')return console.log('ERROR',d.error_message);await new Promise(r=>setTimeout(r,3000))}
  console.log('timeout');
 })().catch(e=>{console.error('FAILED',e.message);process.exit(1)});
