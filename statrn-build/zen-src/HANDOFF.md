@@ -1,11 +1,11 @@
 # Zen Room: where things stand
 
 Rules: `statrn-build/ZEN-BRIEF.md` (the owner's quotes outrank everything).
-Branch: `claude/zen-room-finish`, draft pull request #2.
+Branch: `claude/eager-bell-es4nqr`, in the main chat. The owner deleted the old Zen chat, so the Zen Room is now worked on only in the main chat, on this branch. `claude/zen-room-finish` (draft pull request #2) is the old branch: it was merged into `claude/eager-bell-es4nqr` at its last commit `2dde573`. Do not push to it.
 
-**Nothing is live. Do not deploy, and do not run `statrn-build/tools/zen-deploy.js` with `go`, until the owner says "deploy".**
+**The page in commit `2dde573` is the live page (`statrn-site/zen/index.html`, md5 `703500beecfd26110173909da7fe1ad8`). Do not deploy, and do not run `statrn-build/tools/zen-deploy.js` with `go`, unless the owner asks for it.**
 
-One chat works on this at a time. Before picking it up, make sure the first chat has stopped.
+After the merge, `python3 statrn-build/zen-src/assemble.py` rebuilt the page byte for byte the same as the live page.
 
 ## How the page is built
 
@@ -44,9 +44,8 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 
 ## Still to do
 
-1. Owner says "deploy". Then publish `/zen/index.html` only:
+1. Nothing open. The page from `2dde573` is live. To publish a later change to `/zen/index.html` only, and only when the owner asks:
    `NODE_USE_ENV_PROXY=1 node statrn-build/tools/zen-deploy.js /zen/index.html` (dry run), then the same with `go`.
-   This needs a working Netlify key. The one in the first chat was refused (401), so no dry run has succeeded yet.
 
 The owner no longer wants a preview video.
 
