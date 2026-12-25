@@ -45,7 +45,7 @@ async function api(method, url, body, headers = {}) {
     const PROD = JSON.parse(fs.readFileSync(path.join(FNDIR, 'products.json'), 'utf8')).products, fnOf = (p) => p.fn || 'order';
     const ORDER = fs.existsSync(path.join(FNDIR, 'order.js')) ? [...new Set(['order', ...Object.values(PROD).filter((p) => p.file).map(fnOf)])] : [];
     for (const n of ORDER) if (!/^order\d*$/.test(n)) throw new Error('products.json: bad "fn" ' + n);
-    for (const name of ['checkout', 'dltest', 'room', 'vcode'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js'))).concat(ORDER)) {
+    for (const name of ['checkout', 'dltest', 'emailcheck', 'room', 'vcode'].filter((n) => fs.existsSync(path.join(FNDIR, n + '.js'))).concat(ORDER)) {
       const src = ORDER.includes(name) ? 'order' : name;
       const dir = path.join(tmp, name); fs.mkdirSync(dir);
       fs.copyFileSync(path.join(FNDIR, src + '.js'), path.join(dir, name + '.js'));
