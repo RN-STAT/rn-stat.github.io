@@ -89,6 +89,8 @@
       for (k = 0; k < 26 * Math.max(.5, tx0 / (hw * 1.5)); k++) { var ivx = R(-4, tx0), ivd = Math.pow(Math.random(), 1.5) * hw * .3, ivw = R(4, 12) * u; for (i = 0; i < 40 + ivd * 2; i++) { var fy2 = Math.random(); x = ivx + R(-ivw, ivw) * (1 - fy2 * .5); y = tyT - 2 * u + fy2 * ivd; g.fillStyle = Math.random() < .06 ? '#6E3A28' : ['#28331F', '#34402A', '#46512F', '#1E281A'][i % 4]; g.beginPath(); g.ellipse(x, y, R(1, 2.2) * u, R(.8, 1.5) * u, R(-1, 1), 0, 6.283); g.fill(); } }
       /* rocky base along the water */
       var rks = []; for (i = 0; i < 170; i++) rks.push(wl - Math.pow(Math.random(), .8) * qh * 1.5); rks.sort(function (p1, p2) { return p1 - p2; });
+      /* dark stone behind the rocks, so no water can show between them */
+      g.fillStyle = '#4A4A5A'; g.beginPath(); g.moveTo(-12, wl + 1); g.lineTo(-12, wl - qh * 1.5); for (x = 0; x <= tx1 + sw; x += 7 * u) g.lineTo(x, wl - qh * R(1.35, 1.55)); g.lineTo(tx1 + sw + 2, wl + 1); g.closePath(); g.fill();
       for (i = 0; i < rks.length; i++) {
         x = R(-10, tx1 + sw + 6); var rw = hw * R(.025, .08), rh2 = rw * R(.4, .9), y0 = rks[i];
         g.beginPath(); var np = 5 + (i % 3); for (j = 0; j < np; j++) { a = Math.PI * (1 + j / (np - 1)) + R(-.2, .2); g.lineTo(x + Math.cos(a) * rw * R(.7, 1.1), y0 + Math.sin(a) * rh2 * R(.6, 1.15)); } g.lineTo(x + rw, wl + 1); g.lineTo(x - rw, wl + 1); g.closePath();
