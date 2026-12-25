@@ -38,7 +38,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 - 12 scenes, new sounds, Previous button, drawer that hides after 10 seconds behind an arrow, side-scrolling lists.
 - Test round 1, look: every must-fix and should-fix item fixed.
 - Test round 1, controls: all 16 findings fixed.
-- Test round 1, sound: all must-fix and should-fix items changed and re-measured. The iPhone silent switch question is left for the owner.
+- Test round 1, sound: all must-fix and should-fix items changed. Loudness was re-measured; round 2 confirms the rest (quick picks, rain start-up time, gulls, waves). The iPhone silent switch question is left for the owner.
 
 ## Still to do
 
