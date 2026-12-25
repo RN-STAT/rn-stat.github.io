@@ -3479,7 +3479,7 @@ body.calm{cursor:none}
   function showOwn() { spBox.hidden = !mine; document.getElementById('spapp').href = spLink || 'https://open.spotify.com/'; if (!mine) spFrame.innerHTML = '<button type="button" class="chip" id="spload">Show Spotify player</button>'; }
   function useOwn() {
     var v = spotify(spIn.value);
-    if (!v) { say(spIn.value.trim() ? 'That is not a Spotify playlist, album or track link. In Spotify, tap Share, then Copy link, and paste it here.' : 'Paste a Spotify playlist or album link first.', true); spIn.focus({ preventScroll: true }); return; }
+    if (!v) { say(/spotify\.link\//i.test(spIn.value) ? 'Short spotify.link links do not work here. Open the link, then in Spotify tap Share, then Copy link, and paste the open.spotify.com link.' : spIn.value.trim() ? 'That is not a Spotify playlist, album or track link. In Spotify, tap Share, then Copy link, and paste it here.' : 'Paste a Spotify playlist or album link first.', true); spIn.focus({ preventScroll: true }); return; }
     spLink = v; spIn.value = v; mine = true; keep();
     /* their music takes the place of ours: the STAT-RN mix stops, and Zen sound keeps only the nature sounds */
     if (track >= 0) stopTrack(); if (MUSICAL[sound]) setSound('scenenat'); session(!!layer || sound !== 'none');

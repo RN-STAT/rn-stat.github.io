@@ -96,6 +96,8 @@ console.log('\n1. Phone (iPhone 13, touch), navigator.audioSession present (mock
    await p.fill('#spurl',bad);await p.tap('#spuse');await p.waitForTimeout(200);
    const r=await p.evaluate(()=>({inv:document.getElementById('spurl').getAttribute('aria-invalid'),bad:document.getElementById('spmsg').classList.contains('bad'),msg:document.getElementById('spmsg').textContent,ls:localStorage.getItem('statrn-zen-spotify')}));
    ok(r.inv==='true'&&r.bad&&r.ls===LINK,'item 2: invalid link "'+bad+'" is refused with a message, saved link kept',r.msg)}
+ await p.fill('#spurl','https://spotify.link/AbCdEf12345');await p.tap('#spuse');await p.waitForTimeout(200);
+ ok(/^Short spotify\.link links/.test(await p.textContent('#spmsg'))&&await p.evaluate(()=>localStorage.getItem('statrn-zen-spotify'))===LINK,'item 2: a short spotify.link link gets its own message (open it, then Copy link)');
  const table=await p.evaluate(()=>[['open.spotify.com/album/6P1fz6f2eJdTTXMo1OgwKe?si=x','https://open.spotify.com/album/6P1fz6f2eJdTTXMo1OgwKe'],
    ['https://open.spotify.com/intl-de/track/4uLU6hMCjMI75M1A2tKUQC?si=1&context=spotify%3Aalbum','https://open.spotify.com/track/4uLU6hMCjMI75M1A2tKUQC'],
    ['spotify:playlist:37i9dQZF1DX8Uebhn9wzrS','https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS'],['  https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS/  ','https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS'],

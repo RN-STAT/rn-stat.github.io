@@ -33,6 +33,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 | `tools/calib.py 1` | Re-balance loudness after changing a sound. |
 | `tools/film.js` | Film the 90 second tour, frames and sound. |
 | `tools/todo.js [pics]` | Tests the owner's to-do list (below). With `pics`, saves phone and computer pictures to `preview/zen-todo/` (not committed). |
+| `tools/adv.js` | The independent checker's hard tests of the same round: rapid taps, chips then Begin, Begin with no tap, own Spotify and STAT-RN mix back and forth, odd links, reduced motion, the old features, focus rings, direct-visit errors. |
 
 ## Done
 
@@ -42,7 +43,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 - Test round 2 (look, controls, sound, motion): every must-fix item fixed. The changed parts were re-checked.
 - 200 scene changes: no blank or dim frames.
 - Art director look at all 12 scenes on phone and computer: no changes needed.
-- Owner's to-do list (all in `tools/todo.js`, 70 checks pass; `tools/sw.js work 200` healthy):
+- Owner's to-do list (all in `tools/todo.js`, 71 checks pass; `tools/sw.js work 200` healthy):
   1. iPhone silent switch: each tap that starts Zen sound sets `navigator.audioSession.type = 'playback'` (Safari 16.4+) before the AudioContext is made or resumed, or on older iPhones plays a silent looping `<audio>` (made in code) in the same tap. Back to `'auto'` (and the silent audio paused) when Zen sound is off: Silence, or the mix paused.
   2. Your own music, in the Playlist sheet: paste a Spotify playlist, album or track link (open.spotify.com, intl- paths, embed links, spotify: URIs; `?si=` and other params are stripped). Saved in localStorage (`statrn-zen-spotify`, `statrn-zen-own`). Spotify's embed player loads only after a tap, plus "Play in Spotify app" (the https link) and "Use STAT-RN mix". Picking own music stops the STAT-RN mix and turns musical Zen sounds into "Nature only". In Spotify mode the audio session is `'ambient'` and the silent-audio trick is never used. No Web Playback SDK.
   3. Music buttons: "⏮ Track", "▶ Play" / "⏸ Pause", "Track ⏭", squarer than the scene buttons, with aria labels "Previous track", "Play music" / "Pause music", "Next track"; the symbols are aria-hidden.
@@ -50,6 +51,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
   5. "Transition was aborted ... ViewTransition opt-in disabled": the Zen page now opts in to the site's page fade in its own styles, not only through `site.css` (reproduced by removing the opt-in, gone with it).
   6. "Back to STAT-RN" and "Leave": when `window.name === 'statrn-zen'` they call `window.close()`, and go to `/` if the tab is still open after 200 ms. Otherwise the plain link.
   7. Sound on arrival: the first tap anywhere on the welcome screen starts the chosen sound at half volume with a 3 s fade-in (Begin brings it to full volume). A sound chip plays its sound at once. "Tap anywhere to hear it" ("Click" on computers) sits under the title and fades when the sound starts.
+  - Independent check (second pass): every item re-tested from the code; `tools/todo.js` (71 checks) and `tools/adv.js` pass, `tools/sw.js work 200` healthy (worst frame 17 ms, no blank or dim frames, sound parts 3 to 4). One change: a short `spotify.link/...` link now gets its own message (open it, then Share, Copy link) instead of "That is not a Spotify link".
   - The scene fallback error the owner saw ("a is not defined" without a background worker) was in "The unit cat on break" (red wall and cat): `a`, `u` and `p` were used without `var`. All 12 scenes now draw on the page too.
 
 ## Still to do
