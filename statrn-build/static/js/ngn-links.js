@@ -83,6 +83,7 @@
     di: 'diabetes insipidus', ra: 'rheumatoid arthritis', oa: 'osteoarthritis', sle: 'lupus', hiv: 'aids', dic: 'disseminated intravascular coagulation', sca: 'sickle cell', cbc: 'blood count', pih: 'gestational hypertension|preeclampsia', toxemia: 'preeclampsia', gdm: 'gestational diabetes', pph: 'postpartum hemorrhage', 'c section': 'cesarean', csection: 'cesarean', fhr: 'fetal heart|fetal monitoring', sids: 'sudden infant death', 'water breaking': 'rupture of membranes', rsv: 'bronchiolitis', cf: 'cystic fibrosis', tof: 'tetralogy of fallot', chd: 'congenital heart|heart defect',
     ptt: 'aptt|heparin', aptt: 'ptt|heparin', gcs: 'glasgow coma scale', ph: 'acid base|abg', 'ph level': 'acid base|abg', trough: 'therapeutic index', ammonia: 'cirrhosis|liver failure', 'respiratory rate': 'respiration', priority: 'prioritization', catheter: 'urinary elimination', phosphorus: 'phosphate', mag: 'magnesium', picc: 'central venous|central line', 'picc line': 'central venous|central line', 'v tach': 'ventricular tachycardia|ventricular rhythm', vtach: 'ventricular tachycardia', homan: 'dvt|deep vein thrombosis|venous disorder', 'chest pain': 'angina|myocardial infarction', asma: 'asthma', gtt: 'dosage|medication safety', 'gtt min': 'dosage|medication safety', 'gtt per minute': 'dosage|medication safety', 'drop per minute': 'dosage|medication safety', 'ml hr': 'dosage|medication safety', 'ml per hour': 'dosage|medication safety', 'ml per hr': 'dosage|medication safety',
     cholesterol: 'hyperlipidemia|lipid drug|statin', bicarb: 'bicarbonate|hco3|acid base', pao2: 'arterial blood gas|abg|gas exchange', paco2: 'arterial blood gas|abg', pco2: 'paco2|arterial blood gas|abg', triglyceride: 'lipid|hyperlipidemia', lactate: 'lactic acidosis|shock', 'lactic acid': 'lactic acidosis|shock', t3: 'thyroid hormone|thyroid', t4: 'thyroid hormone|thyroid', purine: 'gout', 'fundal height': 'dating the pregnancy|uterus', 'after birth': 'postpartum', bleeding: 'hemorrhage', 'weight change': 'growth|weight gain', cd4: 'hiv', hba1c: 'a1c', stoma: 'ostomy|ostomies', 'peak flow': 'asthma', hcg: 'sign of pregnancy|early pregnancy bleeding', anc: 'neutropenia', pth: 'parathyroid', 'injection site': 'medication route|route technique|injection', 'pulmonary artery wedge pressure': 'wedge', 'wedge pressure': 'wedge', 'low sodium diet': 'therapeutic diet', 'pre op': 'before surgery', 'post op': 'after surgery|postoperative', 'acute chronic pain': 'type of pain|pain mechanism',
+    'dash diet': 'hypertension', 'carb counting': 'diabetes', 'low birth weight': 'preterm|high risk newborn', 'critical thinking': 'clinical judgment|clinical reasoning', 'serum sickness': 'hypersensitivity', 'stage grief': 'end of life', 'diabetic diet': 'diabetes', 'diabetic food': 'diabetes', 'after death': 'end of life', 'prone position': 'client position|ards', 'birth control': 'contraception', charting: 'documentation',
     ptsd: 'posttraumatic stress|trauma', ocd: 'obsessive compulsive', adhd: 'attention deficit', etoh: 'alcohol', ect: 'electroconvulsive', bpd: 'borderline personality', nms: 'neuroleptic malignant syndrome', eps: 'extrapyramidal',
     abx: 'antibiotic', nsaid: 'nonsteroidal', ppi: 'proton pump inhibitor', ssri: 'selective serotonin', maoi: 'mao inhibitor', ccb: 'calcium channel blocker', 'blood thinner': 'anticoagulant', 'water pill': 'diuretic', lasix: 'furosemide|loop diuretic', coumadin: 'warfarin', tylenol: 'acetaminophen', narcan: 'naloxone', zofran: 'ondansetron|antiemetic', ntg: 'nitroglycerin|nitrate', pca: 'patient controlled analgesia', ppe: 'personal protective equipment', iv: 'iv fluid|intravenous', cpr: 'compression|cardiac arrest', dnr: 'advance directive|end of life', hipaa: 'confidentiality|privacy', preop: 'before surgery', postop: 'after surgery|postoperative', dosage: 'medication safety|dose', 'med math': 'dose|dosage', calculation: 'dose|dosage|med math', 'bed sore': 'pressure injury', bedsore: 'pressure injury', 'pressure ulcer': 'pressure injury', 'low blood sugar': 'hypoglycemia', 'high blood sugar': 'hyperglycemia', 'kidney failure': 'kidney injury|kidney disease|renal failure', 'kidney stone': 'renal calculi|calculi', renal: 'kidney', kidney: 'renal', cardiac: 'heart', heart: 'cardiac', liver: 'hepatic', drug: 'medication', med: 'medication|drug', pregnant: 'pregnancy', baby: 'newborn|infant', 'miscarriage': 'abortion|pregnancy loss', 'high blood pressure': 'hypertension', 'ear infection': 'otitis media', 'pink eye': 'conjunctivitis', suicide: 'suicidal|self harm'
   };
@@ -95,12 +96,19 @@
   var HELP = /^(level|normal|range|value|change|difference|different|differentiate|between|compare|comparison|compared|therapeutic|diet|dietary|diagnosis|diagnose|diagnosing|diagnostic|after|during|before|high|low|elevated|critical|serum)$/;
   /* words that say little on their own: the first to go when no chapter has every word */
   var WEAK = /^(type|kind|stage|class|position|positioning|discharge|early|late|first|technique|order|step|tip|food|list|chart|example|use|purpose|function|count|test|testing|control|attack|disease|disorder|syndrome|condition|system|nclex|post|op)$/;
-  /* common searches that no heading answers word for word: the sections to show first, [address, section] */
+  /* common searches that no heading answers word for word: the sections to show first, [address, section]. A third part: the search that fills the rest of the
+   * list when nothing else was typed. A kind of diet ("high fiber diet") is about diets; "diet for gout" is about gout */
   var PICKS = [
     [/^normal (adult )?(heart rate|pulse|pulse rate|respiration|respiratory rate|breathing rate)( range)?$/, [['fundamentals/chapter-06', 0], ['pediatrics/chapter-04', 6], ['ob-maternal-newborn/chapter-11', 1]]],
     [/^normal (adult )?(body )?temperature( range)?$/, [['fundamentals/chapter-06', 1], ['pediatrics/chapter-04', 6]]],
     [/^normal (adult )?vital( sign)?( range| value)?$/, [['fundamentals/chapter-06', 0], ['ob-maternal-newborn/chapter-11', 1], ['pediatrics/chapter-04', 6]]],
-    [/^(normal |adult |common |basic )*(lab|lab value|lab level|lab range|value)$/, [['med-surg-1/chapter-01', 2], ['med-surg-1/chapter-02', 0], ['pathophysiology/chapter-06', 2], ['pathophysiology/chapter-12', 0], ['pediatrics/chapter-24', 0]]],
+    [/^(what is |what are |the |most )*(normal |adult |common |basic |abnormal |critical |high |low |elevated |decreased |important |key |serum |therapeutic |routine |nclex )*(lab|lab value|lab level|lab range|lab result|lab test|value)( to know)?$/, [['med-surg-1/chapter-01', 2], ['med-surg-1/chapter-02', 0], ['pathophysiology/chapter-06', 2], ['pathophysiology/chapter-12', 0], ['pediatrics/chapter-24', 0]], 'lab value'],
+    [/\b(low |high |reduced |restricted |full |clear |mechanical )*(fiber|fibre|residue|fat|protein|salt|cholesterol|calorie|carb|carbohydrate|sugar|liquid|soft|bland|regular|special|advance|advancing)( controlled| restricted| free| rich)? (diet|food)\b|^(high |low |dietary )fib(er|re)$/, [['fundamentals/chapter-10', 1]], 'diet'],
+    [/\b(sodium|potassium|phosphorus|phosphate|diabetic|cardiac|healthy|renal|kidney)( controlled| restricted| rich)? (diet|food)\b/, [['fundamentals/chapter-10', 1]]],
+    [/^(drug|medication) toxicity$|^adverse (drug )?(reaction|effect|event)$/, [['pharmacology/chapter-01', 3]]],
+    [/^priority setting$|^setting priority$/, [['fundamentals/chapter-01', 0]]],
+    [/^critical care$/, [['critical-care/chapter-01', 0]]],
+    [/^early intervention$/, [['pediatrics/chapter-18', 0]]],
     [/^(drug|dose|dosage|med|medication|iv)? ?(calculation|calc|math)$|^(iv )?(drip rate|drop factor|flow rate|gtt|gtt min|gtt per min(ute)?|drop per min(ute)?|ml hr|ml per (hour|hr))$/, [['fundamentals/chapter-07', 0], ['pediatrics/chapter-20', 5]]]
   ];
   var MATH = /\b(calculation|calculate|calc|math|drip rate|drop factor|flow rate|gtt|ml hr|ml per (?:hour|hr)|drop per min(?:ute)?)\b/;
@@ -228,7 +236,8 @@
     });
     out.sort(function (a, b) { return b.v - a.v; });
     PICKS.forEach(function (p) {
-      if (!p[0].test(key(q))) return;
+      var kq = key(q); if (!p[0].test(kq)) return;
+      if (p[2] && kq !== p[2]) out = search(kq.replace(p[0], '').split(' ').filter(function (x) { return x && !SKIP.test(x); }).join(' ') || p[2]).list;
       var first = p[1].map(function (a) { return { c: topics.filter(function (c) { return c.at === a[0]; })[0], k: a[1], what: '', v: 0 }; }).filter(function (x) { return x.c && x.c.s[x.k]; });
       out = first.concat(out.filter(function (r) { return !first.some(function (x) { return x.c === r.c; }); }));
     });
@@ -243,6 +252,8 @@
       if (r && !r.cut.guess && !WEAK.test(r.cut[0].t)) { var o = search(r.cut[0].t).list[0]; if (o && o.v > 100 && !r.list.slice(0, 3).some(function (y) { return y.c === o.c; })) { r.list = r.list.filter(function (y) { return y.c !== o.c; }); r.list.splice(2, 0, o); } }
       if (r) { r.part = true; r.fixed = []; return r; }
     }
+    /* any other "... diet" ("vegan diet"): the chapter on diets is third at the latest */
+    if (/\bdiet$/.test(key(q)) && !out.slice(0, 3).some(function (r) { return r.c.at === 'fundamentals/chapter-10'; })) { var d = topics.filter(function (c) { return c.at === 'fundamentals/chapter-10'; })[0]; if (d) { out = out.filter(function (r) { return r.c !== d; }); out.splice(2, 0, { c: d, k: 1, what: '', v: 0 }); } }
     return { list: out, fixed: id.fixed };
   }
 

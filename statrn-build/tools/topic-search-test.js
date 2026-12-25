@@ -369,6 +369,84 @@ m1/07 cc/06 p/17 ph/05 :: ecg changes in afib ; difference between svt and v tac
 p/38 m2/05 a2/15 :: diet for parkinsons ; difference between parkinsons and ms
 m1/02 p/06 :: normal pco2 ; difference between respiratory acidosis and alkalosis ; compensated vs uncompensated
 m1/04 p/21 :: diet for copd ; oxygen level for copd
+# words that usually only narrow a search, where they are the topic: kinds of diet
+f/10 :: high fiber diet ; high fiber foods ; low residue diet ; diabetic diet ; cardiac diet ; low fat diet ; low protein diet ; bland diet ; high fibre diet ; low fiber diet ; low fat foods ; low salt diet ; low sodium foods ; high sodium foods ; low potassium diet ; full liquid diet ; full liquids ; clear liquids ; liquid diet ; soft diet ; mechanical soft diet ; regular diet ; heart healthy diet ; low cholesterol diet ; kidney diet ; renal diets ; types of therapeutic diets ; low phosphorus diet ; what is a low residue diet ; foods on a clear liquid diet ; advancing diet after surgery ; special diets ; diet ; diets ; fiber rich foods ; dietary fiber ; high fiber ; low fiber foods ; soft foods ; diabetic diet foods ; low residue diet for crohns ; vegan diet
+f/10 p/27 a2/24 :: gluten free diet ; gluten free foods
+f/10 p/21 m1/04 m2/09 pd/31 pd/21 p/44 pd/30 :: high protein diet ; high calorie diet ; high protein foods
+f/10 p/32 m2/01 pd/28 :: carb controlled diet ; low carb diet ; diabetic foods
+f/10 p/24 m1/08 :: low potassium foods ; restricted protein diet
+p/16 m1/07 pd/23 f/10 :: dash diet
+p/43 p/23 a1/09 f/10 :: high purine foods ; gout diet
+p/13 pd/09 pd/10 pd/24 a2/19 f/10 :: iron rich foods ; high iron foods
+mh/03 mh/12 ph/13 p/38 f/10 :: low tyramine diet ; high tyramine foods
+ph/06 p/12 m1/07 f/10 :: vitamin k foods
+p/27 pd/16 p/38 f/10 :: diet for constipation ; high fiber diet for constipation
+p/16 m1/07 pd/23 ph/04 f/10 :: diet for hypertension ; diet for high blood pressure
+# the same, for labs
+m1/01 m1/02 p/06 p/12 p/22 pd/24 a2/19 f/09 pd/26 :: abnormal lab values ; critical lab values ; high lab values ; low lab values ; abnormal labs ; critical labs ; elevated labs ; elevated lab values ; high labs ; low labs ; important lab values ; common lab values ; key lab values ; abnormal lab results ; critical values ; lab results ; lab tests ; adult lab values ; therapeutic lab values ; serum lab values ; what are critical lab values ; lab values to know ; most important lab values
+pd/24 pd/26 :: pediatric lab values
+p/24 m1/08 p/22 pd/26 a2/25 p/23 :: renal labs ; kidney lab values
+p/28 m1/10 a2/24 ob/04 :: liver labs ; liver function tests ; elevated liver enzymes
+p/12 a2/19 pd/24 ph/06 m1/07 :: clotting labs ; coagulation lab values
+# the same, for the other words of that kind (level, range, normal, critical, stage, position, test, control, care ...)
+mh/05 :: panic attacks ; severe level of anxiety
+m2/03 p/37 pd/27 :: consciousness level ; change in level of consciousness ; neuro assessment
+m1/02 p/06 cc/02 cc/03 :: abg values ; normal abg
+a2/17 :: value of pain
+ph/14 f/09 m1/01 a2/19 :: normal saline
+ob/11 pd/07 ob/12 :: normal newborn ; newborn assessment ; normal newborn findings
+f/12 a1/09 p/41 pd/29 :: passive range of motion ; range of motion exercises
+f/11 p/44 m2/09 f/12 :: position changes for pressure injury
+p/02 a1/02 p/05 :: cell changes
+ph/01 mh/12 ph/12 :: therapeutic index ; drug toxicity ; adverse reactions
+p/30 pd/27 :: diagnostic tests ; diagnostic procedures
+m1/03 :: before surgery ; after surgery ; during surgery ; preoperative teaching
+f/12 cc/11 :: care after death ; after death care
+ob/08 ph/16 ob/06 :: pain relief during labor
+ob/04 ob/05 ob/01 :: high risk pregnancy
+ob/12 pd/08 :: high risk newborn ; low birth weight
+cc/01 cc/02 cc/04 :: critical care ; hemodynamic monitoring
+f/01 pd/01 :: critical thinking ; steps of the nursing process ; nursing process ; priority setting
+p/22 p/24 pd/26 m1/08 a2/25 :: serum creatinine
+p/10 :: serum sickness
+p/37 cc/08 p/31 p/06 m1/01 :: serum osmolality
+a2/19 m2/07 pd/24 ob/01 :: blood type
+f/12 :: stages of grief ; complications of immobility
+ob/07 :: late decelerations ; early decelerations ; fetal monitoring
+ob/06 p/07 a2/26 :: first stage of labor
+ob/01 ob/02 ob/03 :: first trimester
+f/12 p/21 cc/03 pd/21 :: prone position
+f/12 f/08 p/20 cc/02 f/10 m1/04 :: high fowlers position
+pd/19 pd/07 f/02 ob/09 m1/03 :: discharge planning ; discharge instructions
+f/04 pd/13 :: first aid
+f/07 ph/01 pd/20 :: injection technique
+pd/09 pd/10 p/10 :: food allergies
+mh/03 pd/11 pd/09 p/37 mh/09 :: finger foods
+f/05 :: charting ; nurse practice act
+mh/06 pd/16 :: substance use
+f/04 mh/02 pd/20 :: restraint use
+p/22 a2/25 p/24 pd/26 :: kidney function
+p/32 m2/01 pd/28 f/10 ph/08 :: carb counting
+p/20 f/07 pd/20 pd/21 p/10 :: tb skin test
+ph/16 pd/16 :: birth control
+f/03 pd/06 pd/20 pd/21 :: infection control
+ph/07 m1/04 p/21 pd/21 :: asthma attack
+pd/06 :: communicable diseases
+mh/08 p/29 pd/16 :: eating disorders
+mh/07 :: personality disorders
+mh/12 p/29 p/32 ph/13 mh/04 :: metabolic syndrome
+p/44 pd/31 m2/09 a1/05 :: skin conditions
+p/08 a2/22 p/10 :: immune system
+mh/04 :: positive symptoms
+mh/06 ph/03 :: withdrawal symptoms ; opioid overdose
+mh/11 :: crisis intervention
+pd/18 :: early intervention
+f/05 mh/02 f/07 pd/20 :: right to refuse treatment
+pd/05 f/06 ph/03 p/39 :: pain management
+f/12 cc/11 pd/17 :: palliative care
+ob/10 :: postpartum complications
+mh/02 :: suicide risk
+f/05 mh/02 f/07 :: client rights
 `;
 /* searched for by students, but the notes have no section on it: shown as "not in the notes", never counted as a pass */
 const NOT_IN_NOTES = ['levels of prevention', 'hourly rounding', 'nclex', 'ngn', 'pizza', 'side effects', 'care', 'signs', 'nurse', 'assessment', 'teaching', 'nursing care', 'nursing interventions'];
