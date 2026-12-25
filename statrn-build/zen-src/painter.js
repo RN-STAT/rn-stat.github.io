@@ -48,7 +48,16 @@
     SCENES.forEach(function (s, i) { if (s.name === saved) cur = i; });
     /* scene numbers saved before the list was cut to 12 */
     if (!saved && old >= 1 && old <= 10) cur = old - 1; else if (!saved && old === 16) cur = 10;
-  } catch (e) {}
+    /* first visit: open on a scene that fits the time of day on the student's own device */
+    else if (!saved) cur = firstByClock(new Date().getHours());
+  } catch (e) { cur = firstByClock(new Date().getHours()); }
+  function firstByClock(h) {
+    var pick = h >= 5 && h < 11 ? [1, 3, 0]   /* morning: bench, flower hills, sea cliff */
+      : h >= 11 && h < 16 ? [4, 7, 0]         /* afternoon: beach, unit cat, sea cliff */
+      : h >= 16 && h < 20 ? [5, 6, 8]         /* evening: golden hour, sunset shore, home after a 12 */
+      : [2, 9, 10, 11];                        /* night: moonrise, 3 a.m. house, northern lights, fireplace */
+    return pick[Math.floor(Math.random() * pick.length)];
+  }
 
   /* ---------- Two layers: the next scene gets ready out of sight, then fades over the one on screen ---------- */
   var FADE = 2.8, front = 0, mix = 1, fading = false, fadeLast = 0, view = null, layers = [], workerUrl = null;
