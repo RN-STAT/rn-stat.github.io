@@ -237,6 +237,12 @@ for(const [nm,dev] of [['390x844',{...phone}],['375x667',{...phone,viewport:{wid
  ok(c.length===5&&c[4][0]==='Ocean'&&c[4][1]==='true'&&c[4][2]>c[0][2]*1.8,'change 2: a saved sound outside the four (Ocean) is shown pressed, across the grid',c);
  ok(await p.evaluate(()=>{const v=document.getElementById('veil');return v.scrollHeight<=v.clientHeight}),'... and the welcome screen still fits');
  await ctx.close()}
+for(const vp of [{width:667,height:375},{width:844,height:390}]){const ctx=await mk(b,{...phone,viewport:vp},{});const p=await open(ctx);
+ const r=await p.evaluate(()=>{const v=document.getElementById('veil'),c=[...document.querySelectorAll('#pick1 .chip')].map(b=>b.getBoundingClientRect());return {scroll:v.scrollHeight-v.clientHeight,rows:new Set(c.map(x=>Math.round(x.top))).size,h:Math.min(...c.map(x=>x.height))}});
+ ok(r.scroll<=0&&r.h>=44,'phone on its side '+vp.width+'x'+vp.height+': welcome screen fits with no scrolling, sounds 44px+',r);await ctx.close()}
+{const ctx=await mk(b,{viewport:{width:375,height:667}},{});const p=await open(ctx);
+ const l=await p.evaluate(()=>{const e=document.getElementById('howgo');return Math.round(e.getBoundingClientRect().height/parseFloat(getComputedStyle(e).lineHeight))});
+ ok(l===1,'computer in a narrow window (375): the "click ... scroll" line stays on one line',l);await ctx.close()}
 {const ctx=await mk(b,{...phone,reducedMotion:'reduce'},{});const p=await open(ctx);
  ok(await E(p,'speed===.25&&layers[front].has===keyOf(cur)')&&await p.evaluate(()=>getComputedStyle(document.getElementById('begin')).animationName==='none'),'reduced motion: scene behind the welcome screen runs at quarter speed, Begin does not pulse');
  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}

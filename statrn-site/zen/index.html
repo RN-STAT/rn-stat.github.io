@@ -144,7 +144,11 @@ h1{font-size:clamp(32px,9vw,40px)}
 .begin{min-height:52px}
 }
 @media (max-height:700px) and (max-width:700px){.card{gap:12px;padding-top:20px;padding-bottom:14px}.veil{padding-top:max(60px,calc(56px + env(safe-area-inset-top)))}}
-@media (max-height:480px){.veil{padding-top:60px}.card{padding:14px 20px}}
+/* computers in a narrow window: the "click ... scroll" line is a little longer, so it gets a little smaller to stay on one line */
+@media (max-width:700px) and (hover:hover) and (pointer:fine){.lead{font-size:min(15px,3.3vw)}}
+/* phones on their side (short screens): the four sounds in one row and a smaller title, so it still fits with no scrolling */
+@media (max-height:480px){.veil{padding-top:60px;padding-bottom:8px}.card{max-width:600px;gap:8px;padding:12px 20px}h1{font-size:28px}#pick1{display:flex;max-width:none}#pick1 .chip.more{grid-column:auto}.begin{min-height:44px}}
+@media (max-height:340px){.card{gap:6px;padding-top:10px;padding-bottom:10px}}
 </style>
 </head>
 <body>
