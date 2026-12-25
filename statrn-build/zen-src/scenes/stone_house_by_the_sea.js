@@ -30,7 +30,7 @@
       var br = s.brf; for (y = 0; y < br.h; y += 2) { var h2 = Math.min(2, br.h - y), d2 = Math.sin(y * .22 / s.u + T * 1.2) * (.3 + y / br.h * 2.2) * s.u + Math.sin(T * s.jt[y + 40].f + s.jt[y + 40].p) * s.jt[y + 40].k * (.4 + y / br.h * 4) * s.u; cx.drawImage(br.c, 0, y * DPR, br.c.width, h2 * DPR, b.x - b.ax + d2, by + b.wd + y, br.w, h2); }
       /* soft ripple lines catching the sky */
       for (i = 0; i < s.rp.length; i++) {
-        c = s.rp[i]; a = Math.sin(T * c.f + c.p); if (a < .05) continue; x = (((c.x + T * c.v) % (W + c.w)) + W + c.w) % (W + c.w) - c.w * .5;
+        c = s.rp[i]; a = Math.sin(T * c.f + c.p); if (a < .05) continue; x = (((c.x + T * c.v) % (W + c.w)) + W + c.w) % (W + c.w) - c.w;
         cx.fillStyle = 'rgba(132,158,204,' + (a * c.a).toFixed(3) + ')'; cx.fillRect(x, c.y, c.w, c.t);
         cx.fillStyle = 'rgba(10,20,44,' + (a * c.a * .8).toFixed(3) + ')'; cx.fillRect(x + c.w * .1, c.y + c.t, c.w * .8, c.t);
       }

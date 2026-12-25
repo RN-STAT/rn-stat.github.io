@@ -38,15 +38,19 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 - 12 scenes, new sounds, Previous button, drawer that hides after 10 seconds behind an arrow, side-scrolling lists.
 - Test round 1, look: every must-fix and should-fix item fixed.
 - Test round 1 (look, controls, sound, motion): fixed.
-- Test round 2, controls and sound: must-fix and should-fix items fixed, with a few small ones left. The changed parts were re-checked.
+- Test round 2 (look, controls, sound, motion): every must-fix item fixed. The changed parts were re-checked.
+- 200 scene changes: no blank or dim frames.
 - Art director look at all 12 scenes on phone and computer: no changes needed.
 
 ## Still to do
 
-1. Test round 2, look and motion: reports not in yet. Fix what they find.
-2. Owner says "deploy", then publish `/zen/index.html` only, with `statrn-build/tools/zen-deploy.js`.
+1. Owner says "deploy". Then publish `/zen/index.html` only:
+   `NODE_USE_ENV_PROXY=1 node statrn-build/tools/zen-deploy.js /zen/index.html` (dry run), then the same with `go`.
+   This needs a working Netlify key. The one in the first chat was refused (401), so no dry run has succeeded yet.
 
 The owner no longer wants a preview video.
+
+Left as they are (small): some orange reflections in sunset shore can look cut at the ends, golden water rings fade out abruptly at the sides, rain is louder than the fireplace on phone speakers.
 
 ## Not tested
 
