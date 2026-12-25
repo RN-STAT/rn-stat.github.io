@@ -402,6 +402,13 @@ console.log('\n10. Real recordings');
  const store=(s,v,x)=>({'statrn-zen-sound':s,'statrn-zen-view':v||'sunset shore','statrn-zen-visit':String(x||1),'statrn-zen-breathe':'off'});
  const names=JSON.parse(fs.readFileSync(SND+'/loops.json','utf8'));
  ok(['river','chimes','rain-birds','pad','birds-a','birds-b','birds-c','birds-d','fire','ocean','bowl','lake','rain','crickets','wind'].every(n=>names[n]&&fs.existsSync(`${SND}/${n}.m4a`)),'all 15 recordings and their loop points are there');
+ /* a steady sound never sinks to near silence: the softest 0.4 s stays within 25 dB of the loud parts (the first ocean file fell 37 dB, in gaps of up to 4 s) */
+ {const ctx=await real({});const p=await open(ctx);const low={};
+  for(const n of ['ocean','river','wind','rain','rain-birds','fire','crickets','bowl','pad'])low[n]=await p.evaluate(async([n,L])=>{const c=new OfflineAudioContext(1,44100,44100),b=await c.decodeAudioData(await(await fetch('/zen/snd/'+n+'.m4a')).arrayBuffer());
+   const o=new OfflineAudioContext(1,Math.floor((L.end-L.start)*44100),44100),s=o.createBufferSource(),f=o.createBiquadFilter();f.type='highpass';f.frequency.value=150;s.buffer=b;s.connect(f);f.connect(o.destination);s.start(0,L.start);
+   const d=(await o.startRendering()).getChannelData(0),w=17640,e=[];for(let i=0;i+w<=d.length;i+=w/4){let q=0;for(let k=i;k<i+w;k++)q+=d[k]*d[k];e.push(10*Math.log10(q/w+1e-12))}
+   e.sort((x,y)=>x-y);return Math.round((e[Math.floor(e.length*.95)]-e[0])*10)/10},[n,names[n]]);
+  ok(low.ocean<16&&Object.values(low).every(v=>v<25),'no near-silent gaps in the steady recordings (softest moment under the loud parts, dB)',low);await ctx.close()}
  /* lazy: nothing before a tap, only the front sound before Begin, the rest after */
  {const ctx=await real({store:store('scenenat','stone house by the sea')});const p=await open(ctx);await p.waitForTimeout(600);
   ok(ctx.snd.length===0,'no recording is fetched when the page opens',ctx.snd);

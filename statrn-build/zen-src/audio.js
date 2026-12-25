@@ -120,7 +120,7 @@
      memory: one no longer playing makes room for the next, and a new one waits until there is room. */
   var LOOPS = /*LOOPS*/{}, MAXT = 3, tapes = [] /* oldest first: {name, users, buf, waiting, stop} */, line = [];
   /* recording level, matched by ear weighting to the code sounds (tools/levels.py) */
-  var TAPE_LV = { 'birds-a': 0.557, 'birds-b': 0.453, 'birds-c': 0.537, 'birds-d': 0.361, 'bowl': 0.379, 'chimes': 0.48, 'crickets': 0.444, 'fire': 0.571, 'lake': 0.338, 'ocean': 0.38, 'pad': 0.653, 'rain': 0.457, 'rain-birds': 0.326, 'river': 0.407, 'wind': 0.594 };
+  var TAPE_LV = { 'birds-a': 0.557, 'birds-b': 0.453, 'birds-c': 0.537, 'birds-d': 0.361, 'bowl': 0.379, 'chimes': 0.48, 'crickets': 0.444, 'fire': 0.571, 'lake': 0.338, 'ocean': 0.368, 'pad': 0.653, 'rain': 0.457, 'rain-birds': 0.326, 'river': 0.407, 'wind': 0.594 };
   var REAL = { ocean: ['ocean'], stream: ['river'], wind: ['wind'], chimes: ['chimes'], rain: ['rain'], fire: ['fire'], birds: ['birds-a', 'birds-b', 'birds-c', 'birds-d'], bowls: ['bowl'], pad: ['pad'], crickets: ['crickets'], lapping: ['lake'] };
   var visit = 0; try { visit = (+localStorage.getItem('statrn-zen-visit') || 0) + 1; localStorage.setItem('statrn-zen-visit', visit); } catch (e) {}
   var LITE = false; try { LITE = !!(navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches; } catch (e) {}

@@ -2,6 +2,7 @@
 #   python3 tools/levels.py fix     re-balance: sets T (code sounds and instruments) and TAPE_LV (recordings) in audio.js, then rebuilds the page
 #   python3 tools/levels.py [dir]   measure all single sounds, the 12 scenes with and without music and the 6 tracks as they leave the page
 # A sound is judged on its audible part: the loudest 30% of its 0.4 s blocks, so birds count when they sing, not in the gaps.
+# "low" is the share of the time a choice is almost silent (below -55 LUFS): keep it at 0 for everything but chimes, single drops and piano notes.
 # "K" is LUFS (BS.1770), "A" is dBA. K hears deep sounds loudly, A softly; the balance aims at the middle of the two, so neither ear
 # weighting puts one choice more than about 4 dB from another. TARGET is that middle at volume 55.
 import json,os,re,subprocess,sys,tempfile,wave,shutil
@@ -24,7 +25,7 @@ def blocks(x,f):
 def top(v): v=np.sort(v)[::-1];return v[:max(1,int(len(v)*.3))].mean()
 def loud(x):
     b=blocks(x,KW);g=b[b>1e-7];g=g[g>g.mean()*.1] if len(g) else np.array([1e-12])
-    return {'K':dB(top(b))-.691,'A':dB(top(blocks(x,AW))),'I':dB(g.mean())-.691,'pk':2*dB(np.abs(x).max()**2)/2}
+    return {'K':dB(top(b))-.691,'A':dB(top(blocks(x,AW))),'I':dB(g.mean())-.691,'pk':2*dB(np.abs(x).max()**2)/2,'low':100*np.mean(b<10**((-55+.691)/10))}
 mid=lambda m:.55*m['K']+.45*m['A']
 def wav(f):
     q=wave.open(f);return np.frombuffer(q.readframes(q.getnframes()),'<i2').reshape(-1,2)/32768
@@ -47,8 +48,8 @@ def fix():
         b=re.search(blk,s).group(1);v=float(re.search(n+r": ([\d.]+)",b).group(1));s=s.replace(b,re.sub(n+r": [\d.]+",f"{n}: {round(v*10**(d/20),2)}",b));print(f'{j:20} {d:+.1f} dB')
     open('audio.js','w').write(s);subprocess.run([sys.executable,'assemble.py'],check=True)
 def table(rows):
-    print(f"{'':34}{'K':>7}{'A':>7}{'mid':>7}{'LUFS-I':>8}{'peak':>7}")
-    for j,x in rows.items(): m=loud(x);rows[j]=m;print(f"{j:34}{m['K']:7.1f}{m['A']:7.1f}{mid(m):7.1f}{m['I']:8.1f}{m['pk']:7.1f}")
+    print(f"{'':34}{'K':>7}{'A':>7}{'mid':>7}{'LUFS-I':>8}{'peak':>7}{'low':>6}")
+    for j,x in rows.items(): m=loud(x);rows[j]=m;print(f"{j:34}{m['K']:7.1f}{m['A']:7.1f}{mid(m):7.1f}{m['I']:8.1f}{m['pk']:7.1f}{m['low']:5.0f}%")
     for k in 'KAI': v=[m[k] for m in rows.values()];print(f'  spread {k}: {max(v)-min(v):.1f} dB ({min(v):.1f} to {max(v):.1f})')
 if __name__=='__main__':
     if sys.argv[1:]==['fix']: fix()
