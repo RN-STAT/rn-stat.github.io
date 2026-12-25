@@ -1,7 +1,10 @@
   /* ---------- Breathing guide: box breathing over the live scene (4 in, 4 hold, 4 out, 4 hold, four rounds, about 1 minute) ---------- */
-  var brth = document.getElementById('brth'), bword = document.getElementById('bword'), bcount = document.getElementById('bcount'), bdone = document.getElementById('bdone'), brkBtn = document.getElementById('brk');
+  var brth = document.getElementById('brth'), bword = document.getElementById('bword'), bcount = document.getElementById('bcount'), bdone = document.getElementById('bdone'), brkBtn = document.getElementById('brk'), blive = document.getElementById('blive');
   var rings = Array.prototype.slice.call(brth.querySelectorAll('.u, .ln')), PH = ['Breathe in', 'Hold', 'Breathe out', 'Hold'], SIDE = 4, ROUNDS = 4, R1 = 140, R0 = 87;
-  var B = null, swapT = {};
+  var B = null, swapT = {}, tellT;
+  /* the guide's announcements go to a polite live region inside the dialog (a screen reader can ignore one outside a modal dialog);
+     each is set a moment after the change, so the region is already in place when the dialog has just appeared */
+  function tell(t) { clearTimeout(tellT); tellT = setTimeout(function () { if (B) blive.textContent = t; }, 150); }
   function ease(f) { return .5 - .5 * Math.cos(Math.PI * f); }
   function ringAt(r) { rings.forEach(function (c) { c.setAttribute('r', r.toFixed(2)); }); }
   /* the words change with a soft fade under reduced motion; otherwise the ring carries the change and the words just switch */
@@ -20,25 +23,29 @@
     var from = document.activeElement;
     B = { auto: auto, at: performance.now(), t0: 0, k: -1, n: -1, from: from && from !== document.body ? from : null };
     clearTimeout(swapT.bword); clearTimeout(swapT.bcount); bword.style.opacity = bcount.style.opacity = ''; bword.textContent = PH[0]; bcount.textContent = '1'; ringAt(RM ? R1 : R0);
-    brth.hidden = false; brth.classList.remove('run'); brth.classList.toggle('note', auto); void brth.offsetWidth; brth.classList.add('on');
+    blive.textContent = ''; brth.removeAttribute('aria-hidden'); brth.hidden = false; brth.classList.remove('run'); brth.classList.toggle('note', auto); void brth.offsetWidth; brth.classList.add('on');
     dip(true);
-    if (auto) { live.textContent = 'Time for a 1-minute breath.'; B.noteT = setTimeout(guide, 3000); } else guide();
+    if (auto) { tell('Time for a 1-minute breath.'); B.noteT = setTimeout(guide, 3000); } else guide();
     if (!typing()) bdone.focus({ preventScroll: true });
   }
-  function guide() { if (!B) return; brth.classList.remove('note'); brth.classList.add('run'); B.t0 = performance.now(); B.raf = requestAnimationFrame(frame); }
+  function guide() {
+    if (!B) return; brth.classList.remove('note'); brth.classList.add('run'); B.t0 = performance.now(); B.raf = requestAnimationFrame(frame);
+    /* after the notice, Done can take the focus (it was hidden during the notice); never taken from a text box */
+    if (!brth.contains(document.activeElement) && !typing()) bdone.focus({ preventScroll: true });
+  }
   function frame() {
     if (!B) return; var s = (performance.now() - B.t0) / 1000;
     if (s >= SIDE * 4 * ROUNDS) { endBreath(); return; }
     var k = Math.floor(s / SIDE), ph = k % 4, f = s / SIDE - k, n = Math.min(SIDE, Math.floor(f * SIDE) + 1);
     /* the phase is announced once when it changes, never the count */
-    if (k !== B.k) { B.k = k; reword(bword, PH[ph]); live.textContent = (k ? '' : 'Box breathing, 4 rounds. ') + PH[ph]; }
+    if (k !== B.k) { B.k = k; reword(bword, PH[ph]); tell((k ? '' : 'Box breathing, 4 rounds. ') + PH[ph]); }
     if (n !== B.n) { B.n = n; reword(bcount, String(n)); }
     if (!RM) ringAt(R0 + (R1 - R0) * (ph === 0 ? ease(f) : ph === 1 ? 1 : ph === 2 ? 1 - ease(f) : 0));
     B.raf = requestAnimationFrame(frame);
   }
   function endBreath() {
     if (!B) return; var b = B, inside = brth.contains(document.activeElement); B = null;
-    clearTimeout(b.noteT); cancelAnimationFrame(b.raf); studied = 0; due = ''; lastTick = performance.now();
+    clearTimeout(b.noteT); clearTimeout(tellT); cancelAnimationFrame(b.raf); brth.setAttribute('aria-hidden', 'true'); studied = 0; due = ''; lastTick = performance.now();
     dip(false); live.textContent = 'Breathing done. Back to your scene.';
     brth.classList.remove('on');
     setTimeout(function () { if (!B) { brth.hidden = true; brth.classList.remove('run', 'note'); } }, 1300);

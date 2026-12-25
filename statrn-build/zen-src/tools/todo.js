@@ -256,7 +256,8 @@ console.log('\n9. Breathing guide and the breathing break every 25 minutes (fake
  const vis=(p,h)=>p.evaluate(h=>{Object.defineProperty(document,'hidden',{value:h,configurable:true});Object.defineProperty(document,'visibilityState',{value:h?'hidden':'visible',configurable:true});document.dispatchEvent(new Event('visibilitychange'))},h);
  const watch=p=>p.evaluate(()=>{window.__pops=0;window.__said=[];const b=document.getElementById('brth'),l=document.getElementById('live');
   new MutationObserver(()=>{if(!b.hidden&&!b.__w){b.__w=1;__pops++}if(b.hidden)b.__w=0}).observe(b,{attributes:true,attributeFilter:['hidden']});
-  new MutationObserver(()=>__said.push(l.textContent)).observe(l,{childList:true,characterData:true,subtree:true})});
+  /* announcements: the page's live region and the guide's own region inside the dialog */
+  [l,document.getElementById('blive')].forEach(r=>new MutationObserver(()=>{if(r.textContent)__said.push(r.textContent)}).observe(r,{childList:true,characterData:true,subtree:true}))});
  const gain=p=>E(p,'[master.gain.value,vol()]');
  /* long fake-clock runs go in steps of a minute (one very long runFor stalls) */
  const run=async(p,ms)=>{while(ms>0){const d=Math.min(ms,MIN);await p.clock.runFor(d);ms-=d}};
@@ -280,6 +281,7 @@ console.log('\n9. Breathing guide and the breathing break every 25 minutes (fake
   ok(Math.abs(g0[0]-g0[1])<g0[1]*.03&&Math.abs(g1[0]-g1[1]*.7)<g1[1]*.04&&g1[0]>0,'B: the sound keeps playing, about 30% lower during the break',{before:+g0[0].toFixed(4),during:+g1[0].toFixed(4),full:+g1[1].toFixed(4)});
   await p.clock.runFor(1000);s=await bs(p);
   ok(!s.note&&s.run&&s.panVis==='visible','B: after 3 s the notice gives way to the 1-minute guide',s);
+  ok(s.act==='bdone','B: when the guide starts, Done has the focus (inside the dialog)',s.act);
   /* the guide: phases, count, ring */
   await p.clock.pauseAt(await p.evaluate(()=>Date.now())+50);
   const t0=await E(p,'B&&B.t0');
