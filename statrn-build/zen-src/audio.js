@@ -109,7 +109,7 @@
      memory: one no longer playing makes room for the next, and a new one waits until there is room. */
   var LOOPS = /*LOOPS*/{}, MAXT = 3, tapes = [] /* oldest first: {name, users, buf, waiting, stop} */, line = [];
   /* recording level, matched by ear weighting to the code sounds (tools/reclevel.py) */
-  var TAPE_LV = { 'birds-a': 0.522, 'birds-b': 0.36, 'birds-c': 0.497, 'birds-d': 0.432, 'bowl': 0.716, 'chimes': 0.388, 'crickets': 0.372, 'fire': 0.695, 'lake': 0.395, 'ocean': 0.423, 'pad': 0.785, 'rain': 0.354, 'rain-birds': 0.359, 'river': 0.31, 'wind': 0.697 };
+  var TAPE_LV = { 'birds-a': 0.522, 'birds-b': 0.36, 'birds-c': 0.497, 'birds-d': 0.432, 'bowl': 0.506, 'chimes': 0.388, 'crickets': 0.372, 'fire': 0.695, 'lake': 0.395, 'ocean': 0.423, 'pad': 0.785, 'rain': 0.354, 'rain-birds': 0.359, 'river': 0.31, 'wind': 0.697 };
   var REAL = { ocean: ['ocean'], stream: ['river'], wind: ['wind'], chimes: ['chimes'], rain: ['rain'], fire: ['fire'], birds: ['birds-a', 'birds-b', 'birds-c', 'birds-d'], bowls: ['bowl'], pad: ['pad'], crickets: ['crickets'], lapping: ['lake'] };
   var visit = 0; try { visit = (+localStorage.getItem('statrn-zen-visit') || 0) + 1; localStorage.setItem('statrn-zen-visit', visit); } catch (e) {}
   var BIRD_TURN = 270; /* seconds before the next birds recording fades in */
@@ -135,7 +135,7 @@
   /* lay the recording for a sound over a part made by build() */
   function real(p, kind) {
     var turn = 0, now = null, asked = [], timer;
-    function let1go(r, secs) { var t = ac.currentTime; hold(r.g.gain, t); r.g.gain.linearRampToValueAtTime(0, t + secs); setTimeout(function () { try { r.s.stop(); } catch (e) {} r.s.disconnect(); r.g.disconnect(); try { r.s.buffer = null; } catch (e) {} asked.splice(asked.indexOf(r.name), 1); giveBack(r.name, p); }, secs * 1000 + 200); }
+    function let1go(r, secs) { var t = ac.currentTime, v = r.g.gain.value; hold(r.g.gain, t); r.g.gain.setValueAtTime(v, t); /* or the ramp would start back where the last one ended, an audible jump */ r.g.gain.linearRampToValueAtTime(0, t + secs); setTimeout(function () { try { r.s.stop(); } catch (e) {} r.s.disconnect(); r.g.disconnect(); try { r.s.buffer = null; } catch (e) {} asked.splice(asked.indexOf(r.name), 1); giveBack(r.name, p); }, secs * 1000 + 200); }
     function next() {
       var name = tapeFor(kind, turn); if (!name || !LOOPS[name] || p.over || (now && now.name === name)) return; asked.push(name);
       askTape(name, p, function (buf) {
