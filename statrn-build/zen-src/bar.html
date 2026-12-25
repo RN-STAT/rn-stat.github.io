@@ -1,0 +1,20 @@
+<button type="button" class="up" id="up" aria-label="Show controls" aria-hidden="true" tabindex="-1"><svg width="28" height="18" viewBox="-3 -2 28 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l8-7 8 7" stroke="#0B1422" stroke-opacity=".55" stroke-width="6"/><path d="M3 10l8-7 8 7"/></svg></button>
+<div class="bar" id="bar" role="group" aria-label="Zen controls">
+<button type="button" class="grip" id="grip" aria-label="Hide controls"><span></span></button>
+<div class="pick row" role="group" aria-label="Sound" id="pick2" hidden></div>
+<div class="plist" id="plist" role="group" aria-label="Playlist" hidden>
+<div class="plhead"><div class="plt"><b>STAT-RN study mix</b><span id="nowp">6 calm tracks, about 4 minutes each</span></div>
+<div class="plctl"><button type="button" class="chip" id="prevp" aria-label="Previous track">Prev</button><button type="button" class="chip" id="playp">Play</button><button type="button" class="chip" id="nextp" aria-label="Next track">Next</button></div></div>
+<ol class="row" id="trks"></ol>
+<p class="plsp">Prefer Spotify? <a href="https://open.spotify.com/album/6P1fz6f2eJdTTXMo1OgwKe" target="_blank" rel="noopener noreferrer">Open this calm album there</a>. Spotify loads only if you tap.</p></div>
+<div class="ctl">
+<button type="button" class="chip" id="prev">Previous scene</button>
+<button type="button" class="chip" id="next">Next scene</button>
+<button type="button" class="chip" id="sndbtn" aria-expanded="false" aria-controls="pick2">Sound: Water drops</button>
+<button type="button" class="chip" id="plbtn" aria-expanded="false" aria-controls="plist">Playlist</button>
+<button type="button" class="chip" id="timer">Timer: off</button>
+<label class="volu">Volume <input type="range" id="vol" min="0" max="100" value="55" aria-label="Volume"></label>
+<button type="button" class="chip" id="full">Full screen</button>
+<a class="chip" id="exit" href="../">Leave</a>
+</div>
+</div>

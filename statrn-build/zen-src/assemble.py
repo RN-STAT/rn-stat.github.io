@@ -1,0 +1,55 @@
+# Builds statrn-site/zen/index.html from the files in this folder. Usage: python3 assemble.py [output.html]
+import os,re,sys
+OUT=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else None
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+ROOT=os.path.abspath('../..')
+S=OUT or ROOT+'/statrn-site/zen/index.html'
+import subprocess
+o=subprocess.check_output(['git','-C',ROOT,'show','9d95b4a:statrn-site/zen/index.html'],text=True)
+def sub(a,b,n=1):
+    global o
+    assert o.count(a)>=1,a[:80]; o=o.replace(a,b) if n==0 else o.replace(a,b,n)
+order="sea_cliff shoreline_bench moonrise_meadow flower_hills jungle_beach golden_water sunset_shore red_wall_and_cat white_house stone_house_by_the_sea aurora fireplace".split()
+import os
+sc=[]
+for f in order:
+    p=f'scenes/{f}.js'
+    sc.append(open(p).read().rstrip().rstrip(','))
+paint=open('painter.js').read().replace('/*SCENES*/',',\n'.join(sc))
+top="""(function () {
+  'use strict';
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var speed = RM ? 0.25 : 1, started = false, bar = document.getElementById('bar');
+  var R = function (a, b) { return a + Math.random() * (b - a); };
+
+"""
+i=o.index("<script>\n(function () {\n  'use strict';")+9
+j=o.index("  function show() { if (!endAt)")
+o=o[:i]+top+paint+'\n'+open('audio.js').read()+'\n'+open('ui.js').read()+o[j:]
+sub('24 slow scenes','12 slow scenes')
+a=o.index('<div class="bar" id="bar"');b=o.index('<p class="sr" aria-live')
+o=o[:a]+open('bar.html').read()+o[b:]
+sub('<canvas id="sky" aria-hidden="true"></canvas>','<canvas class="sky" id="sky0" aria-hidden="true"></canvas>\n<canvas class="sky" id="sky1" aria-hidden="true"></canvas>')
+sub('<div class="pick" role="group" aria-label="Choose a sound" id="pick1">','<div class="pick row" role="group" aria-label="Choose a sound" id="pick1">')
+sub('press Begin, and scroll to change the scene.','press Begin, and scroll to change the scene.')
+sub('Move the mouse or press Esc to see the controls.','The controls hide after 10 seconds. Press any key to bring them back.')
+sub('Scroll to drift · Esc for controls','Scroll to drift · Any key for controls')
+sub('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"')
+
+for x,y in [
+ (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";font-weight:500;letter-spacing:1px;color:#F8FAFD;text-shadow:0 1px 3px rgba(11,20,34,.85),0 0 14px rgba(11,20,34,.7),0 0 40px rgba(11,20,34,.6);"),
+ (".hint{position:fixed;right:22px;top:22px;font-size:13px;color:rgba(234,240,247,.55);",".hint{position:fixed;right:calc(22px + env(safe-area-inset-right));top:calc(22px + env(safe-area-inset-top));font-size:14px;color:rgba(248,250,253,.92);text-shadow:0 1px 2px rgba(11,20,34,.65),0 0 12px rgba(11,20,34,.6),0 0 30px rgba(11,20,34,.5);"),
+ (".clock{position:fixed;left:22px;top:20px;",".clock{position:fixed;left:calc(22px + env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));"),
+ (".veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;",".veil{position:fixed;inset:0;display:flex;overflow-y:auto;"),
+ (".card{max-width:560px;",".card{margin:auto;max-width:560px;"),
+ ("nature sounds with soft music, a breathing guide and a study timer","nature sounds with soft music and a study timer"),
+ ("letter-spacing:1px;color:rgba(234,240,247,.6);z-index:4}","letter-spacing:1px;color:rgba(248,250,253,.9);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 14px rgba(11,20,34,.55);z-index:4}"),
+ ("rgba(11,20,34,.35),rgba(11,20,34,.82))}","rgba(11,20,34,.62),rgba(11,20,34,.84));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}"),
+ (".small{margin:0;font-size:14px;color:#8FA1B8}",".small{margin:0;font-size:14px;color:#C3CFDD}"),
+ ("text-transform:uppercase;color:#9FB0C6}","text-transform:uppercase;color:#C3CFDD}"),
+]: sub(x,y)
+a=o.index('#sky{position');b=o.index('\n',a);o=o[:a]+open('sky.css').read().strip()+o[b:]
+a=o.index('.bar{position:fixed');b=o.index('.clock{position');o=o[:a]+open('bar.css').read()+o[b:]
+a=o.index('.plist{flex-basis');b=o.index('.sr{position');o=o[:a]+open('pl.css').read()+'\n'+o[b:]
+sub('@media (max-width:640px){.bar{border-radius:20px;bottom:12px}.bar input[type=range]{width:80px}}\n',open('phone.css').read())
+open(S,'w').write(o)
