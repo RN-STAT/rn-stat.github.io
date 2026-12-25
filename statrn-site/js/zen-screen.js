@@ -111,7 +111,9 @@
     var a = e.target && e.target.closest ? e.target.closest('a.zb-pc, a.zs-card') : null;
     if (!a || !wide || !wide.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     /* if the browser blocks the new tab, the link simply opens here */
-    var w = window.open(a.href, '_blank');
+    /* one named Zen tab: a second click brings it back instead of stacking tabs, and the Zen Room can tell it was
+       opened from here (window.name), so its "Back to STAT-RN" can close itself and land back on this tab */
+    var w = window.open(a.href, 'statrn-zen');
     if (w) { try { w.opener = null; } catch (x) {} e.preventDefault(); }
   });
   function start() {
