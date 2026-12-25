@@ -77,7 +77,8 @@
     var h1 = document.querySelector('#dc-root h1') || document.querySelector('h1');
     if (!h1) return;
     if (!box) box = build();
-    if (h1.nextElementSibling !== box) h1.parentNode.insertBefore(box, h1.nextSibling);
+    var free = h1.parentNode.querySelector('.ch-free'), at = free || h1;
+    if (at.nextElementSibling !== box) at.parentNode.insertBefore(box, at.nextSibling);
   }
   var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s);
   /* The "Spot an error? Report it" link at the end of the chapter opens this same form. */
@@ -188,4 +189,20 @@
       .observe(root, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+/* "Sections read": tells the page when the student reaches the end of the section on screen.
+ * It counts when the end of the notes stays in view, or is passed after at least 15 seconds in the notes, so a jump to the quiz doesn't count. */
+(function () {
+  var used = false, since = 0, cur = '', t = null;
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { addEventListener(e, function () { used = true; }, { passive: true }); });
+  function look(still) {
+    var nb = document.querySelector('.nb'); if (!nb || !used || !window.STATRN_secEnd) return;
+    var tab = document.querySelector('.sec-tabs [aria-current="step"]'), key = tab ? tab.textContent : '';
+    if (key !== cur) { cur = key; since = 0; }
+    var r = nb.getBoundingClientRect(), h = innerHeight;
+    if (!since && r.top < h && r.bottom > h) since = Date.now();
+    if (r.bottom <= h && ((still && r.bottom > 0) || (since && Date.now() - since > 15000))) window.STATRN_secEnd();
+  }
+  addEventListener('scroll', function () { look(false); clearTimeout(t); t = setTimeout(function () { look(true); }, 600); }, { passive: true });
 })();

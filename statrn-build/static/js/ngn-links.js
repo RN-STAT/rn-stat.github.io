@@ -13,6 +13,11 @@
     '.crs-find{display:flex;flex-direction:column;gap:6px;margin-top:4px}.crs-find-l{font-size:14px;font-weight:600;color:#0F1B2D}' +
     '.crs-find input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid #8A94A3;border-radius:10px;background:#fff;color:#0F1B2D;font:inherit;font-size:16px;box-sizing:border-box}.crs-find input:focus-visible{outline:3px solid #1F5FA8;outline-offset:2px}' +
     '.crs-find-n{margin:0;min-height:0;font-size:14px;color:#3A4657}' +
+    '.crs-find-r{display:flex;flex-direction:column;gap:12px}.crs-res{margin:4px 0 0;padding:0;list-style:none;border:1px solid #E1E5EB;border-radius:10px;background:#fff;overflow:hidden}.crs-res li+li{border-top:1px solid #EEF1F5}' +
+    '.crs-r{display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:44px;box-sizing:border-box;color:#0F1B2D;text-decoration:none;line-height:1.4;overflow-wrap:anywhere}.crs-r:hover{background:#F7F8FA}.crs-r:focus-visible{outline:3px solid #C8102E;outline-offset:-3px}' +
+    '.crs-r-c{font-size:13px;font-weight:600;color:#5B6676}.crs-r-t{font-size:16px;font-weight:600}.crs-r-w{font-size:14px;color:#3A4657}' +
+    '.crs-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid #C5CCD6;border-radius:10px;background:#fff;color:#0F1B2D;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;box-sizing:border-box}.crs-b:hover{border-color:#C8102E}.crs-b:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
+    '.crs-none{padding:16px;border:1px solid #E1E5EB;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:12px}.crs-none p{margin:0;font-size:16px;line-height:1.5;color:#0F1B2D;overflow-wrap:anywhere}.crs-none-r{display:flex;flex-wrap:wrap;gap:8px}' +
     '.dl-jump{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border:1px solid #E1E5EB;border-radius:14px;background:#fff}.dl-jump-k{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#B3192E}' +
     '.dl-jump-r{display:flex;flex-wrap:wrap;gap:8px}.dl-jump-r a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid #C5CCD6;border-radius:999px;background:#fff;color:#0F1B2D;font-size:15px;font-weight:600;text-decoration:none}.dl-jump-r a:hover{border-color:#C8102E}.dl-jump-r a:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
     '.crs-unit-s{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer;list-style:none;border-radius:8px}.crs-unit-s::-webkit-details-marker{display:none}' +
@@ -60,32 +65,215 @@
     });
   }
 
-  /* course page: filter the chapter list as you type */
-  var findQ = '';
-  function applyFind() {
-    var q = findQ.trim().toLowerCase(), shown = 0;
+  /* ---- "Find a chapter": titles first, then headings, then key terms, in every course ----
+   * js/topic-index.json is made by statrn-build/tools/topic-index.js from the free chapter pages.
+   * It loads when the student first uses the box. Without it, the chapter titles on this page are still searched. */
+  var IDX = '/js/topic-index.json?v=__TOPIC_V__';
+  var findQ = '', findAll = false, topics = null, loading = false, failed = false, vocab = {}, sayT = null;
+  /* short form or everyday name -> the words the notes use */
+  var SHORT = {
+    htn: 'hypertension', 'high bp': 'hypertension', bp: 'blood pressure', dka: 'diabetic ketoacidosis', hhs: 'hyperosmolar', dm: 'diabetes', t1dm: 'type 1 diabetes|type 1', t2dm: 'type 2 diabetes|type 2',
+    k: 'potassium', na: 'sodium', ca: 'calcium', mg: 'magnesium', phos: 'phosphate|phosphorus', 'low potassium': 'hypokalemia', 'high potassium': 'hyperkalemia', 'low sodium': 'hyponatremia', 'high sodium': 'hypernatremia',
+    chf: 'heart failure|hf', hf: 'heart failure|chf', mi: 'myocardial infarction|heart attack|acute coronary syndrome', 'heart attack': 'myocardial infarction|mi', stemi: 'myocardial infarction|mi', cad: 'coronary artery disease', acs: 'acute coronary syndrome', afib: 'atrial fibrillation|a fib', 'a fib': 'atrial fibrillation|afib', vfib: 'ventricular fibrillation|v fib', ekg: 'ecg', ecg: 'ekg',
+    copd: 'chronic obstructive pulmonary disease|emphysema', pe: 'pulmonary embolism', dvt: 'deep vein thrombosis|venous thromboembolism|vte', tb: 'tuberculosis', ards: 'acute respiratory distress syndrome', o2: 'oxygen', abg: 'arterial blood gas|acid base', trach: 'tracheostomy', vent: 'ventilator|mechanical ventilation',
+    uti: 'urinary tract infection', aki: 'acute kidney injury', ckd: 'chronic kidney disease', esrd: 'chronic kidney disease|end stage', bph: 'benign prostatic hyperplasia', foley: 'urinary catheter|catheter bag', cauti: 'urinary catheter|urinary tract infection',
+    cva: 'stroke', tia: 'transient ischemic attack', icp: 'intracranial pressure', tbi: 'traumatic brain injury|head injury', ms: 'multiple sclerosis', gbs: 'guillain barre|group b strep', sci: 'spinal cord injury', ad: 'autonomic dysreflexia',
+    gerd: 'gastroesophageal reflux|reflux', gi: 'gastrointestinal', uc: 'ulcerative colitis', ibd: 'inflammatory bowel', ng: 'nasogastric|ng tube', tpn: 'parenteral nutrition', peg: 'enteral feeding|gastrostomy',
+    di: 'diabetes insipidus', ra: 'rheumatoid arthritis', oa: 'osteoarthritis', sle: 'lupus', hiv: 'aids', dic: 'disseminated intravascular coagulation', sca: 'sickle cell', cbc: 'blood count', pih: 'gestational hypertension|preeclampsia', toxemia: 'preeclampsia', gdm: 'gestational diabetes', pph: 'postpartum hemorrhage', 'c section': 'cesarean', csection: 'cesarean', fhr: 'fetal heart|fetal monitoring', sids: 'sudden infant death', 'water breaking': 'rupture of membranes', rsv: 'bronchiolitis', cf: 'cystic fibrosis', tof: 'tetralogy of fallot', chd: 'congenital heart|heart defect',
+    ptsd: 'posttraumatic stress|trauma', ocd: 'obsessive compulsive', adhd: 'attention deficit', etoh: 'alcohol', ect: 'electroconvulsive', bpd: 'borderline personality', nms: 'neuroleptic malignant syndrome', eps: 'extrapyramidal',
+    abx: 'antibiotic', nsaid: 'nonsteroidal', ppi: 'proton pump inhibitor', ssri: 'selective serotonin', maoi: 'mao inhibitor', ccb: 'calcium channel blocker', 'blood thinner': 'anticoagulant', 'water pill': 'diuretic', lasix: 'furosemide|loop diuretic', coumadin: 'warfarin', tylenol: 'acetaminophen', narcan: 'naloxone', zofran: 'ondansetron|antiemetic', ntg: 'nitroglycerin|nitrate', pca: 'patient controlled analgesia', ppe: 'personal protective equipment', iv: 'iv fluid|intravenous', cpr: 'compression|cardiac arrest', dnr: 'advance directive|end of life', hipaa: 'confidentiality|privacy', preop: 'before surgery', postop: 'after surgery|postoperative', dosage: 'medication safety|dose', 'med math': 'dose|dosage', calculation: 'dose|dosage|med math', 'bed sore': 'pressure injury', bedsore: 'pressure injury', 'pressure ulcer': 'pressure injury', 'low blood sugar': 'hypoglycemia', 'high blood sugar': 'hyperglycemia', 'kidney failure': 'kidney injury|kidney disease|renal failure', 'kidney stone': 'renal calculi|calculi', renal: 'kidney', kidney: 'renal', cardiac: 'heart', heart: 'cardiac', liver: 'hepatic', drug: 'medication', med: 'medication|drug', pregnant: 'pregnancy', baby: 'newborn|infant', 'miscarriage': 'abortion|pregnancy loss', 'high blood pressure': 'hypertension', 'ear infection': 'otitis media', 'pink eye': 'conjunctivitis', suicide: 'suicidal|self harm'
+  };
+  var CWORD = ['fund basics', 'anatomy physiology ap ap1', 'anatomy physiology ap ap2', 'patho', 'pharm drug medication', 'medsurg med surg ms1', 'medsurg med surg ms2', 'psych psychiatric mh', 'ob maternity pregnancy', 'peds pediatric child kid', 'icu cc'];
+  var SKIP = /^(the|of|and|in|a|an|for|with|to|vs|versus|what|is|are|how|do|does|i|about|on|or|note|notes|nursing|chapter|ch|topic|patient|client)$/;
+
+  function stem(w) {
+    if (w.length < 4) return w;
+    if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + 'y';
+    if (/(ss|x|ch|sh|[rtn]u)es$/.test(w)) return w.slice(0, -2);
+    return /[^siu]s$/.test(w) ? w.slice(0, -1) : w;
+  }
+  /* one spelling for both sides: k+ = k, crohn's = crohns, pre-eclampsia = preeclampsia, haemorrhage = hemorrhage */
+  function plain(s) {
+    s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return s.replace(/['’™®]/g, '').replace(/a&p/g, 'ap').replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\b(pre|post|non|anti|hypo|hyper|intra|peri) (?=[a-z]{4})/g, '$1').replace(/[ao]e(?=[a-z]{2})/g, 'e').trim();
+  }
+  function key(s) { return plain(s).split(' ').map(stem).join(' '); }
+  var SH = {}; Object.keys(SHORT).forEach(function (k) { SH[key(k)] = [k].concat(SHORT[k].split('|')).map(key); });
+
+  function ready(j) {
+    var add = function (s) { s = s.replace(/ *\([^)]*\d[^)]*\)/g, ''); /* lab ranges in brackets don't count */ plain(s).split(' ').forEach(function (w) { if (w.length > 3) vocab[w] = (vocab[w] || 0) + 1; }); return ' ' + key(s) + ' '; };
+    topics = j.h.map(function (h) {
+      return { ci: h[0], slug: j.c[h[0]][0], course: j.c[h[0]][1], url: '/' + j.c[h[0]][0] + '/' + h[1] + '/', num: h[2], title: h[3], t: add(h[3]), n: ' ' + key(h[2]) + ' ', cw: ' ' + key(j.c[h[0]][1] + ' ' + CWORD[h[0]]) + ' ',
+        s: h[4].map(function (s) { return { name: s[0], n: add(s[0]), h: s[1].map(function (x) { return [x, add(x)]; }), x: s[2].map(function (x) { return [x, add(x)]; }) }; }) };
+    });
+  }
+  function load() {
+    if (topics || loading || !window.fetch) return;
+    loading = true;
+    fetch(IDX).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { ready(j); failed = false; })
+      .catch(function () { topics = null; failed = true; }).then(function () { loading = false; applyFind(); });
+  }
+
+  /* how many typing slips apart two words are (a swap counts as one) */
+  function slips(a, b) {
+    var i, j, p2, p = [], c; for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      c = [i];
+      for (j = 1; j <= b.length; j++) {
+        c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) c[j] = Math.min(c[j], p2[j - 2] + 1);
+      }
+      p2 = p; p = c;
+    }
+    return p[b.length];
+  }
+  function near(w) {
+    if (w.length < 4) return [];
+    var max = w.length < 7 ? 1 : 2, best = max + 0.9, out = [];
+    Object.keys(vocab).forEach(function (v) {
+      if (Math.abs(v.length - w.length) > max && v.length < w.length) return;
+      var d = Math.min(Math.abs(v.length - w.length) > max ? 9 : slips(w, v), v.length > w.length && w.length > 5 ? slips(w, v.slice(0, w.length)) + 0.6 : 9);
+      if (d <= max + 0.6 && v[0] !== w[0]) d += 0.5;
+      if (d < best) { best = d; out = [v]; } else if (d === best && best <= max + 0.6) out.push(v);
+    });
+    return out.sort(function (a, b) { return vocab[b] - vocab[a]; }).slice(0, 3);
+  }
+  /* the search as a list of ideas; each idea is a list of ways the notes may write it. alt.x = the whole word only */
+  function ideas(q) {
+    var raw = plain(q).split(' ').filter(Boolean), keep = raw.filter(function (x) { return !SKIP.test(stem(x)); }), w, out = [], fixed = [], i, n, k, z0; if (keep.length) raw = keep; w = raw.map(stem);
+    for (i = 0; i < w.length;) {
+      for (n = Math.min(4, w.length - i); n > 0; n--) { k = w.slice(i, i + n).join(' '); if (SH[k]) break; }
+      if (n) { out.push(SH[k].map(function (t, z) { return { t: t, x: 1, a: z > 0 }; })); i += n; continue; }
+      z0 = i; k = w[i++]; var alts = [{ t: k }];
+      if (!/^\d+$/.test(k) && !known(k)) {
+        var inside = k.length > 4 ? Object.keys(vocab).filter(function (v) { return v.indexOf(k) > 0; }) : [];
+        if (inside.length) alts = inside.slice(0, 6).map(function (v) { return { t: stem(v), x: 1, a: 1 }; });
+        else { var nr = near(raw[z0]); if (nr.length) { fixed = fixed.concat(nr); alts = nr.map(function (v) { return { t: stem(v), x: 1 }; }); alts.guess = true; } }
+      }
+      out.push(alts);
+    }
+    return { list: out, fixed: fixed };
+  }
+  function known(k) { return topics.some(function (c) { return c.cw.indexOf(' ' + k) > -1 || c.t.indexOf(' ' + k) > -1 || c.s.some(function (s) { return s.n.indexOf(' ' + k) > -1 || s.h.concat(s.x).some(function (x) { return x[1].indexOf(' ' + k) > -1; }); }); }); }
+  /* 0 = no match; higher = closer: whole field, first word, whole word, start of a word */
+  function one(f, alts) {
+    var b = 0;
+    alts.forEach(function (a) {
+      var v = 0, p = f.indexOf(' ' + a.t + ' ');
+      if (p > -1) v = f.length === a.t.length + 2 ? 4 : p === 0 ? 2.2 : 2; else if (!a.x && f.indexOf(' ' + a.t) > -1) v = 1;
+      if (v && a.a) v -= 0.2; if (v > b) b = v;
+    });
+    return b;
+  }
+  function field(f, list) { var s = 0, i, v; for (i = 0; i < list.length; i++) { v = one(f, list[i]); if (!v) return 0; s += v; } s = s / list.length;
+    if (list.length > 1) { var p = ' ' + list.map(function (a) { return a[0].t; }).join(' ') + ' '; if (f === p) return 4; s = Math.min(s, 2.2) + (f.indexOf(p) > -1 ? 0.4 : 0); } return s; }
+
+  function search(q) {
+    var me = location.pathname.split('/')[1], id = ideas(q), L = id.list, m = /^(?:ch(?:apter)?\.? *)?(\d{1,2})$/i.exec(q.trim()), out = [];
+    if (!L.length) return { list: [], fixed: [] };
+    if (m) return { fixed: [], list: topics.filter(function (c) { return c.slug === me && c.num === 'Chapter ' + +m[1]; }).map(function (c) { return { c: c, k: -1, what: '' }; }) };
+    topics.forEach(function (c) {
+      var t = field(c.t, L), best = null, hits = 0;
+      c.s.forEach(function (s, k) {
+        var see = function (f, base, what) { var v = field(f, L); if (!v) return; hits++; v = base + v * (base < 200 ? 5 : 10) - k / 2; if (!best || v > best.v) best = { v: v, k: k, what: what }; };
+        see(s.n, 205, ''); s.h.forEach(function (h) { see(h[1], 200, h[0]); }); s.x.forEach(function (x) { see(x[1], /^[a-z]/.test(x[0]) ? 88 : 100, x[0]); /* flashcard terms before highlighted words */ });
+      });
+      if (!t && !best && L.length > 1) { /* the words are spread over the course, title, section and terms */
+        var top = 0; c.s.forEach(function (s, k) {
+          var all = c.cw + c.t + s.n + s.h.concat(s.x).map(function (x) { return x[1]; }).join(''), v = field(all, L); if (!v) return; hits++;
+          var in1 = [s.n].concat(s.h.map(function (x) { return x[1]; }), s.x.map(function (x) { return x[1]; })), a = L.filter(function (i) { return in1.some(function (f) { return one(f, i); }); }).length;
+          if (!a) return; if (!best || a > top) { top = a; var w = s.x.concat(s.h).filter(function (x) { return L.some(function (i) { return one(x[1], i) && !one(c.cw, i); }); })[0]; best = { v: 40 + a * 8, k: k, what: w ? w[0] : '' }; }
+        });
+      }
+      if (!t && !best && field(c.cw + c.t, L)) best = { v: 30, k: -1, what: '' };
+      if (!t && !best) return;
+      out.push({ c: c, k: best ? best.k : -1, what: best ? best.what : '', course: best && best.v === 30, v: (t ? 400 + t * 10 : 0) + (best ? best.v / (t ? 20 : 1) : 0) + (c.slug === me ? 12 : c.slug === 'pediatrics' ? -6 : 0) + Math.min(hits, 8) });
+    });
+    out.sort(function (a, b) { return b.v - a.v; });
+    /* nothing has every word: show what has most of them */
+    if (!out.length && L.length > 1) {
+      var r = null, order = L.map(function (x, z) { return z; }).sort(function (a, b) { return (L[b].guess ? 1 : 0) - (L[a].guess ? 1 : 0) || b - a; });
+      order.forEach(function (z) { if (r) return; var t = L.filter(function (x, y) { return y !== z; }).map(function (x) { return x[0].t; }).join(' '), g = search(t); if (g.list.length) r = g; });
+      if (r) { r.part = true; r.fixed = []; return r; }
+    }
+    return { list: out, fixed: id.fixed };
+  }
+
+  function setText(n, s) { if (n.textContent !== s) n.textContent = s; }
+  function say(s) { clearTimeout(sayT); sayT = setTimeout(function () { var m = document.getElementById('crs-find-n'); if (m) setText(m, s); }, s ? 450 : 0); }
+  function titlesOnly(q) {
+    var shown = 0;
     Array.prototype.forEach.call(document.querySelectorAll('details.crs-unit'), function (d) {
       var n = 0;
-      Array.prototype.forEach.call(d.querySelectorAll('li'), function (li) {
-        var hit = !q || li.textContent.toLowerCase().indexOf(q) > -1;
-        li.style.display = hit ? '' : 'none'; if (hit) n++;
-      });
+      Array.prototype.forEach.call(d.querySelectorAll('li'), function (li) { var hit = !q || (li.textContent.toLowerCase() + ' ' + key(li.textContent)).indexOf(q) > -1; li.style.display = hit ? '' : 'none'; if (hit) n++; });
       d.style.display = n ? 'flex' : 'none'; shown += n;
       if (q && n && !d.open) d.open = true;
     });
-    var m = document.getElementById('crs-find-n');
-    if (m) m.textContent = !q ? '' : shown ? shown + (shown === 1 ? ' chapter matches' : ' chapters match') : 'No chapters match. Try a shorter word.';
+    return shown;
   }
+  function result(r) {
+    var li = el('li'), a = el('a', 'crs-r'), sec = r.k > -1 ? r.c.s[r.k] : null;
+    a.href = r.c.url + (r.k > 0 || (sec && r.v < 400) ? '#section-' + (r.k + 1) : '');
+    a.appendChild(el('span', 'crs-r-c', r.c.course + ' · ' + r.c.num)); a.appendChild(el('span', 'crs-r-t', r.c.title));
+    var same = sec && r.what && key(sec.name).indexOf(key(r.what)) > -1;
+    a.appendChild(el('span', 'crs-r-w', sec ? 'Topic: ' + (r.what && !same ? r.what + ' (in “' + sec.name + '”)' : sec.name) : r.course ? 'Part of this course' : 'Topic: the whole chapter'));
+    li.appendChild(a); return li;
+  }
+  function applyFind() {
+    var q = findQ.trim(), w = document.getElementById('crs-find'), out = document.getElementById('crs-find-r'); if (!w || !out) return;
+    var state = [q, findAll, !!topics, failed].join('|');
+    var units = document.querySelectorAll('details.crs-unit'), full = q && topics;
+    if (full) Array.prototype.forEach.call(units, function (d) { if (d.style.display !== 'none') d.style.display = 'none'; });
+    if (w.__s === state && !(!full && q)) return;
+    if (w.__s === state && w.__li === document.querySelector('details.crs-unit li')) return;
+    w.__s = state; w.__li = document.querySelector('details.crs-unit li');
+    out.textContent = '';
+    if (!q) { titlesOnly(''); say(''); return; }
+    if (!full) {
+      var n = titlesOnly(q.toLowerCase()) || titlesOnly(key(q));
+      say((n ? n + (n === 1 ? ' chapter title matches.' : ' chapter titles match.') : loading ? 'Looking through the topics…' : 'No chapter title here matches. Try a shorter word.') + (failed ? ' Topic search did not load, so only chapter titles were checked.' : ''));
+      return;
+    }
+    titlesOnly(''); Array.prototype.forEach.call(units, function (d) { d.style.display = 'none'; });
+    var r = search(q), list = r.list, max = findAll ? list.length : 8;
+    if (!list.length) {
+      var no = el('div', 'crs-none'); no.appendChild(el('p', null, 'We could not find “' + q + '” in the chapters. It may go by another name in the notes. Try one main word, such as the body part, the drug or the condition.'));
+      var row = el('div', 'crs-none-r'), b = el('button', 'crs-b', 'Show all chapters here'); b.type = 'button'; b.addEventListener('click', clear);
+      var g = el('a', 'crs-b', 'See all courses'), h = el('a', 'crs-b', 'Practice questions'), f = el('a', 'crs-b', 'Tell us what is missing'); g.href = '/study-guides/'; h.href = '/study-tools/'; f.href = '/about/#feedback';
+      row.appendChild(b); row.appendChild(g); row.appendChild(h); row.appendChild(f); no.appendChild(row); out.appendChild(no);
+      say('No chapters found for ' + q + '. Some ideas are below.'); return;
+    }
+    var ul = el('ul', 'crs-res'); ul.setAttribute('aria-label', 'Search results');
+    list.slice(0, max).forEach(function (x) { ul.appendChild(result(x)); }); out.appendChild(ul);
+    if (list.length > max) {
+      var more = el('button', 'crs-b', 'Show all ' + list.length + ' chapters'); more.type = 'button';
+      more.addEventListener('click', function () { findAll = true; applyFind(); var a = document.querySelectorAll('.crs-r')[max]; if (a) a.focus(); }); out.appendChild(more);
+    }
+    say((r.fixed.length ? 'Showing results for ' + r.fixed.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' or ') + '. ' : '') + (r.part ? 'No chapter has all of those words. These come close: ' : '') +
+      list.length + (list.length === 1 ? ' chapter' : ' chapters') + (r.part ? '.' : list.length === 1 ? ' matches.' : ' match, from all courses.') + (list.length > max ? ' The best ' + max + ' are first.' : ''));
+  }
+  function clear() { var i = document.getElementById('crs-find-i'); findQ = ''; findAll = false; if (i) { i.value = ''; i.focus(); } applyFind(); units(); }
   function finder() {
     var first = document.querySelector('details.crs-unit');
     if (!first) return;
     if (!document.getElementById('crs-find')) {
-      var w = el('div', 'crs-find'); w.id = 'crs-find';
+      var w = el('div', 'crs-find'); w.id = 'crs-find'; w.setAttribute('role', 'search');
       var lb = el('label', 'crs-find-l', 'Find a chapter'); lb.setAttribute('for', 'crs-find-i');
-      var i = el('input'); i.id = 'crs-find-i'; i.type = 'search'; i.placeholder = 'Type a topic, like heart or diabetes'; i.autocomplete = 'off'; i.value = findQ;
-      i.addEventListener('input', function () { findQ = i.value; applyFind(); if (!findQ.trim()) units(); });
+      var i = el('input'); i.id = 'crs-find-i'; i.type = 'search'; i.placeholder = 'Type a topic, like potassium'; i.autocomplete = 'off'; i.setAttribute('autocapitalize', 'none'); i.setAttribute('spellcheck', 'false'); i.setAttribute('enterkeyhint', 'search'); i.value = findQ;
+      i.addEventListener('focus', load);
+      i.addEventListener('input', function () { findQ = i.value; findAll = false; load(); applyFind(); if (!findQ.trim()) units(); });
       var m = el('p', 'crs-find-n'); m.id = 'crs-find-n'; m.setAttribute('role', 'status');
-      w.appendChild(lb); w.appendChild(i); w.appendChild(m);
+      var r = el('div', 'crs-find-r'); r.id = 'crs-find-r';
+      /* Down arrow or Enter goes to the results, the arrows move through them, Escape comes back to the box */
+      w.addEventListener('keydown', function (e) {
+        var l = Array.prototype.slice.call(r.querySelectorAll('.crs-r')), at = l.indexOf(document.activeElement);
+        if (e.target === i && e.key === 'Enter') { e.preventDefault(); if (l[0]) l[0].focus(); else i.blur(); }
+        else if (e.key === 'ArrowDown' && l.length && (e.target === i || at > -1)) { e.preventDefault(); l[Math.min(at + 1, l.length - 1)].focus(); }
+        else if (e.key === 'ArrowUp' && at > -1) { e.preventDefault(); (at ? l[at - 1] : i).focus(); }
+        else if (e.key === 'Escape') { if (e.target !== i) i.focus(); else if (i.value) { e.preventDefault(); clear(); } }
+      });
+      w.appendChild(lb); w.appendChild(i); w.appendChild(m); w.appendChild(r);
       first.parentNode.insertBefore(w, first);
     }
     if (findQ.trim()) applyFind();

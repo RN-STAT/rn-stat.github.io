@@ -1701,6 +1701,7 @@ function writeMeta() {
     }
   }
   buildQuizBank();
+  require('./tools/topic-index.js').build(OUT); /* "Find a chapter" topics, from the finished free chapter pages */
   versionAssets();
 }
 /* Quiz each other: one question bank for every course, read from the built chapter scripts,
