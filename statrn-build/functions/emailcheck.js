@@ -41,9 +41,9 @@ async function receives(d) {
   const [a, aaaa] = await Promise.all([has(r.resolve4(d)), has(r.resolve6(d))]);
   if (a || aaaa) return true;
   if (a === null || aaaa === null) return null;
-  if (nx) return false;
-  /* "No records" for every type: make sure this DNS server answers MX questions at all before saying no. */
-  const sane = await r.resolveMx('gmail.com').then((x) => x.length > 0, () => false);
+  /* Before saying no, make sure this DNS server is answering normally: for "does not exist" it must still
+     know gmail.com, and for "no records" it must answer MX questions at all. Otherwise we are not sure. */
+  const sane = await (nx ? r.resolve4('gmail.com') : r.resolveMx('gmail.com')).then((x) => x.length > 0, () => false);
   return sane ? false : null;
 }
 
