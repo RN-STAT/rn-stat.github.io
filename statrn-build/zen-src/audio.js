@@ -346,6 +346,7 @@
     state(); if (waking && waking.then) waking.then(state, function () {});
   }
   volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (muted) mute(false); if (master) master.gain.setTargetAtTime(vol() * duck, ac.currentTime, .15); state(); });
-  /* the welcome screen offers the four main sounds (plus the saved one, if it is another); the drawer lists them all */
-  var FIRST = 4, savedAt = SOUNDS.map(function (s) { return s[0]; }).indexOf(sound);
-  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s, i) { if (id === 'pick1' && i >= FIRST && i !== savedAt) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.innerHTML = id === 'pick1' ? '<span data-t="' + s[1] + '"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>' + s[1] + '</span>' : s[1]; if (id === 'pick1' && i >= FIRST) b.className += ' more'; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });
+  /* the welcome screen's sound buttons are already in the page (assemble.py and first.js); the drawer lists every sound */
+  function sndTap(b) { b.addEventListener('click', function () { var k = b.getAttribute('data-snd'); startAudio(k); setSound(k); centre(b); }); }
+  document.querySelectorAll('#pick1 [data-snd]').forEach(sndTap);
+  SOUNDS.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; sndTap(b); document.getElementById('pick2').appendChild(b); });

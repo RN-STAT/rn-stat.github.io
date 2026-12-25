@@ -1,5 +1,12 @@
 /* welcome screen: the live scene shows through a light veil; the words sit on a soft frosted panel so they stay readable on every scene */
-.veil{padding:max(64px,calc(56px + env(safe-area-inset-top))) 16px max(24px,calc(16px + env(safe-area-inset-bottom)));background:linear-gradient(180deg,rgba(11,20,34,.34),rgba(11,20,34,.1) 22%,rgba(11,20,34,.1) 78%,rgba(11,20,34,.3))}
+.veil{padding:max(64px,calc(56px + env(safe-area-inset-top))) 16px max(24px,calc(16px + env(safe-area-inset-bottom)));background:none}
+.veil::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,20,34,.34),rgba(11,20,34,.1) 22%,rgba(11,20,34,.1) 78%,rgba(11,20,34,.3));transition:opacity .9s linear}
+/* after Begin the shade, the card and the link each fade evenly to nothing. The veil itself keeps full opacity: fading it would
+   switch the card's frosted glass off in one step */
+.veil>*{transition:opacity .9s linear}
+.veil.gone{pointer-events:none}.veil.gone::before,.veil.gone>*{opacity:0}
+/* the scene's name goes quickly when the picture starts to change */
+.sname.out{transition:opacity .3s ease}
 /* spacing: each piece carries its own top margin, with the most room above Begin */
 .card{max-width:600px;gap:0;padding:28px 32px 24px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,rgba(11,20,34,.7),rgba(11,20,34,.8));border:1px solid rgba(234,240,247,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lead{margin-top:16px;font-size:17px;line-height:1.45;color:#D5DEE8}

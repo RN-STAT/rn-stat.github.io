@@ -19,7 +19,7 @@
 .bhow{margin:0;font-size:14px;line-height:1.4;color:#C3CFDD}
 .bdone{min-width:104px}
 .bdone:focus-visible{outline:3px solid #FFD84D;outline-offset:2px}
-@media (max-width:700px){.ctl #breathe{grid-column:span 2}.ctl #brk{grid-column:span 4}}
+@media (max-width:700px){.ctl #breathe,.ctl #timer,.ctl #full,.ctl #exit{grid-column:span 3}.nofull #breathe,.nofull #timer,.nofull #exit{grid-column:span 2}}
 @media (max-height:480px){.bring{width:min(46vmin,220px);height:min(46vmin,220px)}.bpan{gap:8px;padding:14px 20px 12px}#bword{font-size:20px}#bcount{font-size:15px}}
 /* reduced motion: the ring stays still; only the words and count change, with a slow fade */
 @media (prefers-reduced-motion:reduce){.brth{transition:opacity 1s ease}#bword{transition:opacity .8s ease}#bcount{transition:opacity .5s ease}.bring .tr{stroke:none}}

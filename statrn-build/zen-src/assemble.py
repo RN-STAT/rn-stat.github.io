@@ -15,7 +15,8 @@ sc=[]
 for f in order:
     p=f'scenes/{f}.js'
     sc.append(open(p).read().rstrip().rstrip(','))
-paint=open('painter.js').read().replace('/*SCENES*/',',\n'.join(sc))
+PAINT=open('painter.js').read()
+paint=PAINT.replace('/*SCENES*/',',\n'.join(sc))
 top="""(function () {
   'use strict';
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -51,11 +52,30 @@ sub('content="width=device-width, initial-scale=1"','content="width=device-width
 sub('<h1>Your quiet corner</h1>','<h1>Your quiet corner</h1>\n<button type="button" class="tfs" id="tfs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Tap for sound</span></button>')
 sub('<p class="brand">STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup> · zen room</p>','<p class="brand">Zen Room</p>')
 
+# dark from the very first line, so the page never flashes white (the site stylesheet says "only light")
+sub('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="color-scheme" content="dark">\n<style>:root{color-scheme:only dark;background:#0B1422}</style>')
+sub('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="color-scheme" content="dark">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
+sub('html,body{margin:0;height:100%;background:#0B1422;',':root{color-scheme:only dark}\nhtml,body{margin:0;height:100%;background:#0B1422;')
+# the four main sounds are in the page itself; first.js, right after them, sets everything that depends on the visit
+import ast
+names=re.findall(r"\{ name: '([^']+)', label:",PAINT); assert len(names)==len(order),names
+sounds=ast.literal_eval(re.search(r'var SOUNDS = (\[\[.*?\]\]);',audio).group(1))
+chip=lambda k,t:f'<button type="button" class="chip" data-snd="{k}" aria-pressed="{"true" if k=="scene" else "false"}"><span data-t="{t}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>{t}</span></button>'
+first=open('first.js').read()
+for n in names:
+    if f"'{n}':" not in first: print('note: no colours in first.js for',n,'(run tools/wash.js)')
+    if first.count(f"'{n}'")<(2 if f"'{n}':" in first else 1): print('note:',n,'is in neither DAY nor NIGHT in first.js')
+for a,b in (('/*NAMES*/[]',names),('/*SOUNDS*/[]',sounds)): assert first.count(a)==1; first=first.replace(a,json.dumps(b,separators=(',',':')))
+pick='<div class="pick" role="group" aria-label="Choose a sound" id="pick1">'
+sub(pick+'</div>',pick+''.join(chip(*s) for s in sounds[:4])+"</div>\n<script>\n(function () {\n  'use strict';\n"+first+'})();\n</script>')
+
 for x,y in [
  (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";font-weight:500;letter-spacing:1px;color:#F8FAFD;text-shadow:0 1px 3px rgba(11,20,34,.85),0 0 14px rgba(11,20,34,.7),0 0 40px rgba(11,20,34,.6);"),
  (".hint{position:fixed;right:22px;top:22px;font-size:13px;color:rgba(234,240,247,.55);",".hint{position:fixed;right:calc(22px + env(safe-area-inset-right));top:calc(22px + env(safe-area-inset-top));font-size:14px;color:rgba(248,250,253,.92);text-shadow:0 1px 2px rgba(11,20,34,.65),0 0 12px rgba(11,20,34,.6),0 0 30px rgba(11,20,34,.5);"),
  (".clock{position:fixed;left:22px;top:20px;",".clock{position:fixed;left:calc(22px + env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));"),
  (".veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;",".veil{position:fixed;inset:0;display:flex;overflow-y:auto;"),
+  (".veil.gone{opacity:0;filter:blur(14px);transform:scale(1.04);pointer-events:none}\n",""),
+ (";transition:opacity 3.2s ease,filter 3.2s ease,transform 3.2s ease;z-index:3",";z-index:3"),
  (".card{max-width:560px;",".card{margin:auto;max-width:560px;"),
  ("letter-spacing:1px;color:rgba(234,240,247,.6);z-index:4}","letter-spacing:1px;color:rgba(248,250,253,.9);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 14px rgba(11,20,34,.55);z-index:4}"),
  ("rgba(11,20,34,.35),rgba(11,20,34,.82))}","rgba(11,20,34,.08),rgba(11,20,34,.34))}"),

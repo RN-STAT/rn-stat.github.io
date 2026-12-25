@@ -1,5 +1,5 @@
   /* ---------- Breathing guide: box breathing over the live scene (4 in, 4 hold, 4 out, 4 hold, four rounds, about 1 minute) ---------- */
-  var brth = document.getElementById('brth'), bword = document.getElementById('bword'), bcount = document.getElementById('bcount'), bdone = document.getElementById('bdone'), brkBtn = document.getElementById('brk'), blive = document.getElementById('blive');
+  var brth = document.getElementById('brth'), bword = document.getElementById('bword'), bcount = document.getElementById('bcount'), bdone = document.getElementById('bdone'), blive = document.getElementById('blive');
   var rings = Array.prototype.slice.call(brth.querySelectorAll('.u, .ln')), PH = ['Breathe in', 'Hold', 'Breathe out', 'Hold'], SIDE = 4, ROUNDS = 4, R1 = 140, R0 = 87;
   var B = null, swapT = {}, tellT;
   /* the guide's announcements go to a polite live region inside the dialog (a screen reader can ignore one outside a modal dialog);
@@ -64,22 +64,17 @@
   }, true);
 
   /* ---------- Breathing break: every 25 minutes of the open room, or at the study timer's break when the timer is on ---------- */
-  var brkOn = true, studied = 0, lastTick = performance.now(), due = '', graceUntil = 0, wasBreak = false, EVERY = 25 * 60000, GRACE = 5000;
-  try { brkOn = localStorage.getItem('statrn-zen-breathe') !== 'off'; } catch (e) {}
-  function brkText() { brkBtn.textContent = 'Breathing break: ' + (brkOn ? 'every 25 min' : 'off'); }
-  brkText();
-  brkBtn.addEventListener('click', function () {
-    brkOn = !brkOn; studied = 0; due = ''; brkText(); try { localStorage.setItem('statrn-zen-breathe', brkOn ? '25' : 'off'); } catch (e) {}
-    live.textContent = brkOn ? 'Breathing break every 25 minutes.' : 'Breathing break off.';
-  });
+  var studied = 0, lastTick = performance.now(), due = '', graceUntil = 0, wasBreak = false, EVERY = 25 * 60000, GRACE = 5000;
+  /* always on from Begin: there is no switch, and an "off" saved by the old one no longer counts */
+  try { localStorage.removeItem('statrn-zen-breathe'); } catch (e) {}
   /* turning the study timer on or off starts the count again */
   document.getElementById('timer').addEventListener('click', function () { studied = 0; if (due === 'timer') due = ''; });
   /* counted once a second, only after Begin and only while the page is in view; time away (a hidden tab, a sleeping laptop) does not count */
   setInterval(function () {
     var now = performance.now(), d = now - lastTick, brk = !!(endAt && onBreak); lastTick = now;
     /* with the study timer on, the breath comes at the timer's break instead, so there is never a second pop-up */
-    if (brk && !wasBreak && brkOn && started) due = 'timer'; else if (!brk && due === 'timer') due = ''; wasBreak = brk;
-    if (!started || !brkOn || B || document.hidden) return;
+    if (brk && !wasBreak && started) due = 'timer'; else if (!brk && due === 'timer') due = ''; wasBreak = brk;
+    if (!started || B || document.hidden) return;
     if (d >= 5000) graceUntil = Math.max(graceUntil, now + GRACE);
     else if (!endAt && !due) { studied += d; if (studied >= EVERY) due = 'count'; }
     if (!due) return;

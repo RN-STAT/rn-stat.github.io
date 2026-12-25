@@ -22,10 +22,7 @@
   showSaved(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(showSaved);
   var veil = document.getElementById('veil'), hint = document.getElementById('hint'), tipped = false;
   function tip() { tipped = true; hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 6500); }
-  if (touchy) {
-    hint.textContent = 'Swipe up or down to drift · Tap the arrow for controls';
-    document.getElementById('howgo').textContent = 'Pick one sound, tap Begin, swipe to change the scene.';
-  }
+  if (touchy) hint.textContent = 'Swipe up or down to drift · Tap the arrow for controls';
   /* browsers keep a page quiet until it is tapped: the first tap anywhere on the welcome screen starts the sound softly.
      Buttons and links do their own thing (a sound chip plays its sound, Begin begins). */
   function firstTap(e) { if (started || sound === 'none' || (ac && ac.state === 'running' && layer) || (e.target.closest && e.target.closest('a, button, input'))) return; startAudio(); }
@@ -81,8 +78,10 @@
   document.getElementById('begin').addEventListener('click', function () {
     if (started) return; started = true; veil.classList.add('gone'); veil.setAttribute('aria-hidden', 'true'); veil.inert = true;
     startAudio();
-    setTimeout(function () { veil.style.display = 'none'; if (!touchy && !pickerOpen()) tip(); openBar(); if (!bar.contains(document.activeElement)) { document.getElementById('next').focus({ preventScroll: true }); autoFocus = true; } }, 3200);
-    nameT = setTimeout(function () { sname.textContent = label(SCENES[cur]); sname.classList.add('show'); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3600); }, 1800);
+    /* the card fades out in 0.9 s, then the scene's name comes up, then the controls */
+    setTimeout(function () { veil.style.display = 'none'; }, 1000);
+    setTimeout(function () { if (!touchy && !pickerOpen()) tip(); openBar(); if (!bar.contains(document.activeElement)) { document.getElementById('next').focus({ preventScroll: true }); autoFocus = true; } }, 3000);
+    setTimeout(function () { begun = true; if (!fading) caption(); }, 1200);
   });
   function along(row, a, next) { var bs = Array.prototype.slice.call(row.querySelectorAll('button')), n = bs[(bs.indexOf(a) + (next ? 1 : -1) + bs.length) % bs.length]; n.focus({ preventScroll: true }); centre(n); }
   document.getElementById('pick1').addEventListener('keydown', function (e) { var next = e.key === 'ArrowRight' || e.key === 'ArrowDown', back = e.key === 'ArrowLeft' || e.key === 'ArrowUp'; if ((next || back) && e.target.closest('button')) { along(this, e.target, next); e.preventDefault(); } });

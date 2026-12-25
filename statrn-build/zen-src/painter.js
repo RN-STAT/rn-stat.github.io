@@ -2,7 +2,7 @@
      zenPainter draws scenes on one canvas. The page keeps two of these, one per layer, and runs each in its own worker where the
      browser can, so setting up the next scene never stops the one on screen. Without workers it runs on the page instead.
      It must stay self-contained: a worker gets only this function's text.
-     Messages in:  load {i, w, h, d, key} · show · rest.   Messages out: ready {key}. */
+     Messages in:  load {i, w, h, d, key, one} · show · rest.   Messages out: ready {key}. */
   function zenPainter(cv, speed, doc, post, base) {
     var document = doc, cx = cv.getContext('2d', { alpha: false }), W = 1, H = 1, DPR = 1, cur = -1, on = false, last = 0, raf = 0;
     var R = function (a, b) { return a + Math.random() * (b - a); };
@@ -22,8 +22,8 @@
       if (m.show) { if (cur >= 0) run(); return; }
       on = false; if (cur >= 0) clear(cur);
       cur = m.i; W = m.w; H = m.h; DPR = m.d; cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR); cx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      /* draw a few frames before it is shown, so everything it sets up on first use is ready */
-      for (var k = 0; k < 3; k++) SCENES[cur].draw(clock() + k * .016, .016);
+      /* draw a few frames before it is shown, so everything it sets up on first use is ready (just one for the scene the room opens on: it should show soon) */
+      for (var k = 0; k < (m.one ? 1 : 3); k++) SCENES[cur].draw(clock() + k * .016, .016);
       /* let two frames reach the screen before saying it is ready, so the fade never starts on an empty layer */
       last = clock(); requestAnimationFrame(function () { requestAnimationFrame(function () { post({ key: m.key }); }); });
     };
@@ -35,21 +35,12 @@
     { name: 'northern lights', label: 'Northern lights, no alarms', snd: ['wind', 'lapping'] },
     { name: 'fireplace', label: 'Warm blankets, no call lights', snd: ['fire'] }
   ];
-  var cur = 0, way = 1, sname = document.getElementById('sname'), live = document.getElementById('live'), nameT, soundT;
-  try {
-    var saved = localStorage.getItem('statrn-zen-view'), at = -1;
-    SCENES.forEach(function (s, i) { if (s.name === saved) at = i; });
-    /* first visit, or the saved scene is no longer here: open on one that fits the time of day on the student's own device */
-    cur = at >= 0 ? at : firstByClock(new Date().getHours());
-  } catch (e) { cur = firstByClock(new Date().getHours()); }
-  function firstByClock(h) {
-    var pick = h >= 5 && h < 20 ? ['golden water', 'sunset shore'] : ['moonrise meadow', 'northern lights', 'fireplace'];
-    pick = pick.map(function (n) { return SCENES.map(function (s) { return s.name; }).indexOf(n); });
-    return pick[Math.floor(Math.random() * pick.length)];
-  }
+  /* first.js has already picked the first scene (the last one seen, or one that fits the time of day) */
+  var cur = Math.max(0, SCENES.map(function (s) { return s.name; }).indexOf(document.documentElement.getAttribute('data-scene')));
+  var way = 1, sname = document.getElementById('sname'), live = document.getElementById('live'), nameT, soundT;
 
   /* ---------- Two layers: the next scene gets ready out of sight, then fades over the one on screen ---------- */
-  var FADE = 2.8, front = 0, mix = 1, fading = false, fadeLast = 0, view = null, layers = [], workerUrl = null;
+  var FADE = 2.8, front = 0, mix = 1, fading = false, fadeLast = 0, view = null, layers = [], workerUrl = null, awake = false, seen = -1, coming = -1, told = true, fadeAt = 0, begun = false;
   var canWork = !!(window.Worker && window.OffscreenCanvas && HTMLCanvasElement.prototype.transferControlToOffscreen);
   if (canWork) try { canWork = !!new OffscreenCanvas(1, 1).getContext('2d'); } catch (e) { canWork = false; }
   function measure() { var r = layers[0].cv, w = r.clientWidth || innerWidth, h = r.clientHeight || innerHeight, d = Math.min(window.devicePixelRatio || 1, 2); view = { w: w, h: h, d: Math.max(1, Math.min(d, Math.sqrt(6e6 / (w * h)))) }; }
@@ -71,12 +62,15 @@
     L.send = function (m) { if (m.key) setTimeout(function () { paint(m); }, 30); else paint(m); };
     return L;
   }
-  function load(L, i) { var k = keyOf(i); if (L.has === k || L.asked) return; L.has = ''; L.asked = k; L.lastLoad = { i: i, w: view.w, h: view.h, d: view.d, key: k }; L.send(L.lastLoad); }
+  function load(L, i) { var k = keyOf(i); if (L.has === k || L.asked) return; L.has = ''; L.asked = k; L.lastLoad = { i: i, w: view.w, h: view.h, d: view.d, key: k, one: !awake }; L.send(L.lastLoad); }
   /* bring the picture to what was asked for last: wait for a running fade, get the scene ready, then fade */
   function settle() {
     if (fading) return; var F = layers[front], B = layers[1 - front], want = keyOf(cur);
-    if (F.has === want) { if (!B.asked) { var n = (cur + way + SCENES.length) % SCENES.length; if (B.has !== keyOf(n)) load(B, n); } return; }
-    if (B.has === want) { B.send({ show: 1 }); soundSoon(); mix = 0; fading = true; fadeLast = performance.now(); requestAnimationFrame(step); return; }
+    if (F.has === want) { if (!awake) { wakeUp(F); return; } if (!B.asked) { var n = (cur + way + SCENES.length) % SCENES.length; if (B.has !== keyOf(n)) load(B, n); } return; }
+    if (B.has === want) {
+      B.send({ show: 1 }); soundSoon(); mix = 0; fading = awake = true; fadeAt = fadeLast = performance.now(); coming = cur; told = coming === seen;
+      if (!told) { clearTimeout(nameT); sname.classList.add('out'); sname.classList.remove('show'); }
+      requestAnimationFrame(step); return; }
     load(B, cur);
   }
   function step(now) {
@@ -85,24 +79,32 @@
     mix = Math.min(1, mix + dt / (B.has === keyOf(cur) ? FADE : .7)); var e = mix * mix * (3 - 2 * mix);
     /* only the top layer changes, over a solid one, so the picture never dips in the middle */
     layers[1].cv.style.opacity = front === 0 ? e : 1 - e;
+    /* the old name goes as the fade begins, and the new one comes once the new scene can be seen */
+    if (!told && (mix === 1 || now - fadeAt > 320)) { told = true; seen = coming; caption(); if (coming === cur) live.textContent = 'Scene: ' + label(SCENES[seen]); }
     if (mix < 1) { requestAnimationFrame(step); return; }
     F.send({ rest: 1 }); front = 1 - front; fading = false; settle();
   }
+  /* the first scene comes up over its own colours. The next one is only prepared after that, so it takes no time from this one */
+  function wakeUp(L) {
+    awake = true; seen = cur; L.send({ show: 1 }); L.cv.style.transition = 'opacity .8s ease'; L.cv.style.opacity = 1;
+    if (begun) caption(); setTimeout(settle, 900);
+  }
   function label(sc) { return sc.label; }
+  /* the name of the scene that is on screen (or coming up), for a few seconds */
+  function caption() {
+    if (seen < 0) return; sname.textContent = label(SCENES[seen]); sname.classList.remove('out'); sname.classList.add('show');
+    clearTimeout(nameT); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3400);
+  }
   function go(n) {
     way = n < cur ? -1 : 1; n = (n + SCENES.length) % SCENES.length; if (n === cur) return; cur = n;
-    sname.textContent = label(SCENES[cur]); sname.classList.add('show'); live.textContent = 'Scene: ' + label(SCENES[cur]);
-    clearTimeout(nameT); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3200);
     try { localStorage.setItem('statrn-zen-view', SCENES[cur].name); } catch (e) {}
     clearTimeout(soundT); settle();
   }
   /* the sound changes with the picture: its 2 s cross-fade sits in the middle of the 2.8 s dissolve. During quick swipes only the
      last scene gets that far. */
   function soundSoon() { clearTimeout(soundT); soundT = setTimeout(sceneSound, 400); }
-  layers = [makeLayer(0), makeLayer(1)]; measure();
+  layers = [makeLayer(0)]; measure(); load(layers[0], cur); layers.push(makeLayer(1));
   var sizeT; addEventListener('resize', function () { clearTimeout(sizeT); sizeT = setTimeout(function () { var a = keyOf(0); measure(); if (keyOf(0) !== a) settle(); }, 250); });
-  /* the first scene fades up from the page colour */
-  (function () { var L = layers[0], w0 = setInterval(function () { if (!layers[0].has) return; clearInterval(w0); layers[0].send({ show: 1 }); layers[0].cv.style.transition = 'opacity 1.4s ease'; layers[0].cv.style.opacity = 1; }, 40); load(L, cur); })();
 
   var wheelLock = 0;
   addEventListener('wheel', function (e) { if (!started || inBar(e.target)) return; var n = Date.now(); if (n < wheelLock || Math.abs(e.deltaY) < 12) return; wheelLock = n + 1400; go(cur + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
