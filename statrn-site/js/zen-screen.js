@@ -104,6 +104,16 @@
     /* coming back with the Back button: take the overlay away */
     addEventListener('pageshow', function ps(ev) { if (ev.persisted) { if (ov.parentNode) ov.parentNode.removeChild(ov); if (vt.parentNode) vt.parentNode.removeChild(vt); } removeEventListener('pageshow', ps); });
   });
+  /* on computers the Postcard button and the Zen Room card open the Zen Room in a new tab, so the study page stays
+     open beside it. Phones keep one tab. Modified clicks keep their own meaning. */
+  var wide = window.matchMedia ? window.matchMedia('(min-width: 700px)') : null;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a.zb-pc, a.zs-card') : null;
+    if (!a || !wide || !wide.matches || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    /* if the browser blocks the new tab, the link simply opens here */
+    var w = window.open(a.href, '_blank');
+    if (w) { try { w.opener = null; } catch (x) {} e.preventDefault(); }
+  });
   function start() {
     bind();
     /* the page draws itself again after load; follow the videos if they are replaced */
