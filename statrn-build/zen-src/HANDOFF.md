@@ -37,17 +37,16 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 
 - 12 scenes, new sounds, Previous button, drawer that hides after 10 seconds behind an arrow, side-scrolling lists.
 - Test round 1, look: every must-fix and should-fix item fixed.
-- Test round 1, controls: all 16 findings fixed.
-- Test round 1, sound: all must-fix and should-fix items changed. Loudness was re-measured; round 2 confirms the rest (quick picks, rain start-up time, gulls, waves). The iPhone silent switch question is left for the owner.
+- Test round 1 (look, controls, sound, motion): fixed.
+- Test round 2, controls and sound: must-fix and should-fix items fixed, with a few small ones left. The changed parts were re-checked.
+- Art director look at all 12 scenes on phone and computer: no changes needed.
 
 ## Still to do
 
-1. Test round 1, motion: report not in yet. Fix what it finds.
-2. Test round 2 with new testers: controls and sound are running; look and motion follow after step 1.
-3. Art director pass over every scene and sound.
-4. Switch test at 200 changes (100 done on the earlier version, 20 on this one).
-5. One combined preview video for the owner: 12 scenes, menu hiding behind the arrow, before and after sounds, 60 to 90 second tour with sound.
-6. Owner approves, then deploy.
+1. Test round 2, look and motion: reports not in yet. Fix what they find.
+2. Owner says "deploy", then publish `/zen/index.html` only, with `statrn-build/tools/zen-deploy.js`.
+
+The owner no longer wants a preview video.
 
 ## Not tested
 

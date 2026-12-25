@@ -2,7 +2,7 @@
      Every sound is a "part": looping noise beds plus events. Events are booked a few seconds ahead on the audio clock by one
      shared timer, so the sound stays even when the tab is in the background. Every level change is a ramp. */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
-  var SOUNDS = [['scene', 'Scene sounds + music'], ['scenenat', 'Scene sounds only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
+  var SOUNDS = [['scene', 'Scene + music'], ['scenenat', 'Nature only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
   var sound = 'scene'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
   var AHEAD = 4 /* seconds booked ahead; more while the tab is hidden, where browsers slow timers down */, parts = [], pumpT = 0, bufs = {};
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -25,7 +25,7 @@
     var shape = new Float32Array(1024); for (var q = 0; q < 1024; q++) shape[q] = Math.sin(Math.PI * Math.pow(q / 1024, .4)) * (1 - q / 1024);
     var sr = ac.sampleRate, n = sr * 12, bf = ac.createBuffer(2, n, sr);
     for (var ch = 0; ch < 2; ch++) { var d = bf.getChannelData(ch), i, sum = 0;
-      for (var k = 0; k < 1500; k++) { var at = Math.floor(Math.random() * n), f = R(320, 1250), len = Math.floor(sr * R(.012, .035)), am = Math.pow(Math.random(), 1.6) * .45 + .2;
+      for (var k = 0; k < 1500; k++) { var at = Math.floor(Math.random() * n), f = R(320, 1250), len = Math.floor(sr * R(.012, .035)), am = Math.pow(Math.random(), 1.6) * .25 + .25;
         var w = 6.283 * f / sr, c = 2 * Math.cos(w), y1 = -Math.sin(w), y0 = 0, y, e = 1023 / len; for (i = 0; i < len; i++) { d[(at + i) % n] += am * y0 * shape[(i * e) | 0]; y = c * y0 - y1; y1 = y0; y0 = y; } }
       for (i = 0; i < n; i++) sum += d[i] * d[i]; var g = .1 / Math.sqrt(sum / n); for (i = 0; i < n; i++) d[i] *= g; }
     return bufs[kind] = bf;
@@ -82,7 +82,7 @@
     p.every(0, function (t) { chords[i++ % chords.length].forEach(function (f, k) { p.tone(f * (1 + R(-.0012, .0012)), t + k * .5, len * .42, len * .9, vol / (1 + k * .22), { hold: len * .12, wave: wave, lp: 1400, pan: (k % 2 ? .35 : -.35) }); }); return len * R(.52, .7); });
   }
   function build(kind) {
-    var p = newPart(.3), T = { drops: 2.88, rain: 0.46, ocean: 0.88, pad: 2.0, bowls: 1.77, focus: 0.38, stream: 0.71, fire: 0.66, wind: 0.85, chimes: 1.57, piano: 1.99, birds: 1.42, gulls: 5.5, crickets: 2.19, lapping: 0.97 }, f, g;
+    var p = newPart(.3), T = { drops: 2.88, rain: 0.4, ocean: 0.88, pad: 2.0, bowls: 1.77, focus: 0.38, stream: 0.63, fire: 0.66, wind: 1.0, chimes: 1.57, piano: 1.99, birds: 1.42, gulls: 5.5, crickets: 2.19, lapping: 0.97 }, f, g;
     p.lv = p.trim = T[kind] || 1;
     if (kind === 'drops') {
       p.wet.gain.value = .8; holdChord(p, [[98, 146.83, 196], [146.83, 220, 293.66], [110, 164.81, 220]], .034, 15);
@@ -119,7 +119,7 @@
       who.forEach(function (b, k) { b.pan = [-.6, .45, .1][k]; p.every(R(.8, 3) + k * 1.7, function (t) { var n = Math.floor(R(b.n[0], b.n[1] + 1)), f0 = b.f * R(.94, 1.06), at = t, i; for (i = 0; i < n; i++) { var ff = f0 * pick([1, 1, 1.125, .89]), o = p.tone(ff, at, b.d * .35, b.d, b.v * R(.6, 1), { pan: b.pan, lp: 2600 }); o.frequency.setValueAtTime(ff, at); o.frequency.linearRampToValueAtTime(ff * b.up, at + b.d); at += b.gap * R(.85, 1.25); } return R(4, 11); }); });
     } else if (kind === 'gulls') {
       p.wet.gain.value = 1.3;
-      p.every(R(1.5, 4), function (t) { var n = Math.floor(R(1, 4)), pan = R(-.75, .75), far = R(.45, 1), f0 = R(820, 1050), at = t; for (var i = 0; i < n; i++) { var d = R(.3, .46), o = p.tone(f0, at, .07, d, .024 * far, { pan: pan, lp: 2100 }); o.setPeriodicWave(gullVoice()); o.frequency.setValueAtTime(f0 * .86, at); o.frequency.linearRampToValueAtTime(f0 * 1.18, at + .1); o.frequency.exponentialRampToValueAtTime(f0 * .74, at + .1 + d); at += d + R(.12, .3); f0 *= .97; } return R(8, 21); });
+      p.every(R(1.5, 4), function (t) { var n = Math.floor(R(1, 4)), pan = R(-.75, .75), far = R(.45, 1), f0 = R(820, 1050), at = t; for (var i = 0; i < n; i++) { var d = R(.3, .46), o = p.tone(f0, at, .07, d, .024 * far, { pan: pan, lp: 2600, hold: .16 }); o.setPeriodicWave(gullVoice()); o.frequency.setValueAtTime(f0 * .86, at); o.frequency.linearRampToValueAtTime(f0 * 1.18, at + .1); o.frequency.exponentialRampToValueAtTime(f0 * .74, at + .1 + d); at += d + R(.12, .3); f0 *= .97; } return R(8, 21); });
     } else if (kind === 'crickets') {
       p.wet.gain.value = .35; g = p.gain(.16, p.filt('lowpass', 420, .3)); p.bed('pink', g); p.wander(g.gain, .12, .2, 5, 11);
       /* tree crickets: each chirp is a short burst of pulses, and each insect keeps its own time and rests */
@@ -130,7 +130,7 @@
     } else if (kind === 'pad') {
       p.wet.gain.value = .5; holdChord(p, [[146.83, 196, 293.66, 392], [164.81, 220, 329.63, 440], [146.83, 196, 246.94, 392], [130.81, 196, 293.66, 440]], .045, 17, 'triangle'); p.osc(98, p.gain(.014));
     } else if (kind === 'bowls') {
-      p.wet.gain.value = .5; [[110, .022], [110.35, .006], [165, .012], [220, .008]].forEach(function (h) { p.osc(h[0], p.gain(h[1])); });
+      p.wet.gain.value = .5; [[110, .022], [110.35, .0025], [165, .012], [220, .008]].forEach(function (h) { p.osc(h[0], p.gain(h[1])); });
       p.every(.4, function (t) { bowl(p, pick([329.63, 392, 440, 493.88]), t, .05); return R(5, 8.5); });
     } else if (kind === 'focus') {
       p.wet.gain.value = 0; p.bed('brown', p.gain(.55, p.filt('lowpass', 620, .3))); p.bed('pink', p.gain(.1, p.filt('lowpass', 1300, .3)));
@@ -158,8 +158,8 @@
   var PENTA = [3 / 4, 5 / 6, 1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2];
   /* slow phrases that wander up and down a five-note scale over a held chord, with room to breathe between them */
   function instrument(p, inst, root, vol) {
-    var r = root > 280 ? root / 2 : root, m = r * (root > 280 || inst === 'flute' || inst === 'harp' ? 2 : 1), at = 3, left = Math.floor(R(3, 6)); p.wet.gain.value = .55;
-    var walk = function () { at += pick([-2, -1, -1, 1, 1, 2]); if (at < 0) at = -at; if (at > PENTA.length - 1) at = 2 * (PENTA.length - 1) - at; return m * PENTA[at]; };
+    var r = root > 280 ? root / 2 : root, m = r * (root > 280 ? 2 : 1) * (inst === 'flute' || inst === 'harp' ? 2 : 1), at = 3, left = Math.floor(R(3, 6)); p.wet.gain.value = .55;
+    var walk = function () { at += pick([-2, -1, -1, 1, 1, 2]); if (at < 0) at = -at; if (at > PENTA.length - 1) at = 2 * (PENTA.length - 1) - at; var f = m * PENTA[at]; return f > 1050 ? f / 2 : f; };
     p.osc(r / 2, p.gain(.012 * vol));
     if (inst !== 'pad') holdChord(p, [[r * .75, r, r * 1.5], [r * 5 / 6, r * 1.25, r * 5 / 3], [r * .75, r * 1.125, r * 1.5]], .02 * vol, 16);
     if (inst === 'pad') holdChord(p, [[r * .75, r, r * 1.25, r * 2], [r * 5 / 6, r, r * 1.5, r * 5 / 3], [r * .75, r * 1.125, r * 1.5, r * 2.25]], .036 * vol, 17, 'triangle');
@@ -193,8 +193,8 @@
   /* Soft music under each scene's nature sound (like a calm study album); nature stays in front */
   var SCENE_MUSIC = {
     'sea cliff': ['pad', 220], 'shoreline bench': ['piano', 261.63], 'moonrise meadow': ['harp', 246.94], 'flower hills': ['flute', 293.66], 'jungle beach': ['harp', 293.66],
-    'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'red wall and cat': ['piano', 293.66], 'white house': ['flute', 329.63], 'stone house by the sea': ['pad', 196],
-    'northern lights': ['pad', 174.61], 'fireplace': ['piano', 220]
+    'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'red wall and cat': ['piano', 293.66], 'white house': ['flute', 329.63], 'stone house by the sea': ['pad', 220],
+    'northern lights': ['pad', 246.94], 'fireplace': ['piano', 220]
   };
   function sceneSound() {
     if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return;
@@ -206,9 +206,9 @@
   }
   function setSound(kind) {
     sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
-    var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (nm ? nm[1].replace(' sounds', '') : '');
+    var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (nm ? nm[1] : '');
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
-    clearTimeout(trackTimer); track = -1; document.getElementById('playp').textContent = 'Play'; document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    if (track >= 0) live.textContent = 'Sound: ' + (nm ? nm[1] : ''); clearTimeout(trackTimer); track = -1; document.getElementById('playp').textContent = 'Play'; document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (!ac) return;
     soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else swap(kind === 'none' ? null : together([build(kind)], kind)); });
   }

@@ -4,7 +4,7 @@
      It must stay self-contained: a worker gets only this function's text.
      Messages in:  load {i, w, h, d, key} · show · rest.   Messages out: ready {key}. */
   function zenPainter(cv, speed, doc, post, base) {
-    var document = doc, cx = cv.getContext('2d', { alpha: false }), W = 1, H = 1, DPR = 1, cur = -1, on = false, last = 0;
+    var document = doc, cx = cv.getContext('2d', { alpha: false }), W = 1, H = 1, DPR = 1, cur = -1, on = false, last = 0, raf = 0;
     var R = function (a, b) { return a + Math.random() * (b - a); };
     var SCENES = [
 /*SCENES*/
@@ -14,9 +14,9 @@
     function clock() { return (performance.now() + base) / 1000; }
     function frame() {
       if (!on) return; var t = clock(), dt = Math.min(.05, Math.max(0, t - last)); last = t;
-      SCENES[cur].draw(t, dt); requestAnimationFrame(frame);
+      SCENES[cur].draw(t, dt); raf = requestAnimationFrame(frame);
     }
-    function run() { if (on) return; on = true; last = clock(); requestAnimationFrame(frame); }
+    function run() { if (on) return; on = true; last = clock(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
     return function (m) {
       if (m.rest) { on = false; return; }
       if (m.show) { if (cur >= 0) run(); return; }

@@ -65,7 +65,7 @@
     },
     walk: function (s, T, g) {
       /* tiny walker on the dry sand */
-      var wu = s.wa + ((T * s.wv) % s.wl), pv = s.wy + s.nS(wu) * .3;
+      var wq = (T * s.wv) % (2 * s.wl), wu = s.wa + (wq < s.wl ? wq : 2 * s.wl - wq) /* strolls there and back */, pv = s.wy + s.nS(wu) * .3;
       var px = wu * s.co - pv * s.si, py = s.y0 + wu * s.si + pv * s.co, hh = s.wh, st = Math.sin(T * 3.6), sw = st * hh * .15;
       g.fillStyle = 'rgba(112,92,64,.32)'; g.beginPath(); g.ellipse(px + hh * .42, py + .5, hh * .5, hh * .12, .2, 0, 6.283); g.fill();
       g.lineCap = 'round'; g.strokeStyle = '#8a7656'; g.lineWidth = Math.max(.9, hh * .12);
@@ -93,12 +93,12 @@
           var b = (zb - d) / (Z * .06); b = b < 0 ? 0 : b > 1 ? 1 : b;
           bb[k] = b; ww[k] = zb - d > 0 ? zb - d : 0; if (b > .5) { any = true; zsum += ww[k]; }
         }
-        /* runs of broken crest, each easing in and out so crest, foam and shadow thin away to nothing */
-        var runs = [], st0 = -1, tt = s.tt, tl, kk, ta, tb2;
-        for (k = 0; k < nU; k++) tt[k] = 0;
+        /* runs of broken crest; they thin to nothing towards any gap, and a gap heals gradually, so nothing pops */
+        var runs = [], st0 = -1, tt = s.tt, ta;
+        var fall = 9 / (200 * sc), pn = 0, wd = Z * .16;
+        for (k = 0; k < nU; k++) { pn = Math.max(0, pn - fall, 1 - Math.max(0, ww[k]) / wd); tt[k] = pn; }
+        for (pn = 0, k = nU - 1; k >= 0; k--) { pn = Math.max(0, pn - fall, tt[k]); ta = 1 - pn; tt[k] = ta * ta * (3 - 2 * ta); }
         for (k = 0; k <= nU; k++) { var br = k < nU && bb[k] > .02; if (br && st0 < 0) st0 = k; if (!br && st0 >= 0) { if (k - st0 > 3) runs.push([st0, k - 1]); st0 = -1; } }
-        for (i = 0; i < runs.length; i++) { var q0 = runs[i][0], q1 = runs[i][1]; tl = Math.max(4, Math.min((q1 - q0) * .5, 200 * sc / 9));
-          for (kk = q0; kk <= q1; kk++) { ta = q0 === 0 ? 1 : Math.min(1, (kk - q0) / tl); tb2 = q1 === nU - 1 ? 1 : Math.min(1, (q1 - kk) / tl); ta = Math.min(ta, tb2); tt[kk] = ta * ta * (3 - 2 * ta); } }
         /* unbroken swell: shaded trough + lit back */
         var cl = 1 - (d0 - Z) / (Dm * .9); cl = cl < 0 ? 0 : cl > 1 ? 1 : cl;
         var sA = fin * (.12 + .42 * cl);

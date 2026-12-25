@@ -38,7 +38,7 @@ sub('content="width=device-width, initial-scale=1"','content="width=device-width
 
 for x,y in [
  (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";letter-spacing:4px;text-transform:lowercase;color:rgba(248,250,253,.96);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 16px rgba(11,20,34,.55),0 0 42px rgba(11,20,34,.5);"),
- (".hint{position:fixed;right:22px;top:22px;font-size:13px;color:rgba(234,240,247,.55);",".hint{position:fixed;right:22px;top:22px;font-size:14px;color:rgba(248,250,253,.92);text-shadow:0 1px 2px rgba(11,20,34,.65),0 0 12px rgba(11,20,34,.6),0 0 30px rgba(11,20,34,.5);"),
+ (".hint{position:fixed;right:22px;top:22px;font-size:13px;color:rgba(234,240,247,.55);",".hint{position:fixed;right:calc(22px + env(safe-area-inset-right));top:calc(22px + env(safe-area-inset-top));font-size:14px;color:rgba(248,250,253,.92);text-shadow:0 1px 2px rgba(11,20,34,.65),0 0 12px rgba(11,20,34,.6),0 0 30px rgba(11,20,34,.5);"),
  (".clock{position:fixed;left:22px;top:20px;",".clock{position:fixed;left:calc(22px + env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));"),
  (".veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;",".veil{position:fixed;inset:0;display:flex;overflow-y:auto;"),
  (".card{max-width:560px;",".card{margin:auto;max-width:560px;"),

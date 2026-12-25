@@ -15,10 +15,11 @@
       }
       /* a far sail drifting along the horizon */
       c = s.fb; x = ((c.x0 + T * .7) % (s.hx0 + 30)) - 15; y = c.y + Math.sin(T * .9) * .35;
-      if (x + c.h < s.hx0 - 2) {
+      {
+        cx.save(); cx.beginPath(); cx.rect(0, 0, s.hx0, H); cx.clip(); /* it slips behind the house */
         cx.fillStyle = '#C8C4BA'; cx.beginPath(); cx.moveTo(x, y - c.h); cx.lineTo(x + c.h * .42, y - c.h * .08); cx.lineTo(x, y - c.h * .08); cx.closePath(); cx.fill();
         cx.fillStyle = '#A3A39E'; cx.beginPath(); cx.moveTo(x - .5, y - c.h * .82); cx.lineTo(x - c.h * .3, y - c.h * .1); cx.lineTo(x - .5, y - c.h * .1); cx.closePath(); cx.fill();
-        cx.fillStyle = '#2A333C'; cx.fillRect(x - c.h * .32, y - c.h * .08, c.h * .78, Math.max(1, c.h * .09));
+        cx.fillStyle = '#2A333C'; cx.fillRect(x - c.h * .32, y - c.h * .08, c.h * .78, Math.max(1, c.h * .09)); cx.restore();
       }
       /* swallows far off, flapping then gliding */
       cx.strokeStyle = 'rgba(26,32,40,.72)'; cx.lineCap = 'round';

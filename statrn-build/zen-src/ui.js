@@ -20,8 +20,9 @@
   function keyInside() { var a = document.activeElement; if (autoFocus || !a || !bar.contains(a)) return false; try { return a.matches(':focus-visible'); } catch (e) { return true; } }
   function used() { clearTimeout(idle); if (open) idle = setTimeout(function () { if (over || pickerOpen() || keyInside()) used(); else closeBar(); }, REST); }
   function openBar() {
-    if (!started) return; bar.style.transition = ''; bar.style.transform = '';
+    if (!started) return; var from = document.activeElement === up; bar.style.transition = ''; bar.style.transform = '';
     if (!open) { open = true; openedAt = performance.now(); bar.style.pointerEvents = 'none'; setTimeout(function () { bar.style.pointerEvents = ''; }, 550); bar.classList.add('show'); up.classList.remove('show'); up.tabIndex = -1; up.setAttribute('aria-hidden', 'true'); document.body.classList.remove('calm'); }
+    if (from) grip.focus({ preventScroll: true });
     used();
   }
   function closeBar(toArrow) {
@@ -29,14 +30,14 @@
     bar.style.transition = ''; bar.style.transform = ''; bar.classList.remove('show'); up.classList.add('show'); up.tabIndex = 0; up.removeAttribute('aria-hidden');
     hint.classList.remove('show'); clearTimeout(nameT); sname.classList.remove('show'); document.body.classList.add('calm');
     if (touchy && !tipped) tip();
-    if (toArrow) up.focus({ preventScroll: true }); else if (had) document.activeElement.blur();
+    if (toArrow) up.focus({ preventScroll: true }); else if (had) { if (touchy) document.activeElement.blur(); else up.focus({ preventScroll: true }); }
   }
   function shut() { ['pick2', 'plist'].forEach(function (id) { document.getElementById(id).hidden = true; }); ['sndbtn', 'plbtn'].forEach(function (id) { document.getElementById(id).setAttribute('aria-expanded', 'false'); }); }
   function centre(b, now) { var box = b.closest('.row'); if (!box || !box.clientWidth) return; var r = b.getBoundingClientRect(), q = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + r.left - q.left - (q.width - r.width) / 2, behavior: RM || now ? 'auto' : 'smooth' }); }
   function toggle(btn, box, keys) { var was = document.getElementById(box).hidden; shut(); if (was) { var el = document.getElementById(box); el.hidden = false; document.getElementById(btn).setAttribute('aria-expanded', 'true'); var on = el.querySelector('[aria-pressed="true"]'); if (on) centre(on, keys); if (keys) (on || el.querySelector('.row button')).focus({ preventScroll: true }); } }
   document.getElementById('sndbtn').addEventListener('click', function (e) { toggle('sndbtn', 'pick2', e.detail === 0); });
   document.getElementById('plbtn').addEventListener('click', function (e) { toggle('plbtn', 'plist', e.detail === 0); });
-  up.addEventListener('click', function (e) { openBar(); if (e.detail === 0) grip.focus({ preventScroll: true }); });
+  up.addEventListener('click', function (e) { openBar(); if (e.detail === 0) grip.focus({ preventScroll: true }); else autoFocus = true; if (e.detail && !touchy) { over = true; addEventListener('pointermove', function () { if (!bar.matches(':hover')) over = false; }, { once: true }); } });
   bar.addEventListener('focusin', function (e) { if (e.relatedTarget) autoFocus = false; });
   ['pointerdown', 'pointermove', 'input', 'click', 'scroll', 'wheel'].forEach(function (ev) { bar.addEventListener(ev, function () { used(); }, { passive: true, capture: true }); });
   bar.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; });
@@ -44,9 +45,9 @@
   addEventListener('mousemove', function () { if (!started) return; document.body.classList.remove('calm'); clearTimeout(calmT); calmT = setTimeout(function () { if (!open) document.body.classList.add('calm'); }, 2500); }, { passive: true }); var calmT;
   /* drag the drawer down to hide it, or drag the arrow up to bring it back; a drag never counts as a tap on a button */
   var drag = null, dragged = 0;
-  bar.addEventListener('pointerdown', function (e) { autoFocus = false; if (!open || e.button || e.target.closest('input')) return; drag = { y: e.clientY, x: e.clientX, id: e.pointerId, on: false, t: performance.now() }; });
-  addEventListener('pointermove', function (e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, x = Math.abs(e.clientX - drag.x); if (!drag.on) { if (x > 10 && x > Math.abs(d)) { drag = null; return; } if (d < 9) return; drag.on = true; bar.style.transition = 'none'; } bar.style.transform = 'translate(-50%,' + Math.max(0, d) + 'px)'; }, { passive: true });
-  function drop(e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, was = drag.on, fast = d / Math.max(1, performance.now() - drag.t) > .5; drag = null; if (!was) return; dragged = performance.now(); if (e.type === 'pointerup' && (d > 56 || fast)) closeBar(); else openBar(); }
+  bar.addEventListener('pointerdown', function (e) { autoFocus = false; if (!open || e.button || e.target.closest('input')) return; var tall = bar.scrollHeight > bar.clientHeight + 2; bar.classList.toggle('tall', tall); drag = { held: tall && !e.target.closest('#grip'), y: e.clientY, x: e.clientX, id: e.pointerId, on: false, t: performance.now() }; });
+  addEventListener('pointermove', function (e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, x = Math.abs(e.clientX - drag.x); if (!drag.on) { if (x > 10 || d < -10) drag.far = true; if (drag.far || drag.held) { if (d > 10) drag.far = true; return; } if (d < 9) return; drag.on = true; bar.style.transition = 'none'; } bar.style.transform = 'translate(-50%,' + Math.max(0, d) + 'px)'; }, { passive: true });
+  function drop(e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, was = drag.on, far = drag.far, fast = d / Math.max(1, performance.now() - drag.t) > .5; drag = null; if (far) dragged = performance.now(); if (!was) return; dragged = performance.now(); if (e.type === 'pointerup' && (d > 56 || fast)) closeBar(); else openBar(); }
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   bar.addEventListener('click', function (e) { if (performance.now() - dragged < 350 || (e.detail && performance.now() - openedAt < 550)) { e.preventDefault(); e.stopPropagation(); } }, true);
   grip.addEventListener('click', function (e) { closeBar(e.detail === 0); });

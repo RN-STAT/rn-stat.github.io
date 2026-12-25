@@ -26,7 +26,7 @@
 <script defer src="../js/analytics.js?v=0d0f461d2f"></script>
 <style>
 html,body{margin:0;height:100%;background:#0B1422;color:#EAF0F7;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-.sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;opacity:0}
+.sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;object-fit:cover;opacity:0}
 #sky1{z-index:1}
 .veil{position:fixed;inset:0;display:flex;overflow-y:auto;padding:24px;box-sizing:border-box;transition:opacity 3.2s ease,filter 3.2s ease,transform 3.2s ease;z-index:3;background:radial-gradient(ellipse at center,rgba(11,20,34,.62),rgba(11,20,34,.84));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .veil.gone{opacity:0;filter:blur(14px);transform:scale(1.04);pointer-events:none}
@@ -49,6 +49,7 @@ h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:cla
 .card .row{width:100%;touch-action:pan-x pan-y}
 .bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,calc(100% + 24px));display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0 calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));max-height:100vh;max-height:100dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;border-radius:22px 22px 0 0;background:rgba(11,20,34,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(234,240,247,.12);border-bottom:0;z-index:4;transition:transform 1.3s cubic-bezier(.45,.05,.25,1),visibility 0s 1.3s;visibility:hidden;width:max-content;max-width:min(100vw,1080px);box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}
 .bar.show{transform:translate(-50%,0);visibility:visible;transition:transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.bar.tall{touch-action:pan-y}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
 .bar .chip{font-size:14px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box;white-space:nowrap}
 .volu{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;color:#C3CFDD;padding:0 6px}
@@ -65,7 +66,7 @@ h1{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:cla
 .clock{position:fixed;left:calc(22px + env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));font-family:'Space Grotesk',sans-serif;font-size:18px;letter-spacing:1px;color:rgba(248,250,253,.9);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 14px rgba(11,20,34,.55);z-index:4}
 .sname{position:fixed;left:0;right:0;top:34%;text-align:center;font-family:'Space Grotesk',sans-serif;font-size:22px;letter-spacing:4px;text-transform:lowercase;color:rgba(248,250,253,.96);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 16px rgba(11,20,34,.55),0 0 42px rgba(11,20,34,.5);opacity:0;transition:opacity 2.4s ease;z-index:2;pointer-events:none}
 .sname.show{opacity:1}
-.hint{position:fixed;right:22px;top:22px;font-size:14px;color:rgba(248,250,253,.92);text-shadow:0 1px 2px rgba(11,20,34,.65),0 0 12px rgba(11,20,34,.6),0 0 30px rgba(11,20,34,.5);z-index:4;opacity:0;transition:opacity 1.6s}
+.hint{position:fixed;right:calc(22px + env(safe-area-inset-right));top:calc(22px + env(safe-area-inset-top));font-size:14px;color:rgba(248,250,253,.92);text-shadow:0 1px 2px rgba(11,20,34,.65),0 0 12px rgba(11,20,34,.6),0 0 30px rgba(11,20,34,.5);z-index:4;opacity:0;transition:opacity 1.6s}
 .hint.show{opacity:1}
 body.calm{cursor:none}
 .phone{display:none;margin:0;font-size:15px;color:#FFD84D}@media (max-width:700px){.phone{display:block}}
@@ -83,7 +84,6 @@ body.calm{cursor:none}
 @media (max-width:700px){.row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 16px),transparent);padding:4px 14px;scroll-padding:0 14px}.row .chip{padding:0 10px;font-size:13px}.bar{width:100vw;padding-left:12px;padding-right:12px}.ctl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.ctl>*{grid-column:span 3}.ctl #timer,.ctl #full,.ctl #exit{grid-column:span 2}.nofull #timer,.nofull #exit{grid-column:span 3}.ctl .volu{grid-column:span 6;order:9;padding:0 4px}.ctl .chip{padding:4px 6px;min-width:0;white-space:normal;line-height:1.15;text-align:center}.volu input[type=range]{flex:1;width:auto}.bar .row,#trks{margin:0 -12px}.up{height:52px}
 .veil{padding:16px}.card{gap:16px;max-width:100%}.lead{font-size:17px}.hint{right:0;left:0;text-align:center;top:calc(52px + env(safe-area-inset-top))}.sname{font-size:18px;letter-spacing:2px;padding:0 20px;box-sizing:border-box}}
 @media (max-height:480px){.ctl{display:flex;gap:6px;flex-wrap:wrap}.ctl .volu input[type=range]{flex:none}.bar .chip{padding:0 10px;font-size:13px}.volu{font-size:13px;gap:5px;padding:0 2px}.bar input[type=range]{width:64px}.plsp{display:none}.plhead{margin-bottom:4px}#trks button{min-height:48px}.card{gap:10px}.phone{display:none}h1{font-size:28px}}
-@media (max-height:480px) and (min-width:800px){.ctl{flex-wrap:nowrap}}
 @media (max-width:380px){.ctl .chip{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.begin{animation:none}.bar,.bar.show{transition:opacity .4s,visibility 0s}.bar{opacity:0}.bar.show{opacity:1}.veil.gone{filter:none;transform:none}}
 @media (max-width:340px){.row .chip{padding:0 15px;font-size:14px}}
@@ -143,7 +143,7 @@ body.calm{cursor:none}
      It must stay self-contained: a worker gets only this function's text.
      Messages in:  load {i, w, h, d, key} · show · rest.   Messages out: ready {key}. */
   function zenPainter(cv, speed, doc, post, base) {
-    var document = doc, cx = cv.getContext('2d', { alpha: false }), W = 1, H = 1, DPR = 1, cur = -1, on = false, last = 0;
+    var document = doc, cx = cv.getContext('2d', { alpha: false }), W = 1, H = 1, DPR = 1, cur = -1, on = false, last = 0, raf = 0;
     var R = function (a, b) { return a + Math.random() * (b - a); };
     var SCENES = [
     { name: 'sea cliff', snd: ['ocean', 'gulls', 'wind'], draw: function (t, dt) {
@@ -200,7 +200,7 @@ body.calm{cursor:none}
         g.fillStyle = gr; g.fillRect(0, 0, W, fh);
         for (i = 0; i < 26; i++) {
           x = rn() * W; y = fh * (.12 + rn() * .55); var ew = (120 + rn() * 300) * u, eh = (10 + rn() * 26) * u;
-          var ma = .15 + rn() * .17; ew *= 1.05; eh = eh * 1.2 + 14 * u;
+          var ma = .21 + rn() * .2; ew *= 1.05; eh = eh * 1.2 + 14 * u;
           gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, 'rgba(178,201,208,' + ma.toFixed(3) + ')'); gr.addColorStop(.45, 'rgba(174,197,205,' + (ma * .62).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(170,194,202,0)'); g.fillStyle = gr;
           for (var rp = -1; rp <= 1; rp++) { g.save(); g.translate(x + rp * W, y); g.scale(ew, eh); g.beginPath(); g.arc(0, 0, 1, 0, 6.283); g.fill(); g.restore(); }
         }
@@ -328,7 +328,8 @@ body.calm{cursor:none}
           }
           G.setLineDash([]); G.lineDashOffset = 0; G.lineCap = 'butt';
           /* foam forms after each swell breaks, then thins and spreads (cropped tiles, same sub-pixel draw as before) */
-          var ta = ((P * 3) % 1) * 14 / 3, e = Math.exp(-ta * .55), spread = ta * u2 * 1.1;
+          var ta = ((P * 3) % 1) * 14 / 3, rz = Math.min(1, ta / 1.2); rz = rz * rz * (3 - 2 * rz);
+          var e = .077 * (1 - rz) + rz * Math.exp(-ta * .55); ta += (14 / 3) * (1 - rz); var spread = ta * u2 * 1.1;
           var foamL = function (cols, oy, ga) {
             G.save(); G.setTransform(1, 0, 0, 1, 0, 0); G.globalAlpha = ga;
             for (var c3 = 0; c3 < cols.length; c3++) G.drawImage(cols[c3].c, cols[c3].x, cols[c3].y + oy * Dp);
@@ -1104,7 +1105,7 @@ body.calm{cursor:none}
     },
     walk: function (s, T, g) {
       /* tiny walker on the dry sand */
-      var wu = s.wa + ((T * s.wv) % s.wl), pv = s.wy + s.nS(wu) * .3;
+      var wq = (T * s.wv) % (2 * s.wl), wu = s.wa + (wq < s.wl ? wq : 2 * s.wl - wq) /* strolls there and back */, pv = s.wy + s.nS(wu) * .3;
       var px = wu * s.co - pv * s.si, py = s.y0 + wu * s.si + pv * s.co, hh = s.wh, st = Math.sin(T * 3.6), sw = st * hh * .15;
       g.fillStyle = 'rgba(112,92,64,.32)'; g.beginPath(); g.ellipse(px + hh * .42, py + .5, hh * .5, hh * .12, .2, 0, 6.283); g.fill();
       g.lineCap = 'round'; g.strokeStyle = '#8a7656'; g.lineWidth = Math.max(.9, hh * .12);
@@ -1132,12 +1133,12 @@ body.calm{cursor:none}
           var b = (zb - d) / (Z * .06); b = b < 0 ? 0 : b > 1 ? 1 : b;
           bb[k] = b; ww[k] = zb - d > 0 ? zb - d : 0; if (b > .5) { any = true; zsum += ww[k]; }
         }
-        /* runs of broken crest, each easing in and out so crest, foam and shadow thin away to nothing */
-        var runs = [], st0 = -1, tt = s.tt, tl, kk, ta, tb2;
-        for (k = 0; k < nU; k++) tt[k] = 0;
+        /* runs of broken crest; they thin to nothing towards any gap, and a gap heals gradually, so nothing pops */
+        var runs = [], st0 = -1, tt = s.tt, ta;
+        var fall = 9 / (200 * sc), pn = 0, wd = Z * .16;
+        for (k = 0; k < nU; k++) { pn = Math.max(0, pn - fall, 1 - Math.max(0, ww[k]) / wd); tt[k] = pn; }
+        for (pn = 0, k = nU - 1; k >= 0; k--) { pn = Math.max(0, pn - fall, tt[k]); ta = 1 - pn; tt[k] = ta * ta * (3 - 2 * ta); }
         for (k = 0; k <= nU; k++) { var br = k < nU && bb[k] > .02; if (br && st0 < 0) st0 = k; if (!br && st0 >= 0) { if (k - st0 > 3) runs.push([st0, k - 1]); st0 = -1; } }
-        for (i = 0; i < runs.length; i++) { var q0 = runs[i][0], q1 = runs[i][1]; tl = Math.max(4, Math.min((q1 - q0) * .5, 200 * sc / 9));
-          for (kk = q0; kk <= q1; kk++) { ta = q0 === 0 ? 1 : Math.min(1, (kk - q0) / tl); tb2 = q1 === nU - 1 ? 1 : Math.min(1, (q1 - kk) / tl); ta = Math.min(ta, tb2); tt[kk] = ta * ta * (3 - 2 * ta); } }
         /* unbroken swell: shaded trough + lit back */
         var cl = 1 - (d0 - Z) / (Dm * .9); cl = cl < 0 ? 0 : cl > 1 ? 1 : cl;
         var sA = fin * (.12 + .42 * cl);
@@ -2081,10 +2082,11 @@ body.calm{cursor:none}
       }
       /* a far sail drifting along the horizon */
       c = s.fb; x = ((c.x0 + T * .7) % (s.hx0 + 30)) - 15; y = c.y + Math.sin(T * .9) * .35;
-      if (x + c.h < s.hx0 - 2) {
+      {
+        cx.save(); cx.beginPath(); cx.rect(0, 0, s.hx0, H); cx.clip(); /* it slips behind the house */
         cx.fillStyle = '#C8C4BA'; cx.beginPath(); cx.moveTo(x, y - c.h); cx.lineTo(x + c.h * .42, y - c.h * .08); cx.lineTo(x, y - c.h * .08); cx.closePath(); cx.fill();
         cx.fillStyle = '#A3A39E'; cx.beginPath(); cx.moveTo(x - .5, y - c.h * .82); cx.lineTo(x - c.h * .3, y - c.h * .1); cx.lineTo(x - .5, y - c.h * .1); cx.closePath(); cx.fill();
-        cx.fillStyle = '#2A333C'; cx.fillRect(x - c.h * .32, y - c.h * .08, c.h * .78, Math.max(1, c.h * .09));
+        cx.fillStyle = '#2A333C'; cx.fillRect(x - c.h * .32, y - c.h * .08, c.h * .78, Math.max(1, c.h * .09)); cx.restore();
       }
       /* swallows far off, flapping then gliding */
       cx.strokeStyle = 'rgba(26,32,40,.72)'; cx.lineCap = 'round';
@@ -2980,9 +2982,9 @@ body.calm{cursor:none}
     function clock() { return (performance.now() + base) / 1000; }
     function frame() {
       if (!on) return; var t = clock(), dt = Math.min(.05, Math.max(0, t - last)); last = t;
-      SCENES[cur].draw(t, dt); requestAnimationFrame(frame);
+      SCENES[cur].draw(t, dt); raf = requestAnimationFrame(frame);
     }
-    function run() { if (on) return; on = true; last = clock(); requestAnimationFrame(frame); }
+    function run() { if (on) return; on = true; last = clock(); cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
     return function (m) {
       if (m.rest) { on = false; return; }
       if (m.show) { if (cur >= 0) run(); return; }
@@ -3081,7 +3083,7 @@ body.calm{cursor:none}
      Every sound is a "part": looping noise beds plus events. Events are booked a few seconds ahead on the audio clock by one
      shared timer, so the sound stays even when the tab is in the background. Every level change is a ramp. */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
-  var SOUNDS = [['scene', 'Scene sounds + music'], ['scenenat', 'Scene sounds only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
+  var SOUNDS = [['scene', 'Scene + music'], ['scenenat', 'Nature only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
   var sound = 'scene'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
   var AHEAD = 4 /* seconds booked ahead; more while the tab is hidden, where browsers slow timers down */, parts = [], pumpT = 0, bufs = {};
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
@@ -3104,7 +3106,7 @@ body.calm{cursor:none}
     var shape = new Float32Array(1024); for (var q = 0; q < 1024; q++) shape[q] = Math.sin(Math.PI * Math.pow(q / 1024, .4)) * (1 - q / 1024);
     var sr = ac.sampleRate, n = sr * 12, bf = ac.createBuffer(2, n, sr);
     for (var ch = 0; ch < 2; ch++) { var d = bf.getChannelData(ch), i, sum = 0;
-      for (var k = 0; k < 1500; k++) { var at = Math.floor(Math.random() * n), f = R(320, 1250), len = Math.floor(sr * R(.012, .035)), am = Math.pow(Math.random(), 1.6) * .45 + .2;
+      for (var k = 0; k < 1500; k++) { var at = Math.floor(Math.random() * n), f = R(320, 1250), len = Math.floor(sr * R(.012, .035)), am = Math.pow(Math.random(), 1.6) * .25 + .25;
         var w = 6.283 * f / sr, c = 2 * Math.cos(w), y1 = -Math.sin(w), y0 = 0, y, e = 1023 / len; for (i = 0; i < len; i++) { d[(at + i) % n] += am * y0 * shape[(i * e) | 0]; y = c * y0 - y1; y1 = y0; y0 = y; } }
       for (i = 0; i < n; i++) sum += d[i] * d[i]; var g = .1 / Math.sqrt(sum / n); for (i = 0; i < n; i++) d[i] *= g; }
     return bufs[kind] = bf;
@@ -3161,7 +3163,7 @@ body.calm{cursor:none}
     p.every(0, function (t) { chords[i++ % chords.length].forEach(function (f, k) { p.tone(f * (1 + R(-.0012, .0012)), t + k * .5, len * .42, len * .9, vol / (1 + k * .22), { hold: len * .12, wave: wave, lp: 1400, pan: (k % 2 ? .35 : -.35) }); }); return len * R(.52, .7); });
   }
   function build(kind) {
-    var p = newPart(.3), T = { drops: 2.88, rain: 0.46, ocean: 0.88, pad: 2.0, bowls: 1.77, focus: 0.38, stream: 0.71, fire: 0.66, wind: 0.85, chimes: 1.57, piano: 1.99, birds: 1.42, gulls: 5.5, crickets: 2.19, lapping: 0.97 }, f, g;
+    var p = newPart(.3), T = { drops: 2.88, rain: 0.4, ocean: 0.88, pad: 2.0, bowls: 1.77, focus: 0.38, stream: 0.63, fire: 0.66, wind: 1.0, chimes: 1.57, piano: 1.99, birds: 1.42, gulls: 5.5, crickets: 2.19, lapping: 0.97 }, f, g;
     p.lv = p.trim = T[kind] || 1;
     if (kind === 'drops') {
       p.wet.gain.value = .8; holdChord(p, [[98, 146.83, 196], [146.83, 220, 293.66], [110, 164.81, 220]], .034, 15);
@@ -3198,7 +3200,7 @@ body.calm{cursor:none}
       who.forEach(function (b, k) { b.pan = [-.6, .45, .1][k]; p.every(R(.8, 3) + k * 1.7, function (t) { var n = Math.floor(R(b.n[0], b.n[1] + 1)), f0 = b.f * R(.94, 1.06), at = t, i; for (i = 0; i < n; i++) { var ff = f0 * pick([1, 1, 1.125, .89]), o = p.tone(ff, at, b.d * .35, b.d, b.v * R(.6, 1), { pan: b.pan, lp: 2600 }); o.frequency.setValueAtTime(ff, at); o.frequency.linearRampToValueAtTime(ff * b.up, at + b.d); at += b.gap * R(.85, 1.25); } return R(4, 11); }); });
     } else if (kind === 'gulls') {
       p.wet.gain.value = 1.3;
-      p.every(R(1.5, 4), function (t) { var n = Math.floor(R(1, 4)), pan = R(-.75, .75), far = R(.45, 1), f0 = R(820, 1050), at = t; for (var i = 0; i < n; i++) { var d = R(.3, .46), o = p.tone(f0, at, .07, d, .024 * far, { pan: pan, lp: 2100 }); o.setPeriodicWave(gullVoice()); o.frequency.setValueAtTime(f0 * .86, at); o.frequency.linearRampToValueAtTime(f0 * 1.18, at + .1); o.frequency.exponentialRampToValueAtTime(f0 * .74, at + .1 + d); at += d + R(.12, .3); f0 *= .97; } return R(8, 21); });
+      p.every(R(1.5, 4), function (t) { var n = Math.floor(R(1, 4)), pan = R(-.75, .75), far = R(.45, 1), f0 = R(820, 1050), at = t; for (var i = 0; i < n; i++) { var d = R(.3, .46), o = p.tone(f0, at, .07, d, .024 * far, { pan: pan, lp: 2600, hold: .16 }); o.setPeriodicWave(gullVoice()); o.frequency.setValueAtTime(f0 * .86, at); o.frequency.linearRampToValueAtTime(f0 * 1.18, at + .1); o.frequency.exponentialRampToValueAtTime(f0 * .74, at + .1 + d); at += d + R(.12, .3); f0 *= .97; } return R(8, 21); });
     } else if (kind === 'crickets') {
       p.wet.gain.value = .35; g = p.gain(.16, p.filt('lowpass', 420, .3)); p.bed('pink', g); p.wander(g.gain, .12, .2, 5, 11);
       /* tree crickets: each chirp is a short burst of pulses, and each insect keeps its own time and rests */
@@ -3209,7 +3211,7 @@ body.calm{cursor:none}
     } else if (kind === 'pad') {
       p.wet.gain.value = .5; holdChord(p, [[146.83, 196, 293.66, 392], [164.81, 220, 329.63, 440], [146.83, 196, 246.94, 392], [130.81, 196, 293.66, 440]], .045, 17, 'triangle'); p.osc(98, p.gain(.014));
     } else if (kind === 'bowls') {
-      p.wet.gain.value = .5; [[110, .022], [110.35, .006], [165, .012], [220, .008]].forEach(function (h) { p.osc(h[0], p.gain(h[1])); });
+      p.wet.gain.value = .5; [[110, .022], [110.35, .0025], [165, .012], [220, .008]].forEach(function (h) { p.osc(h[0], p.gain(h[1])); });
       p.every(.4, function (t) { bowl(p, pick([329.63, 392, 440, 493.88]), t, .05); return R(5, 8.5); });
     } else if (kind === 'focus') {
       p.wet.gain.value = 0; p.bed('brown', p.gain(.55, p.filt('lowpass', 620, .3))); p.bed('pink', p.gain(.1, p.filt('lowpass', 1300, .3)));
@@ -3237,8 +3239,8 @@ body.calm{cursor:none}
   var PENTA = [3 / 4, 5 / 6, 1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2];
   /* slow phrases that wander up and down a five-note scale over a held chord, with room to breathe between them */
   function instrument(p, inst, root, vol) {
-    var r = root > 280 ? root / 2 : root, m = r * (root > 280 || inst === 'flute' || inst === 'harp' ? 2 : 1), at = 3, left = Math.floor(R(3, 6)); p.wet.gain.value = .55;
-    var walk = function () { at += pick([-2, -1, -1, 1, 1, 2]); if (at < 0) at = -at; if (at > PENTA.length - 1) at = 2 * (PENTA.length - 1) - at; return m * PENTA[at]; };
+    var r = root > 280 ? root / 2 : root, m = r * (root > 280 ? 2 : 1) * (inst === 'flute' || inst === 'harp' ? 2 : 1), at = 3, left = Math.floor(R(3, 6)); p.wet.gain.value = .55;
+    var walk = function () { at += pick([-2, -1, -1, 1, 1, 2]); if (at < 0) at = -at; if (at > PENTA.length - 1) at = 2 * (PENTA.length - 1) - at; var f = m * PENTA[at]; return f > 1050 ? f / 2 : f; };
     p.osc(r / 2, p.gain(.012 * vol));
     if (inst !== 'pad') holdChord(p, [[r * .75, r, r * 1.5], [r * 5 / 6, r * 1.25, r * 5 / 3], [r * .75, r * 1.125, r * 1.5]], .02 * vol, 16);
     if (inst === 'pad') holdChord(p, [[r * .75, r, r * 1.25, r * 2], [r * 5 / 6, r, r * 1.5, r * 5 / 3], [r * .75, r * 1.125, r * 1.5, r * 2.25]], .036 * vol, 17, 'triangle');
@@ -3272,8 +3274,8 @@ body.calm{cursor:none}
   /* Soft music under each scene's nature sound (like a calm study album); nature stays in front */
   var SCENE_MUSIC = {
     'sea cliff': ['pad', 220], 'shoreline bench': ['piano', 261.63], 'moonrise meadow': ['harp', 246.94], 'flower hills': ['flute', 293.66], 'jungle beach': ['harp', 293.66],
-    'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'red wall and cat': ['piano', 293.66], 'white house': ['flute', 329.63], 'stone house by the sea': ['pad', 196],
-    'northern lights': ['pad', 174.61], 'fireplace': ['piano', 220]
+    'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'red wall and cat': ['piano', 293.66], 'white house': ['flute', 329.63], 'stone house by the sea': ['pad', 220],
+    'northern lights': ['pad', 246.94], 'fireplace': ['piano', 220]
   };
   function sceneSound() {
     if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return;
@@ -3285,9 +3287,9 @@ body.calm{cursor:none}
   }
   function setSound(kind) {
     sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
-    var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (nm ? nm[1].replace(' sounds', '') : '');
+    var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (nm ? nm[1] : '');
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
-    clearTimeout(trackTimer); track = -1; document.getElementById('playp').textContent = 'Play'; document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    if (track >= 0) live.textContent = 'Sound: ' + (nm ? nm[1] : ''); clearTimeout(trackTimer); track = -1; document.getElementById('playp').textContent = 'Play'; document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (!ac) return;
     soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else swap(kind === 'none' ? null : together([build(kind)], kind)); });
   }
@@ -3323,8 +3325,9 @@ body.calm{cursor:none}
   function keyInside() { var a = document.activeElement; if (autoFocus || !a || !bar.contains(a)) return false; try { return a.matches(':focus-visible'); } catch (e) { return true; } }
   function used() { clearTimeout(idle); if (open) idle = setTimeout(function () { if (over || pickerOpen() || keyInside()) used(); else closeBar(); }, REST); }
   function openBar() {
-    if (!started) return; bar.style.transition = ''; bar.style.transform = '';
+    if (!started) return; var from = document.activeElement === up; bar.style.transition = ''; bar.style.transform = '';
     if (!open) { open = true; openedAt = performance.now(); bar.style.pointerEvents = 'none'; setTimeout(function () { bar.style.pointerEvents = ''; }, 550); bar.classList.add('show'); up.classList.remove('show'); up.tabIndex = -1; up.setAttribute('aria-hidden', 'true'); document.body.classList.remove('calm'); }
+    if (from) grip.focus({ preventScroll: true });
     used();
   }
   function closeBar(toArrow) {
@@ -3332,14 +3335,14 @@ body.calm{cursor:none}
     bar.style.transition = ''; bar.style.transform = ''; bar.classList.remove('show'); up.classList.add('show'); up.tabIndex = 0; up.removeAttribute('aria-hidden');
     hint.classList.remove('show'); clearTimeout(nameT); sname.classList.remove('show'); document.body.classList.add('calm');
     if (touchy && !tipped) tip();
-    if (toArrow) up.focus({ preventScroll: true }); else if (had) document.activeElement.blur();
+    if (toArrow) up.focus({ preventScroll: true }); else if (had) { if (touchy) document.activeElement.blur(); else up.focus({ preventScroll: true }); }
   }
   function shut() { ['pick2', 'plist'].forEach(function (id) { document.getElementById(id).hidden = true; }); ['sndbtn', 'plbtn'].forEach(function (id) { document.getElementById(id).setAttribute('aria-expanded', 'false'); }); }
   function centre(b, now) { var box = b.closest('.row'); if (!box || !box.clientWidth) return; var r = b.getBoundingClientRect(), q = box.getBoundingClientRect(); box.scrollTo({ left: box.scrollLeft + r.left - q.left - (q.width - r.width) / 2, behavior: RM || now ? 'auto' : 'smooth' }); }
   function toggle(btn, box, keys) { var was = document.getElementById(box).hidden; shut(); if (was) { var el = document.getElementById(box); el.hidden = false; document.getElementById(btn).setAttribute('aria-expanded', 'true'); var on = el.querySelector('[aria-pressed="true"]'); if (on) centre(on, keys); if (keys) (on || el.querySelector('.row button')).focus({ preventScroll: true }); } }
   document.getElementById('sndbtn').addEventListener('click', function (e) { toggle('sndbtn', 'pick2', e.detail === 0); });
   document.getElementById('plbtn').addEventListener('click', function (e) { toggle('plbtn', 'plist', e.detail === 0); });
-  up.addEventListener('click', function (e) { openBar(); if (e.detail === 0) grip.focus({ preventScroll: true }); });
+  up.addEventListener('click', function (e) { openBar(); if (e.detail === 0) grip.focus({ preventScroll: true }); else autoFocus = true; if (e.detail && !touchy) { over = true; addEventListener('pointermove', function () { if (!bar.matches(':hover')) over = false; }, { once: true }); } });
   bar.addEventListener('focusin', function (e) { if (e.relatedTarget) autoFocus = false; });
   ['pointerdown', 'pointermove', 'input', 'click', 'scroll', 'wheel'].forEach(function (ev) { bar.addEventListener(ev, function () { used(); }, { passive: true, capture: true }); });
   bar.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; });
@@ -3347,9 +3350,9 @@ body.calm{cursor:none}
   addEventListener('mousemove', function () { if (!started) return; document.body.classList.remove('calm'); clearTimeout(calmT); calmT = setTimeout(function () { if (!open) document.body.classList.add('calm'); }, 2500); }, { passive: true }); var calmT;
   /* drag the drawer down to hide it, or drag the arrow up to bring it back; a drag never counts as a tap on a button */
   var drag = null, dragged = 0;
-  bar.addEventListener('pointerdown', function (e) { autoFocus = false; if (!open || e.button || e.target.closest('input')) return; drag = { y: e.clientY, x: e.clientX, id: e.pointerId, on: false, t: performance.now() }; });
-  addEventListener('pointermove', function (e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, x = Math.abs(e.clientX - drag.x); if (!drag.on) { if (x > 10 && x > Math.abs(d)) { drag = null; return; } if (d < 9) return; drag.on = true; bar.style.transition = 'none'; } bar.style.transform = 'translate(-50%,' + Math.max(0, d) + 'px)'; }, { passive: true });
-  function drop(e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, was = drag.on, fast = d / Math.max(1, performance.now() - drag.t) > .5; drag = null; if (!was) return; dragged = performance.now(); if (e.type === 'pointerup' && (d > 56 || fast)) closeBar(); else openBar(); }
+  bar.addEventListener('pointerdown', function (e) { autoFocus = false; if (!open || e.button || e.target.closest('input')) return; var tall = bar.scrollHeight > bar.clientHeight + 2; bar.classList.toggle('tall', tall); drag = { held: tall && !e.target.closest('#grip'), y: e.clientY, x: e.clientX, id: e.pointerId, on: false, t: performance.now() }; });
+  addEventListener('pointermove', function (e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, x = Math.abs(e.clientX - drag.x); if (!drag.on) { if (x > 10 || d < -10) drag.far = true; if (drag.far || drag.held) { if (d > 10) drag.far = true; return; } if (d < 9) return; drag.on = true; bar.style.transition = 'none'; } bar.style.transform = 'translate(-50%,' + Math.max(0, d) + 'px)'; }, { passive: true });
+  function drop(e) { if (!drag || e.pointerId !== drag.id) return; var d = e.clientY - drag.y, was = drag.on, far = drag.far, fast = d / Math.max(1, performance.now() - drag.t) > .5; drag = null; if (far) dragged = performance.now(); if (!was) return; dragged = performance.now(); if (e.type === 'pointerup' && (d > 56 || fast)) closeBar(); else openBar(); }
   addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
   bar.addEventListener('click', function (e) { if (performance.now() - dragged < 350 || (e.detail && performance.now() - openedAt < 550)) { e.preventDefault(); e.stopPropagation(); } }, true);
   grip.addEventListener('click', function (e) { closeBar(e.detail === 0); });

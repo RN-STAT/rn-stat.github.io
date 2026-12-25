@@ -52,7 +52,7 @@
         g.fillStyle = gr; g.fillRect(0, 0, W, fh);
         for (i = 0; i < 26; i++) {
           x = rn() * W; y = fh * (.12 + rn() * .55); var ew = (120 + rn() * 300) * u, eh = (10 + rn() * 26) * u;
-          var ma = .15 + rn() * .17; ew *= 1.05; eh = eh * 1.2 + 14 * u;
+          var ma = .21 + rn() * .2; ew *= 1.05; eh = eh * 1.2 + 14 * u;
           gr = g.createRadialGradient(0, 0, 0, 0, 0, 1); gr.addColorStop(0, 'rgba(178,201,208,' + ma.toFixed(3) + ')'); gr.addColorStop(.45, 'rgba(174,197,205,' + (ma * .62).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(170,194,202,0)'); g.fillStyle = gr;
           for (var rp = -1; rp <= 1; rp++) { g.save(); g.translate(x + rp * W, y); g.scale(ew, eh); g.beginPath(); g.arc(0, 0, 1, 0, 6.283); g.fill(); g.restore(); }
         }
@@ -180,7 +180,8 @@
           }
           G.setLineDash([]); G.lineDashOffset = 0; G.lineCap = 'butt';
           /* foam forms after each swell breaks, then thins and spreads (cropped tiles, same sub-pixel draw as before) */
-          var ta = ((P * 3) % 1) * 14 / 3, e = Math.exp(-ta * .55), spread = ta * u2 * 1.1;
+          var ta = ((P * 3) % 1) * 14 / 3, rz = Math.min(1, ta / 1.2); rz = rz * rz * (3 - 2 * rz);
+          var e = .077 * (1 - rz) + rz * Math.exp(-ta * .55); ta += (14 / 3) * (1 - rz); var spread = ta * u2 * 1.1;
           var foamL = function (cols, oy, ga) {
             G.save(); G.setTransform(1, 0, 0, 1, 0, 0); G.globalAlpha = ga;
             for (var c3 = 0; c3 < cols.length; c3++) G.drawImage(cols[c3].c, cols[c3].x, cols[c3].y + oy * Dp);
