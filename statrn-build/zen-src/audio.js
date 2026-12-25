@@ -2,7 +2,7 @@
      Every sound is a "part": looping noise beds plus events. Events are booked a few seconds ahead on the audio clock by one
      shared timer, so the sound stays even when the tab is in the background. Every level change is a ramp. */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
-  var SOUNDS = [['scene', 'Scene + music'], ['scenenat', 'Nature only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
+  var SOUNDS = [['scene', 'Nature + music'], ['scenenat', 'Nature only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
   var sound = 'scene'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
   /* the student's own Spotify music: a playlist, album or track link kept on this device. While it is on ("mine"), Zen sound
      only mixes in quietly and never takes over the phone's audio. */
@@ -75,7 +75,7 @@
   function newPart(wetLevel) {
     var fader = ac.createGain(), out = ac.createGain() /* everything made in code */, wet = ac.createGain(), send = ac.createGain(), src = [];
     fader.gain.value = 0; fader.connect(master); out.connect(fader); wet.gain.value = wetLevel; wet.connect(send); send.gain.value = 0; send.connect(verb);
-    var P = { out: out, wet: wet, fader: fader, seq: [], lv: 1,
+    var P = { out: out, wet: wet, fader: fader, seq: [], lv: 1, born: ac.currentTime,
       /* the recording has taken over: let the code sound go */
       hushCode: function () { P.seq = []; src.forEach(function (s) { try { s.stop(); } catch (e) {} s.disconnect(); }); src = []; },
       gain: function (v, to) { var g = ac.createGain(); g.gain.value = v; g.connect(to || out); return g; },
@@ -95,23 +95,35 @@
       puff: function (kind, t, a, d, vol, opt) { var s = ac.createBufferSource(); s.buffer = noiseBuf(kind); s.loop = true; P.note(s, t, a, d, vol, opt); return s; },
       /* a level that wanders like weather: no two swells alike, never a steady pulse */
       wander: function (param, lo, hi, gapLo, gapHi, twin) { P.every(0, function (t) { var r = Math.random(), v = r * r * .75 + Math.random() * .25, tc = R(.35, .6) * R(gapLo, gapHi); param.setTargetAtTime(lo + (hi - lo) * v, t, tc); if (twin) twin.p.setTargetAtTime(twin.lo + (twin.hi - twin.lo) * v, t, tc); return R(gapLo, gapHi); }); },
-      fade: function (v, wait, tc) { var t = ac.currentTime + wait; fader.gain.setTargetAtTime(v * P.lv, t, tc); send.gain.setTargetAtTime(v * P.lv, t, tc); },
-      end: function () { if (P.over) return; P.over = true; P.seq = []; parts.splice(parts.indexOf(P), 1); var t = ac.currentTime; [fader, send].forEach(function (g) { hold(g.gain, t); g.gain.setTargetAtTime(0, t, 1.2); }); if (P.untape) P.untape();
-        setTimeout(function () { P.hushCode(); out.disconnect(); fader.disconnect(); wet.disconnect(); send.disconnect(); }, 8500); } };
+      /* glide to a level in equal power, from wherever it is now */
+      to: function (v, secs) { P.gl = glide([fader.gain, send.gain], P.gl ? P.gl() : 0, v, secs); },
+      /* fade out and then let everything go; until then the same sound can be picked up again without a restart */
+      leave: function (secs) { if (P.over) return; P.over = true; P.to(0, secs); if (P.untape) P.untape(); P.killT = setTimeout(P.free, secs * 1000 + 150); },
+      stay: function () { if (!P.over) return; P.over = false; clearTimeout(P.killT); if (P.retape) P.retape(); },
+      free: function () { parts.splice(parts.indexOf(P), 1); if (P.untape) P.untape(true); P.hushCode(); out.disconnect(); fader.disconnect(); wet.disconnect(); send.disconnect(); } };
     parts.push(P); if (!pumpT) pumpT = setInterval(pump, 1000);
     return P;
   }
-  function hold(g, t) { if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { var v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); } }
+  /* Equal-power glide of one or more levels from a to b: two sounds gliding opposite ways always add up to the same loudness.
+     Returns a function that tells the level right now, so a glide can be turned round part way without a jump (reading it back
+     from the browser is not reliable everywhere). */
+  function glide(params, a, b, secs) {
+    var t0 = ac.currentTime, N = 32, at = function (x) { if (x >= 1) return b; x = Math.max(0, x) * Math.PI / 2; var c = a * Math.cos(x), s = b * Math.sin(x); return Math.sqrt(c * c + s * s); };
+    params.forEach(function (g) { g.cancelScheduledValues(t0); g.setValueAtTime(a, t0); for (var i = 1; i <= N; i++) g.linearRampToValueAtTime(at(i / N), t0 + secs * i / N); });
+    return function () { return at((ac.currentTime - t0) / secs); };
+  }
 
   /* ---------- Real recordings (snd/*.m4a) ----------
-     The code sound starts at once. The recording is fetched only when its sound is picked, then fades in over the code sound in
-     about 2 seconds, inside the same fader. If it cannot be fetched or decoded, the code sound just stays. At most MAXT are in
+     The code sound starts at once. The recording is fetched only when its sound is picked, then takes over from the code sound in
+     2 seconds (equal power), inside the same fader; one already in memory starts by itself. If it cannot be fetched or decoded,
+     or the phone asks to save data, the code sound just stays. At most MAXT are in
      memory: one no longer playing makes room for the next, and a new one waits until there is room. */
   var LOOPS = /*LOOPS*/{}, MAXT = 3, tapes = [] /* oldest first: {name, users, buf, waiting, stop} */, line = [];
-  /* recording level, matched by ear weighting to the code sounds (tools/reclevel.py) */
-  var TAPE_LV = { 'birds-a': 0.522, 'birds-b': 0.36, 'birds-c': 0.497, 'birds-d': 0.432, 'bowl': 0.506, 'chimes': 0.388, 'crickets': 0.372, 'fire': 0.695, 'lake': 0.395, 'ocean': 0.423, 'pad': 0.785, 'rain': 0.354, 'rain-birds': 0.359, 'river': 0.31, 'wind': 0.697 };
+  /* recording level, matched by ear weighting to the code sounds (tools/levels.py) */
+  var TAPE_LV = { 'birds-a': 0.557, 'birds-b': 0.453, 'birds-c': 0.537, 'birds-d': 0.361, 'bowl': 0.379, 'chimes': 0.48, 'crickets': 0.444, 'fire': 0.571, 'lake': 0.338, 'ocean': 0.38, 'pad': 0.653, 'rain': 0.457, 'rain-birds': 0.326, 'river': 0.407, 'wind': 0.594 };
   var REAL = { ocean: ['ocean'], stream: ['river'], wind: ['wind'], chimes: ['chimes'], rain: ['rain'], fire: ['fire'], birds: ['birds-a', 'birds-b', 'birds-c', 'birds-d'], bowls: ['bowl'], pad: ['pad'], crickets: ['crickets'], lapping: ['lake'] };
   var visit = 0; try { visit = (+localStorage.getItem('statrn-zen-visit') || 0) + 1; localStorage.setItem('statrn-zen-visit', visit); } catch (e) {}
+  var LITE = false; try { LITE = !!(navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches; } catch (e) {}
   var BIRD_TURN = 270; /* seconds before the next birds recording fades in */
   function tapeFor(kind, turn) { var h = new Date().getHours(), l = kind === 'rain' && h >= 5 && h < 10 && visit % 2 && LOOPS['rain-birds'] ? ['rain-birds'] : (REAL[kind] || []).filter(function (n) { return LOOPS[n]; }); return l[(visit + (turn || 0)) % l.length]; }
   function askTape(name, P, cb) {
@@ -130,24 +142,33 @@
   }
   function dropTape(tp) { var i = tapes.indexOf(tp); if (i >= 0) { tapes.splice(i, 1); nextInLine(); } }
   function nextInLine() { var l = line; line = []; l.forEach(function (x) { if (!x[1].over) askTape(x[0], x[1], x[2]); }); }
-  function giveBack(name, P) { var tp = tapes.filter(function (x) { return x.name === name; })[0], i = tp ? tp.users.indexOf(P) : -1; if (i < 0) return; tp.users.splice(i, 1);
+  function giveBack(name, P) { var tp = tapes.filter(function (x) { return x.name === name; })[0], i = tp ? tp.users.indexOf(P) : -1; if (i < 0) return; tp.users.splice(i, 1); tp.waiting = tp.waiting.filter(function (x) { return x[0] !== P; });
     if (!tp.users.length && !tp.buf) { tp.stop(); dropTape(tp); } else nextInLine(); }
   /* lay the recording for a sound over a part made by build() */
   function real(p, kind) {
+    if (LITE) return; if (p.retape) { p.retape(); return; }
     var turn = 0, now = null, asked = [], timer;
-    function let1go(r, secs) { var t = ac.currentTime, v = r.g.gain.value; hold(r.g.gain, t); r.g.gain.setValueAtTime(v, t); /* or the ramp would start back where the last one ended, an audible jump */ r.g.gain.linearRampToValueAtTime(0, t + secs); setTimeout(function () { try { r.s.stop(); } catch (e) {} r.s.disconnect(); r.g.disconnect(); try { r.s.buffer = null; } catch (e) {} asked.splice(asked.indexOf(r.name), 1); giveBack(r.name, p); }, secs * 1000 + 200); }
+    function drop(name) { var i = asked.indexOf(name); if (i >= 0) asked.splice(i, 1); line = line.filter(function (x) { return x[0] !== name || x[1] !== p; }); giveBack(name, p); }
+    function stopTape(r) { if (r.done) return; r.done = true; clearTimeout(r.t); try { r.s.stop(); } catch (e) {} r.s.disconnect(); r.g.disconnect(); try { r.s.buffer = null; } catch (e) {} drop(r.name); }
+    function later() { clearTimeout(timer); if (REAL[kind].length > 1) timer = setTimeout(function () { turn++; next(); }, BIRD_TURN * 1000); }
     function next() {
-      var name = tapeFor(kind, turn); if (!name || !LOOPS[name] || p.over || (now && now.name === name)) return; asked.push(name);
+      var name = tapeFor(kind, turn); if (!name || !LOOPS[name] || p.over || asked.indexOf(name) >= 0) return; asked.push(name);
       askTape(name, p, function (buf) {
-        var L = LOOPS[name], end = Math.min(L.end, buf.duration), s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime, secs = now ? 8 : 2, old = now;
-        s.buffer = buf; s.loop = true; s.loopStart = L.start; s.loopEnd = end; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((TAPE_LV[name] || .5) / p.trim, t + secs);
-        s.connect(g); g.connect(p.fader); s.start(t, L.start + Math.random() * (end - L.start)); now = p.tape = { name: name, s: s, g: g };
-        if (old) let1go(old, secs);
-        else { [p.out, p.wet].forEach(function (n) { hold(n.gain, t); n.gain.setTargetAtTime(0, t + .2, .55); }); setTimeout(p.hushCode, 4500); }
-        if (REAL[kind].length > 1) timer = setTimeout(function () { turn++; next(); }, BIRD_TURN * 1000);
+        var L = LOOPS[name], end = Math.min(L.end, buf.duration), s = ac.createBufferSource(), g = ac.createGain(), old = now;
+        /* a sound that has only just begun to fade in starts on its recording; otherwise the recording takes over smoothly */
+        var secs = old ? 8 : ac.currentTime - p.born < .15 ? .03 : XF;
+        s.buffer = buf; s.loop = true; s.loopStart = L.start; s.loopEnd = end;
+        s.connect(g); g.connect(p.fader); s.start(ac.currentTime, L.start + Math.random() * (end - L.start));
+        now = p.tape = { name: name, s: s, g: g }; now.lv = glide([g.gain], 0, (TAPE_LV[name] || .5) / p.trim, secs);
+        if (old) { glide([old.g.gain], old.lv(), 0, secs); old.t = setTimeout(function () { stopTape(old); }, secs * 1000 + 200); (p.old = p.old || []).push(function () { stopTape(old); }); }
+        else { glide([p.out.gain], 1, 0, secs); glide([p.wet.gain], p.wet.gain.value, 0, secs); setTimeout(p.hushCode, secs * 1000 + 200); }
+        later();
       });
     }
-    p.untape = function () { clearTimeout(timer); if (now) let1go(now, 5); asked.slice().forEach(function (n) { if (!now || n !== now.name) { var held = tapes.some(function (x) { return x.name === n && !x.buf; }); if (held) giveBack(n, p); } }); };
+    /* leaving: give up what is still loading; at the very end, stop the recording too */
+    p.untape = function (all) { clearTimeout(timer); if (all) { (p.old || []).forEach(function (f) { f(); }); if (now) stopTape(now); }
+      asked.slice().forEach(function (n) { if ((!now || n !== now.name) && !tapes.some(function (x) { return x.name === n && x.buf; })) drop(n); }); };
+    p.retape = function () { if (now) later(); else if (!asked.length) next(); };
     next();
   }
   /* before Begin only the front sound of a scene has its recording; the others come after Begin */
@@ -159,8 +180,8 @@
     p.every(0, function (t) { chords[i++ % chords.length].forEach(function (f, k) { p.tone(f * (1 + R(-.0012, .0012)), t + k * .5, len * .42, len * .9, vol / (1 + k * .22), { hold: len * .12, wave: wave, lp: 1400, pan: (k % 2 ? .35 : -.35) }); }); return len * R(.52, .7); });
   }
   function build(kind) {
-    var p = newPart(.3), T = { drops: 2.88, rain: 0.4, ocean: 0.88, pad: 2.0, bowls: 1.77, focus: 0.38, stream: 0.63, fire: 0.66, wind: 1.0, chimes: 1.57, piano: 1.99, birds: 1.42, gulls: 5.5, crickets: 2.19, lapping: 0.97 }, f, g;
-    p.lv = p.trim = T[kind] || 1;
+    var p = newPart(.3), T = { drops: 1.82, rain: 0.36, ocean: 0.81, pad: 1.61, bowls: 1.69, focus: 0.48, stream: 0.64, fire: 0.63, wind: 0.81, chimes: 1.87, piano: 1.69, birds: 1.91, gulls: 5.5, crickets: 2.76, lapping: 1.07 }, f, g;
+    p.trim = T[kind] || 1;
     if (kind === 'drops') {
       p.wet.gain.value = .8; holdChord(p, [[98, 146.83, 196], [146.83, 220, 293.66], [110, 164.81, 220]], .034, 15);
       p.every(.6, function (t) { var f0 = pick([392, 440, 493.88, 587.33, 659.25, 783.99]) * R(.997, 1.003), pan = R(-.6, .6);
@@ -247,18 +268,25 @@
       p.tone(f, t, .018, 4.2, .046 * v); p.tone(f * 2, t, .014, 2.4, .012 * v); p.tone(f * 3, t, .012, 1.3, .004 * v);
       if (--left < 0) { left = Math.floor(R(3, 7)); p.tone(r / 2 * pick([1, 1.5]), t + .05, .03, 5, .03 * v); return R(3.2, 5); } return pick([1.1, 1.6, 1.6, 2.2]) * R(.94, 1.08); });
   }
-  function buildInst(tr) { var p = newPart(.55), T = { piano: 3.05, harp: 2.57, flute: 2.99, pad: 2.51, bowl: 3.2 }; p.lv = p.trim = T[tr.inst]; instrument(p, tr.inst, tr.root, 1); return p; }
-  /* what is playing now: a nature mix, plus music when asked for. Swapping always fades the old one out and the new one in. */
-  function together(list, key) { return { key: key, fade: function (v, w, tc) { list.forEach(function (p) { p.fade(v, w, tc); }); }, end: function () { list.forEach(function (p) { p.end(); }); } }; }
-  function swap(next) { if (layer) layer.end(); layer = next; if (next) { pump(); next.fade(1, 0, .85); } }
+  function buildInst(tr) { var p = newPart(.55), T = { piano: 1.89, harp: 2.29, flute: 1.47, pad: 2.01, bowl: 2.81 }; p.trim = T[tr.inst]; instrument(p, tr.inst, tr.root, 1); return p; }
+  /* What is playing now is a list of sounds, each with a share of the mix. Changing the list cross-fades in equal power over XF
+     seconds: new sounds come up, the others go, and a sound that is in both lists simply keeps playing (its level glides). */
+  var XF = 2;
+  function make(id) { var m = id.split(':'), p = m[0] === 'inst' ? buildInst({ inst: m[1], root: +m[2] }) : build(id); p.id = id; return p; }
+  function swap(want, key) {
+    var list = (want || []).map(function (w) { var p = parts.filter(function (x) { return x.id === w[0]; })[0] || make(w[0]); p.stay(); p.lv = p.trim * w[1]; return p; });
+    parts.slice().forEach(function (p) { if (list.indexOf(p) < 0) p.leave(XF); });
+    layer = list.length ? { key: key, list: list } : null; pump(); list.forEach(function (p) { p.to(p.lv, XF); }); state();
+    return list;
+  }
   /* several quick picks: only the last one is played, and what is on keeps playing until then */
-  var pickT; function soon(fn) { clearTimeout(pickT); if (!layer) fn(); else pickT = setTimeout(fn, 280); }
+  var pickT; function soon(fn) { clearTimeout(pickT); if (!layer) fn(); else pickT = setTimeout(fn, 200); }
   var track = -1, trackTimer;
   function playTrack(i) {
     if (!ac) return; i = (i + TRACKS.length) % TRACKS.length; track = i;
-    var tr = TRACKS[i]; sound = 'playlist'; soon(function () { var n = build(tr.nature), m = buildInst(tr); n.lv *= .62; m.lv *= .75; swap(together([n, m], 'track' + i)); });
+    var tr = TRACKS[i]; sound = 'playlist'; soon(function () { swap([[tr.nature, .62], ['inst:' + tr.inst + ':' + tr.root, .75]], 'track' + i); });
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-    document.getElementById('sndbtn').textContent = 'Sound: Playlist';
+    sndText();
     document.getElementById('nowp').textContent = (i + 1) + '. ' + tr.name; playBtn(true);
     document.querySelectorAll('[data-trk]').forEach(function (b) { var on = +b.getAttribute('data-trk') === i; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) centre(b); });
     live.textContent = 'Now playing: ' + tr.name; clearTimeout(trackTimer); trackTimer = setTimeout(function () { playTrack(track + 1); }, 240000);
@@ -279,37 +307,47 @@
   function sceneSound() {
     if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return;
     var sc = SCENES[cur], music = sound === 'scene', key = sc.name + (music ? '+' : ''); if (layer && layer.key === key) return;
-    var list = sc.snd.map(function (k, i) { var p = build(k); p.lv *= i ? .6 : 1; return p; });
-    /* two recordings a scene at most, to spare phones; wind is the first to stay in code */
-    var front = sc.snd.filter(function (k) { return REAL[k]; }).sort(function (a, b) { return (a === 'wind') - (b === 'wind'); }).slice(0, 2); rest = [];
-    front.forEach(function (k, i) { var p = list[sc.snd.indexOf(k)]; if (i && !started) rest.push([p, k]); else real(p, k); });
-    if (music) { var m = SCENE_MUSIC[sc.name], ip = buildInst({ inst: m[0], root: m[1] }); ip.lv *= .55; list.push(ip); }
-    var even = 1 / Math.sqrt(list.reduce(function (s, p) { var r = p.lv / p.trim; return s + r * r; }, 0)); list.forEach(function (p) { p.lv *= even; });
-    swap(together(list, key));
+    var want = sc.snd.map(function (k, i) { return [k, i ? .6 : 1]; }), m = SCENE_MUSIC[sc.name]; if (music) want.push(['inst:' + m[0] + ':' + m[1], .55]);
+    /* gulls call only now and then, so they do not make the others softer */
+    var even = 1 / Math.sqrt(want.reduce(function (s, w) { return s + (w[0] === 'gulls' ? 0 : w[1] * w[1]); }, 0)); want.forEach(function (w) { w[1] *= even; });
+    var list = swap(want, key);
+    /* two new recordings a scene at most, to spare phones; wind is the first to stay in code */
+    rest = []; sc.snd.filter(function (k) { return REAL[k]; }).sort(function (a, b) { return (a === 'wind') - (b === 'wind'); }).slice(0, 2)
+      .forEach(function (k, i) { var p = list[sc.snd.indexOf(k)]; if (i && !started) rest.push([p, k]); else real(p, k); });
   }
+  function sndText() { var nm = SOUNDS.filter(function (x) { return x[0] === sound; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (muted ? 'off' : sound === 'playlist' ? 'Playlist' : nm ? nm[1] : ''); }
   function setSound(kind) {
     sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
-    var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (nm ? nm[1] : '');
+    var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; sndText();
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
     if (track >= 0) live.textContent = 'Sound: ' + (nm ? nm[1] : ''); clearTimeout(trackTimer); track = -1; playBtn(false); document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-    if (!ac) return;
-    soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else if (!layer || layer.key !== kind) { if (kind === 'none') return swap(null); var p = build(kind); real(p, kind); swap(together([p], kind)); } });
+    state(); if (!ac) return;
+    soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else if (!layer || layer.key !== kind) { if (kind === 'none') swap(null); else real(swap([[kind, 1]], kind)[0], kind); } });
   }
   /* Start or wake the sound, from a tap. On the welcome screen it comes in soft: half the volume, faded in over 3 seconds.
      Begin then brings it up to the chosen volume. */
   var SOFT = .5, eased = false;
+  /* Sound off and on (the button on the welcome screen): a 0.4 s fade after the volume, so the sound underneath keeps its place.
+     Picking a sound, playing the mix or moving the volume turns it on again. */
+  var gate = null, gateAt = null, muted = false, quietT;
+  function mute(off) {
+    if (muted === off) return; muted = off; clearTimeout(quietT); sndText(); state();
+    if (gate) gateAt = glide([gate.gain], gateAt ? gateAt() : off ? 1 : 0, off ? 0 : 1, .4);
+    /* the phone's own audio rules come back once the fade has ended */
+    if (off) quietT = setTimeout(function () { session(false); }, 450); else session(sound !== 'none');
+  }
   function startAudio(kind) {
-    if (!AC) return; kind = kind || sound;
-    session(kind !== 'none');
-    ac = ac || new AC(); var waking = ac.state === 'running' ? null : ac.resume();
-    if (!master) { master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); verb = reverb(); var vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(master); }
+    if (!AC) return; if (kind) mute(false); kind = kind || sound;
+    session(kind !== 'none' && !muted);
+    if (!ac) { ac = new AC(); ac.onstatechange = state; } var waking = ac.state === 'running' ? null : ac.resume();
+    if (!master) { master = ac.createGain(); master.gain.value = 0; gate = ac.createGain(); gate.gain.value = muted ? 0 : 1; master.connect(gate); gate.connect(ac.destination); verb = reverb(); var vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(master); }
     var g = master.gain, t = ac.currentTime;
     if (started || !eased) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); if (started) g.setTargetAtTime(vol() * duck, t, .8); else g.linearRampToValueAtTime(vol() * SOFT, t + 3); eased = true; }
     if (kind !== 'playlist' && !layer) setSound(kind);
     if (started) restNow();
-    if (kind === 'none' || !waking) heard(); else if (waking.then) waking.then(heard, function () {});
+    state(); if (waking && waking.then) waking.then(state, function () {});
   }
-  volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol() * duck, ac.currentTime, .15); });
+  volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (muted) mute(false); if (master) master.gain.setTargetAtTime(vol() * duck, ac.currentTime, .15); state(); });
   /* the welcome screen offers the four main sounds (plus the saved one, if it is another); the drawer lists them all */
   var FIRST = 4, savedAt = SOUNDS.map(function (s) { return s[0]; }).indexOf(sound);
-  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s, i) { if (id === 'pick1' && i >= FIRST && i !== savedAt) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; if (id === 'pick1' && i >= FIRST) b.className += ' more'; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });
+  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s, i) { if (id === 'pick1' && i >= FIRST && i !== savedAt) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.innerHTML = id === 'pick1' ? '<span data-t="' + s[1] + '"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>' + s[1] + '</span>' : s[1]; if (id === 'pick1' && i >= FIRST) b.className += ' more'; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });

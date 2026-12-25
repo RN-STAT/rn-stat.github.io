@@ -39,12 +39,13 @@ o=o[:a]+open('bar.html').read()+o[b:]
 sub('<canvas id="sky" aria-hidden="true"></canvas>','<canvas class="sky" id="sky0" aria-hidden="true"></canvas>\n<canvas class="sky" id="sky1" aria-hidden="true"></canvas>')
 # welcome screen (owner's 5 changes): one short line, four sound choices, a quiet Do Not Disturb tip, Back to STAT-RN at the top left
 sub('<main class="veil" id="veil">\n<div class="card">','<main class="veil" id="veil">\n<a href="../" id="back" class="back">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a>\n<div class="card">')
-sub('<p class="lead">Keep this open in another tab or on a second screen while you study. Pick a sound, <span id="howgo">press Begin, and scroll to change the scene.</span></p>','<p class="lead" id="howgo">Pick a sound, click Begin, scroll to change the scene.</p>')
+sub('<p class="lead">Keep this open in another tab or on a second screen while you study. Pick a sound, <span id="howgo">press Begin, and scroll to change the scene.</span></p>','<p class="lead" id="howgo">Pick one sound, click Begin, scroll to change the scene.</p>')
 sub('<p class="phone">On a phone? Turn on Do Not Disturb first, so only calm comes through.</p>','<p class="phone">Turn on Do Not Disturb first, so only calm comes through.</p>')
 sub(' <span id="howbar">Move the mouse or press Esc to see the controls.</span> <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>','</p>')
 sub('Scroll to drift · Esc for controls','Scroll to drift · Any key for controls')
 sub('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"')
-sub('<h1>Your quiet corner</h1>','<h1>Your quiet corner</h1>\n<p class="hear" id="hear">Tap anywhere to hear it</p>')
+sub('<h1>Your quiet corner</h1>','<h1>Your quiet corner</h1>\n<button type="button" class="tfs" id="tfs"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wv" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Tap for sound</span></button>')
+sub('<p class="brand">STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup> · zen room</p>','<p class="brand">Zen Room</p>')
 
 for x,y in [
  (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";font-weight:500;letter-spacing:1px;color:#F8FAFD;text-shadow:0 1px 3px rgba(11,20,34,.85),0 0 14px rgba(11,20,34,.7),0 0 40px rgba(11,20,34,.6);"),

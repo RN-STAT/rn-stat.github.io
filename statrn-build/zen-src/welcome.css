@@ -1,13 +1,26 @@
 /* welcome screen: the live scene shows through a light veil; the words sit on a soft frosted panel so they stay readable on every scene */
 .veil{padding:max(64px,calc(56px + env(safe-area-inset-top))) 16px max(24px,calc(16px + env(safe-area-inset-bottom)));background:linear-gradient(180deg,rgba(11,20,34,.34),rgba(11,20,34,.1) 22%,rgba(11,20,34,.1) 78%,rgba(11,20,34,.3))}
-.card{max-width:600px;gap:16px;padding:30px 36px 24px;box-sizing:border-box;border-radius:28px;background:rgba(11,20,34,.66);border:1px solid rgba(234,240,247,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.lead{font-size:17px;line-height:1.45;color:#D5DEE8}
-.hear{margin:-8px 0 0;color:#D5DEE8}
-#pick1{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-#pick1 .chip{white-space:nowrap}
-.phone{font-size:13px;line-height:1.4;color:#B4C0CE}
-.small{font-size:12.5px;color:#B4C0CE}
-.begin{margin-top:2px}
+/* spacing: each piece carries its own top margin, with the most room above Begin */
+.card{max-width:600px;gap:0;padding:28px 32px 24px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,rgba(11,20,34,.7),rgba(11,20,34,.8));border:1px solid rgba(234,240,247,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lead{margin-top:16px;font-size:17px;line-height:1.45;color:#D5DEE8}
+h1{margin-top:10px}
+/* the sound button: one fixed size for "Tap for sound", "Sound on" and "Sound off", so nothing moves when it changes */
+.tfs{flex:none;width:180px;height:46px;margin:14px 0 0;padding:0;box-sizing:border-box;border-radius:999px;border:1px solid rgba(234,240,247,.45);background:rgba(234,240,247,.1);color:#F4F7FB;font:inherit;font-size:15px;font-weight:600;line-height:1;display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;cursor:pointer;transition:background .3s}
+.tfs:hover{background:rgba(234,240,247,.16)}
+.tfs:focus-visible{outline:3px solid #FFD84D;outline-offset:2px}
+.tfs .no,.tfs.off .wv{display:none}.tfs.off .no{display:inline}
+#pick1{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+#pick1 .chip{white-space:nowrap;padding:0 12px;font-size:14px}
+/* the chosen sound: a check mark, a brighter fill, a 2 px light border and heavier letters. Every choice already keeps the room
+   for that (the hidden ::after line), so no button changes size when the choice moves */
+#pick1 .chip span{display:inline-block;text-align:center}
+#pick1 .chip span::after{content:attr(data-t);display:block;height:0;overflow:hidden;visibility:hidden;font-weight:600;padding-left:20px}
+#pick1 .chip svg{display:none;margin-right:7px;vertical-align:-1px}
+#pick1 .chip[aria-pressed="true"]{background:rgba(234,240,247,.3);border-color:#EAF0F7;box-shadow:inset 0 0 0 1px #EAF0F7;color:#fff;font-weight:600}
+#pick1 .chip[aria-pressed="true"] svg{display:inline}
+.phone{margin-top:14px;font-size:13px;line-height:1.4;color:#B4C0CE}
+.small{margin-top:16px;font-size:12.5px;color:#B4C0CE}
+.begin{margin-top:22px}
 /* Back to STAT-RN: a small quiet link at the top left, with a 44px tap area */
 .back{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;background:rgba(11,20,34,.6);border:1px solid rgba(234,240,247,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#EAF0F7;font-size:14px;text-decoration:none;box-sizing:border-box}
 .back::before{content:'';width:7px;height:7px;margin:0 9px 0 1px;border-left:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg)}
@@ -16,21 +29,23 @@
 .back .srn-d{color:#FF8A9A}
 @media (max-width:700px){
 .veil{padding-left:10px;padding-right:10px}
-.card{width:100%;max-width:440px;gap:14px;padding:24px 10px 18px;border-radius:24px}
+.card{width:100%;max-width:440px;padding:24px 10px 18px;border-radius:24px}
 h1{font-size:clamp(32px,9vw,40px)}
 /* one short line: the size follows the screen width so it fits on one line at 375 and up */
-.lead{font-size:min(15px,3.55vw)}
+.lead{margin:14px -6px 0;font-size:min(14.6px,3.45vw)}
 .phone{font-size:min(13px,3.2vw)}
-.hear{font-size:14px}
 /* four sound choices as a 2 x 2 grid, nothing cut off; a saved fifth choice spans the row */
-#pick1{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:340px}
+#pick1{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:340px}
 #pick1 .chip{min-width:0;padding:0 8px;font-size:14px}
 #pick1 .chip.more{grid-column:1 / -1}
-.begin{min-height:52px}
+.begin{min-height:52px;margin-top:20px}
 }
-@media (max-height:700px) and (max-width:700px){.card{gap:12px;padding-top:20px;padding-bottom:14px}.veil{padding-top:max(60px,calc(56px + env(safe-area-inset-top)))}}
+@media (max-width:350px){#pick1 .chip{padding:0 4px;font-size:13px}#pick1 .chip span::after{padding-left:18px}#pick1 .chip svg{margin-right:5px}}
+@media (max-height:700px) and (max-width:700px){.card{padding-top:20px;padding-bottom:14px}.veil{padding-top:max(60px,calc(56px + env(safe-area-inset-top)))}}
+@media (max-height:600px) and (max-width:700px) and (min-height:481px){.card{padding-top:14px;padding-bottom:10px}h1{margin-top:6px;font-size:30px}.tfs{margin-top:10px;height:44px}.lead,#pick1,.phone{margin-top:10px}.begin{margin-top:14px}.small{margin-top:10px}}
 /* computers in a narrow window: the "click ... scroll" line is a little longer, so it gets a little smaller to stay on one line */
-@media (max-width:700px) and (hover:hover) and (pointer:fine){.lead{font-size:min(15px,3.3vw)}}
-/* phones on their side (short screens): the four sounds in one row and a smaller title, so it still fits with no scrolling */
-@media (max-height:480px){.veil{padding-top:60px;padding-bottom:8px}.card{max-width:600px;gap:8px;padding:12px 20px}h1{font-size:28px}#pick1{display:flex;max-width:none}#pick1 .chip.more{grid-column:auto}.begin{min-height:44px}}
-@media (max-height:340px){.card{gap:6px;padding-top:10px;padding-bottom:10px}}
+@media (max-width:700px) and (hover:hover) and (pointer:fine){.lead{font-size:min(14.6px,3.2vw)}}
+/* phones on their side (short screens): the sounds in one row, a smaller title and closer spacing, so it still fits with no scrolling */
+@media (max-height:480px){.veil{padding-top:60px;padding-bottom:8px}.card{max-width:600px;padding:12px 16px 10px}h1{margin-top:4px;font-size:28px}.tfs{height:44px;margin-top:8px}.lead{margin-top:8px}#pick1{margin-top:10px;display:flex;max-width:none}#pick1 .chip.more{grid-column:auto}.begin{min-height:44px;margin-top:14px}#pick1 .chip{padding:0 12px}.small{margin-top:6px}
+.card:has(.more){max-width:none;width:auto}.card:has(.more) #pick1{flex-wrap:nowrap;gap:6px}#pick1:has(.more) .chip{padding:0 6px;font-size:13px}#pick1:has(.more) .chip span::after{padding-left:18px}#pick1:has(.more) .chip svg{margin-right:5px}}
+@media (max-height:350px){.card{padding-top:10px;padding-bottom:8px}.card .brand{display:none}h1{margin-top:0}}

@@ -1,20 +1,31 @@
-  /* "Tap anywhere to hear it" goes once the sound is on (or when there is nothing to hear) */
-  function heard() { var h = document.getElementById('hear'); if (!h || h.classList.contains('gone')) return; h.classList.add('gone'); h.setAttribute('aria-hidden', 'true'); }
-  if (!AC || sound === 'none') heard();
+  /* The sound button on the welcome screen always says what is true: "Tap for sound" until there has been sound, then
+     "Sound on" or "Sound off". Its size never changes. */
+  var tfs = document.getElementById('tfs'), touchy = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches), heard = false;
+  function playing() { return !!(ac && ac.state === 'running' && layer && !muted && +volEl.value); }
+  function state() {
+    var on = playing(), t; if (on) heard = true; t = on ? 'Sound on' : heard ? 'Sound off' : (touchy ? 'Tap' : 'Click') + ' for sound';
+    if (tfs.lastChild.textContent === t) return; tfs.lastChild.textContent = t; tfs.classList.toggle('off', t === 'Sound off');
+    if (document.activeElement === tfs) live.textContent = t;
+  }
+  if (!AC) tfs.style.display = 'none'; state();
+  tfs.addEventListener('click', function () {
+    if (playing()) { mute(true); return; }
+    if (!+volEl.value) { volEl.value = 55; try { localStorage.setItem('statrn-zen-vol', '55'); } catch (e) {} eased = false; }
+    var k = sound === 'none' ? mine ? 'scenenat' : 'scene' : sound; startAudio(k); if (sound !== k) setSound(k);
+  });
   /* Start the sound as the Zen Room opens, where the browser allows it */
-  if (AC) { try { var probe = new AC(); if (probe.state === 'running') { ac = probe; startAudio(); } else { probe.close && probe.close(); } } catch (e) {} }
+  if (AC) { try { var probe = new AC(); if (probe.state === 'running') { ac = probe; ac.onstatechange = state; startAudio(); } else { probe.close && probe.close(); } } catch (e) {} }
 
   /* ---------- The calm fade ---------- */
   if (!layer) setSound(sound);
   function showSaved() { var b = document.querySelector('#pick1 [aria-pressed="true"]'); if (b && !started) centre(b, true); }
   showSaved(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(showSaved);
-  var veil = document.getElementById('veil'), hint = document.getElementById('hint'), touchy = false, tipped = false;
+  var veil = document.getElementById('veil'), hint = document.getElementById('hint'), tipped = false;
   function tip() { tipped = true; hint.classList.add('show'); setTimeout(function () { hint.classList.remove('show'); }, 6500); }
-  if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) {
-    touchy = true;
+  if (touchy) {
     hint.textContent = 'Swipe up or down to drift · Tap the arrow for controls';
-    document.getElementById('howgo').textContent = 'Pick a sound, tap Begin, swipe to change the scene.';
-  } else document.getElementById('hear').textContent = 'Click anywhere to hear it';
+    document.getElementById('howgo').textContent = 'Pick one sound, tap Begin, swipe to change the scene.';
+  }
   /* browsers keep a page quiet until it is tapped: the first tap anywhere on the welcome screen starts the sound softly.
      Buttons and links do their own thing (a sound chip plays its sound, Begin begins). */
   function firstTap(e) { if (started || sound === 'none' || (ac && ac.state === 'running' && layer) || (e.target.closest && e.target.closest('a, button, input'))) return; startAudio(); }
@@ -109,7 +120,7 @@
     if (!v) { say(/spotify\.link\//i.test(spIn.value) ? 'Short spotify.link links do not work here. Open the link, then in Spotify tap Share, then Copy link, and paste the open.spotify.com link.' : spIn.value.trim() ? 'That is not a Spotify playlist, album or track link. In Spotify, tap Share, then Copy link, and paste it here.' : 'Paste a Spotify playlist or album link first.', true); spIn.focus({ preventScroll: true }); return; }
     spLink = v; spIn.value = v; mine = true; keep();
     /* their music takes the place of ours: the STAT-RN mix stops, and Zen sound keeps only the nature sounds */
-    if (track >= 0) stopTrack(); if (MUSICAL[sound]) setSound('scenenat'); session(!!layer || sound !== 'none');
+    if (track >= 0) stopTrack(); if (MUSICAL[sound]) setSound('scenenat'); session(!muted && (!!layer || sound !== 'none'));
     showOwn(); player(); say('Saved on this device. Zen sound is now nature only. Press play in the Spotify player.');
   }
   function leaveOwn() { if (!mine) return; mine = false; keep(); showOwn(); say(''); }

@@ -29,10 +29,9 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 |---|---|
 | `tools/scene.js` | Draw one scene at chosen sizes and times. |
 | `tools/pics.js` | Photograph all 12 scenes (make a `snap` folder first). |
-| `tools/sw.js work 200` | Fast scene switching: blanks, slow frames, leftover sounds. |
-| `tools/rec.js`, `tools/ana.py` | Record sounds without speakers and measure them. |
-| `tools/calib.py 1` | Re-balance loudness after changing a sound. |
-| `tools/reclevel.py` | Match the recordings' loudness to the code sounds after changing a file in `zen/snd/`; then run `assemble.py`. |
+| `tools/sw.js work 200` | Fast scene switching: blanks, slow frames, leftover sounds. `HTML=<file>` runs another copy of the page (the live one) under the same conditions. |
+| `tools/rec.js`, `tools/ana.py` | Record sounds without speakers and measure them. `rec.js` plays the real recordings too, and can play a small script (`x:` jobs) to record a sound change. |
+| `tools/levels.py`, `tools/levels.py fix` | Measure the loudness of every sound, scene and track as it leaves the page; `fix` re-balances the code sounds (`T`) and the recordings (`TAPE_LV`) in `audio.js` and rebuilds. Run it after changing a sound or a file in `zen/snd/`. |
 | `tools/film.js` | Film the 90 second tour, frames and sound. |
 | `tools/todo.js [pics]` | Tests the owner's to-do list, the welcome screen and the breathing guide (below; 164 checks). With `pics`, saves phone and computer pictures to `preview/zen-todo/` and `preview/zen-breathe/` (not committed). |
 | `tools/adv.js` | The independent checker's hard tests of the same round: rapid taps, chips then Begin, Begin with no tap, own Spotify and STAT-RN mix back and forth, odd links, reduced motion, the old features, focus rings, direct-visit errors. |
@@ -70,7 +69,16 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 - Real recordings (`statrn-site/zen/snd/*.m4a`, loop points in `loops.json`, put into the page by `assemble.py`). The code sound starts at once and the recording fades in over it in 2 s once decoded, inside the same fader, so volume, scene fades, the breathing dip and Spotify mode work as before. If a file is missing, blocked or cannot be decoded, the code sound stays.
   - Fetched only when picked: nothing at page load where sound needs a tap (a browser that allows sound without a tap starts the chosen one), only the front sound before Begin. At most 3 decoded recordings in memory and 2 per scene (wind is the first to stay in code).
   - Dawn birds start on a different recording each visit and turn over every 4.5 minutes with an 8 s cross-fade. `rain-birds` plays for "Soft rain" between 5 and 10 am on every other visit. Water drops, slow piano, focus noise, gulls and the six music tracks (their nature sound too) stay in code.
-  - After changing a file: `python3 tools/reclevel.py`, `python3 assemble.py`, `node tools/todo.js real` (section 10 only). `todo.js` has about 200 checks now; section 9's fake clock sometimes runs 80 times slower in headless Chromium (the old page does it too): stop it and run it again. To publish, `/zen/index.html` and all of `/zen/snd/*.m4a` go together.
+  - After changing a file: `python3 tools/levels.py fix`, `node tools/todo.js real` (sections 10 and 11 only). `todo.js` has about 200 checks now; section 9's fake clock sometimes runs 80 times slower in headless Chromium (the old page does it too): stop it and run it again. To publish, `/zen/index.html` and all of `/zen/snd/*.m4a` go together.
+
+- Welcome card, smooth sound and even levels (owner approved the picture `preview/zen-card/`, "Build it like the picture"). Built and tested, NOT live.
+  - Card: eyebrow "ZEN ROOM"; a real button `#tfs` under the title ("Tap for sound", "Click for sound" on computers, then "Sound on" / "Sound off") in place of the "Tap anywhere to hear it" line. Its size is fixed. The first tap anywhere still starts the sound. `state()` in `ui.js` works out the words from what is really playing (context running, a sound chosen, not muted, volume above 0), so a browser that allows sound without a tap shows "Sound on". "Sound off" is a 0.4 s fade on its own level (`gate`, after `master`), so the sound underneath keeps its place; it stays off through Begin (the drawer says "Sound: off") until a sound is picked, the mix is played or the volume is moved. It also gives the iPhone audio session back.
+  - "Pick one sound, ..."; the chosen sound has a check mark, .3 fill, 2 px light border and semibold letters, and every choice keeps room for them (a hidden `::after` line), so nothing resizes. "Scene + music" is now "Nature + music" (the saved value is still `scene`). Card tint is a navy gradient, .70 to .80.
+  - Sound changes: `swap()` takes a list of sounds with shares. New ones come up and old ones go in a 2 s equal-power cross-fade (`glide()`); a sound that is in both lists keeps playing. A fading sound that is picked again is picked up, not restarted. With a scene change it starts 0.4 s into the 2.8 s dissolve (`soundSoon()` in `painter.js`), so quick swipes only reach the last scene's sound. The recording takes over from the code sound in equal power too, and starts at once if it is already in memory. A scene can keep a third recording if it was already playing (still 3 in memory at most).
+  - Data saver (`navigator.connection.saveData`) or reduced data: no recording is fetched, the code sounds play.
+  - Levels: judged on the audible part (loudest 30% of 0.4 s blocks), between LUFS and dBA weighting. At volume 55, in LUFS: the 12 single sounds -38.2 to -35.0 (they were 9 dB apart), the 12 scenes with and without music -38.4 to -35.0, the 6 tracks -37.8 to -34.6; in dBA, which hears deep hums softly, the spread is about 6 dB. Loudest peak at full volume -8.6 dBFS (fireplace), so nothing clips. The old recording levels were 3 dB off for mono files (ffmpeg makes them softer, a browser does not); fixed.
+  - Text contrast on the card: lowest 4.62:1 (the chosen sound, jungle beach at 1280x800) on all 12 scenes at 390x664, 375x667, 667x375 and 1280x800. Scene changes: worst frame 17 ms, no blank or dim frames, the same as the live page under the same conditions; filmed fast swipes show no flash.
+  - Tests: `todo.js` sections 1, 4, 8 (card) and 11 (sound changes).
 
 ## Still to do
 
@@ -79,7 +87,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 
 The owner no longer wants a preview video.
 
-Left as they are (small): some orange reflections in sunset shore can look cut at the ends, golden water rings fade out abruptly at the sides, rain is louder than the fireplace on phone speakers.
+Left as they are (small): some orange reflections in sunset shore can look cut at the ends, golden water rings fade out abruptly at the sides, deep sounds (fireplace, wind, focus noise) are softer than rain on phone speakers.
 
 ## Not tested
 

@@ -87,7 +87,7 @@
   function settle() {
     if (fading) return; var F = layers[front], B = layers[1 - front], want = keyOf(cur);
     if (F.has === want) { if (!B.asked) { var n = (cur + way + SCENES.length) % SCENES.length; if (B.has !== keyOf(n)) load(B, n); } return; }
-    if (B.has === want) { B.send({ show: 1 }); mix = 0; fading = true; fadeLast = performance.now(); requestAnimationFrame(step); return; }
+    if (B.has === want) { B.send({ show: 1 }); soundSoon(); mix = 0; fading = true; fadeLast = performance.now(); requestAnimationFrame(step); return; }
     load(B, cur);
   }
   function step(now) {
@@ -105,8 +105,11 @@
     sname.textContent = label(SCENES[cur]); sname.classList.add('show'); live.textContent = 'Scene: ' + label(SCENES[cur]);
     clearTimeout(nameT); nameT = setTimeout(function () { sname.classList.remove('show'); }, 3200);
     try { localStorage.setItem('statrn-zen-view', SCENES[cur].name); } catch (e) {}
-    settle(); clearTimeout(soundT); soundT = setTimeout(sceneSound, 650);
+    clearTimeout(soundT); settle();
   }
+  /* the sound changes with the picture: its 2 s cross-fade sits in the middle of the 2.8 s dissolve. During quick swipes only the
+     last scene gets that far. */
+  function soundSoon() { clearTimeout(soundT); soundT = setTimeout(sceneSound, 400); }
   layers = [makeLayer(0), makeLayer(1)]; measure();
   var sizeT; addEventListener('resize', function () { clearTimeout(sizeT); sizeT = setTimeout(function () { var a = keyOf(0); measure(); if (keyOf(0) !== a) settle(); }, 250); });
   /* the first scene fades up from the page colour */
