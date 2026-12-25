@@ -150,7 +150,7 @@ const bar = (l, r) => `<div style="width:100%;font-family:Arial,Helvetica,sans-s
     for (const u of mine) {
       try {
         await p.goto(BASE + u, { waitUntil: 'load' }); await p.waitForTimeout(200);
-        const meta = await p.evaluate(() => { const a = [...document.querySelectorAll('.ch-files a[href$=".pdf"]')].find((x) => /worksheet/i.test(x.textContent)); const id = (window.DC_PAGE && window.DC_PAGE.identity) || {}; return { href: a ? new URL(a.href).pathname : '', course: id['statrn-course'] || '', chapter: id['statrn-chapter'] || '', tabs: [...document.querySelectorAll('.sec-tabs button')].map((x) => x.textContent.trim()) }; });
+        const meta = await p.evaluate(() => { const a = [...document.querySelectorAll('.ch-files a[href*=".pdf"]')].find((x) => /worksheet/i.test(x.textContent)); const id = (window.DC_PAGE && window.DC_PAGE.identity) || {}; return { href: a ? new URL(a.href).pathname : '', course: id['statrn-course'] || '', chapter: id['statrn-chapter'] || '', tabs: [...document.querySelectorAll('.sec-tabs button')].map((x) => x.textContent.trim()) }; });
         if (!meta.href) throw new Error('no worksheet link');
         const rel = decodeURIComponent(meta.href).replace(/^\//, '');
         const ent = (QB[meta.course] || []).find((x) => x.num === meta.chapter);

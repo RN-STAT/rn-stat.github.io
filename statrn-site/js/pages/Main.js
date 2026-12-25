@@ -1,7 +1,24 @@
 /* Main page logic, from design/Main.dc.html */
 DC.define('Main', class Component extends DCLogic {
+  /* The first draw replaces the page as sent. On a slow phone the student may already be at the question
+     by then, so note where it is and put it back in the same place, with focus on its heading. */
+  componentDidMount() {
+    const was = this.dqWas, h = document.getElementById('question-of-the-day');
+    if (!was || !h) return;
+    if (was.focus) h.focus({ preventScroll: true });
+    const nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    if (nav && nav.type !== 'navigate') return; /* reload and Back: the browser restores the place itself */
+    if (was.focus && was.top > 141) { /* still on its way there: finish, and again once the smooth scroll has stopped */
+      const go = () => h.scrollIntoView({ behavior: 'instant' });
+      go(); requestAnimationFrame(() => requestAnimationFrame(go));
+    } else if (was.top < window.innerHeight / 2) window.scrollBy({ top: h.getBoundingClientRect().top - was.top, behavior: 'instant' });
+  }
   renderVals() {
     const st = this.state || {};
+    if (this.dqWas === undefined) {
+      const h = document.getElementById('question-of-the-day');
+      this.dqWas = h && h.getBoundingClientRect ? { top: h.getBoundingClientRect().top, focus: document.activeElement === h } : null;
+    }
     const open = !!st.coursesOpen;
     const hero = !!st.heroDone;
     const cta = !!st.ctaDone;
@@ -47,9 +64,11 @@ DC.define('Main', class Component extends DCLogic {
     const dHasLast = !!(dChap && /Anatomy|Patho|Pharm|Pediatric|^OB|^Med-Surg I$/.test(dCourse));
     const dStudied = Object.keys(dProg).length;
     const dDays = (() => { if (!dPrep.date) return null; const t = new Date(dPrep.date + 'T00:00:00'); const n0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()); return Math.round((t - n0) / 86400000); })();
-    const dashOn = dHasLast || dStudied > 0 || Object.keys(dqLog).length > 0 || dMissed.length > 0 || !!dPrep.date;
+    /* The cards sit above the question of the day. Whether they show is settled when the page opens,
+       so a first answer never pushes the question down; they appear on the next visit. */
+    if (this.dashOn === undefined) this.dashOn = dHasLast || dStudied > 0 || Object.keys(dqLog).length > 0 || dMissed.length > 0 || !!dPrep.date;
     return {
-      dashOn,
+      dashOn: this.dashOn,
       dashHasLast: dHasLast,
       dashLastHref: dPage,
       dashLastGo: () => {},

@@ -128,7 +128,7 @@ const bar = (l, r) => `<div style="width:100%;font-family:Arial,Helvetica,sans-s
       try {
         await p.emulateMedia({ media: 'screen' });
         await p.goto(BASE + u, { waitUntil: 'load' }); await p.waitForTimeout(250);
-        const meta = await p.evaluate(() => { const a = [...document.querySelectorAll('.ch-files a[href$=".pdf"]')].find((x) => /notes/i.test(x.textContent)); const id = (window.DC_PAGE && window.DC_PAGE.identity) || {}; return { href: a ? new URL(a.href).pathname : '', course: id['statrn-course'] || '', chapter: id['statrn-chapter'] || '' }; });
+        const meta = await p.evaluate(() => { const a = [...document.querySelectorAll('.ch-files a[href*=".pdf"]')].find((x) => /notes/i.test(x.textContent)); const id = (window.DC_PAGE && window.DC_PAGE.identity) || {}; return { href: a ? new URL(a.href).pathname : '', course: id['statrn-course'] || '', chapter: id['statrn-chapter'] || '' }; });
         if (!meta.href) throw new Error('no notes link');
         const rel = decodeURIComponent(meta.href).replace(/^\//, '');
         const html = await collect(p);

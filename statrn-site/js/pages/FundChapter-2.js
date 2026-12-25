@@ -99,9 +99,9 @@ DC.define('FundChapter', class Component extends DCLogic {
       },
       "Fundamentals|Chapter 8": {
         notebook: true,
-        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%208%20Notes.pdf',
+        pdf: '../../files/fundamentals/notes/STAT-RN%20Fundamentals%20Chapter%208%20Notes.pdf?v=38bb657b45',
         sprite: '',
-        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%208%20Slides.pptx',
+        pptx: '../../files/fundamentals/slides/STAT-RN%20Fundamentals%20Chapter%208%20Slides.pptx?v=c7be4a7f7c',
         slides: [],
         sections: [],
         trap: '',
@@ -167,7 +167,7 @@ DC.define('FundChapter', class Component extends DCLogic {
     const FNAME = "Fundamentals " + cur.num;
     const note = NOTES[key];
     const abs = (u) => { if (!u) return ''; try { return new URL(u, window.location.href).href; } catch (e) { return u; } };
-    const WS = {"FUN Ch. 1": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%201%20Worksheet.pdf", "FUN Ch. 2": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%202%20Worksheet.pdf", "FUN Ch. 3": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%203%20Worksheet.pdf", "FUN Ch. 4": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%204%20Worksheet.pdf", "FUN Ch. 5": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%205%20Worksheet.pdf", "FUN Ch. 6": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%206%20Worksheet.pdf", "FUN Ch. 7": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%207%20Worksheet.pdf", "FUN Ch. 8": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%208%20Worksheet.pdf", "FUN Ch. 9": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%209%20Worksheet.pdf", "FUN Ch. 10": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2010%20Worksheet.pdf", "FUN Ch. 11": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2011%20Worksheet.pdf", "FUN Ch. 12": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2012%20Worksheet.pdf"};
+    const WS = {"FUN Ch. 1": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%201%20Worksheet.pdf", "FUN Ch. 2": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%202%20Worksheet.pdf", "FUN Ch. 3": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%203%20Worksheet.pdf", "FUN Ch. 4": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%204%20Worksheet.pdf", "FUN Ch. 5": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%205%20Worksheet.pdf", "FUN Ch. 6": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%206%20Worksheet.pdf", "FUN Ch. 7": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%207%20Worksheet.pdf", "FUN Ch. 8": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%208%20Worksheet.pdf?v=f7a05803de", "FUN Ch. 9": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%209%20Worksheet.pdf", "FUN Ch. 10": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2010%20Worksheet.pdf", "FUN Ch. 11": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2011%20Worksheet.pdf", "FUN Ch. 12": "../../files/fundamentals/worksheets/STAT-RN%20Fundamentals%20Chapter%2012%20Worksheet.pdf"};
     const saveFile = (url, filename) => async (e) => {
       if (e && e.preventDefault) e.preventDefault();
       if (!url) return;
