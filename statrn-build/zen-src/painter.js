@@ -29,33 +29,22 @@
     };
   }
   var SCENES = [
-    { name: 'sea cliff', label: 'Clear breath sounds', snd: ['ocean', 'gulls', 'wind'] },
-    { name: 'shoreline bench', label: 'Bench break, finally', snd: ['lapping', 'gulls', 'wind'] },
     { name: 'moonrise meadow', label: 'Moonrise after the NCLEX', snd: ['crickets', 'wind'] },
-    { name: 'flower hills', label: 'Full bloom, full pass', snd: ['wind', 'birds'] },
-    { name: 'jungle beach', label: 'Charted and off to the beach', snd: ['ocean', 'birds', 'wind'] },
     { name: 'golden water', label: 'Golden hour, vitals stable', snd: ['lapping', 'drops'] },
     { name: 'sunset shore', label: 'Clocked out at the shore', snd: ['ocean', 'gulls'] },
-    { name: 'red wall and cat', label: 'The unit cat on break', snd: ['ocean', 'gulls', 'wind'] },
-    { name: 'white house', label: 'Home after a 12', snd: ['birds', 'wind', 'ocean'] },
-    { name: 'stone house by the sea', label: 'Quiet as a 3 a.m. unit', snd: ['lapping', 'crickets', 'wind'] },
     { name: 'northern lights', label: 'Northern lights, no alarms', snd: ['wind', 'lapping'] },
     { name: 'fireplace', label: 'Warm blankets, no call lights', snd: ['fire'] }
   ];
   var cur = 0, way = 1, sname = document.getElementById('sname'), live = document.getElementById('live'), nameT, soundT;
   try {
-    var saved = localStorage.getItem('statrn-zen-view'), old = +localStorage.getItem('statrn-zen-scene');
-    SCENES.forEach(function (s, i) { if (s.name === saved) cur = i; });
-    /* scene numbers saved before the list was cut to 12 */
-    if (!saved && old >= 1 && old <= 10) cur = old - 1; else if (!saved && old === 16) cur = 10;
-    /* first visit: open on a scene that fits the time of day on the student's own device */
-    else if (!saved) cur = firstByClock(new Date().getHours());
+    var saved = localStorage.getItem('statrn-zen-view'), at = -1;
+    SCENES.forEach(function (s, i) { if (s.name === saved) at = i; });
+    /* first visit, or the saved scene is no longer here: open on one that fits the time of day on the student's own device */
+    cur = at >= 0 ? at : firstByClock(new Date().getHours());
   } catch (e) { cur = firstByClock(new Date().getHours()); }
   function firstByClock(h) {
-    var pick = h >= 5 && h < 11 ? [1, 3, 0]   /* morning: bench, flower hills, sea cliff */
-      : h >= 11 && h < 16 ? [4, 7, 0]         /* afternoon: beach, unit cat, sea cliff */
-      : h >= 16 && h < 20 ? [5, 6, 8]         /* evening: golden hour, sunset shore, home after a 12 */
-      : [2, 9, 10, 11];                        /* night: moonrise, 3 a.m. house, northern lights, fireplace */
+    var pick = h >= 5 && h < 20 ? ['golden water', 'sunset shore'] : ['moonrise meadow', 'northern lights', 'fireplace'];
+    pick = pick.map(function (n) { return SCENES.map(function (s) { return s.name; }).indexOf(n); });
     return pick[Math.floor(Math.random() * pick.length)];
   }
 

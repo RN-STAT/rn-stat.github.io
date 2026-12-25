@@ -814,8 +814,8 @@ function headerGame(t) {
    and no autoplay: js/zen-screen.js plays it only while it is on screen (never under reduced motion or Data Saver).
    Styles for it and for the hero Postcard button go in the home page head (ZEN_CSS), not in the shared site.css. */
 const ZEN_CARD = '<section aria-labelledby="zs-h" class="hp-wrap"><a class="zs-card" href="/zen/" aria-labelledby="zs-h zs-d"><div class="zs-m">'
-  + '<img src="/files/zen/zen-room-poster.jpg" srcset="/files/zen/zen-room-poster-768.jpg 768w, /files/zen/zen-room-poster.jpg 1280w" sizes="(min-width: 901px) 660px, calc(100vw - 56px)" alt="" width="1280" height="720" loading="lazy" decoding="async">'
-  + '<video class="zs-v" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="/files/zen/zen-room-loop.webm" type="video/webm"><source src="/files/zen/zen-room-loop.mp4" type="video/mp4"></video></div>'
+  + '<img src="/files/zen/zen-card-poster.jpg" srcset="/files/zen/zen-card-poster-768.jpg 768w, /files/zen/zen-card-poster.jpg 1280w" sizes="(min-width: 901px) 660px, calc(100vw - 56px)" alt="" width="1280" height="720" loading="lazy" decoding="async">'
+  + '<video class="zs-v" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="/files/zen/zen-card-loop.webm" type="video/webm"><source src="/files/zen/zen-card-loop.mp4" type="video/mp4"></video></div>'
   + '<div class="zs-tx"><h2 id="zs-h" class="zs-h">Zen Room<svg width="20" height="15" viewBox="0 0 16 12" aria-hidden="true" focusable="false" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M2 5v2M5.5 3v6M12.5 4v4" stroke="#F6EEDC"/><path d="M9 1v10" stroke="#FF5A6E"/></svg></h2>'
   + '<p id="zs-d" class="zs-d">Slow painted scenes and soft sounds for studying. <span>Free, no sign-up.</span><span class="zn-t"> (opens in a new tab)</span></p><span class="zs-go" aria-hidden="true">Open the Zen Room <span>→</span></span></div></a></section>\n';
 const ZEN_CSS = '<style>'

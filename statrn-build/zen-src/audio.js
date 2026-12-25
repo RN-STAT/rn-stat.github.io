@@ -300,9 +300,7 @@
   var duck = 1;
   /* Soft music under each scene's nature sound (like a calm study album); nature stays in front */
   var SCENE_MUSIC = {
-    'sea cliff': ['pad', 220], 'shoreline bench': ['piano', 261.63], 'moonrise meadow': ['harp', 246.94], 'flower hills': ['flute', 293.66], 'jungle beach': ['harp', 293.66],
-    'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'red wall and cat': ['piano', 293.66], 'white house': ['flute', 329.63], 'stone house by the sea': ['pad', 220],
-    'northern lights': ['pad', 246.94], 'fireplace': ['piano', 220]
+    'moonrise meadow': ['harp', 246.94], 'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'northern lights': ['pad', 246.94], 'fireplace': ['piano', 220]
   };
   function sceneSound() {
     if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return;

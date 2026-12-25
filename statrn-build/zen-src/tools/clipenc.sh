@@ -1,7 +1,7 @@
 #!/bin/bash
 # Home page Zen clips, step 3 of 3: encode a cliploop.py frame folder.
 # Used: phone window 320x320 5 s: clipenc.sh <dir> zw-<scene> 30 33 24 (moonrise meadow mp4 at crf 26 to stay under 150 KB)
-#       computer card 1280x720 12 s: clipenc.sh <dir> zen-room-loop 30 41 27 80, then the 768 poster from frame 0
+#       computer card 1280x720 12 s: clipenc.sh <dir> zen-card-loop 30 41 27 80, then the 768 poster from frame 0
 set -e; D=$1; O=$2; R=$3; V=$4; X=$5; Q=${6:-82}
 ffmpeg -v error -y -framerate $R -i $D/%05d.png -c:v libvpx-vp9 -pix_fmt yuv420p -crf $V -b:v 0 -deadline good -cpu-used 1 -row-mt 1 -g 600 -pass 1 -passlogfile $O.log -an -f null /dev/null
 ffmpeg -v error -y -framerate $R -i $D/%05d.png -c:v libvpx-vp9 -pix_fmt yuv420p -crf $V -b:v 0 -deadline good -cpu-used 1 -row-mt 1 -g 600 -pass 2 -passlogfile $O.log -an $O.webm

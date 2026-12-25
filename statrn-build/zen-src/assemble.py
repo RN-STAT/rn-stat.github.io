@@ -9,7 +9,7 @@ o=subprocess.check_output(['git','-C',ROOT,'show','9d95b4a:statrn-site/zen/index
 def sub(a,b,n=1):
     global o
     assert o.count(a)>=1,a[:80]; o=o.replace(a,b) if n==0 else o.replace(a,b,n)
-order="sea_cliff shoreline_bench moonrise_meadow flower_hills jungle_beach golden_water sunset_shore red_wall_and_cat white_house stone_house_by_the_sea aurora fireplace".split()
+order="moonrise_meadow golden_water sunset_shore aurora fireplace".split()
 import os
 sc=[]
 for f in order:
@@ -33,7 +33,7 @@ loops={k:{'start':round(v['start'],5),'end':round(v['end'],5)} for k,v in loops.
 audio=open('audio.js').read(); assert audio.count('/*LOOPS*/{}')==1
 audio=audio.replace('/*LOOPS*/{}',json.dumps(loops,separators=(',',':')))
 o=o[:i]+top+paint+'\n'+audio+'\n'+open('ui.js').read()+'\n'+open('breathe.js').read()+o[j:]
-sub('24 slow scenes','12 slow scenes')
+sub('24 slow scenes','slow painted scenes')
 # the site stylesheet's version is the start of its md5, so browsers always get the current file
 import hashlib
 o,_n=re.subn(r'site\.css\?v=[0-9a-f]{10}','site.css?v='+hashlib.md5(open(ROOT+'/statrn-site/css/site.css','rb').read()).hexdigest()[:10],o)
