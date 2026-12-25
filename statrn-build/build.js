@@ -256,9 +256,13 @@ function toTemplate(body) {
     .replace(/<dc-import\b/g, '<template data-sc="import"').replace(/<\/dc-import>/g, '</template>')
     .replace(/ hint-placeholder-(val|count)="[^"]*"/g, '').replace(/ hint-size="[^"]*"/g, '');
 }
-/* "downloads" capability -> plain download links */
+/* File links. PDFs open in a new tab to read or print (no download attribute); PowerPoint files download. */
 function plainDownloads(t) {
   return t.replace(/<a ([^>]*?)onClick="\{\{[\w.]*[sS]ave\w*\}\}"([^>]*)>/g, (m, a, b) => {
+    if (!/onClick="\{\{[\w.]*savePptx\}\}"/.test(m)) {
+      if (!/ target="_blank" rel="noopener"/.test(m) || !/ aria-label="/.test(m)) throw new Error('PDF link needs target, rel and an aria-label: ' + m.slice(0, 120));
+      return '<a ' + (a + b).trim() + '>';
+    }
     const attrs = (a + b).replace(/ ?target="_blank"/, '').replace(/ ?rel="noopener"/, '');
     return '<a ' + attrs.trim() + ' download>';
   });
@@ -1106,7 +1110,7 @@ function main() {
     'Free 1-minute nursing animations for every course: how each body organ works, NCLEX favorite diseases like DKA, shock, stroke and sepsis, and key drug classes, each with a test trap.', { extraBody: NGN_LINKS }));
   copyDir(path.join(HERE, 'static', 'pathopharm', 'media'), path.join(OUT, 'pathopharm', 'media'));
   writePage(page('Downloads', 'downloads/', 'Downloads | Free nursing notes PDFs, slides and worksheets | STAT-RN',
-    'Download free STAT-RN student notes (PDF), instructor slides (PowerPoint) and worksheets for every chapter.', { extraBody: NGN_LINKS }));
+    'Free STAT-RN student notes and worksheets (PDF) to read or print, plus instructor slides (PowerPoint) to download, for every chapter.', { extraBody: NGN_LINKS }));
   writePage(page('StudyTools', 'study-tools/', 'Study tools | Search, exam prep, practice exams and flashcards | STAT-RN',
     'Free nursing study tools: search and glossary, exam prep planner, timed practice exams, weak spots with spaced flashcards, labeling drills, peds reference and med math.', { extraBody: '<script defer src="/js/backup.js"></script>\n' }));
   writePage(page('PedsDose', 'study-tools/peds-dose/', 'Pediatric mg/kg safe-dose calculator | Peds med math | STAT-RN',
@@ -1126,7 +1130,7 @@ function main() {
     const hubRoot = depthRoot('study-tools/compare/');
     writePage(page('Compare', 'study-tools/compare/', 'Nursing compare tables | DKA vs HHS, SIADH vs DI and more | STAT-RN',
       'Free side-by-side nursing comparison tables for look-alike conditions: DKA vs HHS, SIADH vs DI, left vs right heart failure, previa vs abruption, croup vs epiglottitis and more.',
-      { template: fill(hubRoot, 'Compare tables', 'Side-by-side charts for conditions that look alike on the NCLEX. Each one has the key differences, a test trap and a quick check.', `<div class="cmp-grid">${CMP.map(card).join('')}</div><section style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Printable cheat sheets</h2><p style="margin:0;font-size:15.5px;color:#3A4657">Each table on one page, with a test trap and a quick check. Free to print and share.</p><div class="cmp-links">${CMP.map((c) => `<a href="/files/cheat-sheets/${c.slug}.pdf" download="STAT-RN ${esc(c.a)} vs ${esc(c.b)} cheat sheet.pdf">⤓ ${esc(c.a)} vs ${esc(c.b)}</a>`).join('')}</div></section>`) }));
+      { template: fill(hubRoot, 'Compare tables', 'Side-by-side charts for conditions that look alike on the NCLEX. Each one has the key differences, a test trap and a quick check.', `<div class="cmp-grid">${CMP.map(card).join('')}</div><section style="display:flex;flex-direction:column;gap:10px"><h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Printable cheat sheets (PDF)</h2><p style="margin:0;font-size:15.5px;color:#3A4657">Each table on one page, with a test trap and a quick check. Free to print and share.</p><div class="cmp-links">${CMP.map((c) => `<a href="/files/cheat-sheets/${c.slug}.pdf" target="_blank" rel="noopener" aria-label="${esc(c.a)} vs ${esc(c.b)} (PDF), opens in a new tab">${esc(c.a)} vs ${esc(c.b)}</a>`).join('')}</div></section>`) }));
     for (const c of CMP) {
       const pth = 'study-tools/compare/' + c.slug + '/';
       const thead = `<thead><tr><th scope="col"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Feature</span></th><th scope="col">${esc(c.a)}</th><th scope="col">${esc(c.b)}</th></tr></thead>`;
@@ -1143,7 +1147,7 @@ function main() {
       const faqName = (n) => (/^(Cushing|Addison)|^[A-Z]{2}/.test(n) ? n : n[0].toLowerCase() + n.slice(1)).replace(/\bHF\b/, 'heart failure');
       const faqLd = c.quick ? '<script type="application/ld+json">' + JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: [{ '@type': 'Question', name: `What is the difference between ${faqName(c.a)} and ${faqName(c.b)}?`, acceptedAnswer: { '@type': 'Answer', text: c.quick } }].concat((c.faq || []).map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }))) }).replace(/</g, '\\u003c') + '</script>\n' : '';
       const links = [`<a class="go" href="/${c.ch[0]}/chapter-${String(c.ch[1]).padStart(2, '0')}/">Study it: ${esc(SHORTC[c.ch[0]] || c.course)} Ch. ${c.ch[1]} →</a>`];
-      links.push(`<a href="/files/cheat-sheets/${c.slug}.pdf" download="STAT-RN ${esc(c.a)} vs ${esc(c.b)} cheat sheet.pdf">⤓ Printable cheat sheet (PDF)</a>`);
+      links.push(`<a href="/files/cheat-sheets/${c.slug}.pdf" target="_blank" rel="noopener" aria-label="Printable cheat sheet (PDF), opens in a new tab">Printable cheat sheet (PDF)</a>`);
       if (c.video) links.push(`<a href="/v/${c.video}/">Watch the 1-minute video</a>`);
       if (c.ngn) links.push(`<a href="/study-tools/next-gen/#case-${c.ngn}">Try the case study</a>`);
       const more = `<section class="cmp-more" style="display:flex;flex-direction:column;gap:12px"><h2>More compare tables</h2><div class="cmp-grid">${CMP.filter((x) => x !== c).map(card).join('')}</div></section>`;
@@ -1237,7 +1241,7 @@ function writeWelcome() {
 <img src="../stickers/preview.jpg" alt="The 12 STAT-RN stickers, including the STAT-RN logo, a sleepy lab tube that says 0400 labs pending, ABCs first, a Future RN badge, and a smiling heart that says You've got this" width="1400" height="1610" style="width: 100%; height: auto; border-radius: 12px; border: 1px solid #E1E5EB">
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="../stickers/STAT-RN-sticker-pack.zip" download style="${btn}; background: #C8102E; color: #FFFFFF">Download all stickers (ZIP)</a>
-<a href="../stickers/STAT-RN-sticker-pack-print.pdf" download style="${btn}; background: #0F1B2D; color: #FFFFFF">Printable sheet (PDF)</a>
+<a href="../stickers/STAT-RN-sticker-pack-print.pdf" target="_blank" rel="noopener" aria-label="Open printable sheet (PDF), opens in a new tab" style="${btn}; background: #0F1B2D; color: #FFFFFF">Open printable sheet (PDF)</a>
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6676">The ZIP has a clear-background PNG of each sticker for GoodNotes or Notability. Print the PDF at 100% on letter-size sticker paper. Free for personal use.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">We can't wait to see you grow. Hydrate, chart everything, and remember: ABCs first.</p>
@@ -1626,9 +1630,9 @@ function writeFunctions() {
 }
 
 function writeMeta() {
-  const lines = ['# Notes, slides and worksheets save to the device instead of opening in the browser.'];
+  const lines = ['# Slides (PowerPoint) save to the device. Notes and worksheets (PDF) open in the browser, so their folders get no attachment header.'];
   for (const dir of new Set(Object.values(ASSETS).map((v) => path.dirname(v)))) {
-    if (/\/(notes|slides|worksheets)$/.test(dir) || /^files\/(notes|slides)$/.test(dir)) lines.push('/' + encPath(dir) + '/*', '  Content-Disposition: attachment', '');
+    if (/\/slides$/.test(dir)) lines.push('/' + encPath(dir) + '/*', '  Content-Disposition: attachment', '');
   }
   lines.push('/files/*', '  Cache-Control: public, max-age=604800', '', '/media/*', '  Cache-Control: public, max-age=604800', '',
     ...fs.readdirSync(path.join(HERE, 'static', 'pathopharm', 'media')).filter((f) => f.endsWith('.mp4')).flatMap((f) => ['/pathopharm/media/' + f, '  Content-Type: video/mp4', '  Cache-Control: public, max-age=2592000', '']),

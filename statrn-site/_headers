@@ -1,20 +1,8 @@
-# Notes, slides and worksheets save to the device instead of opening in the browser.
-/files/ap2/notes/*
-  Content-Disposition: attachment
-
-/files/med-surg-2/worksheets/*
-  Content-Disposition: attachment
-
-/files/pediatrics/worksheets/*
-  Content-Disposition: attachment
-
+# Slides (PowerPoint) save to the device. Notes and worksheets (PDF) open in the browser, so their folders get no attachment header.
 /files/ap1/slides/*
   Content-Disposition: attachment
 
 /files/pathophysiology/slides/*
-  Content-Disposition: attachment
-
-/files/pathophysiology/notes/*
   Content-Disposition: attachment
 
 /files/pediatrics/slides/*
@@ -23,43 +11,13 @@
 /files/med-surg-1/slides/*
   Content-Disposition: attachment
 
-/files/med-surg-1/notes/*
-  Content-Disposition: attachment
-
-/files/pathophysiology/worksheets/*
-  Content-Disposition: attachment
-
-/files/pharmacology/worksheets/*
-  Content-Disposition: attachment
-
-/files/fundamentals/notes/*
-  Content-Disposition: attachment
-
 /files/mental-health/slides/*
-  Content-Disposition: attachment
-
-/files/pediatrics/notes/*
-  Content-Disposition: attachment
-
-/files/ap1/notes/*
   Content-Disposition: attachment
 
 /files/critical-care/slides/*
   Content-Disposition: attachment
 
-/files/pharmacology/notes/*
-  Content-Disposition: attachment
-
-/files/ob-maternal-newborn/worksheets/*
-  Content-Disposition: attachment
-
-/files/notes/*
-  Content-Disposition: attachment
-
 /files/med-surg-2/slides/*
-  Content-Disposition: attachment
-
-/files/mental-health/worksheets/*
   Content-Disposition: attachment
 
 /files/pharmacology/slides/*
@@ -68,40 +26,10 @@
 /files/fundamentals/slides/*
   Content-Disposition: attachment
 
-/files/med-surg-2/notes/*
-  Content-Disposition: attachment
-
-/files/mental-health/notes/*
-  Content-Disposition: attachment
-
-/files/ap2/worksheets/*
-  Content-Disposition: attachment
-
-/files/ap1/worksheets/*
-  Content-Disposition: attachment
-
 /files/ob-maternal-newborn/slides/*
   Content-Disposition: attachment
 
 /files/ap2/slides/*
-  Content-Disposition: attachment
-
-/files/ob-maternal-newborn/notes/*
-  Content-Disposition: attachment
-
-/files/critical-care/worksheets/*
-  Content-Disposition: attachment
-
-/files/med-surg-1/worksheets/*
-  Content-Disposition: attachment
-
-/files/critical-care/notes/*
-  Content-Disposition: attachment
-
-/files/fundamentals/worksheets/*
-  Content-Disposition: attachment
-
-/files/other/worksheets/*
   Content-Disposition: attachment
 
 /files/*

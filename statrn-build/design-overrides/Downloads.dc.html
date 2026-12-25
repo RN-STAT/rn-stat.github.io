@@ -31,9 +31,9 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 <span aria-hidden="true">/</span>
 <span aria-current="page" style="color: #0F1B2D; font-weight: 600">Downloads</span>
 </nav>
-<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">Free to download</p>
+<p style="margin: 8px 0 0; font-size: 14px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #B3192E">Free to use and print</p>
 <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(34px, 3.89vw, 56px); line-height: 1.05; letter-spacing: -1.5px">Downloads</h1>
-<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A4657; max-width: 640px">Student notes (PDF) and instructor slides (PowerPoint) for every chapter. Tap a button to save the file to your computer or phone. Perfect for the clinical-site parking lot with zero bars.</p>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; color: #3A4657; max-width: 640px">Student notes and worksheets (PDF) open in a new tab, ready to read, print or save. Instructor slides (PowerPoint) download to your computer or phone. Save a copy for the clinical-site parking lot with zero bars.</p>
 <sc-if value="{{hasDlMsg}}" hint-placeholder-val="{{ false }}">
 <p role="status" style="margin: 0; font-size: 15px; font-weight: 600; color: #1F7A4D">{{dlMsg}}</p>
 </sc-if>
@@ -52,9 +52,9 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 <a href="{{f.href}}" onClick="{{f.open}}" style="font-size: 16px; line-height: 1.4; text-decoration: none"><strong style="font-weight: 600">{{f.num}}</strong> · {{f.title}}</a>
 <sc-if value="{{f.ready}}" hint-placeholder-val="{{ true }}">
 <span style="display: flex; flex-wrap: wrap; gap: 8px">
-<a href="{{f.pdf}}" target="_blank" rel="noopener" onClick="{{f.savePdf}}" aria-label="{{f.pdfLabel}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; background: #0F1B2D; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>PDF notes</a>
-<a href="{{f.pptx}}" target="_blank" rel="noopener" onClick="{{f.savePptx}}" aria-label="{{f.pptxLabel}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>PowerPoint</a>
-<a href="{{f.ws}}" target="_blank" rel="noopener" onClick="{{f.saveWs}}" aria-label="{{f.wsLabel}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #E0B800; background: #FFFBEA; color: #0F1B2D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>Worksheet</a>
+<a href="{{f.pdf}}" target="_blank" rel="noopener" onClick="{{f.savePdf}}" aria-label="{{f.pdfLabel}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; background: #0F1B2D; color: #FFFFFF"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>Open notes</a>
+<a href="{{f.pptx}}" target="_blank" rel="noopener" onClick="{{f.savePptx}}" aria-label="{{f.pptxLabel}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>Download PowerPoint</a>
+<a href="{{f.ws}}" target="_blank" rel="noopener" onClick="{{f.saveWs}}" aria-label="{{f.wsLabel}}" style="display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid #E0B800; background: #FFFBEA; color: #0F1B2D"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"></path></svg>Open worksheet</a>
 </span>
 </sc-if>
 <sc-if value="{{f.soon}}" hint-placeholder-val="{{ false }}">
@@ -153,8 +153,8 @@ class Component extends DCLogic {
               pdf: f ? abs(f[0]) : '', pptx: f ? abs(f[1]) : '',
               savePdf: saveFile(f ? abs(f[0]) : '', 'STAT-RN ' + fn + ' Student Notes.pdf'),
               savePptx: saveFile(f ? abs(f[1]) : '', 'STAT-RN ' + fn + ' Instructor Slides.pptx'),
-              ws: wsU ? abs(wsU) : '', saveWs: saveFile(wsU ? abs(wsU) : '', 'STAT-RN ' + fn + ' Worksheet.pdf'), wsLabel: 'Worksheet, ' + x.num + ' PDF',
-              pdfLabel: 'PDF notes, ' + x.num + ' student notes', pptxLabel: 'PowerPoint, ' + x.num + ' instructor slides',
+              ws: wsU ? abs(wsU) : '', saveWs: saveFile(wsU ? abs(wsU) : '', 'STAT-RN ' + fn + ' Worksheet.pdf'), wsLabel: 'Open worksheet, ' + x.num + ' PDF, opens in a new tab',
+              pdfLabel: 'Open notes, ' + x.num + ' student notes PDF, opens in a new tab', pptxLabel: 'Download PowerPoint, ' + x.num + ' instructor slides',
               open: () => { try { window.localStorage.setItem('statrn-course', co.course); window.localStorage.setItem('statrn-chapter', x.num); } catch (e) {} }
             };
           })
