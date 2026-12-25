@@ -214,6 +214,8 @@
   var volEl = document.getElementById('vol');
   try { var vv = localStorage.getItem('statrn-zen-vol'); if (vv !== null) volEl.value = vv; } catch (e) {}
   function vol() { return Math.pow(volEl.value / 100, 2) * 0.9; }
+  /* the breathing guide lowers the sound a little (duck .7) and brings it back after */
+  var duck = 1;
   /* Soft music under each scene's nature sound (like a calm study album); nature stays in front */
   var SCENE_MUSIC = {
     'sea cliff': ['pad', 220], 'shoreline bench': ['piano', 261.63], 'moonrise meadow': ['harp', 246.94], 'flower hills': ['flute', 293.66], 'jungle beach': ['harp', 293.66],
@@ -245,11 +247,11 @@
     ac = ac || new AC(); var waking = ac.state === 'running' ? null : ac.resume();
     if (!master) { master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); verb = reverb(); var vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(master); }
     var g = master.gain, t = ac.currentTime;
-    if (started || !eased) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); if (started) g.setTargetAtTime(vol(), t, .8); else g.linearRampToValueAtTime(vol() * SOFT, t + 3); eased = true; }
+    if (started || !eased) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); if (started) g.setTargetAtTime(vol() * duck, t, .8); else g.linearRampToValueAtTime(vol() * SOFT, t + 3); eased = true; }
     if (kind !== 'playlist' && !layer) setSound(kind);
     if (kind === 'none' || !waking) heard(); else if (waking.then) waking.then(heard, function () {});
   }
-  volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol(), ac.currentTime, .15); });
+  volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol() * duck, ac.currentTime, .15); });
   /* the welcome screen offers the four main sounds (plus the saved one, if it is another); the drawer lists them all */
   var FIRST = 4, savedAt = SOUNDS.map(function (s) { return s[0]; }).indexOf(sound);
   ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s, i) { if (id === 'pick1' && i >= FIRST && i !== savedAt) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; if (id === 'pick1' && i >= FIRST) b.className += ' more'; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });

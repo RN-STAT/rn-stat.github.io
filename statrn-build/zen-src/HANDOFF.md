@@ -21,6 +21,7 @@ It takes the page saved in commit `9d95b4a` and replaces the scenes, sound, cont
 | `painter.js` | Runs the scenes in two workers, smooth scene changes, swipe and scroll. |
 | `audio.js` | Every sound, instrument, scene mix and playlist track. `T` holds loudness trims. |
 | `ui.js`, `bar.html`, `*.css` | Drawer, arrow, lists, keyboard, timer, full screen. |
+| `breathe.js`, `breathe.css` | Breathing guide (box breathing over the live scene) and the breathing break every 25 minutes. Overlay markup is at the end of `bar.html`. |
 
 Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first; it serves the site at http://localhost:8123.
 
@@ -32,7 +33,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 | `tools/rec.js`, `tools/ana.py` | Record sounds without speakers and measure them. |
 | `tools/calib.py 1` | Re-balance loudness after changing a sound. |
 | `tools/film.js` | Film the 90 second tour, frames and sound. |
-| `tools/todo.js [pics]` | Tests the owner's to-do list (below). With `pics`, saves phone and computer pictures to `preview/zen-todo/` (not committed). |
+| `tools/todo.js [pics]` | Tests the owner's to-do list, the welcome screen and the breathing guide (below; 163 checks). With `pics`, saves phone and computer pictures to `preview/zen-todo/` and `preview/zen-breathe/` (not committed). |
 | `tools/adv.js` | The independent checker's hard tests of the same round: rapid taps, chips then Begin, Begin with no tap, own Spotify and STAT-RN mix back and forth, odd links, reduced motion, the old features, focus rings, direct-visit errors. |
 
 ## Done
@@ -56,6 +57,11 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 
 - Welcome screen, owner's 5 approved changes (`welcome.css`, markup in `assemble.py`, chips in `audio.js`, wording in `ui.js`): one line "Pick a sound, tap Begin, swipe to change the scene." ("click ... scroll" on computers); the four main sounds as a 2 x 2 grid on phones and one row on computers (a saved sound outside the four shows as a fifth, full-width chip; the full list, Silence included, is in the drawer); the Do Not Disturb tip small, soft gray, one line; the veil no longer blurs the scene, which moves behind a light gradient, with the words on a frosted panel (every welcome text is 4.7:1 or better against the lightest 1% of the background on all 12 scenes at 390x844, 375x667 and 1280x800); "Back to STAT-RN" a small link at the top left (same close-tab behaviour); the controls sentence removed; "No ads, no sign-up." kept as a tiny line. `tools/todo.js` then had 110 checks (section 8 tests these changes); the two Silence checks use the drawer's sound list. Pictures: `preview/zen-welcome/` (not committed).
   - Independent check: every change re-tested from the code and in the browser; contrast re-measured separately on all 12 scenes at the 3 sizes (lowest 4.74:1, the tip on White house at 375; all AA); focus order Back, the four sounds, Begin; assemble output equals the committed page. Two fixes: phones on their side (667x375, 844x390) scrolled after the change (69 px at 667x375; 0 before), now the sounds sit in one row with a smaller title and it fits; a computer in a narrow window wrapped the "click ... scroll" line onto two lines, now it stays on one. `tools/todo.js` now has 113 checks.
+
+- Breathing guide and breathing break (owner approved: "it should automatically pop up every 25 min to remind them to breathe and go back to its session scene after your recommended time"). Code in `breathe.js` and `breathe.css`, markup at the end of `bar.html`, the sound dip through `duck` in `audio.js`.
+  - A. "Breathe" button in the drawer. A quiet layer over the moving scene (dimmed a little), a frosted panel with a thin plain ring (no glow, no filled orb) that grows 4 s ("Breathe in"), holds 4 s ("Hold"), shrinks 4 s ("Breathe out"), holds 4 s ("Hold"), with a count 1 to 4 and the line "Box breathing: 4 in, 4 hold, 4 out, 4 hold". Four rounds (64 s), then it fades out and the scene is as it was. A tap anywhere on it, the 44px "Done" button or Escape ends it early. The phase is announced once per change in the page's polite live region; the layer is a dialog labelled "Breathing guide"; Tab stays on Done; other keys do not open the drawer or change the scene while it shows. Reduced motion: the ring stays still, the words and count change with a slow fade.
+  - B. Breathing break: counted once a second only after Begin and only while the page is in view (a hidden tab or a sleeping laptop does not count). At 25 minutes a small notice "Time for a 1-minute breath" for 3 s, then the same guide, then back to the scene and the count starts again. The Zen sound dips to 70% (time constant 1 s) and comes back (1.5 s); a Spotify player cannot be lowered from the page. With the study timer on, the breath comes at the timer's break instead and no separate count runs. Drawer setting "Breathing break: every 25 min" / "Breathing break: off", saved in `localStorage` (`statrn-zen-breathe`: `25` or `off`). Never on the welcome screen; it waits while the drawer is open or a text box (or the Spotify player) has focus, then 2 s after the drawer closes; after returning to the tab it waits 5 s.
+  - Tests: `tools/todo.js` section 9 (fake clock with `page.clock`: welcome screen, hidden tab, return grace, notice, volume dip and restore, phases and announcements, timer interplay, text box, early end, Escape, reduced motion, setting saved). `todo.js` 163 checks, `adv.js`, `tod.js` pass; `sw.js work 200` healthy. Contrast of every guide text measured on all 12 scenes at 390x844 and 1280x800: lowest 5.39:1 (the count). Pictures: `preview/zen-breathe/` (not committed).
 
 ## Still to do
 

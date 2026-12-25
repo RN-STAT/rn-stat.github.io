@@ -1,10 +1,11 @@
 // node todo.js [pics]   Tests the owner's Zen Room to-do list (silent mode, own Spotify music, music buttons, track cards,
 // view transition error, Back to STAT-RN, sound on arrival, scene fallback) and the welcome screen changes. Start srv.js first. With "pics", also saves
-// phone and computer pictures to preview/zen-todo/.
+// phone and computer pictures to preview/zen-todo/ and the breathing guide pictures to preview/zen-breathe/.
+// Section 9 tests the breathing guide and the breathing break every 25 minutes with a fake clock (page.clock).
 // Headless Chromium lets audio start without a tap, so the phone rule is simulated: an AudioContext made or resumed
 // outside a tap stays suspended. navigator.audioSession is mocked where a test needs it.
 const {chromium,devices}=require('playwright'),path=require('path'),fs=require('fs');
-const URL0='http://localhost:8123',PICS=process.argv[2]==='pics',OUT=path.join(__dirname,'../../../preview/zen-todo');
+const URL0='http://localhost:8123',PICS=process.argv[2]==='pics',OUT=path.join(__dirname,'../../../preview/zen-todo'),OUT2=path.join(__dirname,'../../../preview/zen-breathe');
 let fails=0;const ok=(c,m,x)=>{if(!c)fails++;console.log((c?'  pass ':'  FAIL ')+m+(x!==undefined?'  '+JSON.stringify(x):''))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const LINK='https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS';
@@ -247,6 +248,130 @@ for(const vp of [{width:667,height:375},{width:844,height:390}]){const ctx=await
  ok(await E(p,'speed===.25&&layers[front].has===keyOf(cur)')&&await p.evaluate(()=>getComputedStyle(document.getElementById('begin')).animationName==='none'),'reduced motion: scene behind the welcome screen runs at quarter speed, Begin does not pulse');
  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
 
+console.log('\n9. Breathing guide and the breathing break every 25 minutes (fake clock: page.clock)');
+{const MIN=60000,ring=[87,140];
+ const bs=p=>p.evaluate(()=>{const b=document.getElementById('brth'),g=s=>getComputedStyle(document.getElementById(s));return {shown:!b.hidden,on:b.classList.contains('on'),note:b.classList.contains('note'),run:b.classList.contains('run'),
+  word:document.getElementById('bword').textContent,count:document.getElementById('bcount').textContent,r:+document.querySelector('#brth .ln').getAttribute('r'),act:document.activeElement&&document.activeElement.id,
+  noteVis:g('bnote').visibility,noteText:document.getElementById('bnote').textContent,panVis:g('bpan').visibility,barOpen:document.getElementById('bar').classList.contains('show')}});
+ const vis=(p,h)=>p.evaluate(h=>{Object.defineProperty(document,'hidden',{value:h,configurable:true});Object.defineProperty(document,'visibilityState',{value:h?'hidden':'visible',configurable:true});document.dispatchEvent(new Event('visibilitychange'))},h);
+ const watch=p=>p.evaluate(()=>{window.__pops=0;window.__said=[];const b=document.getElementById('brth'),l=document.getElementById('live');
+  new MutationObserver(()=>{if(!b.hidden&&!b.__w){b.__w=1;__pops++}if(b.hidden)b.__w=0}).observe(b,{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(()=>__said.push(l.textContent)).observe(l,{childList:true,characterData:true,subtree:true})});
+ const gain=p=>E(p,'[master.gain.value,vol()]');
+ /* long fake-clock runs go in steps of a minute (one very long runFor stalls) */
+ const run=async(p,ms)=>{while(ms>0){const d=Math.min(ms,MIN);await p.clock.runFor(d);ms-=d}};
+ /* 9a. phone: the 25-minute break, never on the welcome screen, paused while the tab is hidden, a few seconds' wait on return */
+ {const ctx=await mk(b,phone,{});await ctx.clock.install({time:new Date(2026,11,25,14,0)});const p=await open(ctx);await watch(p);
+  ok(await p.evaluate(()=>{const b=document.getElementById('brth');return b.hidden&&b.getAttribute('role')==='dialog'&&b.getAttribute('aria-label')==='Breathing guide'}),'B: the guide is hidden at first and has a screen-reader label ("Breathing guide", a dialog)');
+  await run(p,26*MIN);
+  ok((await bs(p)).shown===false&&await E(p,'studied===0&&!due'),'B: never during the welcome screen (26 minutes on the welcome screen: no pop-up, nothing counted)');
+  await p.tap('#begin');await p.waitForTimeout(4500);
+  await run(p,20*MIN);let st=await E(p,'studied');
+  ok((await bs(p)).shown===false&&Math.abs(st-20*MIN)<8000,'B: counts only after Begin (20 minutes counted, no pop-up yet)',Math.round(st/1000)+' s');
+  await run(p,25*MIN-2000-await E(p,'studied'));st=await E(p,'studied');
+  await vis(p,true);await run(p,10*MIN);const st2=await E(p,'studied');
+  ok((await bs(p)).shown===false&&st2===st,'B: tab hidden for 10 minutes: counting paused, no pop-up',[Math.round(st/1000),Math.round(st2/1000)]);
+  await vis(p,false);await p.clock.runFor(3500);const due=await E(p,'due');
+  ok(due==='count'&&(await bs(p)).shown===false,'B: back on the tab at 25:00: no pop-up the moment the student returns',{due,studied:Math.round(await E(p,'studied')/1000)});
+  const g0=await gain(p);await p.clock.runFor(2500);let s=await bs(p);
+  ok(s.shown&&s.on&&s.note&&s.noteVis==='visible'&&s.panVis==='hidden'&&s.noteText==='Time for a 1-minute breath','B: a few seconds later: the gentle notice "Time for a 1-minute breath"',s);
+  ok(await p.evaluate(()=>__said.includes('Time for a 1-minute breath.')),'B: the notice is announced politely');
+  await p.waitForTimeout(3500);const g1=await gain(p);
+  ok(Math.abs(g0[0]-g0[1])<g0[1]*.03&&Math.abs(g1[0]-g1[1]*.7)<g1[1]*.04&&g1[0]>0,'B: the sound keeps playing, about 30% lower during the break',{before:+g0[0].toFixed(4),during:+g1[0].toFixed(4),full:+g1[1].toFixed(4)});
+  await p.clock.runFor(1000);s=await bs(p);
+  ok(!s.note&&s.run&&s.panVis==='visible','B: after 3 s the notice gives way to the 1-minute guide',s);
+  /* the guide: phases, count, ring */
+  await p.clock.pauseAt(await p.evaluate(()=>Date.now())+50);
+  const t0=await E(p,'B&&B.t0');
+  const ph=[];for(const at of [4.5,6.5,8.5,10.5,12.5,14.5,16.5]){const n=await p.evaluate(()=>performance.now());await p.clock.runFor(Math.max(1,Math.round(t0+at*1000-n)));const q=await bs(p);ph.push([at,q.word,q.count,Math.round(q.r)])}
+  ok(JSON.stringify(ph.map(x=>x.slice(0,3)))===JSON.stringify([[4.5,'Hold','1'],[6.5,'Hold','3'],[8.5,'Breathe out','1'],[10.5,'Breathe out','3'],[12.5,'Hold','1'],[14.5,'Hold','3'],[16.5,'Breathe in','1']])&&ph[0][3]===140&&ph[1][3]===140&&ph[2][3]<140&&ph[3][3]<ph[2][3]&&ph[4][3]===87&&ph[5][3]===87,'A: 4 in, 4 hold (ring large), 4 out (shrinks), 4 hold (small), then the next round',ph);
+  const said=await p.evaluate(()=>__said.slice());const phs=said.filter(x=>/Breathe in|Hold|Breathe out/.test(x));
+  ok(phs.length===5&&/Box breathing, 4 rounds\. Breathe in/.test(phs[0])&&phs[1]==='Hold'&&phs[2]==='Breathe out'&&phs[3]==='Hold'&&phs[4]==='Breathe in','A: each phase is announced once when it changes (not every second)',phs);
+  const at=async x=>{const n=await p.evaluate(()=>performance.now());await p.clock.runFor(Math.max(1,Math.round(t0+x*1000-n)));return bs(p)};const a=await at(17.3),a2=await at(18.6);
+  ok(a.word==='Breathe in'&&a2.word==='Breathe in'&&a.count==='2'&&a2.count==='3'&&a.r>ring[0]&&a2.r>a.r&&a2.r<ring[1],'A: mid "Breathe in" (round 2): the count goes 2, 3 and the ring grows (r '+a.r+' then '+a2.r+')',[a.word,a.count,a2.word,a2.count]);
+  await p.clock.resume();
+  const n1=await p.evaluate(()=>performance.now());await p.clock.runFor(Math.round(t0+63000-n1));s=await bs(p);ok(s.shown&&s.run,'A: still breathing at 63 s',s.word);
+  await p.clock.runFor(3000);s=await bs(p);
+  ok(!s.shown&&!s.on&&await E(p,'!B&&studied<5000'),'A/B: after 4 rounds (64 s) it fades out, the scene is back and the 25-minute count starts again',{studied:await E(p,'studied')});
+  await p.waitForTimeout(5000);const g2=await gain(p);
+  ok(Math.abs(g2[0]-g2[1])<g2[1]*.06,'B: the sound comes back smoothly to the chosen volume',{after:+g2[0].toFixed(4),full:+g2[1].toFixed(4)});
+  await run(p,20*MIN);ok((await bs(p)).shown===false&&await p.evaluate(()=>__pops)===1,'B: no second pop-up in the next 20 minutes');
+  await run(p,5*MIN+5000);ok(await p.evaluate(()=>__pops)===2,'B: the next breathing break comes 25 minutes after the last one');
+  await p.clock.runFor(5000);await p.locator('#bdone').tap();await p.clock.runFor(2000);
+  ok((await bs(p)).shown===false,'A: Done ends it early (phone tap)');
+  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+
+ /* 9b. computer: the Breathe button, early end (Escape, Done, a tap anywhere), keys and focus */
+ {const ctx=await mk(b,{viewport:{width:1280,height:800}},{});const p=await open(ctx);await watch(p);
+  await p.click('#begin');await p.waitForTimeout(4200);
+  const ch=await p.evaluate(()=>['breathe','brk'].map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return [e.textContent,e.closest('.ctl')?1:0,Math.round(r.height),r.bottom<=innerHeight&&r.right<=innerWidth&&r.left>=0]}));
+  ok(ch[0][0]==='Breathe'&&ch[1][0]==='Breathing break: every 25 min'&&ch.every(c=>c[1]&&c[2]>=44&&c[3]),'A/B: the drawer has a "Breathe" button and the "Breathing break: every 25 min" setting next to the other chips, 44px+',ch);
+  const cur0=await E(p,'cur'),gA=await gain(p);
+  await p.click('#breathe');await p.waitForTimeout(1200);let s=await bs(p);
+  ok(s.shown&&s.on&&s.run&&!s.note&&!s.barOpen&&s.act==='bdone','A: Breathe starts the guide at once (no notice), the drawer goes down, focus is on Done',s);
+  const fr=await p.evaluate(()=>{const c=getComputedStyle(document.activeElement);return [c.outlineColor,c.outlineStyle,Math.round(document.activeElement.getBoundingClientRect().height)]});
+  await p.keyboard.press('Tab');const t1=await p.evaluate(()=>document.activeElement.id);
+  ok(t1==='bdone'&&fr[2]>=44,'A: Tab stays on the 44px Done button',[t1,fr]);
+  await p.keyboard.press('ArrowDown');await p.waitForTimeout(400);s=await bs(p);
+  ok(s.shown&&!s.barOpen&&await E(p,'cur')===cur0,'A: other keys neither change the scene nor open the drawer while it shows');
+  await p.waitForTimeout(1500);const gD=await gain(p);ok(gD[0]<gA[0]*.85,'A: the sound dips a little during the guide too',[+gA[0].toFixed(4),+gD[0].toFixed(4)]);
+  await p.keyboard.press('Escape');await p.waitForTimeout(300);s=await bs(p);
+  ok(!s.on&&!s.barOpen&&await E(p,'!B')&&s.act==='up','A: Escape closes it (focus back on the "Show controls" arrow, drawer stays down)',s);
+  await p.waitForTimeout(1500);ok((await bs(p)).shown===false,'A: ... and it fades away');
+  await p.waitForTimeout(3500);const gE=await gain(p);ok(Math.abs(gE[0]-gE[1])<gE[1]*.06,'A: the sound is back to the chosen volume after Escape',[+gE[0].toFixed(4),+gE[1].toFixed(4)]);
+  await p.click('#up');await p.waitForTimeout(900);await p.click('#breathe');await p.waitForTimeout(1500);await p.click('#bdone');await p.waitForTimeout(300);
+  ok(await E(p,'!B')&&!(await bs(p)).on,'A: the Done button ends it early');
+  await p.waitForTimeout(1500);await p.click('#up');await p.waitForTimeout(900);await p.click('#breathe');await p.waitForTimeout(1500);await p.mouse.click(120,120);await p.waitForTimeout(300);
+  ok(await E(p,'!B')&&!(await bs(p)).on&&await E(p,'cur')===cur0,'A: a tap anywhere on it ends it early (and does not change the scene)');
+  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+
+ /* 9c. study timer on: the breath comes at the timer's break, never a second pop-up */
+ {const ctx=await mk(b,{viewport:{width:1280,height:800}},{});await ctx.clock.install({time:new Date(2026,11,25,20,0)});const p=await open(ctx);await watch(p);
+  await p.click('#begin');await p.waitForTimeout(4200);await p.click('#timer');await p.mouse.move(640,200);
+  ok(await p.textContent('#timer')==='Timer: 25 min','timer set to 25 minutes');
+  await run(p,24*MIN+50000);
+  ok(await p.evaluate(()=>__pops)===0&&await E(p,'studied===0'),'B: with the timer on, no separate 25-minute count runs');
+  await p.clock.runFor(15000);let s=await bs(p);
+  ok(s.shown&&s.on&&await E(p,'onBreak')&&await p.evaluate(()=>__pops)===1,'B: the breathing break comes at the timer\'s break',{shown:s.shown,onBreak:await E(p,'onBreak')});
+  await p.clock.runFor(70000);ok((await bs(p)).shown===false,'B: ... and ends after about a minute');
+  await run(p,4*MIN);ok(await p.evaluate(()=>__pops)===1,'B: only one pop-up during the timer\'s 5-minute break');
+  await run(p,25*MIN);ok(await p.evaluate(()=>__pops)===2,'B: the next one comes at the next timer break (no double pop-ups)',await p.evaluate(()=>__pops));
+  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+
+ /* 9d. a text box keeps its focus; the break waits until the drawer has closed */
+ {const ctx=await mk(b,{viewport:{width:1280,height:800}},{});await ctx.clock.install({time:new Date(2026,11,25,9,0)});const p=await open(ctx);await watch(p);
+  await p.click('#begin');await p.waitForTimeout(4200);await p.click('#plbtn');await p.waitForTimeout(600);await p.click('#spurl');
+  await run(p,25*MIN+20000);
+  ok(await p.evaluate(()=>__pops)===0&&await E(p,'due==="count"')&&await p.evaluate(()=>document.activeElement.id==='spurl'&&document.getElementById('bar').classList.contains('show')),'B: due while typing in the Spotify box with the drawer open: it waits, focus stays in the box');
+  await p.keyboard.press('Escape');await p.keyboard.press('Escape');await p.mouse.move(640,200);await p.clock.runFor(1000);
+  ok(await p.evaluate(()=>!document.getElementById('bar').classList.contains('show'))&&await p.evaluate(()=>__pops)===0,'B: the drawer closes (Escape), the break still waits a moment');
+  await p.clock.runFor(3000);ok(await p.evaluate(()=>__pops)===1,'B: ... then the breathing break comes');
+  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+
+ /* 9e. the setting is saved on the device */
+ {const ctx=await mk(b,phone,{});await ctx.clock.install({time:new Date(2026,11,25,22,0)});let p=await open(ctx);
+  await p.tap('#begin');await p.waitForTimeout(4200);await p.tap('#brk');
+  ok(await p.textContent('#brk')==='Breathing break: off'&&await p.evaluate(()=>localStorage.getItem('statrn-zen-breathe'))==='off','B: the setting switches to "Breathing break: off" and is saved on the device');
+  await p.reload();await p.waitForTimeout(1600);await watch(p);
+  ok(await p.textContent('#brk')==='Breathing break: off','B: still off after a reload');
+  await p.tap('#begin');await p.waitForTimeout(4200);await run(p,40*MIN);
+  ok(await p.evaluate(()=>__pops)===0,'B: off means no breathing break (40 minutes)');
+  await p.tap('#up');await p.waitForTimeout(900);await p.tap('#brk');
+  ok(await p.textContent('#brk')==='Breathing break: every 25 min'&&await p.evaluate(()=>localStorage.getItem('statrn-zen-breathe'))==='25','B: back to "every 25 min", saved');
+  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+
+ /* 9f. reduced motion: the ring stays still, only the words and count change, with a slow fade */
+ {const ctx=await mk(b,{...phone,reducedMotion:'reduce'},{});const p=await open(ctx);
+  await p.tap('#begin');await p.waitForTimeout(4200);await p.tap('#breathe');await p.waitForTimeout(1200);const a=await bs(p);await p.waitForTimeout(1500);const a2=await bs(p);
+  const tr=await p.evaluate(()=>getComputedStyle(document.getElementById('bword')).transition);
+  ok(a.word==='Breathe in'&&a.r===a2.r&&a.r===140&&a2.count!==a.count,'reduced motion: no growing ring (r stays '+a.r+'), the count still changes',[a.count,a2.count]);
+  ok(/opacity 0\.8s/.test(tr),'reduced motion: the words change with a slow opacity fade',tr);
+  await p.waitForTimeout(1700);const op=await p.evaluate(()=>[document.getElementById('bword').textContent,+getComputedStyle(document.getElementById('bword')).opacity]);await p.waitForTimeout(1200);const w2=await bs(p);
+  ok(op[1]<1&&w2.word==='Hold','reduced motion: "Breathe in" fades out, then "Hold" fades in',[op,w2.word]);
+  await p.locator('#bdone').tap();await p.waitForTimeout(300);ok(await E(p,'!B'),'reduced motion: Done ends it');
+  ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+}
+
 if(PICS){console.log('\npictures -> '+OUT);fs.mkdirSync(OUT,{recursive:true});
  for(const [w,h] of [[390,844],[375,667]]){
   const ctx=await mk(b,{...phone,viewport:{width:w,height:h},deviceScaleFactor:2},{realSpotify:true});const p=await open(ctx);await p.waitForTimeout(1500);
@@ -256,6 +381,16 @@ if(PICS){console.log('\npictures -> '+OUT);fs.mkdirSync(OUT,{recursive:true});
   await p.evaluate(()=>{const o=document.getElementById('own'),bar=document.getElementById('bar');bar.scrollTop=o.offsetTop-60});await p.waitForTimeout(500);
   await p.screenshot({path:`${OUT}/${w}x${h}-3-your-own-music.png`});await ctx.close()}
  const ctx=await mk(b,{viewport:{width:1280,height:800}},{});const p=await open(ctx);await beginAndSheet(p,false);await p.mouse.move(640,700);await p.waitForTimeout(800);
- await p.screenshot({path:`${OUT}/1280x800-music-sheet.png`});await ctx.close()}
+ await p.screenshot({path:`${OUT}/1280x800-music-sheet.png`});await ctx.close()
+ console.log('pictures -> '+OUT2);fs.mkdirSync(OUT2,{recursive:true});
+ for(const [nm,dev,touch] of [['390x844',{...phone,deviceScaleFactor:2},true],['1280x800',{viewport:{width:1280,height:800},deviceScaleFactor:2},false]]){
+  const tp=(p,s)=>touch?p.tap(s):p.click(s);
+  for(const [tone,view] of [['light','flower hills'],['dark','moonrise meadow']]){
+   const ctx=await mk(b,dev,{store:{'statrn-zen-view':view}});const p=await open(ctx);await tp(p,'#begin');await p.waitForTimeout(4600);
+   if(tone==='light'){if(!touch)await p.mouse.move(640,760);await p.waitForTimeout(400);await p.screenshot({path:`${OUT2}/${nm}-1-drawer-breathe-and-setting.png`})}
+   await tp(p,'#breathe');await p.waitForTimeout(2300);await p.screenshot({path:`${OUT2}/${nm}-${tone==='light'?2:3}-breathe-in-${tone}-scene.png`});await ctx.close()}
+  const ctx=await mk(b,dev,{store:{'statrn-zen-view':'sea cliff'}});await ctx.clock.install({time:new Date(2026,11,25,15,0)});const p=await open(ctx);await tp(p,'#begin');await p.waitForTimeout(4500);
+  for(let i=0;i<24;i++)await p.clock.runFor(60000);for(let i=0;i<90&&await p.evaluate(()=>document.getElementById('brth').hidden);i++)await p.clock.runFor(1000);await p.waitForTimeout(1300);await p.screenshot({path:`${OUT2}/${nm}-4-25-minute-notice.png`});await ctx.close()}
+}
 
 await b.close();console.log(fails?`\n${fails} FAILED`:'\nall passed');process.exit(fails?1:0)})();

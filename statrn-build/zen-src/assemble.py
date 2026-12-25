@@ -25,7 +25,7 @@ top="""(function () {
 """
 i=o.index("<script>\n(function () {\n  'use strict';")+9
 j=o.index("  function show() { if (!endAt)")
-o=o[:i]+top+paint+'\n'+open('audio.js').read()+'\n'+open('ui.js').read()+o[j:]
+o=o[:i]+top+paint+'\n'+open('audio.js').read()+'\n'+open('ui.js').read()+'\n'+open('breathe.js').read()+o[j:]
 sub('24 slow scenes','12 slow scenes')
 a=o.index('<div class="bar" id="bar"');b=o.index('<p class="sr" aria-live')
 o=o[:a]+open('bar.html').read()+o[b:]
@@ -45,7 +45,6 @@ for x,y in [
  (".clock{position:fixed;left:22px;top:20px;",".clock{position:fixed;left:calc(22px + env(safe-area-inset-left));top:calc(20px + env(safe-area-inset-top));"),
  (".veil{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;",".veil{position:fixed;inset:0;display:flex;overflow-y:auto;"),
  (".card{max-width:560px;",".card{margin:auto;max-width:560px;"),
- ("nature sounds with soft music, a breathing guide and a study timer","nature sounds with soft music and a study timer"),
  ("letter-spacing:1px;color:rgba(234,240,247,.6);z-index:4}","letter-spacing:1px;color:rgba(248,250,253,.9);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 14px rgba(11,20,34,.55);z-index:4}"),
  ("rgba(11,20,34,.35),rgba(11,20,34,.82))}","rgba(11,20,34,.08),rgba(11,20,34,.34))}"),
  (".small{margin:0;font-size:14px;color:#8FA1B8}",".small{margin:0;font-size:14px;color:#C3CFDD}"),
@@ -55,5 +54,5 @@ a=o.index('#sky{position');b=o.index('\n',a);o=o[:a]+open('sky.css').read().stri
 a=o.index('.bar{position:fixed');b=o.index('.clock{position');o=o[:a]+open('bar.css').read()+o[b:]
 a=o.index('.plist{flex-basis');b=o.index('.sr{position');o=o[:a]+open('pl.css').read()+'\n'+o[b:]
 sub('@media (max-width:640px){.bar{border-radius:20px;bottom:12px}.bar input[type=range]{width:80px}}\n',open('phone.css').read())
-sub('</style>',open('welcome.css').read()+'</style>')
+sub('</style>',open('welcome.css').read()+open('breathe.css').read()+'</style>')
 open(S,'w').write(o)

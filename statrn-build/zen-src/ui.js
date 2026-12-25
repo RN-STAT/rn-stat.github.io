@@ -27,7 +27,7 @@
     setTimeout(function () { if (!window.closed) location.assign(href); }, 200); }); });
   /* ---------- Controls drawer: hides after 10 quiet seconds, comes back with the arrow, a swipe up or any key ---------- */
   var openedAt = 0, grip = document.getElementById('grip'), up = document.getElementById('up'), open = false, idle, over = false, autoFocus = false, REST = 10000;
-  function inBar(n) { return !!(n && n.closest && (n.closest('#bar') || n.closest('#up'))); }
+  function inBar(n) { return !!(n && n.closest && (n.closest('#bar') || n.closest('#up') || n.closest('#brth'))); }
   function pickerOpen() { return !document.getElementById('pick2').hidden || !document.getElementById('plist').hidden; }
   function keyInside() { var a = document.activeElement; if (autoFocus || !a || !bar.contains(a)) return false; try { return a.matches(':focus-visible'); } catch (e) { return true; } }
   function used() { clearTimeout(idle); if (open) idle = setTimeout(function () { if (over || pickerOpen() || keyInside()) used(); else closeBar(); }, REST); }

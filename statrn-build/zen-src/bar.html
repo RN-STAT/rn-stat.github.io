@@ -20,9 +20,19 @@
 <button type="button" class="chip" id="next">Next scene</button>
 <button type="button" class="chip" id="sndbtn" aria-expanded="false" aria-controls="pick2">Sound: Water drops</button>
 <button type="button" class="chip" id="plbtn" aria-expanded="false" aria-controls="plist">Playlist</button>
+<button type="button" class="chip" id="breathe">Breathe</button>
+<button type="button" class="chip" id="brk">Breathing break: every 25 min</button>
 <button type="button" class="chip" id="timer">Timer: off</button>
 <label class="volu">Volume <input type="range" id="vol" min="0" max="100" value="55" aria-label="Volume"></label>
 <button type="button" class="chip" id="full">Full screen</button>
 <a class="chip" id="exit" href="../">Leave</a>
 </div>
 </div>
+<div class="brth" id="brth" role="dialog" aria-modal="true" aria-label="Breathing guide" hidden>
+<p class="bnote" id="bnote">Time for a 1-minute breath</p>
+<div class="bpan" id="bpan">
+<div class="bring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle class="tr" cx="150" cy="150" r="140"/><circle class="u" cx="150" cy="150" r="87"/><circle class="ln" cx="150" cy="150" r="87"/></svg>
+<div class="bmid"><span id="bword">Breathe in</span><span id="bcount" aria-hidden="true">1</span></div></div>
+<p class="bhow">Box breathing: 4 in, 4 hold, 4 out, 4 hold</p>
+<button type="button" class="chip bdone" id="bdone">Done</button>
+</div></div>
