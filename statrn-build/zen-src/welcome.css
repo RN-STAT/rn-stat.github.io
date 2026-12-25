@@ -48,4 +48,10 @@ h1{font-size:clamp(32px,9vw,40px)}
 /* phones on their side (short screens): the sounds in one row, a smaller title and closer spacing, so it still fits with no scrolling */
 @media (max-height:480px){.veil{padding-top:60px;padding-bottom:8px}.card{max-width:600px;padding:12px 16px 10px}h1{margin-top:4px;font-size:28px}.tfs{height:44px;margin-top:8px}.lead{margin-top:8px}#pick1{margin-top:10px;display:flex;max-width:none}#pick1 .chip.more{grid-column:auto}.begin{min-height:44px;margin-top:14px}#pick1 .chip{padding:0 12px}.small{margin-top:6px}
 .card:has(.more){max-width:none;width:auto}.card:has(.more) #pick1{flex-wrap:nowrap;gap:6px}#pick1:has(.more) .chip{padding:0 6px;font-size:13px}#pick1:has(.more) .chip span::after{padding-left:18px}#pick1:has(.more) .chip svg{margin-right:5px}}
-@media (max-height:350px){.card{padding-top:10px;padding-bottom:8px}.card .brand{display:none}h1{margin-top:0}}
+/* very short sideways screens: the sound button moves beside the title, so Begin is always in view */
+@media (max-height:365px){.card{display:grid;grid-template-columns:auto auto;justify-content:center;align-items:center;column-gap:18px;padding-top:8px;padding-bottom:8px}.card>*{grid-column:1 / -1;justify-self:center}.card>h1{grid-column:1;justify-self:end;margin-top:0}.card>.tfs{grid-column:2;justify-self:start;width:150px;margin-top:0}}
+@media (max-height:319px){.card .brand{display:none}}
+@media (max-height:300px){.card .small{display:none}}
+@media (max-height:300px){.veil{padding-top:58px;padding-bottom:4px}.card{padding-top:6px;padding-bottom:6px}.lead{margin-top:4px}#pick1{margin-top:8px}.begin{margin-top:8px}}
+@media (max-height:480px) and (max-width:640px){.card{padding-left:8px;padding-right:8px}#pick1{gap:6px;flex-wrap:nowrap}#pick1 .chip{padding:0 5px;font-size:13px}#pick1 .chip span::after{padding-left:18px}#pick1 .chip svg{margin-right:5px}}
+@media (max-height:480px) and (max-width:610px){.card:has(.more) #pick1{gap:4px}#pick1:has(.more) .chip{padding:0 2px;font-size:12px}#pick1:has(.more) .chip span::after{padding-left:15px}#pick1:has(.more) .chip svg{width:11px;margin-right:4px}}

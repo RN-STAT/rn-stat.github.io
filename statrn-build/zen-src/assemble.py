@@ -34,6 +34,10 @@ audio=open('audio.js').read(); assert audio.count('/*LOOPS*/{}')==1
 audio=audio.replace('/*LOOPS*/{}',json.dumps(loops,separators=(',',':')))
 o=o[:i]+top+paint+'\n'+audio+'\n'+open('ui.js').read()+'\n'+open('breathe.js').read()+o[j:]
 sub('24 slow scenes','12 slow scenes')
+# the site stylesheet's version is the start of its md5, so browsers always get the current file
+import hashlib
+o,_n=re.subn(r'site\.css\?v=[0-9a-f]{10}','site.css?v='+hashlib.md5(open(ROOT+'/statrn-site/css/site.css','rb').read()).hexdigest()[:10],o)
+assert _n==1,_n
 a=o.index('<div class="bar" id="bar"');b=o.index('<p class="sr" aria-live')
 o=o[:a]+open('bar.html').read()+o[b:]
 sub('<canvas id="sky" aria-hidden="true"></canvas>','<canvas class="sky" id="sky0" aria-hidden="true"></canvas>\n<canvas class="sky" id="sky1" aria-hidden="true"></canvas>')
