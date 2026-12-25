@@ -1,4 +1,5 @@
 // [PNG=1] node clips.js <scene name> <outdir> <W> <H> <dpr> <warm s> <secs> [fps=30]
+// Film at fps 60 and keep every other frame for a 30 fps clip: some scenes redraw every 4-5 frames, so at 30 they step.
 // Films one Zen Room scene from the real local page (tools/srv.js) on a virtual clock, one JPEG per frame, for the
 // home page clips. Only this script hides the welcome screen, bar and hints (injected CSS); the room is not changed.
 const {chromium}=require('playwright'),fs=require('fs');const [,,name,out,W,H,D,WARM,SECS,FPS0]=process.argv;const FPS=+(FPS0||30),PNG=process.env.PNG==='1';
