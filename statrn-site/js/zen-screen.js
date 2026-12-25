@@ -44,9 +44,10 @@
   if (rm) { var onRm = function () { if (rm.matches) pauseAll(); else playAll(); }; if (rm.addEventListener) rm.addEventListener('change', onRm); else if (rm.addListener) rm.addListener(onRm); }
   /* the hero window shows one scene after another: when a clip ends, the next scene's still is put under the video,
      the video fades out over it, then the next clip starts on top (its first frame matches the still) */
-  var ZW = ['bench', 'hills', 'blossom', 'night-sea', 'snow', 'sunset'], ZB = '/files/zen/window/zw-';
-  /* the same scenes' places in the Zen Room's own list, so it opens on the scene the window was showing */
-  var ZN = [2, 4, 13, 15, 19, 21], zwK = 0;
+  var ZW = ['jungle-beach', 'golden-water', 'sunset-shore', 'moonrise-meadow', 'northern-lights', 'fireplace'], ZB = '/files/zen/window/zw-';
+  /* the same scenes' names in the Zen Room's own list (its SCENES[].name). The room opens on the scene saved under
+     statrn-zen-view, so tapping the window opens the scene it was showing */
+  var ZN = ['jungle beach', 'golden water', 'sunset shore', 'moonrise meadow', 'northern lights', 'fireplace'], zwK = 0;
   function rotate(v) {
     var k = 0, busy = false, dog = null, img = v.parentNode && v.parentNode.querySelector('img'), ext = v.canPlayType('video/webm; codecs="vp9"') ? '.webm' : '.mp4';
     zwK = 0; v.loop = false;
@@ -76,7 +77,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a.zw') : null;
     if (!a || e.defaultPrevented || e.button !== 0) return;
-    try { localStorage.setItem('statrn-zen-scene', String(ZN[zwK])); } catch (x) {}
+    try { localStorage.setItem('statrn-zen-view', ZN[zwK]); } catch (x) {}
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (rm && rm.matches)) return;
     e.preventDefault();
     var r = a.getBoundingClientRect(), href = a.href, ov = document.createElement('div'), v = a.querySelector('video'), pic = null;
