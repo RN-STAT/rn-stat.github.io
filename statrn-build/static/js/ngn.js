@@ -820,6 +820,9 @@
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
   function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
 
+  /* Shared display order for answer choices (dc-runtime.js). Picks are kept and scored by the choice's own index. */
+  function orderOf(stem, opts) { return window.STATRN_ORDER ? window.STATRN_ORDER(stem, opts) : opts.map(function (_, i) { return i; }); }
+
   /* ------------------------------------------------------------------ scoring */
   function maxOf(it) {
     if (it.kind === 'highlight') return it.parts.filter(function (p) { return Array.isArray(p) && p[1]; }).length;
@@ -1053,9 +1056,9 @@
     }
     if (it.kind === 'mc') {
       var mb = el('div', 'ngn-opts'); mb.setAttribute('role', 'group'); mb.setAttribute('aria-label', 'Answer choices');
-      it.opts.forEach(function (o, idx) {
-        var on = a.pick === idx, mark = shown ? (on ? (idx === it.ans ? 'ok' : 'bad') : (idx === it.ans ? 'miss' : '')) : '';
-        var b = opt(o, on, shown ? null : function () { a.pick = idx; draw(false, '.ngn-opts .ngn-opt:nth-child(' + (idx + 1) + ')'); }, mark);
+      orderOf(it.prompt, it.opts).forEach(function (idx, pos) {
+        var o = it.opts[idx], on = a.pick === idx, mark = shown ? (on ? (idx === it.ans ? 'ok' : 'bad') : (idx === it.ans ? 'miss' : '')) : '';
+        var b = opt(o, on, shown ? null : function () { a.pick = idx; draw(false, '.ngn-opts .ngn-opt:nth-child(' + (pos + 1) + ')'); }, mark);
         b.querySelector('.bx').className = 'bx rd'; mb.appendChild(b);
       });
       w.appendChild(mb);
@@ -1076,9 +1079,9 @@
     }
     if (it.kind === 'sata') {
       var box = el('div', 'ngn-opts'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Answer choices'); a.sel = a.sel || [];
-      it.opts.forEach(function (o, idx) {
-        var on = a.sel.indexOf(idx) >= 0, mark = shown ? (on ? (o[1] ? 'ok' : 'bad') : (o[1] ? 'miss' : '')) : '';
-        var b = opt(o[0], on, shown ? null : function () { var j = a.sel.indexOf(idx); if (j >= 0) a.sel.splice(j, 1); else a.sel.push(idx); draw(false, '.ngn-opts .ngn-opt:nth-child(' + (idx + 1) + ')'); }, mark);
+      orderOf(it.prompt, it.opts.map(function (o) { return o[0]; })).forEach(function (idx, pos) {
+        var o = it.opts[idx], on = a.sel.indexOf(idx) >= 0, mark = shown ? (on ? (o[1] ? 'ok' : 'bad') : (o[1] ? 'miss' : '')) : '';
+        var b = opt(o[0], on, shown ? null : function () { var j = a.sel.indexOf(idx); if (j >= 0) a.sel.splice(j, 1); else a.sel.push(idx); draw(false, '.ngn-opts .ngn-opt:nth-child(' + (pos + 1) + ')'); }, mark);
         box.appendChild(b);
       });
       w.appendChild(box);
@@ -1113,7 +1116,7 @@
         if (!m) { p2.appendChild(document.createTextNode(seg)); return; }
         var bi = +m[1], bl = it.blanks[bi], s = el('select', 'ngn-sel'); s.setAttribute('aria-label', 'Blank ' + (bi + 1)); s.setAttribute('data-b', bi);
         var o0 = el('option', null, 'Select…'); o0.value = ''; s.appendChild(o0);
-        bl[0].forEach(function (o, oi) { var op = el('option', null, o); op.value = String(oi); if (a.pick[bi] === oi) op.selected = true; s.appendChild(op); });
+        orderOf(it.prompt + ' ' + it.text + ' {' + bi + '}', bl[0]).forEach(function (oi) { var op = el('option', null, bl[0][oi]); op.value = String(oi); if (a.pick[bi] === oi) op.selected = true; s.appendChild(op); });
         if (shown) { s.disabled = true; s.className += a.pick[bi] === bl[1] ? ' ok' : ' bad'; }
         else s.addEventListener('change', function () { a.pick[bi] = s.value === '' ? null : +s.value; draw(false, 'select[data-b="' + bi + '"]'); });
         p2.appendChild(s);
@@ -1140,8 +1143,8 @@
       function bank(title, list, key, n, ans) {
         var d = el('div', 'ngn-bank'); d.appendChild(el('h4', null, title + (n > 1 ? ' (pick ' + n + ')' : ' (pick 1)')));
         var chips = el('div', 'ngn-chips'); chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', title);
-        list.forEach(function (txt, idx) {
-          var on = key === 'cond' ? a.cond === idx : a[key].indexOf(idx) >= 0;
+        orderOf(it.prompt + ' ' + key, list).forEach(function (idx) {
+          var txt = list[idx], on = key === 'cond' ? a.cond === idx : a[key].indexOf(idx) >= 0;
           var b = el('button', 'ngn-chip', txt); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('data-c', key + idx);
           var right = Array.isArray(ans) ? ans.indexOf(idx) >= 0 : ans === idx;
           if (shown) { b.disabled = true; if (on) b.className += right ? ' ok' : ' bad'; else if (right) b.className += ' miss'; }

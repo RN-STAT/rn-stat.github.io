@@ -121,6 +121,9 @@
   function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function isMulti(q) { return Array.isArray(q[2]); }
   function correctOf(q) { return isMulti(q) ? q[2].slice().sort() : [q[2]]; }
+  /* The order the choices are shown in, the same on every phone (dc-runtime.js). Picks are kept, sent and graded by the choice's own index. */
+  function orderOf(q) { return window.STATRN_ORDER ? window.STATRN_ORDER(q[0], q[1]) : q[1].map(function (_, i) { return i; }); }
+  function lettersOf(q, picks) { return orderOf(q).map(function (i, k) { return picks.indexOf(i) >= 0 ? L[k] : ''; }).filter(Boolean).join(', '); }
   function sameSet(a, b) { a = a.slice().sort(); b = b.slice().sort(); return a.length === b.length && a.every(function (x, i) { return x === b[i]; }); }
   function findCh(course, num) { var l = BANK && BANK[course]; if (!l) return null; for (var i = 0; i < l.length; i++) if (l[i].num === num) return l[i]; return null; }
   function item(ref) {
@@ -263,8 +266,8 @@
       var tg = e.target && e.target.tagName;
       if (G && tg !== 'INPUT' && !e.ctrlKey && !e.metaKey && !e.altKey) {
         var kk = e.key.toLowerCase(), n = '12345678'.indexOf(kk); if (n < 0) n = 'abcdefgh'.indexOf(kk);
-        var ob = root.querySelectorAll('button.pq-opt');
-        if (n >= 0 && ob[n]) { e.preventDefault(); ob[n].click(); return; }
+        var ob = n < 0 ? null : root.querySelector('button.pq-opt[data-k="' + n + '"]');
+        if (ob) { e.preventDefault(); ob.click(); return; }
         if (e.key === 'Enter' && (tg !== 'BUTTON' || document.activeElement.classList.contains('pq-opt'))) { var go = root.querySelector('.pq-go'); if (go && !go.disabled) { e.preventDefault(); go.click(); } }
       }
       if (e.key === 'Tab') {
@@ -623,7 +626,7 @@
   }
   function keyBox(it, prefix) {
     var k = el('div', 'pq-key');
-    if (it.t === 'q') { k.appendChild(el('strong', null, (prefix || '') + 'Answer: ' + correctOf(it.q).map(function (i) { return L[i]; }).join(', ') + '. ')); k.appendChild(document.createTextNode(it.q[3] || '')); }
+    if (it.t === 'q') { k.appendChild(el('strong', null, (prefix || '') + 'Answer: ' + lettersOf(it.q, correctOf(it.q)) + '. ')); k.appendChild(document.createTextNode(it.q[3] || '')); }
     else k.appendChild(document.createTextNode(it.card[1]));
     return k;
   }
@@ -665,7 +668,8 @@
       var seeKey = !!res || (G.net && !h2h && me !== ans);
       var mine = h2h && s.picks[me] ? s.picks[me].pick : G.sel;
       var hid = (!res && s.half && s.half.k === qKey(s)) ? s.half.hide : [];
-      it.q[1].forEach(function (o, i) {
+      orderOf(it.q).forEach(function (i, pos) {
+        var o = it.q[1][i];
         if (hid.indexOf(i) >= 0) return;
         var cls = '', who = '';
         if (res && h2h) {
@@ -676,12 +680,13 @@
         else if (seeKey && corr.indexOf(i) >= 0) cls = 'ok';
         else if (mine.indexOf(i) >= 0) cls = 'sel';
         var live = !res && canAnswer;
-        var r = optRow(i, o, cls, live, who);
+        var r = optRow(pos, o, cls, live, who);
         if (live) {
+          r.setAttribute('data-k', pos);
           r.setAttribute('aria-pressed', mine.indexOf(i) >= 0 ? 'true' : 'false');
           r.addEventListener('click', function () {
             if (multi) { var k = G.sel.indexOf(i); if (k >= 0) G.sel.splice(k, 1); else G.sel.push(i); } else G.sel = [i];
-            draw0(true); var b = root.querySelectorAll('button.pq-opt')[i]; if (b) b.focus();
+            draw0(true); var b = root.querySelector('button.pq-opt[data-k="' + pos + '"]'); if (b) b.focus();
           });
         }
         card.appendChild(r);
@@ -831,7 +836,7 @@
         var it = item(m[0]); if (!it) return;
         var li = el('li'), dt = el('details'), su = el('summary', null, (two ? name(s, m[1]) + ': ' : '') + itemLabel(it));
         dt.appendChild(su);
-        if (it.t === 'q' && m[2] && m[2].length) dt.appendChild(el('p', 'pq-note', 'Picked ' + m[2].map(function (i) { return L[i]; }).join(', ') + ' · ' + tag(it)));
+        if (it.t === 'q' && m[2] && m[2].length) dt.appendChild(el('p', 'pq-note', 'Picked ' + lettersOf(it.q, m[2]) + ' · ' + tag(it)));
         else dt.appendChild(el('p', 'pq-note', tag(it)));
         dt.appendChild(keyBox(it, '')); li.appendChild(dt); ol.appendChild(li);
       });

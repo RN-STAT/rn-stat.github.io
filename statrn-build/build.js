@@ -961,6 +961,8 @@ const RUNTIME = fs.readFileSync(path.join(HERE, 'static', 'js', 'dc-runtime.js')
   .replace("global.DC = {", "global.DC = {\n    registry: function (n) { return registry[n]; },");
 fs.mkdirSync(path.join(OUT, 'js', 'pages'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'js', 'dc-runtime.js'), RUNTIME);
+/* The shared answer order (STATRN_ORDER in dc-runtime.js), for quizzes written straight into a page. */
+const answerOrder = (() => { const w = { document: {} }; require('vm').runInNewContext(RUNTIME, { window: w }); return w.STATRN_ORDER; })();
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'forms.js'), path.join(OUT, 'js', 'forms.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'ngn.js'), path.join(OUT, 'js', 'ngn.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'backup.js'), path.join(OUT, 'js', 'backup.js'));
@@ -1137,7 +1139,7 @@ function main() {
       const tbody = '<tbody>' + c.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') + '</tbody>';
       const cards = '<div class="cmp-c">' + c.rows.map((r) => `<section class="cmp-row"><h3>${esc(r[0])}</h3><div><b>${esc(c.a)}</b>${esc(r[1])}</div><div><b>${esc(c.b)}</b>${esc(r[2])}</div></section>`).join('') + '</div>';
       const L = 'ABCD';
-      const quizBox = (z, id, h) => `<section class="cmp-q" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(z.q)}</p><ol>${z.opts.map((o) => `<li>${esc(o)}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[z.ans]}. ${esc(z.opts[z.ans])}</strong> ${esc(z.why)}</p></details></section>`;
+      const quizBox = (z, id, h) => `<section class="cmp-q" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(z.q)}</p><ol>${answerOrder(z.q, z.opts).map((i) => `<li>${esc(z.opts[i])}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[answerOrder(z.q, z.opts).indexOf(z.ans)]}. ${esc(z.opts[z.ans])}</strong> ${esc(z.why)}</p></details></section>`;
       const quiz = quizBox(c.quiz, 'cmp-qh', 'Quick check') + (c.quiz2 ? quizBox(c.quiz2, 'cmp-qh2', 'Quick check 2') : '') + (c.more || []).map((z, k) => quizBox(z, 'cmp-qh' + (k + 3), 'Quick check ' + (k + 3))).join('');
       /* FAQ (optional): visible questions plus FAQPage structured data. */
       const faqHtml = c.faq && c.faq.length ? `<section class="cmp-faq" aria-labelledby="cmp-faqh" style="display:flex;flex-direction:column;gap:10px"><h2 id="cmp-faqh">Common questions</h2>${c.faq.map((x) => `<details style="border:1px solid #E1E5EB;border-radius:12px;background:#fff;padding:12px 16px"><summary style="font-weight:600;cursor:pointer;font-size:16.5px">${esc(x.q)}</summary><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#3A4657">${esc(x.a)}</p></details>`).join('')}</section>` : '';
@@ -1720,6 +1722,9 @@ function buildQuizBank() {
     }
   }
   const ordered = {}; for (const c of COURSES) { if (!bank[c]) throw new Error('quiz bank: missing ' + c); ordered[c] = bank[c]; }
+  /* Choices are shown in a shuffled order (STATRN_ORDER), so no question may point at a choice by letter or place. */
+  const PLACE = /\b(options?|choices?|answers?) (is |are )?[("']?([A-F]|[1-6]|one|two|three|four)\b|\b(all|none|both|any|neither) of the above\b|\b[A-F] (is|are) (correct|incorrect|right|wrong)\b|\b(first|second|third|fourth|last|previous) (option|answer)\b/;
+  for (const c in ordered) ordered[c].forEach((x) => x.qs.forEach((q) => { const t = [q[0], ...q[1], q[3] || ''].find((v) => PLACE.test(v)); if (t) throw new Error('quiz bank: names a choice by letter or place: ' + t); }));
   const json = JSON.stringify(ordered); fs.writeFileSync(path.join(OUT, 'js', 'quizbank.json'), json);
   const h = crypto.createHash('md5').update(json).digest('hex').slice(0, 10);
   const js = PARTNER.split('__BANK_URL__').join('/js/quizbank.json?v=' + h).split('__COURSE_SLUG__').join(JSON.stringify(COURSE_SLUG));

@@ -25,6 +25,7 @@ DC.define('Main', class Component extends DCLogic {
     const dqIdx = (dayNum * 37 + 11) % DQ.length;
     const dq = DQ[dqIdx];
     const dqMulti = Array.isArray(dq[3]);
+    const dqOrd = window.STATRN_ORDER(dq[1], dq[2]); // display order; the saved answer keeps each choice's own index
     const dqLog = ls('statrn-daily', {});
     const dqToday = dqLog[dayKey] && (!dqLog[dayKey].p || dqLog[dayKey].p === dq[1]) ? dqLog[dayKey] : null;
     const dqSel = st.dqSel || [];
@@ -35,7 +36,7 @@ DC.define('Main', class Component extends DCLogic {
     const L = ['A', 'B', 'C', 'D', 'E'];
     const dqOpt = 'width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 8px; font: inherit; font-size: 16px; line-height: 1.4; text-align: left; cursor: pointer; color: #0F1B2D; ';
     const dqAns = dqDone ? dqToday.a : null;
-    const dqAnswerText = dqMulti ? dq[3].map((i) => L[i]).join(', ') : L[dq[3]];
+    const dqAnswerText = dqOrd.map((i, k) => ((dqMulti ? dq[3].includes(i) : i === dq[3]) ? L[k] : '')).filter(Boolean).join(', ');
     const setLS = (pairs) => () => { try { pairs.forEach(([k, v]) => window.localStorage.setItem(k, v)); } catch (e) {} };
     const dProg = ls('statrn-progress', {});
     const dMissed = ls('statrn-missed', []);
@@ -67,14 +68,15 @@ DC.define('Main', class Component extends DCLogic {
       dqStreak: streak ? streak + '-day streak' : 'Start a streak',
       dqTag: dq[0] + (dqMulti ? ' · Select all that apply' : ''),
       dqPrompt: dq[1],
-      dqOptions: dq[2].map((text, i) => {
+      dqOptions: dqOrd.map((i, k) => {
+        const text = dq[2][i];
         const chosen = dqDone ? (dqMulti ? dqAns.includes(i) : dqAns === i) : dqSel.includes(i);
         const correct = dqMulti ? dq[3].includes(i) : dq[3] === i;
         let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
         if (dqDone && correct) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
         else if (dqDone && chosen) look = 'border: 2px solid #B3192E; background: #FDECEE;';
         else if (!dqDone && chosen) look = 'border: 2px solid #0F1B2D; background: #FFFFFF; font-weight: 600;';
-        return { label: (dqMulti ? (chosen ? '☑ ' : '☐ ') : '') + L[i] + '. ' + text, on: chosen ? 'true' : 'false', style: dqOpt + look,
+        return { label: (dqMulti ? (chosen ? '☑ ' : '☐ ') : '') + L[k] + '. ' + text, on: chosen ? 'true' : 'false', style: dqOpt + look,
           pick: () => { if (dqDone) return; if (dqMulti) { this.setState({ dqSel: dqSel.includes(i) ? dqSel.filter((x) => x !== i) : dqSel.concat(i).sort() }); } else { dqRecord(i); } } };
       }),
       dqShowCheck: dqMulti && !dqDone,

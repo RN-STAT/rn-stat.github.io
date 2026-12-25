@@ -14,6 +14,7 @@ DC.define('Qotd', class Component extends DCLogic {
     const day = dayOf(off), dayKey = key(day), dq = qFor(day);
     if (!dq) return { qReady: false, qLoading: true };
     const multi = Array.isArray(dq[3]);
+    const ord = window.STATRN_ORDER(dq[1], dq[2]);  // display order; the saved answer keeps each choice's own index
     const right = (a) => multi ? (Array.isArray(a) && a.length === dq[3].length && a.every((x) => dq[3].includes(x))) : a === dq[3];
     const log = ls('statrn-daily', {});
     const prac = ls('statrn-daily-practice', {});
@@ -39,7 +40,7 @@ DC.define('Qotd', class Component extends DCLogic {
     const [cName, cPath, cNum] = course(dq[0]);
     const href = '/' + cPath + '/' + (cNum === 'A' ? 'atlas-a' : 'chapter-' + String(cNum).padStart(2, '0')) + '/';
     const ans = done ? rec.a : null;
-    const ansText = multi ? dq[3].map((i) => L[i]).join(', ') : L[dq[3]];
+    const ansText = ord.map((i, k) => ((multi ? dq[3].includes(i) : i === dq[3]) ? L[k] : '')).filter(Boolean).join(', ');
     const base = 'width: 100%; min-height: 52px; padding: 12px 16px; border-radius: 10px; font: inherit; font-size: 17px; line-height: 1.45; text-align: left; cursor: pointer; color: #0F1B2D; ';
     const fmt = (d) => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
     const short = (d) => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
@@ -53,14 +54,15 @@ DC.define('Qotd', class Component extends DCLogic {
       qIsPast: off > 0, qBack: () => this.setState({ off: 0, sel: [] }),
       qTag: cName + ' · ' + dq[0].replace(/^(Peds|Patho|Pharm|OB|MS1|MS2|CC|Fund|MH) /, '') + (multi ? ' · Select all that apply' : ''),
       qPrompt: dq[1],
-      qOptions: dq[2].map((text, i) => {
+      qOptions: ord.map((i, k) => {
+        const text = dq[2][i];
         const chosen = done ? (multi ? ans.includes(i) : ans === i) : sel.includes(i);
         const ok = multi ? dq[3].includes(i) : dq[3] === i;
         let look = 'border: 1.5px solid #C5CCD6; background: #FFFFFF;';
         if (done && ok) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
         else if (done && chosen) look = 'border: 2px solid #B3192E; background: #FDECEE;';
         else if (!done && chosen) look = 'border: 2px solid #0F1B2D; background: #FFFFFF; font-weight: 600;';
-        return { label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + L[i] + '. ' + text, on: chosen ? 'true' : 'false', style: base + look,
+        return { label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + L[k] + '. ' + text, on: chosen ? 'true' : 'false', style: base + look,
           pick: () => { if (done) return; if (multi) this.setState({ sel: sel.includes(i) ? sel.filter((x) => x !== i) : sel.concat(i).sort() }); else record(i); } };
       }),
       qShowCheck: multi && !done, qCheck: () => { if (sel.length) record(sel.slice().sort()); },

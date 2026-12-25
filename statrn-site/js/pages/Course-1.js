@@ -158,20 +158,22 @@ DC.define('Course', class Component extends DCLogic {
     const set = BANK[course] || [];
     const questions = set.map((q, qi) => {
       const [prompt, opts, correct, rationale] = q;
+      const ord = window.STATRN_ORDER(prompt, opts); // display order; answers keep each choice's own index
       const pick = answers[qi];
       const answered = pick !== undefined;
       if (answered && pick === correct) right += 1;
       return {
         number: 'Question ' + (qi + 1) + ' of ' + set.length,
         prompt, rationale, answered,
-        verdict: answered ? (pick === correct ? 'Correct.' : 'Not quite. The answer is ' + letters[correct] + '.') : '',
+        verdict: answered ? (pick === correct ? 'Correct.' : 'Not quite. The answer is ' + letters[ord.indexOf(correct)] + '.') : '',
         verdictStyle: answered && pick === correct ? 'color: #1F7A4D' : 'color: #B3192E',
-        options: opts.map((text, i) => {
+        options: ord.map((i, k) => {
+          const text = opts[i];
           let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
           if (answered && i === correct) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;';
           else if (answered && i === pick) look = 'border: 2px solid #B3192E; background: #FDECEE;';
           return {
-            label: letters[i] + '. ' + text,
+            label: letters[k] + '. ' + text,
             chosen: answered && i === pick,
             style: optBase + look,
             pick: () => { if (!answered) this.setState({ answersFor: course, answers: { ...answers, [qi]: i } }); }

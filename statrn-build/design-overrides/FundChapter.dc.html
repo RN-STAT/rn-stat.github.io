@@ -1694,7 +1694,8 @@ class Component extends DCLogic {
     const chkOpt = 'min-height: 44px; padding: 8px 14px; border-radius: 8px; font: inherit; font-size: 15px; text-align: left; cursor: pointer; color: #0F1B2D; ';
     const checks = checkCards.map((c, ci) => {
       const others = deck0.filter((d) => d[0] !== c[0]).sort(() => crnd() - 0.5).slice(0, 2).map((d) => d[0]);
-      const opts = [c[0]].concat(others).sort(() => crnd() - 0.5);
+      const set = [c[0]].concat(others).sort();
+      const opts = window.STATRN_ORDER(c[1], set).map((x) => set[x]);
       const a = chkAns[ci];
       const answered = a !== undefined;
       return {
@@ -1726,6 +1727,7 @@ class Component extends DCLogic {
     const sel = st.sel || {};
     const questions = qs.map((q, qi) => {
       const [prompt, opts, correct, rationale] = q;
+      const ord = window.STATRN_ORDER(prompt, opts); // display order; answers keep each choice's own index
       const multi = Array.isArray(correct);
       const pick = answers[qi];
       const answered = pick !== undefined;
@@ -1734,7 +1736,7 @@ class Component extends DCLogic {
         : pick === correct);
       if (isRight) right += 1;
       const chosenNow = multi ? (answered ? pick : (sel[qi] || [])) : (answered ? [pick] : []);
-      const answerText = multi ? correct.map((i) => letters[i]).join(', ') : letters[correct];
+      const answerText = ord.map((i, k) => ((multi ? correct.includes(i) : i === correct) ? letters[k] : '')).filter(Boolean).join(', ');
       return {
         number: 'Question ' + (qi + 1) + ' of ' + qs.length + (multi ? ' · Select all that apply' : ''),
         prompt, rationale, answered,
@@ -1742,7 +1744,8 @@ class Component extends DCLogic {
         check: () => { if (!answered && (sel[qi] || []).length) { const a = sel[qi].slice().sort(); if (!(a.length === correct.length && a.every((x) => correct.includes(x)))) { const mm = ls('statrn-missed', []); if (!mm.some((m) => m.n === KEY && m.p === prompt)) { mm.push({ n: KEY, p: prompt }); lsSet('statrn-missed', mm); } } this.setState({ answers: { ...answers, [qi]: a } }); } },
         verdict: answered ? (isRight ? 'Correct.' : (multi ? 'Not quite. The answers are ' : 'Not quite. The answer is ') + answerText + '.') : '',
         verdictStyle: isRight ? 'color: #1F7A4D' : 'color: #B3192E',
-        options: opts.map((text, i) => {
+        options: ord.map((i, k) => {
+          const text = opts[i];
           const isCorrect = multi ? correct.includes(i) : i === correct;
           const chosen = chosenNow.includes(i);
           let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
@@ -1750,7 +1753,7 @@ class Component extends DCLogic {
           else if (answered && chosen) look = 'border: 2px solid #B3192E; background: #FDECEE;';
           else if (!answered && chosen) look = 'border: 2px solid #0F1B2D; background: #EEF1F5; font-weight: 600;';
           return {
-            label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + letters[i] + '. ' + text,
+            label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + letters[k] + '. ' + text,
             chosen,
             style: optBase + look,
             pick: () => {

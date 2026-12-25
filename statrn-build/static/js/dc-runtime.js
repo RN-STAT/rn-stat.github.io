@@ -13,6 +13,70 @@
   var templates = {};
   var nextId = 1;
 
+  /* ---------------------------------------------------------------- answer order */
+  /*
+   * One shared order for answer choices, used by every quiz on the site.
+   * STATRN_ORDER(stem, options) returns the choices' own indexes in the order to show them:
+   * [2,0,3,1] means "show choice 2 first". The order comes only from the question's own words, so it
+   * is the same on every page, every visit and every phone. Answers are still saved, sent and scored
+   * by the choice's own index, never by the letter on screen.
+   * Choices with a natural order (doses, ages, times, stages, mild to severe) stay in order; plain number
+   * lists run low to high or high to low. "Both", "Neither", "None" and "All of these" stay last.
+   */
+  var ORDER_SALT = 'a4817';
+  var UNITS = [[/^(s|sec|seconds?)\b/i, 't', 1], [/^(min|minutes?)\b/i, 't', 60], [/^(h|hr|hours?)\b/i, 't', 3600], [/^days?\b/i, 't', 86400], [/^weeks?\b/i, 't', 604800],
+    [/^months?\b/i, 't', 2629800], [/^years?\b/i, 't', 31557600], [/^mL\b/, 'v', 1], [/^L\b/, 'v', 1000], [/^mcg\b/, 'w', 0.001], [/^mg\b/, 'w', 1], [/^g\b/, 'w', 1000]];
+  var STEPS = { normal: -2, elevated: -1, mild: 1, moderate: 2, severe: 3, panic: 4, first: 1, second: 2, third: 3, fourth: 4 };
+  var LAST = /^(all (three|four|of|are|levels)\b|both$|both (equally|parents|of)\b|neither\b|either\b|none\b)/i;
+  /* A choice as [kind, value], or null when it is not a number or a step on a scale. */
+  function stepOf(text) {
+    var t = String(text).trim(), m, kind = 'n', label = false;
+    if (t.length > 40) return null;
+    m = /^(normal|elevated|mild|moderate|severe|panic|first|second|third|fourth)( trimester| visit| hypertension)?$/i.exec(t);
+    if (m) return ['step', STEPS[m[1].toLowerCase()]];
+    if ((m = /^([CTLS])(\d+)\b/.exec(t))) return ['spine', 'CTLS'.indexOf(m[1]) * 100 + +m[2]];
+    if ((m = /^stage (\d)\b/i.exec(t))) return ['step', +m[1]];
+    if ((m = /^(type|grade|weeks?|age) (?=[\dIV])/i.exec(t))) { label = m[1].toLowerCase().replace(/s$/, ''); t = t.slice(m[0].length); }
+    if (label === 'type' && (m = /^(III|II|IV|I)\b/.exec(t))) return ['type', { I: 1, II: 2, III: 3, IV: 4 }[m[1]]];
+    t = t.replace(/^(at |about |up to |under |over |above |below |every |within |exactly )+/i, '').replace(/^[\u2212\u2013]/, '-');
+    m = /^([+-]?(?:\d[\d,]*)?(?:\.\d+)?)(?:\s*[\u2013-]\s*[\d.,]+)?\s*(.*)$/.exec(t);
+    if (!m || !/\d/.test(m[1])) return null;
+    var v = parseFloat(m[1].replace(/,/g, '')), rest = m[2];
+    if (/^(st|nd|rd|th)\b/.test(rest)) label = 'rank';
+    for (var i = 0; i < UNITS.length; i++) if (UNITS[i][0].test(rest)) { kind = UNITS[i][1]; v *= UNITS[i][2]; break; }
+    return [label || kind, v, !label];
+  }
+  /* 0: no natural order. 1: a scale, keep as written. 2: plain numbers, may also run the other way. */
+  function naturalOrder(opts) {
+    if (opts.length && opts.every(function (o) { return /^(true|false|yes|no)[.,]?$/i.test(String(o).trim()); })) return 1;
+    var s = opts.map(stepOf), n = opts.length, tail = n > 3 && !s[n - 1];
+    var use = tail ? s.slice(0, n - 1) : s;
+    if (use.length < 3) return 0;
+    var up = 0, down = 0, plain = true;
+    for (var i = 0; i < use.length; i++) {
+      if (!use[i] || use[i][0] !== use[0][0]) return 0;
+      if (!use[i][2]) plain = false;
+      if (i) { if (use[i][1] > use[i - 1][1]) up++; else if (use[i][1] < use[i - 1][1]) down++; }
+    }
+    if (up !== use.length - 1 && down !== use.length - 1) return 0;
+    return plain && !tail ? 2 : 1;
+  }
+  function answerRandom(str) {
+    var h = 1779033703 ^ str.length;
+    for (var i = 0; i < str.length; i++) { h = Math.imul(h ^ str.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    return function () { h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; };
+  }
+  global.STATRN_ORDER = function (stem, opts) {
+    var ord = opts.map(function (_, i) { return i; }), nat = naturalOrder(opts);
+    if (nat === 1) return ord;
+    var r = answerRandom(ORDER_SALT + stem + '|' + opts.join('|'));
+    if (nat === 2) return r() < 0.5 ? ord : ord.reverse();
+    var free = ord.filter(function (i) { return !LAST.test(String(opts[i]).trim()); }), last = ord.filter(function (i) { return free.indexOf(i) < 0; });
+    for (var i = free.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = free[i]; free[i] = free[j]; free[j] = t; }
+    return free.concat(last);
+  };
+  global.STATRN_ORDER.kind = naturalOrder;
+
   /* ---------------------------------------------------------------- page routes */
   var CFG = global.DC_PAGE || {};
   var ROOT = CFG.root || '';

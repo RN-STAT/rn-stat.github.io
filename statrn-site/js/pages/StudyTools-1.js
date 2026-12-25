@@ -71,6 +71,8 @@ DC.define('StudyTools', class Component extends DCLogic {
     const ex = st.exam;
     const exAns = st.exAns || {};
     const fmt = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    // every quiz here shows choices in the shared order; answers keep each choice's own index
+    const orderOf = (qq) => window.STATRN_ORDER(qq[0], qq[1]);
     const isRightQ = (qq, a) => { const c = qq[2]; if (a === undefined) return false; return Array.isArray(c) ? (Array.isArray(a) && a.length === c.length && a.every((x) => c.includes(x))) : a === c; };
     let last = null; try { last = JSON.parse(window.localStorage.getItem('statrn-exam-last') || 'null'); } catch (e) {}
     Object.assign(out, {
@@ -96,7 +98,7 @@ DC.define('StudyTools', class Component extends DCLogic {
         timeLeft: fmt(ex.end - Date.now()),
         exTag: it.num + (multi ? ' · Select all that apply' : ''),
         exPrompt: qq[0],
-        exOptions: qq[1].map((text, k) => { const on = multi ? cur.includes(k) : cur === k; return { label: (multi ? (on ? '☑ ' : '☐ ') : '') + letters[k] + '. ' + text, on: on ? 'true' : 'false', style: optBase + (on ? 'border: 2px solid #0F1B2D; background: #EAF0F8; font-weight: 600;' : 'border: 1px solid #C5CCD6; background: #FFFFFF;'), pick: () => { const next = multi ? (cur.includes(k) ? cur.filter((x) => x !== k) : cur.concat(k).sort()) : k; this.setState({ exAns: { ...exAns, [i]: next } }); } }; }),
+        exOptions: orderOf(qq).map((k, pos) => { const text = qq[1][k]; const on = multi ? cur.includes(k) : cur === k; return { label: (multi ? (on ? '☑ ' : '☐ ') : '') + letters[pos] + '. ' + text, on: on ? 'true' : 'false', style: optBase + (on ? 'border: 2px solid #0F1B2D; background: #EAF0F8; font-weight: 600;' : 'border: 1px solid #C5CCD6; background: #FFFFFF;'), pick: () => { const next = multi ? (cur.includes(k) ? cur.filter((x) => x !== k) : cur.concat(k).sort()) : k; this.setState({ exAns: { ...exAns, [i]: next } }); } }; }),
         exAtStart: i === 0, exNotLast: i < items.length - 1,
         exPrevStyle: btn + (i === 0 ? 'border: 1px solid #E1E5EB; background: #F7F8FA; color: #8A94A3; cursor: default' : 'border: 1px solid #0F1B2D; background: #FFFFFF; color: #0F1B2D'),
         exPrev: () => { if (i > 0) this.setState({ exI: i - 1 }); },
@@ -113,7 +115,7 @@ DC.define('StudyTools', class Component extends DCLogic {
           scoreBig: right + ' / ' + items.length + ' · ' + pct + '%',
           scoreNote: pct >= 80 ? 'Strong work. Review the chapters below that dipped under 80%.' : pct >= 65 ? 'Getting there. Focus on the chapters with the lowest scores first.' : 'Start with the lowest chapters below: reread the notes, run the flashcards, then retake.',
           byChapter: Object.keys(per).sort((a, b) => per[a][0] / per[a][1] - per[b][0] / per[b][1]).map((num) => { const [r, t] = per[num]; const p = r / t; return { label: num, href: hrefOf(num), score: r + ' / ' + t, style: 'font-weight: 600; color: ' + (p >= 0.8 ? '#1F7A4D' : p >= 0.6 ? '#8A5A00' : '#B3192E'), open: openAt(num, 0) }; }),
-          review: items.map((x, k) => { const ok = isRightQ(x.q, exAns[k]); const c = x.q[2]; const ans = Array.isArray(c) ? c.map((n) => letters[n] + '. ' + x.q[1][n]).join('; ') : letters[c] + '. ' + x.q[1][c]; return { tag: (k + 1) + ' · ' + x.num, prompt: x.q[0], verdict: ok ? 'Correct.' : (exAns[k] === undefined ? 'Not answered.' : 'Not quite.') + ' Answer: ' + ans + '.', verdictStyle: ok ? 'color: #1F7A4D' : 'color: #B3192E', rationale: x.q[3] }; })
+          review: items.map((x, k) => { const ok = isRightQ(x.q, exAns[k]); const c = x.q[2]; const ans = orderOf(x.q).map((n, pos) => ((Array.isArray(c) ? c.includes(n) : n === c) ? letters[pos] + '. ' + x.q[1][n] : '')).filter(Boolean).join('; '); return { tag: (k + 1) + ' · ' + x.num, prompt: x.q[0], verdict: ok ? 'Correct.' : (exAns[k] === undefined ? 'Not answered.' : 'Not quite.') + ' Answer: ' + ans + '.', verdictStyle: ok ? 'color: #1F7A4D' : 'color: #B3192E', rationale: x.q[3] }; })
         });
       }
     }
@@ -193,28 +195,29 @@ DC.define('StudyTools', class Component extends DCLogic {
     // ===== weak spots: missed questions =====
     const missed = ls('statrn-missed', []).filter((m) => findQ(m.n, m.p));
     const mi = missed.length ? (st.mqI || 0) % missed.length : 0;
-    const mq = missed[mi];
-    Object.assign(out, { hasMiss: !!mq, missLabel: missed.length ? missed.length + ' question' + (missed.length === 1 ? '' : 's') + ' you missed in chapter quizzes, practice exams and the question of the day. Get one right here and it leaves the list.' : 'No missed questions yet. Take a chapter quiz or a practice exam, and anything you miss shows up here.' });
+    const mq = st.mqHold || missed[mi]; // stay on the answered question until "next", even after it leaves the list
+    Object.assign(out, { hasMiss: !!mq, missLabel: missed.length ? missed.length + ' question' + (missed.length === 1 ? '' : 's') + ' you missed in chapter quizzes, practice exams and the question of the day. Get one right here and it leaves the list.' : mq ? 'That was the last question on your list.' : 'No missed questions yet. Take a chapter quiz or a practice exam, and anything you miss shows up here.' });
     if (mq) {
       const qq = findQ(mq.n, mq.p); const multi = Array.isArray(qq[2]);
       const ans = st.mqAns; const done = ans !== undefined && ans !== null;
       const selM = st.mqSel || [];
       const ok = done && (multi ? (ans.length === qq[2].length && ans.every((x) => qq[2].includes(x))) : ans === qq[2]);
       const optBase = 'width: 100%; min-height: 48px; padding: 10px 14px; border-radius: 8px; font: inherit; font-size: 16px; line-height: 1.4; text-align: left; cursor: pointer; color: #0F1B2D; ';
-      const settle = (a) => { const right = multi ? (a.length === qq[2].length && a.every((x) => qq[2].includes(x))) : a === qq[2]; if (right) lsSet('statrn-missed', ls('statrn-missed', []).filter((m) => !(m.n === mq.n && m.p === mq.p))); this.setState({ mqAns: a, mqRight: right }); };
+      const settle = (a) => { const right = multi ? (a.length === qq[2].length && a.every((x) => qq[2].includes(x))) : a === qq[2]; if (right) lsSet('statrn-missed', ls('statrn-missed', []).filter((m) => !(m.n === mq.n && m.p === mq.p))); this.setState({ mqAns: a, mqRight: right, mqHold: { n: mq.n, p: mq.p, at: (mi + 1) + ' of ' + missed.length } }); };
       Object.assign(out, {
-        mqTag: 'Missed · ' + mq.n + (multi ? ' · Select all that apply' : '') + ' · ' + (mi + 1) + ' of ' + missed.length,
+        mqTag: 'Missed · ' + mq.n + (multi ? ' · Select all that apply' : '') + ' · ' + (mq.at || (mi + 1) + ' of ' + missed.length),
         mqPrompt: qq[0],
-        mqOptions: qq[1].map((text, k) => {
+        mqOptions: orderOf(qq).map((k, pos) => {
+          const text = qq[1][k];
           const isC = multi ? qq[2].includes(k) : qq[2] === k; const chosen = done ? (multi ? ans.includes(k) : ans === k) : selM.includes(k);
           let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;';
           if (done && isC) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;'; else if (done && chosen) look = 'border: 2px solid #B3192E; background: #FDECEE;'; else if (chosen) look = 'border: 2px solid #0F1B2D; background: #EEF1F5; font-weight: 600;';
-          return { label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + letters[k] + '. ' + text, on: chosen ? 'true' : 'false', style: optBase + look, pick: () => { if (done) return; if (multi) this.setState({ mqSel: selM.includes(k) ? selM.filter((x) => x !== k) : selM.concat(k) }); else settle(k); } };
+          return { label: (multi ? (chosen ? '☑ ' : '☐ ') : '') + letters[pos] + '. ' + text, on: chosen ? 'true' : 'false', style: optBase + look, pick: () => { if (done) return; if (multi) this.setState({ mqSel: selM.includes(k) ? selM.filter((x) => x !== k) : selM.concat(k) }); else settle(k); } };
         }),
         mqShowCheck: multi && !done, mqCheck: () => { if (selM.length) settle(selM.slice().sort()); },
         mqDone: done, mqVerdict: done ? (st.mqRight ? 'Correct. It leaves your missed list.' : 'Not yet. It stays on your list.') : '',
         mqVerdictStyle: st.mqRight ? 'color: #1F7A4D' : 'color: #B3192E', mqWhy: qq[3] || '',
-        mqNext: () => this.setState({ mqI: st.mqRight ? mi : mi + 1, mqAns: null, mqSel: [], mqRight: false }),
+        mqNext: () => this.setState({ mqI: st.mqRight ? mi : mi + 1, mqAns: null, mqSel: [], mqRight: false, mqHold: null }),
         mqHref: hrefOf(mq.n), mqOpen: openAt(mq.n, null)
       });
     }
@@ -252,7 +255,7 @@ DC.define('StudyTools', class Component extends DCLogic {
       hardPills: HARD.map((x) => ({ label: x.title, on: x.id === H.id ? 'true' : 'false', style: x.id === H.id ? pillOn : pillOff, pick: () => this.setState({ hard: x.id }) })),
       hardHasVid: hvOk(H.id), hardVid: HVID[H.id] ? HVID[H.id][0] : '', hardPoster: HVID[H.id] ? HVID[H.id][1] : '', hardVidLabel: H.title + ' video', hardTitle: H.title, hardWhy: H.why,  hardSteps: H.steps.map((t) => ({ t })), hardHook: H.hook, hardNurse: H.nurse,
       hardQ: H.check[0],
-      hardOpts: H.check[1].map((t, k) => { let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;'; if (hAns !== undefined && k === H.check[2]) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;'; else if (hAns === k) look = 'border: 2px solid #B3192E; background: #FDECEE;'; return { label: letters[k] + '. ' + t, style: hOpt + look, pick: () => { if (hAns === undefined) this.setState({ hardAns: { id: H.id, k } }); } }; }),
+      hardOpts: orderOf(H.check).map((k, pos) => { const t = H.check[1][k]; let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;'; if (hAns !== undefined && k === H.check[2]) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;'; else if (hAns === k) look = 'border: 2px solid #B3192E; background: #FDECEE;'; return { label: letters[pos] + '. ' + t, style: hOpt + look, pick: () => { if (hAns === undefined) this.setState({ hardAns: { id: H.id, k } }); } }; }),
       hardAnswered: hAns !== undefined, hardVerdict: hAns === H.check[2] ? 'Correct.' : 'Not quite.', hardVerdictStyle: hAns === H.check[2] ? 'color: #1F7A4D' : 'color: #B3192E', hardWhyAns: H.check[3],
       hardWhere: 'Go to ' + H.num + ' · ' + ((CH.find((c) => c.num === H.num) || {}).secs || [])[H.sec], hardHref: hrefOf(H.num), hardOpen: openAt(H.num, H.sec)
     });
@@ -343,7 +346,7 @@ DC.define('StudyTools', class Component extends DCLogic {
       pdModes: [['mile', 'Milestones: which age?'], ['prio', 'Priority: who first?']].map(([id, label]) => ({ label, on: id === pdMode ? 'true' : 'false', style: id === pdMode ? pillOn : pillOff, pick: () => this.setState({ pdMode: id, pdI: 0, pdAns: undefined, pdSc: [0, 0], pdSeed: pdSeed + 1 }) })),
       pdScore: (pdMode === 'mile' ? 'Milestones' : 'Priority') + (pdSc[1] ? ' · ' + pdSc[0] + ' of ' + pdSc[1] + ' correct' : ''),
       pdPrompt: pdQ.prompt,
-      pdOptions: pdQ.opts.map((t, k) => { let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;'; if (pdAns !== undefined && k === pdQ.ans) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;'; else if (pdAns === k) look = 'border: 2px solid #B3192E; background: #FDECEE;'; return { label: letters[k] + '. ' + t, style: pdBase + look, pick: () => { if (pdAns === undefined) this.setState({ pdAns: k, pdSc: [pdSc[0] + (k === pdQ.ans ? 1 : 0), pdSc[1] + 1] }); } }; }),
+      pdOptions: (pdMode === 'mile' ? pdQ.opts.map((_, k) => k) : orderOf([pdQ.prompt, pdQ.opts])).map((k, pos) => { const t = pdQ.opts[k]; let look = 'border: 1px solid #C5CCD6; background: #FFFFFF;'; if (pdAns !== undefined && k === pdQ.ans) look = 'border: 2px solid #1F7A4D; background: #EAF6EF; font-weight: 600;'; else if (pdAns === k) look = 'border: 2px solid #B3192E; background: #FDECEE;'; return { label: letters[pos] + '. ' + t, style: pdBase + look, pick: () => { if (pdAns === undefined) this.setState({ pdAns: k, pdSc: [pdSc[0] + (k === pdQ.ans ? 1 : 0), pdSc[1] + 1] }); } }; }),
       pdAnswered: pdAns !== undefined, pdVerdict: pdAns === pdQ.ans ? 'Correct.' : 'Not quite.', pdVerdictStyle: pdAns === pdQ.ans ? 'color: #1F7A4D' : 'color: #B3192E', pdWhy: pdQ.why,
       pdNext: () => this.setState({ pdI: pdI + 1, pdAns: undefined })
     });
