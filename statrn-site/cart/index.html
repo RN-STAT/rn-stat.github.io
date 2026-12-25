@@ -887,12 +887,6 @@
 <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">{{l.priceText}}</span>
 </div>
 </template>
-<template data-sc="if" value="{{showUpsell}}">
-<div style="background: #FDECEE; border: 1.5px solid #F2A7B0; border-radius: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
-<span style="font-size: 15.5px">Get all 17 products for <b>$99</b> instead.</span>
-<button type="button" onClick="{{switchAll}}" style="min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #C8102E; color: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer">Switch to the Library</button>
-</div>
-</template>
 <a href="Shop.dc.html" style="align-self: flex-start; font-weight: 600; color: #B3192E">Keep shopping</a>
 </div>
 <aside aria-label="Order summary" style="flex: 1 1 320px; background: #FFFFFF; border: 1px solid #E1E5EB; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 14px">
@@ -943,10 +937,10 @@
 <script defer src="../js/dc-runtime.js?v=852c90ad22"></script>
 <script defer src="../js/catalog.js?v=a020c61fcc"></script>
 <script defer src="../js/checkout.js?v=0c0f11a194"></script>
-<script defer src="../js/pages/Header-1.js?v=ddc1aed084"></script>
+<script defer src="../js/pages/Header-1.js?v=34669fe66a"></script>
 <script defer src="../js/pages/Cart-1.js?v=5850a82a8f"></script>
 <script defer src="../js/forms.js?v=bbfc96465b"></script>
-<script defer src="../js/partner.js?v=823e096635"></script>
+<script defer src="../js/partner.js?v=3f78032dbc"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 <script>(function(){function red(c){var m=(c||"").match(/[\d.]+/g);return !!m&&!(m.length>3&&+m[3]===0)&&+m[0]>140&&+m[1]<100&&+m[2]<110}function f(){document.querySelectorAll(".srn-d").forEach(function(e){var p=e.parentElement,clash=red(getComputedStyle(p).color),n=p;while(!clash&&n){var c=getComputedStyle(n).backgroundColor,m=c.match(/[\d.]+/g);if(m&&!(m.length>3&&+m[3]===0)){clash=red(c);break}n=n.parentElement}if(clash)e.style.color="inherit"})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f()})();</script><script defer src="/js/a11y.js?v=01030a3e4f"></script></body>
 </html>

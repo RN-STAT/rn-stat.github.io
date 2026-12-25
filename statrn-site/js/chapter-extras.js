@@ -40,7 +40,7 @@
 
     var f = el('form', 'chx-form'); f.id = 'chx-form'; f.hidden = true; f.setAttribute('name', 'error-report'); f.noValidate = true;
     var lab = el('label', null, 'What looks wrong?'); lab.htmlFor = 'chx-what'; f.appendChild(lab);
-    f.appendChild(el('p', null, 'Tell us the section and what should change. A source helps (textbook, drug guide). Please don\'t include patient details or personal information.'));
+    f.appendChild(el('p', null, 'Tell us the section and what should change. A source helps (guideline, drug guide). Please don\'t include patient details or personal information.'));
     var ta = el('textarea'); ta.id = 'chx-what'; ta.name = 'what'; ta.maxLength = 1500; ta.required = true; f.appendChild(ta);
     var msg = el('div', 'chx-msg'); msg.setAttribute('role', 'status'); msg.setAttribute('aria-live', 'polite');
     var row = el('div', 'chx-row');

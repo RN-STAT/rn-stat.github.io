@@ -179,7 +179,7 @@ if (AP_ONLY) {
   let s = D.Shop.body;
   s = must('Shop', s, '>The big idea, the numbers, what the nurse does first, and red flags.</p>', '>Every disease, drug class, topic, and lab station gets one page, laid out the same way.</p>');
   s = must('Shop', s, 'Letter size, double-sided, with flashcards that cut cleanly to 3 × 5.', 'Booklets and the workbook print on letter paper. Flashcards fit 3 × 5 index cards.');
-  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save up to $42.91 with a bundle');
+  s = must('Shop', s, 'Save up to $184 with a bundle', 'Save up to $62.90 with a bundle');
   s = must('Shop', s, 'Printable study guides, flashcards, and NCLEX® practice made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.',
     'The Disease, Pharm, OB, and Peds Survival Guides, the Priority Guide for the NCLEX-RN®, plus printable A&amp;P lab booklets, practical cards, and a workbook, made by a nursing student who works nights in a PICU. One topic per page, with the traps and memory hooks that stick.');
   s = must('Shop', s, '>17</span><span style="font-size: 13px; color: #D5DBE3">printable products', '>12</span><span style="font-size: 13px; color: #D5DBE3">printable guides');
@@ -209,12 +209,12 @@ if (AP_ONLY) {
   m = must('Main', m, '664 printable 3 × 5 cards: pharm, labs, med math, OB, peds, and A&amp;P lab.', '300 picture flashcards, one 3 × 5 card per page. Quiz yourself before the practical.');
   m = must('Main', m, '>NCLEX® prep</h3>', '>Lab workbook</h3>');
   m = must('Main', m, '261 practice questions, 6 case studies, and a priority guide.', 'Practice for all 24 A&amp;P labs, with every answer on the back.');
-  m = must('Main', m, 'From $17 →', '$9.99 →');
+  m = must('Main', m, 'From $17 →', '$6.99 →');
   m = must('Main', m, '>Clinical tools</h3>', '>A&amp;P Lab Bundle</h3>');
-  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'All four A&amp;P lab guides in one download. Save $10.97.');
+  m = must('Main', m, 'Pocket guide and fill-in templates for clinical days.', 'All four A&amp;P lab guides in one download. Save $5.97.');
   m = must('Main', m, 'From $10 →', '$17.99 →');
   m = must('Main', m, 'Want it all? The <a href="Shop.dc.html#bundles"', 'Want the whole set? The <a href="Shop.dc.html#bundles"');
-  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>Complete STAT-RN Bundle</a> is $59.99 for all 10 PDFs (you save $42.91).');
+  m = must('Main', m, '>Complete STAT-RN Library</a> is $99 for all 17.', '>Complete STAT-RN Bundle</a> is $59.99 for all 12 PDFs (you save $62.90).');
   /* textbook promo (INCOMING SHIFT 2028) removed in the Dec 2026 cleanup; restore from bk/build.pre-cleanup.js line 135 near launch */
   m = m.replace(/<a href="Shop\.dc\.html"(\s[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>)/, (x, r) => '<a href="Shop.dc.html#bundles"' + r);
   if (!/<a href="Shop\.dc\.html#bundles"[^>]*><h3[^>]*>A&amp;P Lab Bundle<\/h3>/.test(m)) throw new Error('Main: bundle card link not set');
@@ -478,17 +478,11 @@ const EXTRA = {
 document.addEventListener('pointerdown', function (e) { var a = e.target && e.target.closest && e.target.closest('.ppw'); if (!a) return; a.classList.remove('ppw-go'); void a.offsetWidth; a.classList.add('ppw-go'); setTimeout(function () { a.classList.remove('ppw-go'); }, 2200); });
 (function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   const v = base.call(this); const n = Date.now();
-  /* Textbook launch postponed until after May 2028 graduation: no sale bars. Holiday logos still show. */
+  /* No sale bars. Holiday logos still show. */
   v.launchOn = false; v.launchNY = false; v.launchXmas = false;
   const ny = n >= Date.parse('2027-01-01T00:00:00-05:00') && n < Date.parse('2027-01-02T00:00:00-05:00');
   v.logoXmas = n >= Date.parse('2026-12-25T00:00:00-05:00') && n < Date.parse('2026-12-26T00:00:00-05:00'); v.logoNY = ny; v.logoHoliday = v.logoXmas || v.logoNY; v.logoNormal = !v.logoHoliday;
   return v; }; })(DC.registry('Header'));`,
-  Main: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
-  const v = base.call(this); const n = Date.now(), a = Date.parse('2099-01-01T00:00:00-05:00'), e = a; /* textbook launch: set the real date in May 2028 */
-  v.tbpSoon = n < a; v.tbpSale = n >= a && n < e; v.tbpNotSale = !v.tbpSale; v.tbpAfter = n >= e; v.tbpSub = 'PM shift · Preview it in the shop';
-     v.tbpBadge = n < a ? 'NEW BOOK' : n < e ? 'CHRISTMAS SALE' : 'NEW';
-     v.tbpLine = n < a ? 'Incoming shift: clocking in at the STAT-RN shop soon.' : n < e ? 'On sale now: 25% off with code DEC25 through Jan 1.' : 'Instant PDF download, $47.99.';
-     return v; }; })(DC.registry('Main'));`,
   Product: `(function (C) { const base = C.prototype.renderVals; C.prototype.renderVals = function () {
   { const pid = !(this.state && this.state.id) && window.DC_PAGE && window.DC_PAGE.identity && window.DC_PAGE.identity['statrn-product']; if (pid) this.props = Object.assign({}, this.props, { product: pid }); }
   const v = base.call(this); const st = this.state || {}; const p = v.p;${SHOP_LIVE}
@@ -1209,8 +1203,7 @@ function writeWelcome() {
 </div>
 <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5B6676">The ZIP has a clear-background PNG of each sticker for GoodNotes or Notability. Print the PDF at 100% on letter-size sticker paper. Free for personal use.</p>
 <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3A4657">We can't wait to see you grow. Hydrate, chart everything, and remember: ABCs first.</p>
-<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; color: #0F1B2D">Kris</p>
-<p style="margin: -14px 0 0; font-size: 14px; color: #5B6676">Founder, STAT-RN</p>
+<p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; color: #0F1B2D">The STAT-RN team</p>
 <a href="../" style="${btn}; align-self: flex-start; border: 1px solid #C5CCD6; color: #0F1B2D">Back to STAT-RN</a>
 </article>
 </main>
@@ -1687,7 +1680,7 @@ function buildQuizBank() {
   const ordered = {}; for (const c of COURSES) { if (!bank[c]) throw new Error('quiz bank: missing ' + c); ordered[c] = bank[c]; }
   const json = JSON.stringify(ordered); fs.writeFileSync(path.join(OUT, 'js', 'quizbank.json'), json);
   const h = crypto.createHash('md5').update(json).digest('hex').slice(0, 10);
-  const js = PARTNER.split('__BANK_URL__').join('/js/quizbank.json?v=cf86171536' + h).split('__COURSE_SLUG__').join(JSON.stringify(COURSE_SLUG));
+  const js = PARTNER.split('__BANK_URL__').join('/js/quizbank.json?v=' + h).split('__COURSE_SLUG__').join(JSON.stringify(COURSE_SLUG));
   fs.writeFileSync(path.join(OUT, 'js', 'partner.js'), js);
   let q = 0, k = 0; for (const c in ordered) ordered[c].forEach((x) => { q += x.qs.length; k += x.cards.length; });
   console.log('quiz bank', Object.keys(ordered).length, 'courses', q, 'questions', k, 'cards', Math.round(json.length / 1024) + ' KB');
