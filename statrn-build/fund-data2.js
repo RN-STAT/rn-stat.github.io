@@ -283,7 +283,7 @@ module.exports = {
           'At the bedside: **obturator**, a **spare trach** (same size and one size smaller), suction and a bag-valve mask.',
           'Trach care uses **sterile technique**. Keep the **old ties on until the new ties are secure**; **1 finger** should fit under them.',
           'If the trach comes out: **call for help**. If the stoma is **mature**, insert the spare tube with the obturator. A **new trach (first 7 days or so)** can close quickly: follow policy and call the rapid response team.',
-          '**Choking**: if the client can cough or speak, **encourage coughing**. If they can\'t, give **abdominal thrusts**.',
+          '**Choking**: if the client can cough or speak, **encourage coughing**. If they can\'t, call for help and repeat **5 back blows, then 5 abdominal thrusts** (2025 AHA). Older materials teach abdominal thrusts alone.',
           'Check **cuff pressure** per policy (often 20–30 cm H₂O) to prevent tissue damage and aspiration.'
         ],
         notes: [['tie', 'Children with trachs often travel with a "go bag" of spare tubes and suction. Check it every shift.']] }
@@ -305,7 +305,7 @@ module.exports = {
       ['Which items belong at the bedside of a client with a tracheostomy? Select all that apply.', ['Obturator', 'Spare trach tube', 'Suction equipment', 'Bag-valve mask', 'Petroleum jelly'], [0, 1, 2, 3], 'Petroleum products are flammable with oxygen.'],
       ['How are trach ties changed safely?', ['Remove old ties, then apply new ones', 'Keep old ties on until new ties are secure', 'Tie them as tight as possible', 'Change them without help on a new trach'], 1, 'This prevents the tube from coming out.'],
       ['Which actions follow oxygen safety? Select all that apply.', ['No smoking in the room', 'Use a water-based lubricant for dry lips', 'Humidify nasal cannula flow above 4 L/min', 'Use a wool blanket', 'Keep open flames away'], [0, 1, 2, 4], 'Wool can create static sparks.'],
-      ['A client is choking and can\'t speak or cough. What does the nurse do?', ['Encourage coughing', 'Give abdominal thrusts', 'Give water', 'Do a blind finger sweep'], 1, 'Can\'t speak or cough = complete blockage.']
+      ['A client is choking and can\'t speak or cough. What does the nurse do?', ['Encourage coughing', 'Give cycles of 5 back blows, then 5 abdominal thrusts', 'Give water', 'Do a blind finger sweep'], 1, 'Can\'t speak or cough = severe blockage. Call for help and repeat 5 back blows, then 5 abdominal thrusts, until the object comes out or the client becomes unresponsive (then start CPR). This is the current 2025 AHA guidance; older materials teach abdominal thrusts alone.']
     ]
   }
 };
