@@ -1,6 +1,6 @@
 # Loudness of every sound choice, by ear weighting (Python with numpy and scipy; ffmpeg; Node with Playwright). Run from zen-src.
 #   python3 tools/levels.py fix     re-balance: sets T (code sounds and instruments) and TAPE_LV (recordings) in audio.js, then rebuilds the page
-#   python3 tools/levels.py [dir]   measure all single sounds, the 12 scenes with and without music and the 6 tracks as they leave the page
+#   python3 tools/levels.py [dir]   measure all single sounds, the scenes with and without music and the 6 tracks as they leave the page
 # A sound is judged on its audible part: the loudest 30% of its 0.4 s blocks, so birds count when they sing, not in the gaps.
 # "low" is the share of the time a choice is almost silent (below -55 LUFS): keep it at 0 for everything but chimes, single drops and piano notes.
 # "K" is LUFS (BS.1770), "A" is dBA. K hears deep sounds loudly, A softly; the balance aims at the middle of the two, so neither ear
@@ -12,7 +12,7 @@ SR=44100;TARGET=-38.5;TMP=tempfile.mkdtemp(dir=os.environ.get('TMPDIR'));SND='..
 NUDGE={'ocean':.8,'drops':-1.5}  # dB: the sea leads five scenes and comes in waves; the hum under the drops is louder on some chords than on others
 KIND="drops rain ocean pad bowls focus stream fire wind chimes piano birds crickets lapping".split()
 INST=['inst:piano:220','inst:harp:246.94','inst:flute:293.66','inst:pad:220','inst:bowl:196']
-SCENES=['sea cliff','shoreline bench','moonrise meadow','flower hills','jungle beach','golden water','sunset shore','red wall and cat','white house','stone house by the sea','northern lights','fireplace']
+SCENES=re.findall(r"\{ name: '([^']+)', label:",open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../painter.js')).read())
 def bq(f0,Q,G=None):
     K=np.tan(np.pi*f0/SR);a0=1+K/Q+K*K;a=[1,2*(K*K-1)/a0,(1-K/Q+K*K)/a0]
     if G is None: return [1,-2,1]+a

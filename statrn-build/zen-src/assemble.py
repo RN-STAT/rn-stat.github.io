@@ -9,7 +9,8 @@ o=subprocess.check_output(['git','-C',ROOT,'show','9d95b4a:statrn-site/zen/index
 def sub(a,b,n=1):
     global o
     assert o.count(a)>=1,a[:80]; o=o.replace(a,b) if n==0 else o.replace(a,b,n)
-order="moonrise_meadow golden_water sunset_shore aurora fireplace".split()
+# neighbours differ in light, place and instrument, also where the last scene meets the first
+order="moonrise_meadow sunset_shore aurora three_am_window golden_water fireplace".split()
 import os
 sc=[]
 for f in order:
@@ -56,9 +57,11 @@ sub('<p class="brand">STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™<
 sub('<meta charset="utf-8">','<meta charset="utf-8">\n<meta name="color-scheme" content="dark">\n<style>:root{color-scheme:only dark;background:#0B1422}</style>')
 sub('<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="color-scheme" content="dark">','<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
 sub('html,body{margin:0;height:100%;background:#0B1422;',':root{color-scheme:only dark}\nhtml,body{margin:0;height:100%;background:#0B1422;')
-# the four main sounds are in the page itself; first.js, right after them, sets everything that depends on the visit
+# the four main sounds are in the page itself; first.js, right after the welcome card, sets everything that depends on the visit
 import ast
-names=re.findall(r"\{ name: '([^']+)', label:",PAINT); assert len(names)==len(order),names
+names=re.findall(r"\{ name: '([^']+)', label:",PAINT); assert names==[re.search(r"name: '([^']+)'",x).group(1) for x in sc],names
+music=audio[audio.index('var SCENE_MUSIC = {'):];music=music[:music.index('};')]
+for n in names: assert f"'{n}': [" in music,n+' has no music in SCENE_MUSIC (audio.js)'
 sounds=ast.literal_eval(re.search(r'var SOUNDS = (\[\[.*?\]\]);',audio).group(1))
 chip=lambda k,t:f'<button type="button" class="chip" data-snd="{k}" aria-pressed="{"true" if k=="scene" else "false"}"><span data-t="{t}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 7"/></svg>{t}</span></button>'
 first=open('first.js').read()
@@ -67,7 +70,8 @@ for n in names:
     if first.count(f"'{n}'")<(2 if f"'{n}':" in first else 1): print('note:',n,'is in neither DAY nor NIGHT in first.js')
 for a,b in (('/*NAMES*/[]',names),('/*SOUNDS*/[]',sounds)): assert first.count(a)==1; first=first.replace(a,json.dumps(b,separators=(',',':')))
 pick='<div class="pick" role="group" aria-label="Choose a sound" id="pick1">'
-sub(pick+'</div>',pick+''.join(chip(*s) for s in sounds[:4])+"</div>\n<script>\n(function () {\n  'use strict';\n"+first+'})();\n</script>')
+sub(pick+'</div>',pick+''.join(chip(*s) for s in sounds[:4])+'</div>')
+sub('</main>',"</main>\n<script>\n(function () {\n  'use strict';\n"+first+'})();\n</script>')
 
 for x,y in [
  (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";font-weight:500;letter-spacing:1px;color:#F8FAFD;text-shadow:0 1px 3px rgba(11,20,34,.85),0 0 14px rgba(11,20,34,.7),0 0 40px rgba(11,20,34,.6);"),
@@ -86,5 +90,6 @@ a=o.index('#sky{position');b=o.index('\n',a);o=o[:a]+open('sky.css').read().stri
 a=o.index('.bar{position:fixed');b=o.index('.clock{position');o=o[:a]+open('bar.css').read()+o[b:]
 a=o.index('.plist{flex-basis');b=o.index('.sr{position');o=o[:a]+open('pl.css').read()+'\n'+o[b:]
 sub('@media (max-width:640px){.bar{border-radius:20px;bottom:12px}.bar input[type=range]{width:80px}}\n',open('phone.css').read())
-sub('</style>',open('welcome.css').read()+open('breathe.css').read()+'</style>')
+# at the end of the page's own styles (the last style block; the first one only holds the dark start colour)
+i=o.rindex('</style>');o=o[:i]+open('welcome.css').read()+open('breathe.css').read()+o[i:]
 open(S,'w').write(o)

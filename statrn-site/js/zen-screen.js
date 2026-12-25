@@ -44,10 +44,10 @@
   if (rm) { var onRm = function () { if (rm.matches) pauseAll(); else playAll(); }; if (rm.addEventListener) rm.addEventListener('change', onRm); else if (rm.addListener) rm.addListener(onRm); }
   /* the hero window shows one scene after another: when a clip ends, the next scene's still is put under the video,
      the video fades out over it, then the next clip starts on top (its first frame matches the still) */
-  var ZW = ['northern-lights', 'golden-water', 'sunset-shore', 'moonrise-meadow', 'fireside'], ZB = '/files/zen/window/zw-';
+  var ZW = ['northern-lights', 'three-am-window', 'golden-water', 'sunset-shore', 'moonrise-meadow', 'fireside'], ZB = '/files/zen/window/zw-';
   /* the same scenes' names in the Zen Room's own list (its SCENES[].name). The room opens on the scene saved under
      statrn-zen-view, so tapping the window opens the scene it was showing */
-  var ZN = ['northern lights', 'golden water', 'sunset shore', 'moonrise meadow', 'fireplace'], zwK = 0;
+  var ZN = ['northern lights', '3 a.m. window', 'golden water', 'sunset shore', 'moonrise meadow', 'fireplace'], zwK = 0;
   function rotate(v) {
     var k = 0, busy = false, dog = null, img = v.parentNode && v.parentNode.querySelector('img'), ext = v.canPlayType('video/webm; codecs="vp9"') ? '.webm' : '.mp4';
     zwK = 0; v.loop = false;

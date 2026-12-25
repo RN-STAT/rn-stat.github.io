@@ -808,14 +808,14 @@ function headerGame(t) {
 
 /* Polish pass (Dec 2026): a course picker and a "from TikTok" strip on the home page.
    The stale "New this week: OB" card is retired; the videos card stays. */
-/* Zen Room card (home, after "Pick your course"): the whole card is one link to /zen/ with a silent, seamless 12 s loop
-   that drifts through three scenes (jungle beach, sunset shore, northern lights), filmed from the real Zen Room with
+/* Zen Room card (home, after "Pick your course"): the whole card is one link to /zen/ with a silent, seamless 16 s loop
+   that drifts through four scenes (northern lights, 3 a.m. window, golden water, fireplace), filmed from the real Zen Room with
    statrn-build/zen-src/tools/clips.js. The picture is a lazy image; the video has preload="none"
    and no autoplay: js/zen-screen.js plays it only while it is on screen (never under reduced motion or Data Saver).
    Styles for it and for the hero Postcard button go in the home page head (ZEN_CSS), not in the shared site.css. */
 const ZEN_CARD = '<section aria-labelledby="zs-h" class="hp-wrap"><a class="zs-card" href="/zen/" aria-labelledby="zs-h zs-d"><div class="zs-m">'
-  + '<img src="/files/zen/zen-card-poster.jpg" srcset="/files/zen/zen-card-poster-768.jpg 768w, /files/zen/zen-card-poster.jpg 1280w" sizes="(min-width: 901px) 660px, calc(100vw - 56px)" alt="" width="1280" height="720" loading="lazy" decoding="async">'
-  + '<video class="zs-v" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="/files/zen/zen-card-loop.webm" type="video/webm"><source src="/files/zen/zen-card-loop.mp4" type="video/mp4"></video></div>'
+  + '<img src="/files/zen/zen-scenes-poster.jpg" srcset="/files/zen/zen-scenes-poster-768.jpg 768w, /files/zen/zen-scenes-poster.jpg 1280w" sizes="(min-width: 901px) 660px, calc(100vw - 56px)" alt="" width="1280" height="720" loading="lazy" decoding="async">'
+  + '<video class="zs-v" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="/files/zen/zen-scenes-loop.webm" type="video/webm"><source src="/files/zen/zen-scenes-loop.mp4" type="video/mp4"></video></div>'
   + '<div class="zs-tx"><h2 id="zs-h" class="zs-h">Zen Room<svg width="20" height="15" viewBox="0 0 16 12" aria-hidden="true" focusable="false" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M2 5v2M5.5 3v6M12.5 4v4" stroke="#F6EEDC"/><path d="M9 1v10" stroke="#FF5A6E"/></svg></h2>'
   + '<p id="zs-d" class="zs-d">Slow painted scenes and soft sounds for studying. <span>Free, no sign-up.</span><span class="zn-t"> (opens in a new tab)</span></p><span class="zs-go" aria-hidden="true">Open the Zen Room <span>→</span></span></div></a></section>\n';
 const ZEN_CSS = '<style>'
@@ -827,17 +827,17 @@ const ZEN_CSS = '<style>'
   + '.zb-sh{animation:zb-d 14s ease-in-out infinite alternate}@keyframes zb-d{to{transform:translateX(-7px)}}'
   + '@media (min-width:700px){div:has(>.zb-pc){display:grid!important;grid-template-columns:auto auto;width:fit-content}.zb-pc{grid-column:1/-1}}'
   /* Zen Room card */
-  + '.zs-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:24px 44px;padding:14px 40px 14px 14px;border-radius:18px;background:#0F1B2D;color:#FFFFFF;text-decoration:none;box-shadow:0 1px 2px rgba(15,27,45,.06),0 10px 28px rgba(15,27,45,.14);transition:transform .25s ease,box-shadow .25s ease}'
-  + '.zs-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,27,45,.08),0 16px 36px rgba(15,27,45,.2)}.zs-card:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}'
+  + '.zs-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:24px 44px;padding:14px 40px 14px 14px;border-radius:18px;background:#0F1B2D;color:#FFFFFF;text-decoration:none;box-shadow:0 1px 2px rgba(15,27,45,.06),0 10px 28px rgba(15,27,45,.14)}'
+  + '.zs-card:hover{color:#FFFFFF}.zs-card:focus-visible{outline:3px solid #FFD84D;outline-offset:0;box-shadow:0 0 0 6px #0F1B2D}'
   + '.zs-m{position:relative;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#33425A}.zs-m::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}'
   + '.zs-m img,.zs-m video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.zs-m video{inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);visibility:hidden}html.zs-play .zs-m video{visibility:visible}'
   + '.zs-tx{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}'
   + '.zs-h{display:flex;align-items:center;gap:12px;margin:0;font-family:\'Space Grotesk\',sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.5px;color:#FFFFFF}'
   + '.zs-d{margin:0;max-width:32ch;font-size:17px;line-height:1.55;color:#D5DCE6}.zs-d span{color:#FFE58A;white-space:nowrap}'
-  + '.zs-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:6px;padding:0 20px;border-radius:8px;background:#FFFFFF;color:#0F1B2D;font-size:16px;font-weight:700;transition:background-color .2s}.zs-card:hover .zs-go{background:#F6EEDC}'
+  + '.zs-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:6px;padding:0 20px;border-radius:8px;background:#FFFFFF;color:#0F1B2D;font-size:16px;font-weight:700;transition:background-color .2s}@media (hover:hover){.zs-card:hover .zs-go{background:#FFE58A}}'
   + '@media (max-width:900px){.zs-card{grid-template-columns:minmax(0,1fr);padding:12px 12px 22px}.zs-tx{padding:0 8px}.zs-d{max-width:46ch}}'
   + '@media (max-width:760px){.zs-h{font-size:26px}.zs-d{font-size:16px}.zs-go{align-self:stretch;justify-content:center}}'
-  + '@media (prefers-reduced-motion:reduce){.zb-sh{animation:none}.zb-pc,.zs-card,.zs-go{transition:none}.zb-pc:hover,.zs-card:hover{transform:none}}'
+  + '@media (prefers-reduced-motion:reduce){.zb-sh{animation:none}.zb-pc,.zs-go{transition:none}.zb-pc:hover{transform:none}}'
   /* hero Zen window, phones only: a small square live scene beside the two buttons */
   + '.zw{display:none}@media (max-width:699px){div:has(>.zw){display:grid!important;grid-template-columns:minmax(0,1fr) 116px;align-items:center}div:has(>.zw)>a:nth-child(-n+2){grid-column:1;justify-content:center;padding:0 12px!important;text-align:center}.zw{display:block;position:relative;grid-column:2;grid-row:1/span 2;width:116px;height:116px;box-sizing:border-box;border:3px solid #F7F1E4;border-radius:12px;overflow:hidden;isolation:isolate;background:#33425A;box-shadow:0 0 0 1px #0F1B2D33,0 6px 16px #0F1B2D2E;text-decoration:none}.zw img,.zw video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}.zw video{visibility:hidden}html.zw-play .zw video{visibility:visible}.zw-l{position:absolute;left:0;right:0;bottom:0;padding:16px 6px 6px;background:linear-gradient(#0F1B2D00,#0F1B2DC7);color:#F6EEDC;font:600 13px/1.2 "Space Grotesk",sans-serif;text-align:center;text-shadow:0 1px 2px #0F1B2D73}.zw:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}.zb-pc{display:none}}.zb-pc{display:none!important}'
   /* computers open the Zen Room in a new tab; screen readers hear that there */

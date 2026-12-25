@@ -64,7 +64,7 @@
   }, true);
 
   /* ---------- Breathing break: every 25 minutes of the open room, or at the study timer's break when the timer is on ---------- */
-  var studied = 0, lastTick = performance.now(), due = '', graceUntil = 0, wasBreak = false, EVERY = 25 * 60000, GRACE = 5000;
+  var studied = 0, lastTick = performance.now(), due = '', dueAt = 0, graceUntil = 0, wasBreak = false, EVERY = 25 * 60000, GRACE = 5000;
   /* always on from Begin: there is no switch, and an "off" saved by the old one no longer counts */
   try { localStorage.removeItem('statrn-zen-breathe'); } catch (e) {}
   /* turning the study timer on or off starts the count again */
@@ -73,14 +73,14 @@
   setInterval(function () {
     var now = performance.now(), d = now - lastTick, brk = !!(endAt && onBreak); lastTick = now;
     /* with the study timer on, the breath comes at the timer's break instead, so there is never a second pop-up */
-    if (brk && !wasBreak && started) due = 'timer'; else if (!brk && due === 'timer') due = ''; wasBreak = brk;
+    if (brk && !wasBreak && started) { due = 'timer'; dueAt = now; } else if (!brk && due === 'timer') due = ''; wasBreak = brk;
     if (!started || B || document.hidden) return;
     if (d >= 5000) graceUntil = Math.max(graceUntil, now + GRACE);
-    else if (!endAt && !due) { studied += d; if (studied >= EVERY) due = 'count'; }
+    else if (!endAt && !due) { studied += d; if (studied >= EVERY) { due = 'count'; dueAt = now; } }
     if (!due) return;
-    /* never over the open drawer or a text box: wait until the drawer has closed */
-    if (open || pickerOpen() || typing()) { graceUntil = Math.max(graceUntil, now + 2000); return; }
+    /* never over the open drawer or a text box: wait until the drawer has closed. A list or player simply left open for 2 minutes does not hold the breath back */
+    if (now - Math.max(dueAt, touched) < 120000 && (open || pickerOpen() || typing())) { graceUntil = Math.max(graceUntil, now + 2000); return; }
     if (now >= graceUntil) breathe(true);
   }, 1000);
   /* coming back to the tab: wait a few seconds before any pop-up */
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { lastTick = performance.now(); graceUntil = lastTick + GRACE; } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { lastTick = performance.now(); dueAt = lastTick; graceUntil = lastTick + GRACE; } });

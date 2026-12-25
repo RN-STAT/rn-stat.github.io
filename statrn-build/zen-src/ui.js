@@ -34,7 +34,7 @@
     e.preventDefault(); var href = a.href; try { window.close(); } catch (x) {}
     setTimeout(function () { if (!window.closed) location.assign(href); }, 200); }); });
   /* ---------- Controls drawer: hides after 10 quiet seconds, comes back with the arrow, a swipe up or any key ---------- */
-  var openedAt = 0, grip = document.getElementById('grip'), up = document.getElementById('up'), open = false, idle, over = false, autoFocus = false, REST = 10000;
+  var openedAt = 0, grip = document.getElementById('grip'), up = document.getElementById('up'), open = false, idle, over = false, autoFocus = false, REST = 10000, touched = 0;
   function inBar(n) { return !!(n && n.closest && (n.closest('#bar') || n.closest('#up') || n.closest('#brth'))); }
   function pickerOpen() { return !document.getElementById('pick2').hidden || !document.getElementById('plist').hidden; }
   function keyInside() { var a = document.activeElement; if (autoFocus || !a || !bar.contains(a)) return false; try { return a.matches(':focus-visible'); } catch (e) { return true; } }
@@ -59,7 +59,7 @@
   document.getElementById('plbtn').addEventListener('click', function (e) { toggle('plbtn', 'plist', e.detail === 0); });
   up.addEventListener('click', function (e) { openBar(); if (e.detail === 0) grip.focus({ preventScroll: true }); else autoFocus = true; if (e.detail && !touchy) { over = true; addEventListener('pointermove', function () { if (!bar.matches(':hover')) over = false; }, { once: true }); } });
   bar.addEventListener('focusin', function (e) { if (e.relatedTarget) autoFocus = false; });
-  ['pointerdown', 'pointermove', 'input', 'click', 'scroll', 'wheel'].forEach(function (ev) { bar.addEventListener(ev, function () { used(); }, { passive: true, capture: true }); });
+  ['pointerdown', 'pointermove', 'input', 'click', 'scroll', 'wheel'].forEach(function (ev) { bar.addEventListener(ev, function () { touched = performance.now(); used(); }, { passive: true, capture: true }); });
   bar.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') over = true; });
   bar.addEventListener('pointerleave', function () { over = false; used(); });
   addEventListener('mousemove', function () { if (!started) return; document.body.classList.remove('calm'); clearTimeout(calmT); calmT = setTimeout(function () { if (!open) document.body.classList.add('calm'); }, 2500); }, { passive: true }); var calmT;
@@ -81,13 +81,13 @@
     /* the card fades out in 0.9 s, then the scene's name comes up, then the controls */
     setTimeout(function () { veil.style.display = 'none'; }, 1000);
     setTimeout(function () { if (!touchy && !pickerOpen()) tip(); openBar(); if (!bar.contains(document.activeElement)) { document.getElementById('next').focus({ preventScroll: true }); autoFocus = true; } }, 3000);
-    setTimeout(function () { begun = true; if (!fading) caption(); }, 1200);
+    setTimeout(function () { begun = true; if (told) caption(); }, 1200);
   });
   function along(row, a, next) { var bs = Array.prototype.slice.call(row.querySelectorAll('button')), n = bs[(bs.indexOf(a) + (next ? 1 : -1) + bs.length) % bs.length]; n.focus({ preventScroll: true }); centre(n); }
   document.getElementById('pick1').addEventListener('keydown', function (e) { var next = e.key === 'ArrowRight' || e.key === 'ArrowDown', back = e.key === 'ArrowLeft' || e.key === 'ArrowUp'; if ((next || back) && e.target.closest('button')) { along(this, e.target, next); e.preventDefault(); } });
   addEventListener('keydown', function (e) {
     if (!started || e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta' || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === 'Tab') autoFocus = false;
+    touched = performance.now(); if (e.key === 'Tab') autoFocus = false;
     if (e.target === spIn && e.key !== 'Escape' && e.key !== 'Tab') { if (e.key === 'Enter') { e.preventDefault(); useOwn(); } used(); return; }
     var a = document.activeElement, row = a && a.closest && a.closest('#bar .row'), slider = a && a.type === 'range', next = e.key === 'ArrowRight' || e.key === 'ArrowDown', back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
     if (e.key === 'Escape' && open) { if (pickerOpen()) { var from = document.getElementById(document.getElementById('pick2').hidden ? 'plbtn' : 'sndbtn'); shut(); from.focus({ preventScroll: true }); used(); } else closeBar(true); return; }

@@ -10,7 +10,7 @@ Nursing students who leave the Zen Room open for hours while they study, often a
 
 ### Look
 
-- Style: match the owner's 10 inspiration photos, as drawn in the inspiration scenes (sea cliff, shoreline bench, moonrise meadow, flower hills, jungle beach, golden water, sunset shore, red wall and cat, white house, stone house by the sea). They use soft painterly gradients, layered haze and depth, subtle grain, muted natural colour and realistic proportions.
+- Style: our own original scenes from student life (after a shift, a late night at the desk, a break outdoors), drawn in code without reference pictures. Do not open, trace or copy a photo or a painting. Use soft painterly gradients, layered haze and depth, subtle grain, muted natural colour and realistic proportions.
   - "Make more realistic instead of AI looking."
   - "I don't like the AI looking flat scene."
 - What to avoid: "Don't make the Zen room too AI." That means no neon, glow, glow orbs or bokeh, no scanlines, no saturated purple or green gradients, and no flat vector look.
@@ -25,7 +25,7 @@ Nursing students who leave the Zen Room open for hours while they study, often a
 
 ### Sound
 
-- Match the sound to the scene: "Match the sound to the scene." Every scene has its own nature sounds plus soft music, using the recipe of the album the owner shared: soft instrument over a nature sound, all generated in code.
+- Match the sound to the scene: "Match the sound to the scene." Every scene has its own nature sounds plus soft music, using the recipe of the album the owner shared: soft instrument over a nature sound. The music is made in code; most nature sounds have a real recording over the code sound.
 - Smooth, natural and never harsh. The owner's ear test found these faults:
   - Rain was "aggressive". Make it soft, with little hiss.
   - The calm pad was "alarming". Use low, consonant notes and no rising pitch.
@@ -35,19 +35,26 @@ Nursing students who leave the Zen Room open for hours while they study, often a
   - The crickets sounded "like a high pitch radio wave". Use real chirp pulses, kept soft.
 - Never use piercing high tones, clicks or pops, long silences, or level creep over hours.
 
-### Scenes to keep (12)
+### Scenes (6)
 
-1. The 10 inspiration scenes.
-2. Northern lights ("Keep the northern lights"), repainted in the inspiration style.
-3. The new fireplace ("Add fireplace too").
+In this order, so that neighbours differ in light, place and instrument:
 
-Remove all other scenes ("Only use the scenes from the inspo"). A saved scene index that no longer exists falls back to the first scene. Update every place that states a scene count.
+| Scene | Name on the page | Sound (with soft music) |
+|---|---|---|
+| moonrise meadow | Moonrise after the NCLEX | crickets, wind (harp) |
+| sunset shore | Clocked out at the shore | ocean, gulls (piano) |
+| northern lights | Northern lights, no alarms | wind, lapping water (pad) |
+| 3 a.m. window | 3 a.m., still studying | soft rain only (piano) |
+| golden water | Golden hour, vitals stable | lapping water, water drops (bowl) |
+| fireplace | Warm blankets, no call lights | fire (piano) |
+
+- Seven older scenes were removed. They are in the git history only: do not bring them back.
+- New scenes are added one at a time, as own original scenes from student life, drawn without reference pictures.
+- A first visit opens on a scene that fits the hour (`first.js`). The 3 a.m. window can open only from 10 pm to 5 am. The last scene is saved by name; a saved scene that no longer exists falls back to one that fits the hour. Update every place that states a scene count.
 
 ### Names
 
-Each scene has a quirky nursing name, set in the `LABEL` map, for example "Clear breath sounds" and "Bench break, finally".
-
-The shoreline bench lamp post gets a green street sign that reads exactly "FUTURE RN AHEAD".
+Each scene has a quirky nursing name, set as `label` in `SCENES` in `painter.js`, for example "Clocked out at the shore" and "3 a.m., still studying".
 
 ### Using it
 
@@ -75,7 +82,7 @@ The shoreline bench lamp post gets a green street sign that reads exactly "FUTUR
 - Brand colours: navy #0F1B2D. The pulse line is pink-red #FF5A6E. Yellow #FFE58A is for small highlights only. The focus ring is #FFD84D.
 - Wording: sentence case, no emoji, clear and direct second-person wording.
 - Privacy: no personal names or emails. Never mention or show any paid or private material. No QR codes, social links or ads inside the Zen Room.
-- Cost: $0 only. No images, no audio files and no paid services. Everything is drawn and generated in code.
+- Cost: $0 only. No images and no paid services. Every picture is drawn in code. Sound is made in code, with the real recordings in `/zen/snd/` over it.
 
 ## Engineering rules
 
@@ -85,7 +92,7 @@ The shoreline bench lamp post gets a green street sign that reads exactly "FUTUR
   - Multiply all motion by `speed`. It is 1, or 0.25 under reduced motion.
   - Cache static layers, and rebuild the caches when W, H or DPR change.
   - Do not use `Date.now`, and do not add new globals.
-- New scenes go at the end of `SCENES` so saved indexes stay stable. After removals, clamp saved indexes.
+- The order of `SCENES` in `painter.js` and `order` in `assemble.py` must match (`assemble.py` checks it). A new scene also needs its colours and time of day in `first.js` and its music in `SCENE_MUSIC` in `audio.js`.
 - Sound uses Web Audio nodes, noise buffers, filters, gains and a few oscillators.
   - Ramp every gain change: use `setTargetAtTime` or `linearRampToValueAtTime`, and never jump a gain.
   - Register every node and timer so a scene switch stops them.
@@ -101,7 +108,7 @@ The shoreline bench lamp post gets a green street sign that reads exactly "FUTUR
 
 | Area | Test | Target |
 |---|---|---|
-| Look | Screenshots of every scene at 375x667, 390x844, 430x932, 1280x800 and 1920x1080, side by side with shoreline bench | Every scene clearly belongs with the inspiration set: no flat or vector look, no glow, nothing cropped badly on phones |
+| Look | Screenshots of every scene at 375x667, 390x844, 430x932, 1280x800 and 1920x1080, side by side with moonrise meadow | Every scene clearly belongs with the others: no flat or vector look, no glow, nothing cropped badly on phones |
 | Motion | Two screenshots 2 s apart and 20 s apart | Clouds, water, reflections, birds, fire and aurora visibly moved |
 | Long run | `draw` at T = 0, 3600, 36000 s, plus 10 real minutes per scene | Looks right and loops, with particle and array counts capped |
 | Smoothness | 120-frame mean at 1280x800 with `--disable-gpu-vsync --disable-frame-rate-limit`, measured on a quiet machine | About 12 ms or less, and 8 ms or less on phone size. The worst frame during a scene switch is under about 50 ms |

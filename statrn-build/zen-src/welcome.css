@@ -4,9 +4,12 @@
 /* after Begin the shade, the card and the link each fade evenly to nothing. The veil itself keeps full opacity: fading it would
    switch the card's frosted glass off in one step */
 .veil>*{transition:opacity .9s linear}
+/* the card is shown once it is complete (first.js), so it never comes up in pieces or changes its letters */
+:root:not(.ready) .veil>*{visibility:hidden}
 .veil.gone{pointer-events:none}.veil.gone::before,.veil.gone>*{opacity:0}
-/* the scene's name goes quickly when the picture starts to change */
-.sname.out{transition:opacity .3s ease}
+/* the scene's name goes quickly when the picture starts to change, and the new one comes up with the new picture.
+   (.001, not 0: a name already on its slow way out only speeds up when it is given a new value to go to) */
+.sname.show{transition:opacity .7s ease}.sname.out{opacity:.001;transition:opacity .18s ease}
 /* spacing: each piece carries its own top margin, with the most room above Begin */
 .card{max-width:600px;gap:0;padding:28px 32px 24px;box-sizing:border-box;border-radius:28px;background:linear-gradient(180deg,rgba(11,20,34,.7),rgba(11,20,34,.8));border:1px solid rgba(234,240,247,.1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lead{margin-top:16px;font-size:17px;line-height:1.45;color:#D5DEE8}

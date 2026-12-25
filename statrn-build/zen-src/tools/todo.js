@@ -6,7 +6,7 @@
 // Headless Chromium lets audio start without a tap, so the phone rule is simulated: an AudioContext made or resumed
 // outside a tap stays suspended. navigator.audioSession is mocked where a test needs it.
 const {chromium,devices}=require('playwright'),path=require('path'),fs=require('fs');
-const URL0='http://localhost:8123',PICS=process.argv[2]==='pics',OUT=path.join(__dirname,'../../../preview/zen-todo'),OUT2=path.join(__dirname,'../../../preview/zen-breathe');
+const URL0='http://localhost:'+(process.env.PORT||8123),PICS=process.argv[2]==='pics',OUT=path.join(__dirname,'../../../preview/zen-todo'),OUT2=path.join(__dirname,'../../../preview/zen-breathe');
 let fails=0;const ok=(c,m,x)=>{if(!c)fails++;console.log((c?'  pass ':'  FAIL ')+m+(x!==undefined?'  '+JSON.stringify(x):''))};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const LINK='https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS';
@@ -208,12 +208,12 @@ console.log('\n6. Item 5: open /zen/ from the home page links (Chromium new head
   await ctx.close()}
  await b2.close()}
 
-console.log('\n7. Scenes drawn without a background worker (fallback path), all 12');
+console.log('\n7. Scenes drawn without a background worker (fallback path), all of them');
 {const ctx=await mk(b,{viewport:{width:900,height:600}},{plain:true});const p=await open(ctx);
  ok(await E(p,'!canWork'),'test set-up: no OffscreenCanvas, scenes draw on the page');
- await p.click('#begin');await p.waitForTimeout(3500);const names=[];
- for(let i=0;i<12;i++){await p.keyboard.press('ArrowDown');const okk=await p.waitForFunction(()=>__e('layers[front].has===keyOf(cur)&&!fading'),null,{timeout:30000}).then(()=>1,()=>0);if(!okk){console.log('  scene did not settle',await E(p,'[cur,front,layers[0].has,layers[1].has,layers[0].asked,layers[1].asked,fading]'),ctx.errs);break}names.push(await E(p,'SCENES[cur].label'))}
- ok(ctx.errs.length===0,'every scene, including "Clocked out at the shore" and "The unit cat on break", draws with no error',ctx.errs);
+ await p.click('#begin');await p.waitForTimeout(3500);const names=[],N=await E(p,'SCENES.length');
+ for(let i=0;i<N;i++){await p.keyboard.press('ArrowDown');const okk=await p.waitForFunction(()=>__e('layers[front].has===keyOf(cur)&&!fading'),null,{timeout:30000}).then(()=>1,()=>0);if(!okk){console.log('  scene did not settle',await E(p,'[cur,front,layers[0].has,layers[1].has,layers[0].asked,layers[1].asked,fading]'),ctx.errs);break}names.push(await E(p,'SCENES[cur].label'))}
+ ok(new Set(names).size===N&&ctx.errs.length===0,'every scene draws with no error',[names,ctx.errs]);
  await ctx.close()}
 
 console.log('\n8. Welcome screen (owner\'s 5 changes): one line, four sounds, quiet tip, live scene behind, Back at the top left');
@@ -328,8 +328,8 @@ console.log('\n9. Breathing guide and the breathing break every 25 minutes (fake
  /* 9b. computer: the Breathe button, early end (Escape, Done, a tap anywhere), keys and focus */
  {const ctx=await mk(b,{viewport:{width:1280,height:800}},{});const p=await open(ctx);await watch(p);
   await p.click('#begin');await p.waitForTimeout(4200);
-  const ch=await p.evaluate(()=>['breathe','brk'].map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return [e.textContent,e.closest('.ctl')?1:0,Math.round(r.height),r.bottom<=innerHeight&&r.right<=innerWidth&&r.left>=0]}));
-  ok(ch[0][0]==='Breathe'&&ch[1][0]==='Breathing break: every 25 min'&&ch.every(c=>c[1]&&c[2]>=44&&c[3]),'A/B: the drawer has a "Breathe" button and the "Breathing break: every 25 min" setting next to the other chips, 44px+',ch);
+  const ch=await p.evaluate(()=>['breathe'].map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return [e.textContent,e.closest('.ctl')?1:0,Math.round(r.height),r.bottom<=innerHeight&&r.right<=innerWidth&&r.left>=0]}));
+  ok(ch[0][0]==='Breathe'&&ch.every(c=>c[1]&&c[2]>=44&&c[3])&&!await p.evaluate(()=>[...document.querySelectorAll('button,input,a,label')].some(e=>/breathing break/i.test(e.textContent+(e.getAttribute('aria-label')||'')))),'A/B: the drawer has the "Breathe" button, 44px+, and no switch for the breathing break anywhere',ch);
   const cur0=await E(p,'cur'),gA=await gain(p);
   await p.click('#breathe');await p.waitForTimeout(1200);let s=await bs(p);
   ok(s.shown&&s.on&&s.run&&!s.note&&!s.barOpen&&s.act==='bdone','A: Breathe starts the guide at once (no notice), the drawer goes down, focus is on Done',s);
@@ -372,16 +372,15 @@ console.log('\n9. Breathing guide and the breathing break every 25 minutes (fake
   await p.clock.runFor(3000);ok(await p.evaluate(()=>__pops)===1,'B: ... then the breathing break comes');
   ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
 
- /* 9e. the setting is saved on the device */
- {const ctx=await mk(b,phone,{});await ctx.clock.install({time:new Date(2026,11,25,22,0)});let p=await open(ctx);
-  await p.tap('#begin');await p.waitForTimeout(4200);await p.tap('#brk');
-  ok(await p.textContent('#brk')==='Breathing break: off'&&await p.evaluate(()=>localStorage.getItem('statrn-zen-breathe'))==='off','B: the setting switches to "Breathing break: off" and is saved on the device');
-  await p.reload();await p.waitForTimeout(1600);await watch(p);
-  ok(await p.textContent('#brk')==='Breathing break: off','B: still off after a reload');
-  await p.tap('#begin');await p.waitForTimeout(4200);await run(p,40*MIN);
-  ok(await p.evaluate(()=>__pops)===0,'B: off means no breathing break (40 minutes)');
-  await p.tap('#up');await p.waitForTimeout(900);await p.tap('#brk');
-  ok(await p.textContent('#brk')==='Breathing break: every 25 min'&&await p.evaluate(()=>localStorage.getItem('statrn-zen-breathe'))==='25','B: back to "every 25 min", saved');
+ /* 9e. always on: an "off" saved by the old switch no longer counts, and a list left open does not hold the breath back for good */
+ {const ctx=await mk(b,phone,{store:{'statrn-zen-breathe':'off'}});await ctx.clock.install({time:new Date(2026,11,25,22,0)});const p=await open(ctx);await watch(p);
+  ok(!await p.evaluate(()=>document.getElementById('brk'))&&await p.evaluate(()=>localStorage.getItem('statrn-zen-breathe'))===null,'B: no on/off control, and an old saved "off" is cleared');
+  await p.tap('#begin');await p.waitForTimeout(4500);await run(p,25*MIN-15000-await E(p,'studied'));ok(await p.evaluate(()=>__pops)===0,'B: nothing before 25 minutes');
+  await run(p,25000);ok(await p.evaluate(()=>__pops)===1,'B: the break comes at 25 minutes with the old "off" saved');
+  await p.clock.runFor(5000);await p.locator('#bdone').tap();await p.clock.runFor(2500);
+  await p.tap('#up');await p.waitForTimeout(900);await p.tap('#plbtn');await p.waitForTimeout(500);await run(p,25*MIN+20000);
+  ok(await p.evaluate(()=>__pops)===1&&await E(p,'due==="count"'),'B: the music list is open at 25 minutes: it waits');
+  await run(p,2*MIN);ok(await p.evaluate(()=>__pops)===2,'B: ... but not for good: after 2 untouched minutes the breath comes');
   ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
 
  /* 9f. reduced motion: the ring stays still, only the words and count change, with a slow fade */
@@ -402,22 +401,22 @@ console.log('\n10. Real recordings');
  const real=async(opt={},hour)=>{const ctx=await mk(b,dt,opt);ctx.snd=[];await ctx.addInitScript(([t])=>{const D=Date,off=t-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}}},[hour===undefined?NOON:new Date(2026,11,25,hour,0).getTime()]);
   await ctx.route('**/zen/snd/*',async r=>{const n=r.request().url().split('/').pop().replace('.m4a','');ctx.snd.push(n);if(opt.block)return r.fulfill({status:opt.block,body:'x'});if(opt.slow)await wait(opt.slow);return r.continue().catch(()=>{})});return ctx};
  const tape='parts.map(function(p){return p.tape?{n:p.tape.name,g:p.tape.g.gain.value,code:p.out.gain.value,seq:p.seq.length}:null})';
- const store=(s,v,x)=>({'statrn-zen-sound':s,'statrn-zen-view':v||'sunset shore','statrn-zen-visit':String(x||1),'statrn-zen-breathe':'off'});
+ const store=(s,v,x)=>({'statrn-zen-sound':s,'statrn-zen-view':v||'sunset shore','statrn-zen-visit':String(x||1)});
  const names=JSON.parse(fs.readFileSync(SND+'/loops.json','utf8'));
- ok(['river','chimes','rain-birds','pad','birds-a','birds-b','birds-c','birds-d','fire','ocean','bowl','lake','rain','crickets','wind'].every(n=>names[n]&&fs.existsSync(`${SND}/${n}.m4a`)),'all 15 recordings and their loop points are there');
+ ok(!names['rain-birds']&&['river','chimes','pad','birds-a','birds-b','birds-c','birds-d','fire','ocean','bowl','lake','rain','crickets','wind'].every(n=>names[n]&&fs.existsSync(`${SND}/${n}.m4a`)),'all 14 recordings and their loop points are there');
  /* a steady sound never sinks to near silence: the softest 0.4 s stays within 25 dB of the loud parts (the first ocean file fell 37 dB, in gaps of up to 4 s) */
  {const ctx=await real({});const p=await open(ctx);const low={};
-  for(const n of ['ocean','river','wind','rain','rain-birds','fire','crickets','bowl','pad'])low[n]=await p.evaluate(async([n,L])=>{const c=new OfflineAudioContext(1,44100,44100),b=await c.decodeAudioData(await(await fetch('/zen/snd/'+n+'.m4a')).arrayBuffer());
+  for(const n of ['ocean','river','wind','rain','fire','crickets','bowl','pad'])low[n]=await p.evaluate(async([n,L])=>{const c=new OfflineAudioContext(1,44100,44100),b=await c.decodeAudioData(await(await fetch('/zen/snd/'+n+'.m4a')).arrayBuffer());
    const o=new OfflineAudioContext(1,Math.floor((L.end-L.start)*44100),44100),s=o.createBufferSource(),f=o.createBiquadFilter();f.type='highpass';f.frequency.value=150;s.buffer=b;s.connect(f);f.connect(o.destination);s.start(0,L.start);
    const d=(await o.startRendering()).getChannelData(0),w=17640,e=[];for(let i=0;i+w<=d.length;i+=w/4){let q=0;for(let k=i;k<i+w;k++)q+=d[k]*d[k];e.push(10*Math.log10(q/w+1e-12))}
    e.sort((x,y)=>x-y);return Math.round((e[Math.floor(e.length*.95)]-e[0])*10)/10},[n,names[n]]);
   ok(low.ocean<16&&Object.values(low).every(v=>v<25),'no near-silent gaps in the steady recordings (softest moment under the loud parts, dB)',low);await ctx.close()}
  /* lazy: nothing before a tap, only the front sound before Begin, the rest after */
- {const ctx=await real({store:store('scenenat','stone house by the sea')});const p=await open(ctx);await p.waitForTimeout(600);
+ {const ctx=await real({store:store('scenenat','moonrise meadow')});const p=await open(ctx);await p.waitForTimeout(600);
   ok(ctx.snd.length===0,'no recording is fetched when the page opens',ctx.snd);
-  await p.mouse.click(640,30);await p.waitForTimeout(1500);ok(ctx.snd.join()==='lake','before Begin only the chosen sound is fetched',ctx.snd);
-  await p.click('#begin');await p.waitForTimeout(1500);ok(ctx.snd.join()==='lake,crickets','after Begin the second scene sound follows, and nothing else',ctx.snd);
-  await p.waitForTimeout(6000);const t=await E(p,tape);ok(t[0].n==='lake'&&t[1].n==='crickets'&&t[2]===null&&t[0].g>.02&&t[0].code<.02&&t[0].seq===0,'the recordings took over from the code sounds, wind stays in code',t);
+  await p.mouse.click(640,30);await p.waitForTimeout(1500);ok(ctx.snd.join()==='crickets','before Begin only the chosen sound is fetched',ctx.snd);
+  await p.click('#begin');await p.waitForTimeout(1500);ok(ctx.snd.join()==='crickets,wind','after Begin the second scene sound follows, and nothing else',ctx.snd);
+  await p.waitForTimeout(6000);const t=await E(p,tape);ok(t.length===2&&t[0].n==='crickets'&&t[1].n==='wind'&&t.every(x=>x.g>.02&&x.code<.02&&x.seq===0),'the recordings took over from the code sounds',t);
   /* the breathing break lowers the recording with everything else */
   const v0=await E(p,'master.gain.value');await E(p,'dip(true)');await p.waitForTimeout(4500);const v1=await E(p,'master.gain.value');await E(p,'dip(false)');await p.waitForTimeout(6500);const v2=await E(p,'master.gain.value');
   ok(Math.abs(v1/v0-.7)<.02&&Math.abs(v2/v0-1)<.03,'the breathing break dips the recording to 70% and back',[v0,v1,v2].map(x=>+x.toFixed(4)));
@@ -436,7 +435,7 @@ console.log('\n10. Real recordings');
   /* birds turn over slowly */
   await E(p,'BIRD_TURN=3');await E(p,"setSound('birds')");await wait(9000);const two=await E(p,'parts.filter(function(p){return p.tape&&!p.over})[0].tape.name');ok(two!=='birds-a','birds move on to the next recording',two);
   await wait(9500);ok(await E(p,'tapes.length')<=3,'... still 3 at most');ok(!ctx.errs.length,'no console errors',ctx.errs);await ctx.close()}
- for(const [v,h,want] of [[2,13,'rain'],[2,7,'rain-birds'],[3,7,'rain']]){const ctx=await real({store:store('rain',0,v)},h);const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(900);ok(ctx.snd.join()===want,`rain at ${h}:00, visit ${v+1}: ${want}`,ctx.snd);await ctx.close()}
+ for(const [v,h,want] of [[2,13,'rain'],[2,7,'rain'],[3,7,'rain']]){const ctx=await real({store:store('rain',0,v)},h);const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(900);ok(ctx.snd.join()===want,`rain at ${h}:00, visit ${v+1}: ${want}`,ctx.snd);await ctx.close()}
  {const seen=[];for(const v of [1,2,3,4]){const ctx=await real({store:store('birds',0,v)});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(700);seen.push(ctx.snd[0]);await ctx.close()}ok(new Set(seen).size===4,'dawn birds change from visit to visit',seen)}
  /* blocked file: the code sound stays */
  {const ctx=await real({store:store('ocean'),block:404});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(3500);const s=await E(p,'({tape:!!parts[0].tape,code:parts[0].out.gain.value,seq:parts[0].seq.length,f:parts[0].fader.gain.value,t:tapes.length})');
@@ -456,9 +455,9 @@ console.log('\n10. Real recordings');
 }
 
 console.log('\n11. Smooth sound: equal-power cross-fades, shared sounds, Begin, quick picks, reduced data');
-{const dt={viewport:{width:1280,height:800}},store=(s,v)=>({'statrn-zen-sound':s,'statrn-zen-view':v||'sea cliff','statrn-zen-visit':'1','statrn-zen-breathe':'off'});
+{const dt={viewport:{width:1280,height:800}},store=(s,v)=>({'statrn-zen-sound':s,'statrn-zen-view':v||'sunset shore','statrn-zen-visit':'1'});
  /* every sound's fader and what the picture is doing, 40 times a second */
- const watch=p=>p.evaluate(()=>{window.__w=[];const t0=performance.now();window.__wi=setInterval(()=>{const P=__e('parts');__w.push({t:performance.now()-t0,p:P.map(x=>[x.id,x.fader.gain.value/x.lv]),m:__e('mix'),f:__e('fading'),v:__e('layers[1].cv.style.opacity')})},25)});
+ const watch=p=>p.evaluate(()=>{window.__w=[];const t0=performance.now();window.__wi=setInterval(()=>{const P=__e('parts');__w.push({t:performance.now()-t0,p:P.map(x=>[x.id,x.fader.gain.value/x.lv,x.fader.gain.value]),m:__e('mix'),f:__e('fading'),v:__e('layers[1].cv.style.opacity')})},25)});
  const seen=p=>p.evaluate(()=>{clearInterval(__wi);return __w});
  {const ctx=await mk(b,dt,{store:store('scenenat')});const p=await open(ctx);await p.click('#tfs');await p.waitForTimeout(6000);
   /* Begin: the same sounds carry on, and the level never goes down */
@@ -469,11 +468,12 @@ console.log('\n11. Smooth sound: equal-power cross-fades, shared sounds, Begin, 
   await E(p,"setSound('rain')");await p.waitForTimeout(3500);await watch(p);await E(p,"setSound('focus')");await p.waitForTimeout(3200);let w=await seen(p);
   const both=w.filter(x=>x.p.length===2),pw=both.map(x=>10*Math.log10(x.p[0][1]**2+x.p[1][1]**2)),span=both[both.length-1].t-both[0].t;
   ok(both.length>40&&pw.every(v=>Math.abs(v)<1)&&span>1900&&span<2500,'picking another sound: a 2 s cross-fade in equal power, no dip and no bump',{ms:Math.round(span),dB:[Math.min(...pw).toFixed(2),Math.max(...pw).toFixed(2)]});
-  /* scene change: ocean and wind are in both scenes, so they keep playing; birds come in, gulls go, in step with the dissolve */
-  await E(p,"setSound('scenenat')");await p.waitForFunction(()=>__e('layers[1-front].has===keyOf((cur+1)%12)&&!fading'),null,{timeout:20000}).catch(()=>{});await E(p,'go(3)');await p.waitForTimeout(6000);await E(p,'go(4)');await p.waitForTimeout(6500);
-  await E(p,"window.__o=parts.filter(function(p){return p.id==='ocean'||p.id==='wind'}),1");await watch(p);await E(p,'go(7)');await p.waitForTimeout(6500);w=await seen(p);
-  ok(await E(p,'__o.length===2&&__o.every(function(p){return parts.indexOf(p)>=0&&!p.over&&(!p.tape||p.tape.s.buffer)})&&layer.key')==='red wall and cat'&&w.every(x=>x.p.filter(q=>q[0]==='ocean').length===1&&x.p.find(q=>q[0]==='ocean')[1]>.8),'a sound both scenes share (ocean, wind) keeps playing: same source, no dip');
-  const f0=w.find(x=>x.f).t,f1=[...w].reverse().find(x=>x.f).t,b0=w.find(x=>x.p.some(q=>q[0]==='birds'&&q[1]<.98)).t,b1=w.find(x=>!x.p.some(q=>q[0]==='birds')).t;
+  /* scene change: a sound that is in both scenes keeps playing (its share of the mix may change); one that is only in the first goes, in step with the dissolve */
+  const pair=await E(p,'(function(){for(var a=0;a<SCENES.length;a++)for(var c=0;c<SCENES.length;c++){if(a===c)continue;var A=SCENES[a].snd,C=SCENES[c].snd,both=A.filter(function(x){return C.indexOf(x)>=0})[0],gone=A.filter(function(x){return C.indexOf(x)<0})[0];if(both&&gone)return {a:a,c:c,both:both,gone:gone,name:SCENES[c].name}}})()');
+  await E(p,"setSound('scenenat')");await p.waitForFunction(()=>__e('layers[1-front].has===keyOf((cur+1)%SCENES.length)&&!fading'),null,{timeout:20000}).catch(()=>{});await E(p,`go(${pair.a})`);await p.waitForTimeout(8000);
+  await E(p,`window.__o=parts.filter(function(p){return p.id==='${pair.both}'}),1`);await watch(p);await E(p,`go(${pair.c})`);await p.waitForTimeout(6500);w=await seen(p);
+  ok(await E(p,'__o.length===1&&__o.every(function(p){return parts.indexOf(p)>=0&&!p.over&&(!p.tape||p.tape.s.buffer)})&&layer.key')===pair.name&&w.every(x=>x.p.filter(q=>q[0]===pair.both).length===1&&x.p.find(q=>q[0]===pair.both)[2]>.9*Math.min(...[w[0],w[w.length-1]].map(y=>y.p.find(q=>q[0]===pair.both)[2]))),'a sound both scenes share keeps playing: same source, no dip',pair);
+  const f0=w.find(x=>x.f).t,f1=[...w].reverse().find(x=>x.f).t,b0=w.find(x=>x.p.some(q=>q[0]===pair.gone&&q[1]<.98)).t,b1=w.find(x=>!x.p.some(q=>q[0]===pair.gone)).t;
   ok(b0-f0>150&&b0-f0<800&&f1-b1>-400&&f1-b1<700,'the sound changes inside the picture\'s dissolve',{dissolve:[f0,f1].map(Math.round),sound:[b0,b1].map(Math.round)});
   /* quick picks: only the last one stays */
   for(const k of ['rain','fire','stream','ocean','drops','wind','rain','focus']){await E(p,"startAudio('"+k+"'),setSound('"+k+"')");await wait(230)}await p.waitForTimeout(3000);
@@ -510,11 +510,11 @@ if(PICS){console.log('\npictures -> '+OUT);fs.mkdirSync(OUT,{recursive:true});
  console.log('pictures -> '+OUT2);fs.mkdirSync(OUT2,{recursive:true});
  for(const [nm,dev,touch] of [['390x844',{...phone,deviceScaleFactor:2},true],['1280x800',{viewport:{width:1280,height:800},deviceScaleFactor:2},false]]){
   const tp=(p,s)=>touch?p.tap(s):p.click(s);
-  for(const [tone,view] of [['light','flower hills'],['dark','moonrise meadow']]){
+  for(const [tone,view] of [['light','golden water'],['dark','moonrise meadow']]){
    const ctx=await mk(b,dev,{store:{'statrn-zen-view':view}});const p=await open(ctx);await tp(p,'#begin');await p.waitForTimeout(4600);
-   if(tone==='light'){if(!touch)await p.mouse.move(640,760);await p.waitForTimeout(400);await p.screenshot({path:`${OUT2}/${nm}-1-drawer-breathe-and-setting.png`})}
+   if(tone==='light'){if(!touch)await p.mouse.move(640,760);await p.waitForTimeout(400);await p.screenshot({path:`${OUT2}/${nm}-1-drawer-breathe.png`})}
    await tp(p,'#breathe');await p.waitForTimeout(2300);await p.screenshot({path:`${OUT2}/${nm}-${tone==='light'?2:3}-breathe-in-${tone}-scene.png`});await ctx.close()}
-  const ctx=await mk(b,dev,{store:{'statrn-zen-view':'sea cliff'}});await ctx.clock.install({time:new Date(2026,11,25,15,0)});const p=await open(ctx);await tp(p,'#begin');await p.waitForTimeout(4500);
+  const ctx=await mk(b,dev,{store:{'statrn-zen-view':'sunset shore'}});await ctx.clock.install({time:new Date(2026,11,25,15,0)});const p=await open(ctx);await tp(p,'#begin');await p.waitForTimeout(4500);
   for(let i=0;i<24;i++)await p.clock.runFor(60000);for(let i=0;i<90&&await p.evaluate(()=>document.getElementById('brth').hidden);i++)await p.clock.runFor(1000);await p.waitForTimeout(1300);await p.screenshot({path:`${OUT2}/${nm}-4-25-minute-notice.png`});await ctx.close()}
 }
 

@@ -30,17 +30,18 @@
   }
   var SCENES = [
     { name: 'moonrise meadow', label: 'Moonrise after the NCLEX', snd: ['crickets', 'wind'] },
-    { name: 'golden water', label: 'Golden hour, vitals stable', snd: ['lapping', 'drops'] },
     { name: 'sunset shore', label: 'Clocked out at the shore', snd: ['ocean', 'gulls'] },
     { name: 'northern lights', label: 'Northern lights, no alarms', snd: ['wind', 'lapping'] },
+    { name: '3 a.m. window', label: '3 a.m., still studying', snd: ['rain'] },
+    { name: 'golden water', label: 'Golden hour, vitals stable', snd: ['lapping', 'drops'] },
     { name: 'fireplace', label: 'Warm blankets, no call lights', snd: ['fire'] }
   ];
   /* first.js has already picked the first scene (the last one seen, or one that fits the time of day) */
   var cur = Math.max(0, SCENES.map(function (s) { return s.name; }).indexOf(document.documentElement.getAttribute('data-scene')));
-  var way = 1, sname = document.getElementById('sname'), live = document.getElementById('live'), nameT, soundT;
+  var way = 1, sname = document.getElementById('sname'), live = document.getElementById('live'), nameT, nameGap = 0, soundT;
 
   /* ---------- Two layers: the next scene gets ready out of sight, then fades over the one on screen ---------- */
-  var FADE = 2.8, front = 0, mix = 1, fading = false, fadeLast = 0, view = null, layers = [], workerUrl = null, awake = false, seen = -1, coming = -1, told = true, fadeAt = 0, begun = false;
+  var FADE = 2.8, front = 0, mix = 1, fading = false, fadeLast = 0, view = null, layers = [], workerUrl = null, awake = false, seen = -1, coming = -1, told = true, fadeAt = 0, begun = false, said = -1;
   var canWork = !!(window.Worker && window.OffscreenCanvas && HTMLCanvasElement.prototype.transferControlToOffscreen);
   if (canWork) try { canWork = !!new OffscreenCanvas(1, 1).getContext('2d'); } catch (e) { canWork = false; }
   function measure() { var r = layers[0].cv, w = r.clientWidth || innerWidth, h = r.clientHeight || innerHeight, d = Math.min(window.devicePixelRatio || 1, 2); view = { w: w, h: h, d: Math.max(1, Math.min(d, Math.sqrt(6e6 / (w * h)))) }; }
@@ -69,7 +70,8 @@
     if (F.has === want) { if (!awake) { wakeUp(F); return; } if (!B.asked) { var n = (cur + way + SCENES.length) % SCENES.length; if (B.has !== keyOf(n)) load(B, n); } return; }
     if (B.has === want) {
       B.send({ show: 1 }); soundSoon(); mix = 0; fading = awake = true; fadeAt = fadeLast = performance.now(); coming = cur; told = coming === seen;
-      if (!told) { clearTimeout(nameT); sname.classList.add('out'); sname.classList.remove('show'); }
+      /* a name still on screen goes first, quickly; otherwise the new one can come at once */
+      if (!told) { nameGap = +getComputedStyle(sname).opacity > .05 ? 180 : 0; clearTimeout(nameT); sname.classList.add('out'); sname.classList.remove('show'); }
       requestAnimationFrame(step); return; }
     load(B, cur);
   }
@@ -79,16 +81,21 @@
     mix = Math.min(1, mix + dt / (B.has === keyOf(cur) ? FADE : .7)); var e = mix * mix * (3 - 2 * mix);
     /* only the top layer changes, over a solid one, so the picture never dips in the middle */
     layers[1].cv.style.opacity = front === 0 ? e : 1 - e;
-    /* the old name goes as the fade begins, and the new one comes once the new scene can be seen */
-    if (!told && (mix === 1 || now - fadeAt > 320)) { told = true; seen = coming; caption(); if (coming === cur) live.textContent = 'Scene: ' + label(SCENES[seen]); }
+    /* the name changes as the fade begins */
+    if (!told && (mix === 1 || now - fadeAt >= nameGap)) { told = true; seen = coming; if (begun) caption(); announce(); }
     if (mix < 1) { requestAnimationFrame(step); return; }
-    F.send({ rest: 1 }); front = 1 - front; fading = false; settle();
+    F.send({ rest: 1 }); front = 1 - front; fading = false;
+    /* the lower layer is always solid under the upper one, also when the room opened on the upper one */
+    if (front === 1) { layers[0].cv.style.transition = ''; layers[0].cv.style.opacity = 1; }
+    announce(); settle();
   }
   /* the first scene comes up over its own colours. The next one is only prepared after that, so it takes no time from this one */
   function wakeUp(L) {
-    awake = true; seen = cur; L.send({ show: 1 }); L.cv.style.transition = 'opacity .8s ease'; L.cv.style.opacity = 1;
+    awake = true; seen = said = cur; L.send({ show: 1 }); L.cv.style.transition = 'opacity .8s ease'; L.cv.style.opacity = 1;
     if (begun) caption(); setTimeout(settle, 900);
   }
+  /* screen readers hear only the scene that was asked for last, and only once */
+  function announce() { if (seen !== cur || said === cur) return; said = cur; live.textContent = 'Scene: ' + label(SCENES[cur]); }
   function label(sc) { return sc.label; }
   /* the name of the scene that is on screen (or coming up), for a few seconds */
   function caption() {

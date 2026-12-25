@@ -13,7 +13,7 @@ await p.addInitScript(([name])=>{let now=0,id=1e6;const Q=[],raf=[];delete windo
  window.__tick=ms=>{now=ms;for(let g=0;g<500;g++){let m=-1;Q.forEach((q,i)=>{if(q.at<=now&&(m<0||q.at<Q[m].at))m=i});if(m<0)break;const q=Q[m];if(q.ev)q.at+=q.ev;else Q.splice(m,1);if(typeof q.f==='function')q.f()}raf.splice(0).forEach(f=>f(now))};
  const st=document.createElement('style');st.textContent='body *:not(.sky){visibility:hidden!important}#sky0{visibility:visible!important;opacity:1!important;transition:none!important}#sky1{visibility:hidden!important}';
  document.addEventListener('DOMContentLoaded',()=>document.head.appendChild(st));},[name]);
-await p.goto('http://localhost:8123/zen/');await p.waitForTimeout(300);
+await p.goto('http://localhost:'+(process.env.PORT||8123)+'/zen/');await p.waitForTimeout(300);
 const n0=Math.round(+WARM*FPS),n1=n0+Math.round(+SECS*FPS);
 for(let f=0;f<n1;f++){await p.evaluate(ms=>__tick(ms),f*1000/FPS);if(f>=n0)await p.screenshot(PNG?{path:`${out}/${String(f-n0).padStart(5,'0')}.png`,type:'png'}:{path:`${out}/${String(f-n0).padStart(5,'0')}.jpg`,type:'jpeg',quality:95})}
 const cur=await p.evaluate(()=>document.getElementById('sky0').width);console.log(name,'canvas w',cur);await b.close()})();

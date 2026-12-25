@@ -120,12 +120,12 @@
      memory: one no longer playing makes room for the next, and a new one waits until there is room. */
   var LOOPS = /*LOOPS*/{}, MAXT = 3, tapes = [] /* oldest first: {name, users, buf, waiting, stop} */, line = [];
   /* recording level, matched by ear weighting to the code sounds (tools/levels.py) */
-  var TAPE_LV = { 'birds-a': 0.557, 'birds-b': 0.453, 'birds-c': 0.537, 'birds-d': 0.361, 'bowl': 0.379, 'chimes': 0.48, 'crickets': 0.444, 'fire': 0.571, 'lake': 0.338, 'ocean': 0.368, 'pad': 0.653, 'rain': 0.457, 'rain-birds': 0.326, 'river': 0.407, 'wind': 0.594 };
+  var TAPE_LV = { 'birds-a': 0.557, 'birds-b': 0.453, 'birds-c': 0.537, 'birds-d': 0.361, 'bowl': 0.379, 'chimes': 0.48, 'crickets': 0.444, 'fire': 0.571, 'lake': 0.338, 'ocean': 0.368, 'pad': 0.653, 'rain': 0.457, 'river': 0.407, 'wind': 0.594 };
   var REAL = { ocean: ['ocean'], stream: ['river'], wind: ['wind'], chimes: ['chimes'], rain: ['rain'], fire: ['fire'], birds: ['birds-a', 'birds-b', 'birds-c', 'birds-d'], bowls: ['bowl'], pad: ['pad'], crickets: ['crickets'], lapping: ['lake'] };
   var visit = 0; try { visit = (+localStorage.getItem('statrn-zen-visit') || 0) + 1; localStorage.setItem('statrn-zen-visit', visit); } catch (e) {}
   var LITE = false; try { LITE = !!(navigator.connection && navigator.connection.saveData) || matchMedia('(prefers-reduced-data: reduce)').matches; } catch (e) {}
   var BIRD_TURN = 270; /* seconds before the next birds recording fades in */
-  function tapeFor(kind, turn) { var h = new Date().getHours(), l = kind === 'rain' && h >= 5 && h < 10 && visit % 2 && LOOPS['rain-birds'] ? ['rain-birds'] : (REAL[kind] || []).filter(function (n) { return LOOPS[n]; }); return l[(visit + (turn || 0)) % l.length]; }
+  function tapeFor(kind, turn) { var l = (REAL[kind] || []).filter(function (n) { return LOOPS[n]; }); return l[(visit + (turn || 0)) % l.length]; }
   function askTape(name, P, cb) {
     var tp = tapes.filter(function (x) { return x.name === name; })[0];
     if (!tp) {
@@ -300,7 +300,7 @@
   var duck = 1;
   /* Soft music under each scene's nature sound (like a calm study album); nature stays in front */
   var SCENE_MUSIC = {
-    'moonrise meadow': ['harp', 246.94], 'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'northern lights': ['pad', 246.94], 'fireplace': ['piano', 220]
+    'moonrise meadow': ['harp', 246.94], 'golden water': ['bowl', 196], 'sunset shore': ['piano', 220], 'northern lights': ['pad', 246.94], '3 a.m. window': ['piano', 196], 'fireplace': ['piano', 220]
   };
   function sceneSound() {
     if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return;

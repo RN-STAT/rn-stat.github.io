@@ -1,8 +1,8 @@
 // node tools/adv.js   Independent hard checks of the to-do round: rapid taps, chips then Begin, Begin with no tap, own Spotify <-> STAT-RN mix,
-// odd links, reduced motion, old features (12 scenes, Previous/Next, side-scrolling list, timer, drawer hiding after 10 s), focus rings,
+// odd links, reduced motion, old features (the six scenes, Previous/Next, side-scrolling list, timer, drawer hiding after 10 s), focus rings,
 // console errors on a direct visit. Start srv.js first. The phone's tap-before-sound rule and navigator.audioSession are simulated.
 const {chromium,devices}=require('playwright');
-const U='http://localhost:8123';let fails=0;
+const U='http://localhost:'+(process.env.PORT||8123);let fails=0;
 const ok=(c,m,x)=>{if(!c)fails++;console.log((c?'  pass ':'  FAIL ')+m+(x!==undefined?'  '+JSON.stringify(x):''))};
 const LINK='https://open.spotify.com/playlist/37i9dQZF1DX8Uebhn9wzrS';
 function gate(opt){
@@ -105,11 +105,11 @@ console.log('F. reduced motion');
 console.log('G. old features (phone and computer)');
 for(const [nm,dev,touch] of [['phone',phone,true],['computer',{viewport:{width:1280,height:800}},false]]){
  const ctx=await mk(b,dev);const p=await open(ctx);const tap=s=>touch?p.tap(s):p.click(s);
- ok(await E(p,'SCENES.length')===12,nm+': 12 scenes');
+ const names=await E(p,'SCENES.map(function(s){return s.name})'),N=names.length;ok(names.slice().sort().join()===['moonrise meadow','golden water','sunset shore','northern lights','fireplace','3 a.m. window'].sort().join(),nm+': the six scenes',names);
  await tap('#begin');await p.waitForTimeout(3800);
  ok(await p.evaluate(()=>document.getElementById('bar').classList.contains('show')),nm+': drawer opens after Begin');
  const c0=await E(p,'cur');await tap('#next');await p.waitForTimeout(300);const c1=await E(p,'cur');await tap('#prev');await p.waitForTimeout(300);await tap('#prev');await p.waitForTimeout(300);const c2=await E(p,'cur');
- ok(c1===(c0+1)%12&&c2===(c0+11)%12,nm+': Next and Previous scene (wraps)',[c0,c1,c2]);
+ ok(c1===(c0+1)%N&&c2===(c0+N-1)%N,nm+': Next and Previous scene (wraps)',[c0,c1,c2]);
  await tap('#sndbtn');await p.waitForTimeout(500);const r=await p.evaluate(()=>{const e=document.getElementById('pick2');return {open:!e.hidden,sw:e.scrollWidth,cw:e.clientWidth,snap:getComputedStyle(e).scrollSnapType,ox:getComputedStyle(e).overflowX}});
  ok(r.open&&(touch?r.sw>r.cw:true)&&/x/.test(r.snap)&&/auto|scroll/.test(r.ox),nm+': sound list scrolls side to side with snap',r);
  await tap('#sndbtn');await p.waitForTimeout(300);
