@@ -1,4 +1,4 @@
-// node todo.js [pics]   Tests the owner's Zen Room to-do list (silent mode, own Spotify music, music buttons, track cards,
+// node todo.js [pics|real] ("real" runs only section 10, the recordings)   Tests the owner's Zen Room to-do list (silent mode, own Spotify music, music buttons, track cards,
 // view transition error, Back to STAT-RN, sound on arrival, scene fallback) and the welcome screen changes. Start srv.js first. With "pics", also saves
 // phone and computer pictures to preview/zen-todo/ and the breathing guide pictures to preview/zen-breathe/.
 // Section 9 tests the breathing guide and the breathing break every 25 minutes with a fake clock (page.clock).
@@ -47,6 +47,7 @@ async function fit(p){return p.evaluate(()=>{const iw=innerWidth,bar=document.ge
 
 (async()=>{
 const b=await chromium.launch(),phone=devices['iPhone 13'];
+if(process.argv[2]!=='real'){
 
 console.log('\n1. Phone (iPhone 13, touch), navigator.audioSession present (mocked)');
 {const ctx=await mk(b,phone,{session:true});const p=await open(ctx);
@@ -169,10 +170,10 @@ console.log('\n5. Item 6: Back to STAT-RN');
 {const ctx=await mk(b,{viewport:{width:1280,height:800}},{});const home=await ctx.newPage();await home.goto(URL0+'/');await home.waitForTimeout(800);
  const [z]=await Promise.all([ctx.waitForEvent('page'),home.evaluate(()=>{window.open('/zen/','statrn-zen')})]);await z.waitForLoadState();await z.waitForTimeout(1500);
  ok(await z.evaluate(()=>window.name)==='statrn-zen','test set-up: Zen tab opened by the home page, window.name = statrn-zen');
- const closed=z.waitForEvent('close',{timeout:3000}).then(()=>true,()=>false);await z.click('#back');
+ const closed=z.waitForEvent('close',{timeout:3000}).then(()=>true,()=>false);await z.click('#back').catch(()=>{}) /* the tab may close before the click settles */;
  ok(await closed,'item 6: "Back to STAT-RN" closes the Zen tab, so the student lands on their STAT-RN tab');
  const [z2]=await Promise.all([ctx.waitForEvent('page'),home.evaluate(()=>{window.open('/zen/','statrn-zen')})]);await z2.waitForLoadState();await z2.waitForTimeout(1500);
- await z2.click('#begin');await z2.waitForTimeout(4200);const c2=z2.waitForEvent('close',{timeout:3000}).then(()=>true,()=>false);await z2.click('#exit');
+ await z2.click('#begin');await z2.waitForTimeout(4200);const c2=z2.waitForEvent('close',{timeout:3000}).then(()=>true,()=>false);await z2.click('#exit').catch(()=>{});
  ok(await c2,'item 6: the "Leave" button in the drawer does the same');
  const p=await open(ctx);ok(await p.evaluate(()=>window.name)==='','test set-up: plain tab, no window.name');
  await Promise.all([p.waitForURL(URL0+'/'),p.click('#back')]);ok(p.url()===URL0+'/','item 6: without the name, the link goes to / as before');
@@ -372,6 +373,58 @@ console.log('\n9. Breathing guide and the breathing break every 25 minutes (fake
   ok(op[1]<1&&w2.word==='Hold','reduced motion: "Breathe in" fades out, then "Hold" fades in',[op,w2.word]);
   await p.locator('#bdone').tap();await p.waitForTimeout(300);ok(await E(p,'!B'),'reduced motion: Done ends it');
   ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
+}
+}
+
+console.log('\n10. Real recordings');
+{const dt={viewport:{width:1280,height:800}},NOON=new Date(2026,11,25,13,0).getTime(),SND=path.join(__dirname,'../../../statrn-site/zen/snd');
+ const real=async(opt={},hour)=>{const ctx=await mk(b,dt,opt);ctx.snd=[];await ctx.addInitScript(([t])=>{const D=Date,off=t-D.now();window.Date=class extends D{constructor(...a){a.length?super(...a):super(D.now()+off)}static now(){return D.now()+off}}},[hour===undefined?NOON:new Date(2026,11,25,hour,0).getTime()]);
+  await ctx.route('**/zen/snd/*',async r=>{const n=r.request().url().split('/').pop().replace('.m4a','');ctx.snd.push(n);if(opt.block)return r.fulfill({status:opt.block,body:'x'});if(opt.slow)await wait(opt.slow);return r.continue().catch(()=>{})});return ctx};
+ const tape='parts.map(function(p){return p.tape?{n:p.tape.name,g:p.tape.g.gain.value,code:p.out.gain.value,seq:p.seq.length}:null})';
+ const store=(s,v,x)=>({'statrn-zen-sound':s,'statrn-zen-view':v||'sunset shore','statrn-zen-visit':String(x||1),'statrn-zen-breathe':'off'});
+ const names=JSON.parse(fs.readFileSync(SND+'/loops.json','utf8'));
+ ok(['river','chimes','rain-birds','pad','birds-a','birds-b','birds-c','birds-d','fire','ocean','bowl','lake','rain','crickets','wind'].every(n=>names[n]&&fs.existsSync(`${SND}/${n}.m4a`)),'all 15 recordings and their loop points are there');
+ /* lazy: nothing before a tap, only the front sound before Begin, the rest after */
+ {const ctx=await real({store:store('scenenat','stone house by the sea')});const p=await open(ctx);await p.waitForTimeout(600);
+  ok(ctx.snd.length===0,'no recording is fetched when the page opens',ctx.snd);
+  await p.mouse.click(640,30);await p.waitForTimeout(1500);ok(ctx.snd.join()==='lake','before Begin only the chosen sound is fetched',ctx.snd);
+  await p.click('#begin');await p.waitForTimeout(1500);ok(ctx.snd.join()==='lake,crickets','after Begin the second scene sound follows, and nothing else',ctx.snd);
+  await p.waitForTimeout(6000);const t=await E(p,tape);ok(t[0].n==='lake'&&t[1].n==='crickets'&&t[2]===null&&t[0].g>.02&&t[0].code<.02&&t[0].seq===0,'the recordings took over from the code sounds, wind stays in code',t);
+  /* the breathing break lowers the recording with everything else */
+  const v0=await E(p,'master.gain.value');await E(p,'dip(true)');await p.waitForTimeout(4500);const v1=await E(p,'master.gain.value');await E(p,'dip(false)');await p.waitForTimeout(6500);const v2=await E(p,'master.gain.value');
+  ok(Math.abs(v1/v0-.7)<.02&&Math.abs(v2/v0-1)<.03,'the breathing break dips the recording to 70% and back',[v0,v1,v2].map(x=>+x.toFixed(4)));
+  await E(p,'window.__an=ac.createAnalyser(),master.connect(__an),__an.fftSize=32768,1');
+  const peak=()=>p.evaluate(()=>{const a=new Float32Array(32768);__an.getFloatTimeDomainData(a);return a.reduce((m,x)=>Math.max(m,Math.abs(x)),0)});
+  await p.waitForTimeout(900);const on=await peak();await p.evaluate(()=>{const v=document.getElementById('vol');v.value=0;v.dispatchEvent(new Event('input',{bubbles:true}))});await p.waitForTimeout(3200);const off=await peak();
+  ok(on>.002&&off<1e-4,'volume 0 is silent, recordings included',[on,off]);ok(!ctx.errs.length,'no console errors',ctx.errs);await ctx.close()}
+ /* the right file for each sound, loop points, and no more than 3 in memory */
+ {const ctx=await real({store:store('none',0,3)});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(700);ok(!ctx.snd.length,'Silence fetches nothing');
+  let most=0;for(const [k,want] of [['ocean','ocean'],['stream','river'],['wind','wind'],['chimes','chimes'],['rain','rain'],['fire','fire'],['bowls','bowl'],['pad','pad'],['birds','birds-a']]){
+   const n=ctx.snd.length;await E(p,`setSound('${k}')`);let t=null;for(let i=0;i<60&&!t;i++){await wait(200);most=Math.max(most,await E(p,'tapes.length'));t=await E(p,`(function(){if(!layer||layer.key!=='${k}')return null;var x=parts.filter(function(p){return p.tape&&!p.over})[0];return x&&{n:x.tape.name,loop:x.tape.s.loop,a:x.tape.s.loopStart,b:x.tape.s.loopEnd,d:x.tape.s.buffer.duration}})()`)}
+   ok(t&&t.n===want&&ctx.snd.slice(n).join()===want&&t.loop&&Math.abs(t.a-names[want].start)<.001&&t.b<=t.d+.001&&t.b-t.a>names[want].dur*.9-.05,`"${k}" plays ${want}, looped at its loop points`,t||ctx.snd.slice(n))}
+  ok(most<=3,'never more than 3 recordings in memory',most);
+  const n=ctx.snd.length;for(const k of ['drops','piano','focus']){await E(p,`setSound('${k}')`);await wait(600)}ok(ctx.snd.length===n,'water drops, slow piano and focus noise fetch nothing');
+  await E(p,'playTrack(0)');await wait(800);ok(ctx.snd.length===n&&await E(p,'layer.key')==='track0','the music tracks stay in code');
+  /* birds turn over slowly */
+  await E(p,'BIRD_TURN=3');await E(p,"setSound('birds')");await wait(9000);const two=await E(p,'parts.filter(function(p){return p.tape&&!p.over})[0].tape.name');ok(two!=='birds-a','birds move on to the next recording',two);
+  await wait(9500);ok(await E(p,'tapes.length')<=3,'... still 3 at most');ok(!ctx.errs.length,'no console errors',ctx.errs);await ctx.close()}
+ for(const [v,h,want] of [[2,13,'rain'],[2,7,'rain-birds'],[3,7,'rain']]){const ctx=await real({store:store('rain',0,v)},h);const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(900);ok(ctx.snd.join()===want,`rain at ${h}:00, visit ${v+1}: ${want}`,ctx.snd);await ctx.close()}
+ {const seen=[];for(const v of [1,2,3,4]){const ctx=await real({store:store('birds',0,v)});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(700);seen.push(ctx.snd[0]);await ctx.close()}ok(new Set(seen).size===4,'dawn birds change from visit to visit',seen)}
+ /* blocked file: the code sound stays */
+ {const ctx=await real({store:store('ocean'),block:404});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(3500);const s=await E(p,'({tape:!!parts[0].tape,code:parts[0].out.gain.value,seq:parts[0].seq.length,f:parts[0].fader.gain.value,t:tapes.length})');
+  ok(ctx.snd.length===1&&!s.tape&&s.code===1&&s.seq>0&&s.f>.5&&s.t===0,'blocked file: the code sound keeps playing',s);ok(ctx.errs.every(e=>/404/.test(e)),'no script errors',ctx.errs);await ctx.close()}
+ {const ctx=await real({store:store('ocean'),block:200});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(3000);ok(await E(p,'!parts[0].tape&&parts[0].seq.length>0&&parts[0].out.gain.value===1&&!tapes.length'),'file that cannot be decoded: the code sound keeps playing');ok(!ctx.errs.length,'no errors',ctx.errs);await ctx.close()}
+ /* fast switching with slow files: a late one never starts a sound the student left */
+ {const ctx=await real({store:store('none'),slow:1500});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(500);
+  for(const k of ['ocean','rain','fire','stream','bowls','wind']){await E(p,`setSound('${k}')`);await wait(400)}
+  const got=new Set();for(let i=0;i<40;i++){(await E(p,'parts.concat(tapes.reduce(function(a,t){return a.concat(t.users)},[])).filter(function(p){return p.tape}).map(function(p){return p.tape.name})')).forEach(x=>got.add(x));await wait(150)}
+  ok([...got].join()==='wind','six quick picks: only the last one plays its recording',[...got]);
+  await E(p,"setSound('ocean')");await wait(400);await E(p,"setSound('none')");await wait(2500);ok(await E(p,'!parts.length&&!layer'),'Silence while a file loads: nothing starts later');
+  ok(!ctx.errs.filter(e=>!/ERR_ABORTED/.test(e)).length,'no errors',ctx.errs);await ctx.close()}
+ /* thirteen quick scene changes, then it settles on the last scene with at most two recordings */
+ {const ctx=await real({store:store('scene')});const p=await open(ctx);await p.click('#begin');await p.waitForTimeout(3500);let most=0;for(let i=0;i<13;i++){await p.keyboard.press('ArrowRight');await wait(700);most=Math.max(most,await E(p,'tapes.length'))}
+  for(let i=0;i<25;i++){await wait(500);most=Math.max(most,await E(p,'tapes.length'))}const s=await E(p,'({parts:parts.length,play:parts.filter(function(p){return p.tape}).length,line:line.length,users:tapes.reduce(function(a,t){return a+t.users.length},0)})');
+  ok(most<=3&&s.play>=1&&s.play<=2&&s.users===s.play&&!s.line,'13 quick scene changes: at most 3 in memory, no leftovers',{most,...s});ok(!ctx.errs.length,'no errors',ctx.errs);await ctx.close()}
 }
 
 if(PICS){console.log('\npictures -> '+OUT);fs.mkdirSync(OUT,{recursive:true});

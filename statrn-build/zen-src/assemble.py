@@ -25,7 +25,14 @@ top="""(function () {
 """
 i=o.index("<script>\n(function () {\n  'use strict';")+9
 j=o.index("  function show() { if (!endAt)")
-o=o[:i]+top+paint+'\n'+open('audio.js').read()+'\n'+open('ui.js').read()+'\n'+open('breathe.js').read()+o[j:]
+# loop points of the real recordings; a recording that is missing here is never asked for, and its code sound plays
+import json
+LP=ROOT+'/statrn-site/zen/snd/loops.json'
+loops=json.load(open(LP)) if os.path.exists(LP) else {}
+loops={k:{'start':round(v['start'],5),'end':round(v['end'],5)} for k,v in loops.items() if os.path.exists(f'{ROOT}/statrn-site/zen/snd/{k}.m4a')}
+audio=open('audio.js').read(); assert audio.count('/*LOOPS*/{}')==1
+audio=audio.replace('/*LOOPS*/{}',json.dumps(loops,separators=(',',':')))
+o=o[:i]+top+paint+'\n'+audio+'\n'+open('ui.js').read()+'\n'+open('breathe.js').read()+o[j:]
 sub('24 slow scenes','12 slow scenes')
 a=o.index('<div class="bar" id="bar"');b=o.index('<p class="sr" aria-live')
 o=o[:a]+open('bar.html').read()+o[b:]

@@ -1,4 +1,4 @@
-  /* ---------- Sound (made live with Web Audio; no files) ----------
+  /* ---------- Sound (Web Audio: made live in code, with real recordings on top) ----------
      Every sound is a "part": looping noise beds plus events. Events are booked a few seconds ahead on the audio clock by one
      shared timer, so the sound stays even when the tab is in the background. Every level change is a ramp. */
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
@@ -73,9 +73,11 @@
   }
   /* one part: a fader into the master, a send to the room echo, its beds and its events */
   function newPart(wetLevel) {
-    var out = ac.createGain(), wet = ac.createGain(), send = ac.createGain(), src = [];
-    out.gain.value = 0; out.connect(master); wet.gain.value = wetLevel; wet.connect(send); send.gain.value = 0; send.connect(verb);
-    var P = { out: out, wet: wet, seq: [], lv: 1,
+    var fader = ac.createGain(), out = ac.createGain() /* everything made in code */, wet = ac.createGain(), send = ac.createGain(), src = [];
+    fader.gain.value = 0; fader.connect(master); out.connect(fader); wet.gain.value = wetLevel; wet.connect(send); send.gain.value = 0; send.connect(verb);
+    var P = { out: out, wet: wet, fader: fader, seq: [], lv: 1,
+      /* the recording has taken over: let the code sound go */
+      hushCode: function () { P.seq = []; src.forEach(function (s) { try { s.stop(); } catch (e) {} s.disconnect(); }); src = []; },
       gain: function (v, to) { var g = ac.createGain(); g.gain.value = v; g.connect(to || out); return g; },
       filt: function (type, f, q, to) { var b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q || .5; b.connect(to || out); return b; },
       bed: function (kind, to, rate) { var s = ac.createBufferSource(); s.buffer = noiseBuf(kind); s.loop = true; s.playbackRate.value = rate || 1; s.connect(to); s.start(0, Math.random() * s.buffer.duration); src.push(s); return s; },
@@ -93,12 +95,64 @@
       puff: function (kind, t, a, d, vol, opt) { var s = ac.createBufferSource(); s.buffer = noiseBuf(kind); s.loop = true; P.note(s, t, a, d, vol, opt); return s; },
       /* a level that wanders like weather: no two swells alike, never a steady pulse */
       wander: function (param, lo, hi, gapLo, gapHi, twin) { P.every(0, function (t) { var r = Math.random(), v = r * r * .75 + Math.random() * .25, tc = R(.35, .6) * R(gapLo, gapHi); param.setTargetAtTime(lo + (hi - lo) * v, t, tc); if (twin) twin.p.setTargetAtTime(twin.lo + (twin.hi - twin.lo) * v, t, tc); return R(gapLo, gapHi); }); },
-      fade: function (v, wait, tc) { var t = ac.currentTime + wait; out.gain.setTargetAtTime(v * P.lv, t, tc); send.gain.setTargetAtTime(v * P.lv, t, tc); },
-      end: function () { if (P.over) return; P.over = true; P.seq = []; parts.splice(parts.indexOf(P), 1); var t = ac.currentTime; [out, send].forEach(function (g) { if (g.gain.cancelAndHoldAtTime) g.gain.cancelAndHoldAtTime(t); else { var v = g.gain.value; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(v, t); } g.gain.setTargetAtTime(0, t, 1.2); });
-        setTimeout(function () { src.forEach(function (s) { try { s.stop(); } catch (e) {} s.disconnect(); }); out.disconnect(); wet.disconnect(); send.disconnect(); }, 8500); } };
+      fade: function (v, wait, tc) { var t = ac.currentTime + wait; fader.gain.setTargetAtTime(v * P.lv, t, tc); send.gain.setTargetAtTime(v * P.lv, t, tc); },
+      end: function () { if (P.over) return; P.over = true; P.seq = []; parts.splice(parts.indexOf(P), 1); var t = ac.currentTime; [fader, send].forEach(function (g) { hold(g.gain, t); g.gain.setTargetAtTime(0, t, 1.2); }); if (P.untape) P.untape();
+        setTimeout(function () { P.hushCode(); out.disconnect(); fader.disconnect(); wet.disconnect(); send.disconnect(); }, 8500); } };
     parts.push(P); if (!pumpT) pumpT = setInterval(pump, 1000);
     return P;
   }
+  function hold(g, t) { if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(t); else { var v = g.value; g.cancelScheduledValues(t); g.setValueAtTime(v, t); } }
+
+  /* ---------- Real recordings (snd/*.m4a) ----------
+     The code sound starts at once. The recording is fetched only when its sound is picked, then fades in over the code sound in
+     about 2 seconds, inside the same fader. If it cannot be fetched or decoded, the code sound just stays. At most MAXT are in
+     memory: one no longer playing makes room for the next, and a new one waits until there is room. */
+  var LOOPS = /*LOOPS*/{}, MAXT = 3, tapes = [] /* oldest first: {name, users, buf, waiting, stop} */, line = [];
+  /* recording level, matched by ear weighting to the code sounds (tools/reclevel.py) */
+  var TAPE_LV = { 'birds-a': 0.522, 'birds-b': 0.36, 'birds-c': 0.497, 'birds-d': 0.432, 'bowl': 0.716, 'chimes': 0.388, 'crickets': 0.372, 'fire': 0.695, 'lake': 0.395, 'ocean': 0.423, 'pad': 0.785, 'rain': 0.354, 'rain-birds': 0.359, 'river': 0.31, 'wind': 0.697 };
+  var REAL = { ocean: ['ocean'], stream: ['river'], wind: ['wind'], chimes: ['chimes'], rain: ['rain'], fire: ['fire'], birds: ['birds-a', 'birds-b', 'birds-c', 'birds-d'], bowls: ['bowl'], pad: ['pad'], crickets: ['crickets'], lapping: ['lake'] };
+  var visit = 0; try { visit = (+localStorage.getItem('statrn-zen-visit') || 0) + 1; localStorage.setItem('statrn-zen-visit', visit); } catch (e) {}
+  var BIRD_TURN = 270; /* seconds before the next birds recording fades in */
+  function tapeFor(kind, turn) { var h = new Date().getHours(), l = kind === 'rain' && h >= 5 && h < 10 && visit % 2 && LOOPS['rain-birds'] ? ['rain-birds'] : (REAL[kind] || []).filter(function (n) { return LOOPS[n]; }); return l[(visit + (turn || 0)) % l.length]; }
+  function askTape(name, P, cb) {
+    var tp = tapes.filter(function (x) { return x.name === name; })[0];
+    if (!tp) {
+      if (tapes.length >= MAXT) { var idle = tapes.filter(function (x) { return !x.users.length; })[0]; if (!idle) { line.push([name, P, cb]); return; } tapes.splice(tapes.indexOf(idle), 1); idle.buf = null; }
+      tp = { name: name, users: [], buf: null, waiting: [] }; tapes.push(tp); loadTape(tp);
+    }
+    tp.users.push(P); if (tp.buf) cb(tp.buf); else tp.waiting.push([P, cb]);
+  }
+  function loadTape(tp) {
+    var ctl = window.AbortController ? new AbortController() : null; tp.stop = function () { if (ctl) ctl.abort(); };
+    fetch('/zen/snd/' + tp.name + '.m4a', ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(function (d) { return new Promise(function (yes, no) { var pr = ac.decodeAudioData(d, yes, no); if (pr && pr.catch) pr.catch(no); }); })
+      .then(function (b) { if (tapes.indexOf(tp) < 0) return; tp.buf = b; tp.stop = null; var w = tp.waiting; tp.waiting = []; w.forEach(function (x) { if (!x[0].over) x[1](b); }); }, function () { dropTape(tp); });
+  }
+  function dropTape(tp) { var i = tapes.indexOf(tp); if (i >= 0) { tapes.splice(i, 1); nextInLine(); } }
+  function nextInLine() { var l = line; line = []; l.forEach(function (x) { if (!x[1].over) askTape(x[0], x[1], x[2]); }); }
+  function giveBack(name, P) { var tp = tapes.filter(function (x) { return x.name === name; })[0], i = tp ? tp.users.indexOf(P) : -1; if (i < 0) return; tp.users.splice(i, 1);
+    if (!tp.users.length && !tp.buf) { tp.stop(); dropTape(tp); } else nextInLine(); }
+  /* lay the recording for a sound over a part made by build() */
+  function real(p, kind) {
+    var turn = 0, now = null, asked = [], timer;
+    function let1go(r, secs) { var t = ac.currentTime; hold(r.g.gain, t); r.g.gain.linearRampToValueAtTime(0, t + secs); setTimeout(function () { try { r.s.stop(); } catch (e) {} r.s.disconnect(); r.g.disconnect(); try { r.s.buffer = null; } catch (e) {} asked.splice(asked.indexOf(r.name), 1); giveBack(r.name, p); }, secs * 1000 + 200); }
+    function next() {
+      var name = tapeFor(kind, turn); if (!name || !LOOPS[name] || p.over || (now && now.name === name)) return; asked.push(name);
+      askTape(name, p, function (buf) {
+        var L = LOOPS[name], end = Math.min(L.end, buf.duration), s = ac.createBufferSource(), g = ac.createGain(), t = ac.currentTime, secs = now ? 8 : 2, old = now;
+        s.buffer = buf; s.loop = true; s.loopStart = L.start; s.loopEnd = end; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((TAPE_LV[name] || .5) / p.trim, t + secs);
+        s.connect(g); g.connect(p.fader); s.start(t, L.start + Math.random() * (end - L.start)); now = p.tape = { name: name, s: s, g: g };
+        if (old) let1go(old, secs);
+        else { [p.out, p.wet].forEach(function (n) { hold(n.gain, t); n.gain.setTargetAtTime(0, t + .2, .55); }); setTimeout(p.hushCode, 4500); }
+        if (REAL[kind].length > 1) timer = setTimeout(function () { turn++; next(); }, BIRD_TURN * 1000);
+      });
+    }
+    p.untape = function () { clearTimeout(timer); if (now) let1go(now, 5); asked.slice().forEach(function (n) { if (!now || n !== now.name) { var held = tapes.some(function (x) { return x.name === n && !x.buf; }); if (held) giveBack(n, p); } }); };
+    next();
+  }
+  /* before Begin only the front sound of a scene has its recording; the others come after Begin */
+  var rest = []; function restNow() { var l = rest; rest = []; l.forEach(function (x) { if (!x[0].over) real(x[0], x[1]); }); }
+
   /* a quiet held chord that changes by fading, never by sliding */
   function holdChord(p, chords, vol, len, wave) {
     var i = Math.floor(Math.random() * chords.length);
@@ -226,6 +280,9 @@
     if (!ac || (sound !== 'scene' && sound !== 'scenenat')) return;
     var sc = SCENES[cur], music = sound === 'scene', key = sc.name + (music ? '+' : ''); if (layer && layer.key === key) return;
     var list = sc.snd.map(function (k, i) { var p = build(k); p.lv *= i ? .6 : 1; return p; });
+    /* two recordings a scene at most, to spare phones; wind is the first to stay in code */
+    var front = sc.snd.filter(function (k) { return REAL[k]; }).sort(function (a, b) { return (a === 'wind') - (b === 'wind'); }).slice(0, 2); rest = [];
+    front.forEach(function (k, i) { var p = list[sc.snd.indexOf(k)]; if (i && !started) rest.push([p, k]); else real(p, k); });
     if (music) { var m = SCENE_MUSIC[sc.name], ip = buildInst({ inst: m[0], root: m[1] }); ip.lv *= .55; list.push(ip); }
     var even = 1 / Math.sqrt(list.reduce(function (s, p) { var r = p.lv / p.trim; return s + r * r; }, 0)); list.forEach(function (p) { p.lv *= even; });
     swap(together(list, key));
@@ -236,7 +293,7 @@
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
     if (track >= 0) live.textContent = 'Sound: ' + (nm ? nm[1] : ''); clearTimeout(trackTimer); track = -1; playBtn(false); document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (!ac) return;
-    soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else if (!layer || layer.key !== kind) swap(kind === 'none' ? null : together([build(kind)], kind)); });
+    soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else if (!layer || layer.key !== kind) { if (kind === 'none') return swap(null); var p = build(kind); real(p, kind); swap(together([p], kind)); } });
   }
   /* Start or wake the sound, from a tap. On the welcome screen it comes in soft: half the volume, faded in over 3 seconds.
      Begin then brings it up to the chosen volume. */
@@ -249,6 +306,7 @@
     var g = master.gain, t = ac.currentTime;
     if (started || !eased) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); if (started) g.setTargetAtTime(vol() * duck, t, .8); else g.linearRampToValueAtTime(vol() * SOFT, t + 3); eased = true; }
     if (kind !== 'playlist' && !layer) setSound(kind);
+    if (started) restNow();
     if (kind === 'none' || !waking) heard(); else if (waking.then) waking.then(heard, function () {});
   }
   volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol() * duck, ac.currentTime, .15); });

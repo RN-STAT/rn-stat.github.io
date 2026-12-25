@@ -19,7 +19,7 @@ It takes the page saved in commit `9d95b4a` and replaces the scenes, sound, cont
 |---|---|
 | `scenes/*.js` | One painted scene each. Order is in `assemble.py`. |
 | `painter.js` | Runs the scenes in two workers, smooth scene changes, swipe and scroll. |
-| `audio.js` | Every sound, instrument, scene mix and playlist track. `T` holds loudness trims. |
+| `audio.js` | Every sound, instrument, scene mix and playlist track, and the real recordings laid over them (`REAL`, `TAPE_LV`). `T` holds loudness trims. |
 | `ui.js`, `bar.html`, `*.css` | Drawer, arrow, lists, keyboard, timer, full screen. |
 | `breathe.js`, `breathe.css` | Breathing guide (box breathing over the live scene) and the breathing break every 25 minutes. Overlay markup is at the end of `bar.html`. |
 
@@ -32,6 +32,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 | `tools/sw.js work 200` | Fast scene switching: blanks, slow frames, leftover sounds. |
 | `tools/rec.js`, `tools/ana.py` | Record sounds without speakers and measure them. |
 | `tools/calib.py 1` | Re-balance loudness after changing a sound. |
+| `tools/reclevel.py` | Match the recordings' loudness to the code sounds after changing a file in `zen/snd/`; then run `assemble.py`. |
 | `tools/film.js` | Film the 90 second tour, frames and sound. |
 | `tools/todo.js [pics]` | Tests the owner's to-do list, the welcome screen and the breathing guide (below; 164 checks). With `pics`, saves phone and computer pictures to `preview/zen-todo/` and `preview/zen-breathe/` (not committed). |
 | `tools/adv.js` | The independent checker's hard tests of the same round: rapid taps, chips then Begin, Begin with no tap, own Spotify and STAT-RN mix back and forth, odd links, reduced motion, the old features, focus rings, direct-visit errors. |
@@ -66,9 +67,14 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
   - Independent check: every point re-tested from the code and in the browser with a separate script (real-time timing: phases every 4.00 s, ring grows and shrinks over 4 s, ends at 64 s on the same scene, volume back within 0.2%; fake clock: 25:00 exactly, nothing on the welcome screen, waits for the open drawer (mouse resting) and the Spotify box, 2 s after the drawer closes, hidden tab paused, 5 s wait on return, a 10-minute sleep not counted, timer on gives exactly one breath per timer break, setting off saved; 5 fast taps and a double-click give one guide; keys do not change the scene). Contrast: even over a pure white scene the dim layer and panel keep the softest text (#C3CFDD) at 4.68:1. Two fixes: after the 25-minute notice, Done now takes the focus when the guide starts (it was hidden during the notice, so the focus stayed outside the dialog); the guide's announcements now go to a polite live region inside the dialog (`#blive`, set 150 ms after each change), because VoiceOver can ignore a live region outside a modal dialog, and the dialog is `aria-hidden` while it fades out. `todo.js` now has 164 checks.
   - Tests: `tools/todo.js` section 9 (fake clock with `page.clock`: welcome screen, hidden tab, return grace, notice, volume dip and restore, phases and announcements, timer interplay, text box, early end, Escape, reduced motion, setting saved). `todo.js` 163 checks, `adv.js`, `tod.js` pass; `sw.js work 200` healthy. Contrast of every guide text measured on all 12 scenes at 390x844 and 1280x800: lowest 5.39:1 (the count). Pictures: `preview/zen-breathe/` (not committed).
 
+- Real recordings (`statrn-site/zen/snd/*.m4a`, loop points in `loops.json`, put into the page by `assemble.py`). The code sound starts at once and the recording fades in over it in 2 s once decoded, inside the same fader, so volume, scene fades, the breathing dip and Spotify mode work as before. If a file is missing, blocked or cannot be decoded, the code sound stays.
+  - Fetched only when picked: nothing at page load where sound needs a tap (a browser that allows sound without a tap starts the chosen one), only the front sound before Begin. At most 3 decoded recordings in memory and 2 per scene (wind is the first to stay in code).
+  - Dawn birds start on a different recording each visit and turn over every 4.5 minutes with an 8 s cross-fade. `rain-birds` plays for "Soft rain" between 5 and 10 am on every other visit. Water drops, slow piano, focus noise, gulls and the six music tracks (their nature sound too) stay in code.
+  - After changing a file: `python3 tools/reclevel.py`, `python3 assemble.py`, `node tools/todo.js real` (section 10 only). `todo.js` has about 200 checks now; section 9's fake clock sometimes runs 80 times slower in headless Chromium (the old page does it too): stop it and run it again. To publish, `/zen/index.html` and all of `/zen/snd/*.m4a` go together.
+
 ## Still to do
 
-1. The owner reviews the to-do pictures, then says "deploy". To publish `/zen/index.html` only, and only then:
+1. The owner reviews the to-do pictures, then says "deploy". To publish the page, and only then (the recordings in `/zen/snd/` must go up with it):
    `NODE_USE_ENV_PROXY=1 node statrn-build/tools/zen-deploy.js /zen/index.html` (dry run), then the same with `go`.
 
 The owner no longer wants a preview video.
