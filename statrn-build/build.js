@@ -804,6 +804,38 @@ function headerGame(t) {
 
 /* Polish pass (Dec 2026): a course picker and a "from TikTok" strip on the home page.
    The stale "New this week: OB" card is retired; the videos card stays. */
+/* Zen Room card (home, after "Pick your course"): the whole card is one link to /zen/ with a silent 10 s loop of the
+   "Bench break, finally" scene, recorded from the live Zen Room. The picture is a lazy image; the video has preload="none"
+   and no autoplay: js/zen-screen.js plays it only while it is on screen (never under reduced motion or Data Saver).
+   Styles for it and for the hero Postcard button go in the home page head (ZEN_CSS), not in the shared site.css. */
+const ZEN_CARD = '<section aria-labelledby="zs-h" class="hp-wrap"><a class="zs-card" href="/zen/" aria-labelledby="zs-h zs-d"><div class="zs-m">'
+  + '<img src="/files/zen/zen-room-bench-poster.jpg" srcset="/files/zen/zen-room-bench-poster-768.jpg 768w, /files/zen/zen-room-bench-poster.jpg 1280w" sizes="(min-width: 901px) 660px, calc(100vw - 56px)" alt="" width="1280" height="720" loading="lazy" decoding="async">'
+  + '<video class="zs-v" width="1280" height="720" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"><source src="/files/zen/zen-room-bench-loop.webm" type="video/webm"><source src="/files/zen/zen-room-bench-loop.mp4" type="video/mp4"></video></div>'
+  + '<div class="zs-tx"><h2 id="zs-h" class="zs-h">Zen Room<svg width="20" height="15" viewBox="0 0 16 12" aria-hidden="true" focusable="false" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M2 5v2M5.5 3v6M12.5 4v4" stroke="#F6EEDC"/><path d="M9 1v10" stroke="#FF5A6E"/></svg></h2>'
+  + '<p id="zs-d" class="zs-d">Slow painted scenes and soft sounds for studying. <span>Free, no sign-up.</span></p><span class="zs-go" aria-hidden="true">Open the Zen Room <span>→</span></span></div></a></section>\n';
+const ZEN_CSS = '<style>'
+  /* hero Postcard button */
+  + '.zb-pc{position:relative;display:flex;align-items:center;flex:1 1 100%;box-sizing:border-box;min-height:74px;padding:12px 16px;border:3px solid #F7F1E4;border-radius:12px;overflow:hidden;isolation:isolate;background:#1C2B45;color:#F6EEDC;text-decoration:none;text-shadow:0 1px 2px #0F1B2D73;box-shadow:0 0 0 1px #0F1B2D33,0 6px 16px #0F1B2D2E;transition:transform .4s,box-shadow .4s}'
+  + '.zb-pc::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0F1B2D8C,#0F1B2D52 60%,transparent 86%)}.zb-a{position:absolute;inset:0;width:100%;height:100%;z-index:-2}'
+  + '.zb-tx{display:flex;flex-direction:column;gap:2px;max-width:68%;line-height:1.25}.zb-t{display:flex;align-items:center;gap:8px;font:600 17px "Space Grotesk",sans-serif}.zb-s{font-size:13px;color:#E6DECF;text-wrap:balance}'
+  + '.zb-pc:hover{transform:translateY(-2px);box-shadow:0 0 0 1px #0F1B2D47,0 10px 22px #0F1B2D3D}.zb-pc:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}'
+  + '.zb-sh{animation:zb-d 14s ease-in-out infinite alternate}@keyframes zb-d{to{transform:translateX(-7px)}}'
+  + '@media (min-width:700px){div:has(>.zb-pc){display:grid!important;grid-template-columns:auto auto;width:fit-content}.zb-pc{grid-column:1/-1}}'
+  /* Zen Room card */
+  + '.zs-card{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:24px 44px;padding:14px 40px 14px 14px;border-radius:18px;background:#0F1B2D;color:#FFFFFF;text-decoration:none;box-shadow:0 1px 2px rgba(15,27,45,.06),0 10px 28px rgba(15,27,45,.14);transition:transform .25s ease,box-shadow .25s ease}'
+  + '.zs-card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(15,27,45,.08),0 16px 36px rgba(15,27,45,.2)}.zs-card:focus-visible{outline:3px solid #FFD84D;outline-offset:3px}'
+  + '.zs-m{position:relative;aspect-ratio:16/9;border-radius:11px;overflow:hidden;background:#33425A}.zs-m::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);pointer-events:none}'
+  + '.zs-m img,.zs-m video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}.zs-m video{visibility:hidden}html.zs-play .zs-m video{visibility:visible}'
+  + '.zs-tx{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}'
+  + '.zs-h{display:flex;align-items:center;gap:12px;margin:0;font-family:\'Space Grotesk\',sans-serif;font-size:32px;line-height:1.15;letter-spacing:-.5px;color:#FFFFFF}'
+  + '.zs-d{margin:0;max-width:32ch;font-size:17px;line-height:1.55;color:#D5DCE6}.zs-d span{color:#FFE58A;white-space:nowrap}'
+  + '.zs-go{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:6px;padding:0 20px;border-radius:8px;background:#FFFFFF;color:#0F1B2D;font-size:16px;font-weight:700;transition:background-color .2s}.zs-card:hover .zs-go{background:#F6EEDC}'
+  + '@media (max-width:900px){.zs-card{grid-template-columns:minmax(0,1fr);padding:12px 12px 22px}.zs-tx{padding:0 8px}.zs-d{max-width:46ch}}'
+  + '@media (max-width:760px){.zs-h{font-size:26px}.zs-d{font-size:16px}.zs-go{align-self:stretch;justify-content:center}}'
+  + '@media (prefers-reduced-motion:reduce){.zb-sh{animation:none}.zb-pc,.zs-card,.zs-go{transition:none}.zb-pc:hover,.zs-card:hover{transform:none}}'
+  /* dark mode inverts the page: turn both back so the painted scenes keep their colours */
+  + 'html.statrn-dark .zb-pc,html.statrn-dark .zs-card{filter:invert(1) hue-rotate(180deg)}html.statrn-dark .zs-card img,html.statrn-dark .zs-card video{filter:none}'
+  + '</style>\n';
 function mainPolish(t) {
   const a = t.indexOf('<section aria-label="New this week"'), b = t.indexOf('</section>', a) + 10;
   if (a < 0 || t.indexOf('<section aria-label="New this week"', a + 1) >= 0) throw new Error('Main: new-this-week section not found once');
@@ -828,7 +860,7 @@ function mainPolish(t) {
   sec = must('Main', sec, '>New: free videos</span>', '>Free videos</span>');
   sec = must('Main', sec, '>New: STAT-RN in motion</strong>', '>STAT-RN in motion</strong>');
   sec = must('Main', sec, 'aria-label="New this week"', 'aria-label="Free videos"');
-  t = t.slice(0, a) + css + grid + sec + t.slice(b);
+  t = t.slice(0, a) + css + grid + ZEN_CARD + sec + t.slice(b);
   const ms = t.indexOf('<section id="my-study"');
   if (ms < 0 || t.indexOf('<section id="my-study"', ms + 1) >= 0) throw new Error('Main: my-study section not found once');
   const tp = t.lastIndexOf('<template', ms);
@@ -924,6 +956,7 @@ fs.copyFileSync(path.join(HERE, 'static', 'js', 'forms.js'), path.join(OUT, 'js'
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'ngn.js'), path.join(OUT, 'js', 'ngn.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'backup.js'), path.join(OUT, 'js', 'backup.js'));
 fs.copyFileSync(path.join(HERE, 'static', 'js', 'qr.js'), path.join(OUT, 'js', 'qr.js'));
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'zen-screen.js'), path.join(OUT, 'js', 'zen-screen.js'));
 { /* case list for course, chapter and video links, read from the NGN engine */
   const vm = require('vm'); const win = { addEventListener() {} };
   const sb = { window: win, document: { readyState: 'complete', getElementById() { return null; }, documentElement: {} }, MutationObserver: function () { this.observe = () => {}; }, setTimeout() {}, localStorage: null };
@@ -980,7 +1013,7 @@ ${templatesHtml}
 ${p.extraBody || ''}<script defer src="${p.root}js/dc-runtime.js"></script>
 ${p.catalog ? `<script defer src="${p.root}js/catalog.js"></script>\n<script defer src="${p.root}js/checkout.js"></script>\n` : ''}<script defer src="${p.root}js/pages/${hdrName}"></script>
 ${jsName === 'Main.js' ? `<script defer src="${p.root}js/dq-bank.js"></script>\n` : ''}<script defer src="${p.root}js/pages/${jsName}"></script>
-<script defer src="${p.root}js/forms.js"></script>
+${jsName === 'Main.js' ? `<script defer src="${p.root}js/zen-screen.js"></script>\n` : ''}<script defer src="${p.root}js/forms.js"></script>
 <script defer src="${p.root}js/partner.js"></script>
 <script>document.addEventListener('DOMContentLoaded',function(){DC.start()});</script>
 </body>
@@ -1055,7 +1088,7 @@ function main() {
   const { cat } = writeCatalog();
 
   writePage(page('Main', '', 'STAT-RN | Slides to answers, STAT. Free nursing study notes',
-    'Free nursing study notes for 11 courses, from A&P and pharmacology to med-surg, peds and mental health, with NCLEX-style quizzes, flashcards and Next Gen case studies. No account needed.', { extraBody: NETLIFY_FORMS }));
+    'Free nursing study notes for 11 courses, from A&P and pharmacology to med-surg, peds and mental health, with NCLEX-style quizzes, flashcards and Next Gen case studies. No account needed.', { extraBody: NETLIFY_FORMS, extraHead: ZEN_CSS }));
   writePage(page('About', 'about/', 'About STAT-RN | Built by a nursing student, for nursing students',
     'Who makes STAT-RN, why it is free, and how to send feedback or report a mistake in the notes.'));
   if (DONATE) writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
