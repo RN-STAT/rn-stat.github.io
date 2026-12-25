@@ -81,6 +81,8 @@
     cva: 'stroke', tia: 'transient ischemic attack', icp: 'intracranial pressure', tbi: 'traumatic brain injury|head injury', ms: 'multiple sclerosis', gbs: 'guillain barre|group b strep', sci: 'spinal cord injury', ad: 'autonomic dysreflexia',
     gerd: 'gastroesophageal reflux|reflux', gi: 'gastrointestinal', uc: 'ulcerative colitis', ibd: 'inflammatory bowel', ng: 'nasogastric|ng tube', tpn: 'parenteral nutrition', peg: 'enteral feeding|gastrostomy',
     di: 'diabetes insipidus', ra: 'rheumatoid arthritis', oa: 'osteoarthritis', sle: 'lupus', hiv: 'aids', dic: 'disseminated intravascular coagulation', sca: 'sickle cell', cbc: 'blood count', pih: 'gestational hypertension|preeclampsia', toxemia: 'preeclampsia', gdm: 'gestational diabetes', pph: 'postpartum hemorrhage', 'c section': 'cesarean', csection: 'cesarean', fhr: 'fetal heart|fetal monitoring', sids: 'sudden infant death', 'water breaking': 'rupture of membranes', rsv: 'bronchiolitis', cf: 'cystic fibrosis', tof: 'tetralogy of fallot', chd: 'congenital heart|heart defect',
+    ptt: 'aptt|heparin', aptt: 'ptt|heparin', gcs: 'glasgow coma scale', ph: 'acid base|abg', 'ph level': 'acid base|abg', trough: 'therapeutic index', ammonia: 'cirrhosis|liver failure', 'respiratory rate': 'respiration', priority: 'prioritization', catheter: 'urinary elimination', phosphorus: 'phosphate', mag: 'magnesium', picc: 'central venous|central line', 'picc line': 'central venous|central line', 'v tach': 'ventricular tachycardia|ventricular rhythm', vtach: 'ventricular tachycardia', homan: 'dvt|deep vein thrombosis|venous disorder', 'chest pain': 'angina|myocardial infarction', asma: 'asthma', gtt: 'dosage|medication safety', 'gtt min': 'dosage|medication safety', 'gtt per minute': 'dosage|medication safety', 'drop per minute': 'dosage|medication safety', 'ml hr': 'dosage|medication safety', 'ml per hour': 'dosage|medication safety', 'ml per hr': 'dosage|medication safety',
+    cholesterol: 'hyperlipidemia|lipid drug|statin', bicarb: 'bicarbonate|hco3|acid base', pao2: 'arterial blood gas|abg|gas exchange', paco2: 'arterial blood gas|abg', pco2: 'paco2|arterial blood gas|abg', triglyceride: 'lipid|hyperlipidemia', lactate: 'lactic acidosis|shock', 'lactic acid': 'lactic acidosis|shock', t3: 'thyroid hormone|thyroid', t4: 'thyroid hormone|thyroid', purine: 'gout', 'fundal height': 'dating the pregnancy|uterus', 'after birth': 'postpartum', bleeding: 'hemorrhage', 'weight change': 'growth|weight gain', cd4: 'hiv', hba1c: 'a1c', stoma: 'ostomy|ostomies', 'peak flow': 'asthma', hcg: 'sign of pregnancy|early pregnancy bleeding', anc: 'neutropenia', pth: 'parathyroid', 'injection site': 'medication route|route technique|injection', 'pulmonary artery wedge pressure': 'wedge', 'wedge pressure': 'wedge', 'low sodium diet': 'therapeutic diet', 'pre op': 'before surgery', 'post op': 'after surgery|postoperative', 'acute chronic pain': 'type of pain|pain mechanism',
     ptsd: 'posttraumatic stress|trauma', ocd: 'obsessive compulsive', adhd: 'attention deficit', etoh: 'alcohol', ect: 'electroconvulsive', bpd: 'borderline personality', nms: 'neuroleptic malignant syndrome', eps: 'extrapyramidal',
     abx: 'antibiotic', nsaid: 'nonsteroidal', ppi: 'proton pump inhibitor', ssri: 'selective serotonin', maoi: 'mao inhibitor', ccb: 'calcium channel blocker', 'blood thinner': 'anticoagulant', 'water pill': 'diuretic', lasix: 'furosemide|loop diuretic', coumadin: 'warfarin', tylenol: 'acetaminophen', narcan: 'naloxone', zofran: 'ondansetron|antiemetic', ntg: 'nitroglycerin|nitrate', pca: 'patient controlled analgesia', ppe: 'personal protective equipment', iv: 'iv fluid|intravenous', cpr: 'compression|cardiac arrest', dnr: 'advance directive|end of life', hipaa: 'confidentiality|privacy', preop: 'before surgery', postop: 'after surgery|postoperative', dosage: 'medication safety|dose', 'med math': 'dose|dosage', calculation: 'dose|dosage|med math', 'bed sore': 'pressure injury', bedsore: 'pressure injury', 'pressure ulcer': 'pressure injury', 'low blood sugar': 'hypoglycemia', 'high blood sugar': 'hyperglycemia', 'kidney failure': 'kidney injury|kidney disease|renal failure', 'kidney stone': 'renal calculi|calculi', renal: 'kidney', kidney: 'renal', cardiac: 'heart', heart: 'cardiac', liver: 'hepatic', drug: 'medication', med: 'medication|drug', pregnant: 'pregnancy', baby: 'newborn|infant', 'miscarriage': 'abortion|pregnancy loss', 'high blood pressure': 'hypertension', 'ear infection': 'otitis media', 'pink eye': 'conjunctivitis', suicide: 'suicidal|self harm'
   };
@@ -88,12 +90,20 @@
   var SKIP = /^(the|of|and|in|a|an|for|with|to|vs|versus|what|is|are|how|do|does|i|about|on|or|note|notes|nursing|chapter|ch|topic|patient|client|my|me|you|it|if|when|why|which|can|should|from|by|at)$/;
   /* words that say what a student wants to know, not the topic. They only break ties when another word is there */
   var ASK = /^(sign|symptom|manifestation|side|adverse|effect|intervention|teach|teaching|education|cause|priority|pt|nurse|treat|treatment|management|manage|care|complication|risk|factor|definition|assessment|monitor|monitoring|toxicity|overdose)$/;
+  /* words that narrow a search but never name the topic: "normal potassium level" is about potassium. They are set aside when another word is there and
+   * break ties. A heading made of exactly the words typed ("Renal diet", "Normal potassium") still comes first */
+  var HELP = /^(level|normal|range|value|change|difference|different|differentiate|between|compare|comparison|compared|therapeutic|diet|dietary|diagnosis|diagnose|diagnosing|diagnostic|after|during|before|high|low|elevated|critical|serum)$/;
+  /* words that say little on their own: the first to go when no chapter has every word */
+  var WEAK = /^(type|kind|stage|class|position|positioning|discharge|early|late|first|technique|order|step|tip|food|list|chart|example|use|purpose|function|count|test|testing|control|attack|disease|disorder|syndrome|condition|system|nclex|post|op)$/;
   /* common searches that no heading answers word for word: the sections to show first, [address, section] */
   var PICKS = [
+    [/^normal (adult )?(heart rate|pulse|pulse rate|respiration|respiratory rate|breathing rate)( range)?$/, [['fundamentals/chapter-06', 0], ['pediatrics/chapter-04', 6], ['ob-maternal-newborn/chapter-11', 1]]],
+    [/^normal (adult )?(body )?temperature( range)?$/, [['fundamentals/chapter-06', 1], ['pediatrics/chapter-04', 6]]],
+    [/^normal (adult )?vital( sign)?( range| value)?$/, [['fundamentals/chapter-06', 0], ['ob-maternal-newborn/chapter-11', 1], ['pediatrics/chapter-04', 6]]],
     [/^(normal |adult |common |basic )*(lab|lab value|lab level|lab range|value)$/, [['med-surg-1/chapter-01', 2], ['med-surg-1/chapter-02', 0], ['pathophysiology/chapter-06', 2], ['pathophysiology/chapter-12', 0], ['pediatrics/chapter-24', 0]]],
-    [/^(drug|dose|dosage|med|medication|iv)? ?(calculation|calc|math)$/, [['fundamentals/chapter-07', 0], ['pediatrics/chapter-20', 5]]]
+    [/^(drug|dose|dosage|med|medication|iv)? ?(calculation|calc|math)$|^(iv )?(drip rate|drop factor|flow rate|gtt|gtt min|gtt per min(ute)?|drop per min(ute)?|ml hr|ml per (hour|hr))$/, [['fundamentals/chapter-07', 0], ['pediatrics/chapter-20', 5]]]
   ];
-  var MATH = /\b(calculation|calculate|calc|math|drip rate|drop factor|flow rate)\b/;
+  var MATH = /\b(calculation|calculate|calc|math|drip rate|drop factor|flow rate|gtt|ml hr|ml per (?:hour|hr)|drop per min(?:ute)?)\b/;
 
   function stem(w) {
     if (w.length < 4) return w;
@@ -153,7 +163,12 @@
   function words(q) {
     var raw = plain(q).split(' ').filter(Boolean), keep = raw.filter(function (x) { return !SKIP.test(stem(x)); }); if (keep.length) raw = keep;
     var isAsk = function (x, i) { return ASK.test(stem(x)) && raw[i - 1] !== 'vital'; }, main = raw.filter(function (x, i) { return !isAsk(x, i); });
-    return { main: main.length ? main : raw, ask: main.length ? raw.filter(isAsk).map(stem) : [] };
+    var W = { main: main.length ? main : raw, ask: main.length ? raw.filter(isAsk).map(stem) : [], help: [] }, w = W.main.map(stem);
+    /* "low potassium" and "chest pain" style names stay whole */
+    var named = function (i) { for (var a = Math.max(0, i - 3); a <= i; a++) for (var b = Math.max(i + 1, a + 2); b <= a + 4 && b <= w.length; b++) if (SH[w.slice(a, b).join(' ')]) return true; return false; };
+    var topic = W.main.filter(function (x, i) { return !HELP.test(w[i]) || named(i); });
+    if (topic.some(function (x) { return !WEAK.test(stem(x)); }) && topic.length < w.length) { W.help = w.filter(function (x, i) { return HELP.test(x) && !named(i); }); W.main = topic; }
+    return W;
   }
   /* the search as a list of ideas; each idea is a list of ways the notes may write it. alt.x = the whole word only */
   function ideas(q) {
@@ -169,7 +184,7 @@
       }
       out.push(alts);
     }
-    return { list: out, fixed: fixed, ask: W.ask };
+    return { list: out, fixed: fixed, ask: W.ask.concat(W.help), help: W.help };
   }
   function known(k) { return topics.some(function (c) { return c.all.indexOf(' ' + k) > -1; }); }
   /* 0 = no match; higher = closer: whole field, first word, whole word, start of a word */
@@ -189,10 +204,11 @@
     var me = location.pathname.split('/')[1], id = ideas(q), L = id.list, m = /^(?:ch(?:apter)?\.? *)?(\d{1,2})$/i.exec(q.trim()), out = [];
     if (!L.length) return { list: [], fixed: [] };
     if (m) return { fixed: [], list: topics.filter(function (c) { return c.slug === me && c.num === 'Chapter ' + +m[1]; }).map(function (c) { return { c: c, k: -1, what: '' }; }) };
+    var bag = function (s) { return s.split(' ').filter(function (x) { return x && x !== 'adult' && !SKIP.test(x); }).sort().join(' '); }, exact = id.help.length ? bag(key(q)) : '', start = ' ' + key(q) + ' ';
     topics.forEach(function (c) {
-      var t = field(c.t, L), best = null, hits = 0;
+      var t = field(c.t, L), best = null, hits = 0, same = 0; if (t) id.help.forEach(function (a) { if (c.t.indexOf(' ' + a) > -1) t += 1.5; });
       c.s.forEach(function (s, k) {
-        var see = function (f, base, what) { var v = field(f, L); if (!v) return; hits++; v = base + v * (base < 200 ? 5 : 10) - k / 2; id.ask.forEach(function (a) { if (f.indexOf(' ' + a) > -1) v += 6; }); if (!best || v > best.v) best = { v: v, k: k, what: what }; };
+        var see = function (f, base, what) { var v = field(f, L); if (!v) return; hits++; v = base + v * (base < 200 ? 5 : 10) - k / 2; id.ask.forEach(function (a) { if (f.indexOf(' ' + a) > -1) v += 6; }); if (exact && (bag(f) === exact || f.indexOf(start) === 0)) { v += 60; same = 1; } if (!best || v > best.v) best = { v: v, k: k, what: what }; };
         see(s.n, 205, ''); s.h.forEach(function (h) { see(h[1], 200, h[0]); }); s.x.forEach(function (x) { see(x[1], /^[a-z]/.test(x[0]) ? 88 : 100, x[0]); /* flashcard terms before highlighted words */ });
       });
       /* the whole chapter is about it: start at the first section on it, unless one is named exactly that or answers the "signs of" part */
@@ -203,12 +219,12 @@
         var top = 0; c.s.forEach(function (s, k) {
           var all = c.cw + c.t + s.n + s.h.concat(s.x).map(function (x) { return x[1]; }).join(''), v = field(all, L); if (!v) return; hits++;
           var in1 = [s.n].concat(s.h.map(function (x) { return x[1]; }), s.x.map(function (x) { return x[1]; })), a = L.filter(function (i) { return in1.some(function (f) { return one(f, i); }); }).length;
-          if (!a) return; if (!best || a > top) { top = a; var w = s.x.concat(s.h).filter(function (x) { return L.some(function (i) { return one(x[1], i) && !one(c.cw, i); }); })[0]; best = { v: 40 + a * 8, k: k, what: w ? w[0] : '' }; }
+          if (!a) return; if (id.help.some(function (x) { return s.n.indexOf(' ' + x) > -1; })) a += 0.5; if (!best || a > top) { top = a; var w = s.x.concat(s.h).filter(function (x) { return L.some(function (i) { return one(x[1], i) && !one(c.cw, i); }); })[0]; best = { v: 40 + a * 8, k: k, what: w ? w[0] : '' }; }
         });
       }
       if (!t && !best && field(c.cw + c.t, L)) best = { v: 30, k: -1, what: '' };
       if (!t && !best) return;
-      out.push({ c: c, k: best ? best.k : -1, what: best ? best.what : '', course: best && best.v === 30, v: (t ? 400 + t * 10 : 0) + (best ? best.v / (t ? 20 : 1) : 0) + (c.slug === me ? 12 : c.slug === 'pediatrics' ? -6 : 0) + Math.min(hits, 8) });
+      out.push({ c: c, k: best ? best.k : -1, what: best ? best.what : '', course: best && best.v === 30, v: (t ? 400 + t * 10 : 0) + (best ? best.v / (t ? 20 : 1) : 0) + (same ? 300 : 0) + (c.slug === me ? 12 : c.slug === 'pediatrics' ? -6 : 0) + Math.min(hits, 8) });
     });
     out.sort(function (a, b) { return b.v - a.v; });
     PICKS.forEach(function (p) {
@@ -218,9 +234,13 @@
     });
     /* nothing has every word: show what has most of them */
     if (!out.length && L.length > 1) {
-      /* leave out a word the notes never use, then a guessed one, then one that names no chapter or section, then the most common one: what is left is usually the topic */
-      var r = null, many = L.map(function (i) { return topics.filter(function (c) { return one(c.all, i); }).length || 999; }), named = L.map(function (i) { return topics.some(function (c) { return one(c.t, i) >= 1.8 || c.s.some(function (s) { return one(s.n, i) >= 1.8; }); }); }), order = L.map(function (x, z) { return z; }).sort(function (a, b) { return (many[b] === 999) - (many[a] === 999) || (L[b].guess ? 1 : 0) - (L[a].guess ? 1 : 0) || named[a] - named[b] || many[b] - many[a] || b - a; });
-      order.forEach(function (z) { if (r) return; var t = L.filter(function (x, y) { return y !== z; }).map(function (x) { return x[0].t; }).join(' '), g = search(t); if (g.list.length) r = g; });
+      /* leave out a word the notes never use, then one that says little ("stages"), then a guessed one, then one that names no chapter, section or term, then one with no chapter or section of its own ("liver enzymes": keep liver), then the most common one: what is left is usually the topic */
+      var r = null, many = L.map(function (i) { return topics.filter(function (c) { return one(c.all, i); }).length || 999; }), named = L.map(function (i) { return topics.some(function (c) { return one(c.t, i) >= 1.8 || c.s.some(function (s) { return one(s.n, i) >= 1.8 || s.h.concat(s.x).some(function (x) { return one(x[1], i) >= 2; }); }); }); }), own = L.map(function (i) { return topics.some(function (c) { return one(c.t, i) >= 1.8 || c.s.some(function (s) { return one(s.n, i) >= 1.8; }); }); }), order = L.map(function (x, z) { return z; }).sort(function (a, b) { return (many[b] === 999) - (many[a] === 999) || WEAK.test(L[b][0].t) - WEAK.test(L[a][0].t) || (L[b].guess ? 1 : 0) - (L[a].guess ? 1 : 0) || named[a] - named[b] || own[a] - own[b] || many[b] - many[a] || b - a; });
+      order.forEach(function (z) { if (r) return; var left = L.filter(function (x, y) { return y !== z; }).map(function (x) { return x[0].t; }), g = search((left.some(function (x) { return !WEAK.test(x); }) ? left.concat(id.ask) : left).join(' ')); if (g.list.length) { r = g; r.cut = L[z]; } });
+      /* only one or two chapters are that close: add the ones that match one word less */
+      if (r && r.list.length < 3) order.forEach(function (z) { if (r.list.length > 2 || L.length < 3) return; search(L.filter(function (x, y) { return y !== z; }).map(function (x) { return x[0].t; }).join(' ')).list.forEach(function (x) { if (!r.list.some(function (y) { return y.c === x.c; })) r.list.push(x); }); });
+      /* the word left out may be the topic after all: a chapter with a heading or term on it is third at the latest */
+      if (r && !r.cut.guess && !WEAK.test(r.cut[0].t)) { var o = search(r.cut[0].t).list[0]; if (o && o.v > 100 && !r.list.slice(0, 3).some(function (y) { return y.c === o.c; })) { r.list = r.list.filter(function (y) { return y.c !== o.c; }); r.list.splice(2, 0, o); } }
       if (r) { r.part = true; r.fixed = []; return r; }
     }
     return { list: out, fixed: id.fixed };
