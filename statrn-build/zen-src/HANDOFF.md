@@ -3,7 +3,7 @@
 Rules: `statrn-build/ZEN-BRIEF.md` (the owner's quotes outrank everything).
 Branch: `claude/eager-bell-es4nqr`, in the main chat. The owner deleted the old Zen chat, so the Zen Room is now worked on only in the main chat, on this branch. `claude/zen-room-finish` (draft pull request #2) is the old branch: it was merged into `claude/eager-bell-es4nqr` at its last commit `2dde573`. Do not push to it.
 
-**The page in commit `2dde573` is the live page (`statrn-site/zen/index.html`, md5 `703500beecfd26110173909da7fe1ad8`). Do not deploy, and do not run `statrn-build/tools/zen-deploy.js` with `go`, unless the owner asks for it.**
+**The page in commit `2dde573` is the live page (md5 `703500beecfd26110173909da7fe1ad8`). The owner's to-do list round below is built and tested on this branch but is NOT live. Do not deploy, and do not run `statrn-build/tools/zen-deploy.js` with `go`, unless the owner says "deploy".**
 
 After the merge, `python3 statrn-build/zen-src/assemble.py` rebuilt the page byte for byte the same as the live page.
 
@@ -32,6 +32,7 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 | `tools/rec.js`, `tools/ana.py` | Record sounds without speakers and measure them. |
 | `tools/calib.py 1` | Re-balance loudness after changing a sound. |
 | `tools/film.js` | Film the 90 second tour, frames and sound. |
+| `tools/todo.js [pics]` | Tests the owner's to-do list (below). With `pics`, saves phone and computer pictures to `preview/zen-todo/` (not committed). |
 
 ## Done
 
@@ -41,10 +42,19 @@ Tools (Node with Playwright, Python with numpy). Start `node tools/srv.js` first
 - Test round 2 (look, controls, sound, motion): every must-fix item fixed. The changed parts were re-checked.
 - 200 scene changes: no blank or dim frames.
 - Art director look at all 12 scenes on phone and computer: no changes needed.
+- Owner's to-do list (all in `tools/todo.js`, 70 checks pass; `tools/sw.js work 200` healthy):
+  1. iPhone silent switch: each tap that starts Zen sound sets `navigator.audioSession.type = 'playback'` (Safari 16.4+) before the AudioContext is made or resumed, or on older iPhones plays a silent looping `<audio>` (made in code) in the same tap. Back to `'auto'` (and the silent audio paused) when Zen sound is off: Silence, or the mix paused.
+  2. Your own music, in the Playlist sheet: paste a Spotify playlist, album or track link (open.spotify.com, intl- paths, embed links, spotify: URIs; `?si=` and other params are stripped). Saved in localStorage (`statrn-zen-spotify`, `statrn-zen-own`). Spotify's embed player loads only after a tap, plus "Play in Spotify app" (the https link) and "Use STAT-RN mix". Picking own music stops the STAT-RN mix and turns musical Zen sounds into "Nature only". In Spotify mode the audio session is `'ambient'` and the silent-audio trick is never used. No Web Playback SDK.
+  3. Music buttons: "⏮ Track", "▶ Play" / "⏸ Pause", "Track ⏭", squarer than the scene buttons, with aria labels "Previous track", "Play music" / "Pause music", "Next track"; the symbols are aria-hidden.
+  4. Track cards: a grid, two across on phones and three on computers, so nothing runs off the edge (checked at 375 and 390 wide).
+  5. "Transition was aborted ... ViewTransition opt-in disabled": the Zen page now opts in to the site's page fade in its own styles, not only through `site.css` (reproduced by removing the opt-in, gone with it).
+  6. "Back to STAT-RN" and "Leave": when `window.name === 'statrn-zen'` they call `window.close()`, and go to `/` if the tab is still open after 200 ms. Otherwise the plain link.
+  7. Sound on arrival: the first tap anywhere on the welcome screen starts the chosen sound at half volume with a 3 s fade-in (Begin brings it to full volume). A sound chip plays its sound at once. "Tap anywhere to hear it" ("Click" on computers) sits under the title and fades when the sound starts.
+  - The scene fallback error the owner saw ("a is not defined" without a background worker) was in "The unit cat on break" (red wall and cat): `a`, `u` and `p` were used without `var`. All 12 scenes now draw on the page too.
 
 ## Still to do
 
-1. Nothing open. The page from `2dde573` is live. To publish a later change to `/zen/index.html` only, and only when the owner asks:
+1. The owner reviews the to-do pictures, then says "deploy". To publish `/zen/index.html` only, and only then:
    `NODE_USE_ENV_PROXY=1 node statrn-build/tools/zen-deploy.js /zen/index.html` (dry run), then the same with `go`.
 
 The owner no longer wants a preview video.
@@ -53,5 +63,5 @@ Left as they are (small): some orange reflections in sunset shore can look cut a
 
 ## Not tested
 
-- A real iPhone or Safari. All tests ran in Chromium.
+- A real iPhone or Safari. All tests ran in Chromium. `navigator.audioSession` and the silent `<audio>` were checked with a mock and a simulated tap-to-play rule; whether the silent switch is really bypassed can only be confirmed on a real iPhone.
 - Nobody has listened to the sounds. They were measured, including with a simulated phone speaker.

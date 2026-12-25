@@ -4,6 +4,7 @@
 .row>*{flex:0 0 auto;scroll-snap-align:start}
 .card .row{width:100%;touch-action:pan-x pan-y}
 .bar{position:fixed;left:50%;bottom:0;transform:translate(-50%,calc(100% + 24px));display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:0 calc(14px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));max-height:100vh;max-height:100dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;border-radius:22px 22px 0 0;background:rgba(11,20,34,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(234,240,247,.12);border-bottom:0;z-index:4;transition:transform 1.3s cubic-bezier(.45,.05,.25,1),visibility 0s 1.3s;visibility:hidden;width:max-content;max-width:min(100vw,1080px);box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none}
+.bar>*{flex-shrink:0}
 .bar.show{transform:translate(-50%,0);visibility:visible;transition:transform .7s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .bar.tall{touch-action:pan-y}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}

@@ -4,9 +4,17 @@
 <div class="pick row" role="group" aria-label="Sound" id="pick2" hidden></div>
 <div class="plist" id="plist" role="group" aria-label="Playlist" hidden>
 <div class="plhead"><div class="plt"><b>STAT-RN study mix</b><span id="nowp">6 calm tracks, about 4 minutes each</span></div>
-<div class="plctl"><button type="button" class="chip" id="prevp" aria-label="Previous track">Prev</button><button type="button" class="chip" id="playp">Play</button><button type="button" class="chip" id="nextp" aria-label="Next track">Next</button></div></div>
+<div class="plctl"><button type="button" class="chip" id="prevp" aria-label="Previous track"><span class="ic" aria-hidden="true">⏮︎</span> Track</button><button type="button" class="chip" id="playp" aria-label="Play music"><span class="ic" aria-hidden="true">▶︎</span> Play</button><button type="button" class="chip" id="nextp" aria-label="Next track">Track <span class="ic" aria-hidden="true">⏭︎</span></button></div></div>
 <ol class="row" id="trks"></ol>
-<p class="plsp">Prefer Spotify? <a href="https://open.spotify.com/album/6P1fz6f2eJdTTXMo1OgwKe" target="_blank" rel="noopener noreferrer">Open this calm album there</a>. Spotify loads only if you tap.</p></div>
+<div class="own" id="own" role="group" aria-labelledby="ownh">
+<b class="ownh" id="ownh">Your own music</b>
+<label class="ownl" for="spurl">Paste a Spotify playlist or album link</label>
+<div class="ownrow"><input type="url" id="spurl" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="open.spotify.com/playlist/…" aria-describedby="spmsg spnote"><button type="button" class="chip" id="spuse">Use link</button></div>
+<p class="ownmsg" id="spmsg" aria-live="polite"></p>
+<div class="spbox" id="spbox" hidden><div class="spframe" id="spframe"><button type="button" class="chip" id="spload">Show Spotify player</button></div>
+<div class="ownbtns"><a class="chip" id="spapp" href="https://open.spotify.com/" target="_blank" rel="noopener noreferrer">Play in Spotify app</a><button type="button" class="lnk" id="spmix">Use STAT-RN mix</button></div></div>
+<p class="plsp" id="spnote">Full songs play when you are signed in to Spotify, otherwise previews. No playlist? <a href="https://open.spotify.com/album/6P1fz6f2eJdTTXMo1OgwKe" target="_blank" rel="noopener noreferrer">Try this calm album</a>.</p>
+</div></div>
 <div class="ctl">
 <button type="button" class="chip" id="prev">Previous scene</button>
 <button type="button" class="chip" id="next">Next scene</button>

@@ -1,3 +1,6 @@
+  /* "Tap anywhere to hear it" goes once the sound is on (or when there is nothing to hear) */
+  function heard() { var h = document.getElementById('hear'); if (!h || h.classList.contains('gone')) return; h.classList.add('gone'); h.setAttribute('aria-hidden', 'true'); }
+  if (!AC || sound === 'none') heard();
   /* Start the sound as the Zen Room opens, where the browser allows it */
   if (AC) { try { var probe = new AC(); if (probe.state === 'running') { ac = probe; startAudio(); } else { probe.close && probe.close(); } } catch (e) {} }
 
@@ -12,7 +15,17 @@
     hint.textContent = 'Swipe up or down to drift · Tap the arrow for controls';
     document.getElementById('howgo').textContent = 'tap Begin, and swipe up or down to change the scene.';
     document.getElementById('howbar').textContent = 'The controls hide after 10 seconds. Tap the arrow to bring them back.';
-  }
+  } else document.getElementById('hear').textContent = 'Click anywhere to hear it';
+  /* browsers keep a page quiet until it is tapped: the first tap anywhere on the welcome screen starts the sound softly.
+     Buttons and links do their own thing (a sound chip plays its sound, Begin begins). */
+  function firstTap(e) { if (started || sound === 'none' || (ac && ac.state === 'running' && layer) || (e.target.closest && e.target.closest('a, button, input'))) return; startAudio(); }
+  veil.addEventListener('click', firstTap); veil.addEventListener('touchend', firstTap, { passive: true });
+  /* opened from a STAT-RN page that named this tab: close it, so the student is back on their STAT-RN tab. If the browser
+     will not close it, go to the home page as before. Any other way in keeps the plain link. */
+  ['back', 'exit'].forEach(function (id) { var a = document.getElementById(id); a.addEventListener('click', function (e) {
+    if (window.name !== 'statrn-zen' || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault(); var href = a.href; try { window.close(); } catch (x) {}
+    setTimeout(function () { if (!window.closed) location.assign(href); }, 200); }); });
   /* ---------- Controls drawer: hides after 10 quiet seconds, comes back with the arrow, a swipe up or any key ---------- */
   var openedAt = 0, grip = document.getElementById('grip'), up = document.getElementById('up'), open = false, idle, over = false, autoFocus = false, REST = 10000;
   function inBar(n) { return !!(n && n.closest && (n.closest('#bar') || n.closest('#up'))); }
@@ -66,6 +79,7 @@
   addEventListener('keydown', function (e) {
     if (!started || e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta' || e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Tab') autoFocus = false;
+    if (e.target === spIn && e.key !== 'Escape' && e.key !== 'Tab') { if (e.key === 'Enter') { e.preventDefault(); useOwn(); } used(); return; }
     var a = document.activeElement, row = a && a.closest && a.closest('#bar .row'), slider = a && a.type === 'range', next = e.key === 'ArrowRight' || e.key === 'ArrowDown', back = e.key === 'ArrowLeft' || e.key === 'ArrowUp';
     if (e.key === 'Escape' && open) { if (pickerOpen()) { var from = document.getElementById(document.getElementById('pick2').hidden ? 'plbtn' : 'sndbtn'); shut(); from.focus({ preventScroll: true }); used(); } else closeBar(true); return; }
     if (e.target === up && (e.key === 'Enter' || e.key === ' ')) return;
@@ -76,11 +90,34 @@
   });
   bar.addEventListener('focusin', function (e) { if (e.target.closest('.row')) centre(e.target); });
 
-  (function () { var ol = document.getElementById('trks'); TRACKS.forEach(function (tr, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-trk', i); b.setAttribute('aria-pressed', 'false'); b.innerHTML = (i + 1) + '. ' + tr.name + '<small>' + tr.by + '</small>'; b.addEventListener('click', function () { startAudio(); playTrack(i); }); li.appendChild(b); ol.appendChild(li); });
-    document.getElementById('playp').addEventListener('click', function () { if (track >= 0 && sound === 'playlist' && layer) stopTrack(); else { startAudio(); playTrack(track >= 0 ? track : 0); } });
-    document.getElementById('prevp').addEventListener('click', function () { startAudio(); playTrack((track < 0 ? 0 : track) - 1); });
-    document.getElementById('nextp').addEventListener('click', function () { startAudio(); playTrack(track + 1); });
+  (function () { var ol = document.getElementById('trks'); TRACKS.forEach(function (tr, i) { var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-trk', i); b.setAttribute('aria-pressed', 'false'); b.innerHTML = (i + 1) + '. ' + tr.name + '<small>' + tr.by + '</small>'; b.addEventListener('click', function () { ourMix(); playTrack(i); }); li.appendChild(b); ol.appendChild(li); });
+    document.getElementById('playp').addEventListener('click', function () { if (track >= 0 && sound === 'playlist' && layer) { stopTrack(); session(false); } else { ourMix(); playTrack(track >= 0 ? track : 0); } });
+    document.getElementById('prevp').addEventListener('click', function () { ourMix(); playTrack((track < 0 ? 0 : track) - 1); });
+    document.getElementById('nextp').addEventListener('click', function () { ourMix(); playTrack(track + 1); });
   })();
+  /* the STAT-RN mix and the student's own Spotify music take turns: playing one stops the other */
+  function ourMix() { leaveOwn(); startAudio('playlist'); }
+  /* ---------- Your own music: a Spotify link, saved on this device, played in Spotify's own player ---------- */
+  var spIn = document.getElementById('spurl'), spMsg = document.getElementById('spmsg'), spBox = document.getElementById('spbox'), spFrame = document.getElementById('spframe');
+  var MUSICAL = { scene: 1, playlist: 1, pad: 1, piano: 1, bowls: 1, chimes: 1, drops: 1 };
+  function say(t, bad) { spMsg.textContent = t; spMsg.classList.toggle('bad', !!bad); if (bad) spIn.setAttribute('aria-invalid', 'true'); else spIn.removeAttribute('aria-invalid'); }
+  function keep() { try { localStorage.setItem('statrn-zen-spotify', spLink); localStorage.setItem('statrn-zen-own', mine ? '1' : '0'); } catch (e) {} }
+  /* Spotify's player is loaded only after a tap: nothing is fetched from Spotify before that */
+  function player() { var f = document.createElement('iframe'); f.title = 'Spotify player'; f.src = spLink.replace('.com/', '.com/embed/') + '?theme=0'; f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture'; f.setAttribute('loading', 'lazy'); spFrame.innerHTML = ''; spFrame.appendChild(f); }
+  function showOwn() { spBox.hidden = !mine; document.getElementById('spapp').href = spLink || 'https://open.spotify.com/'; if (!mine) spFrame.innerHTML = '<button type="button" class="chip" id="spload">Show Spotify player</button>'; }
+  function useOwn() {
+    var v = spotify(spIn.value);
+    if (!v) { say(spIn.value.trim() ? 'That is not a Spotify playlist, album or track link. In Spotify, tap Share, then Copy link, and paste it here.' : 'Paste a Spotify playlist or album link first.', true); spIn.focus({ preventScroll: true }); return; }
+    spLink = v; spIn.value = v; mine = true; keep();
+    /* their music takes the place of ours: the STAT-RN mix stops, and Zen sound keeps only the nature sounds */
+    if (track >= 0) stopTrack(); if (MUSICAL[sound]) setSound('scenenat'); session(!!layer || sound !== 'none');
+    showOwn(); player(); say('Saved on this device. Zen sound is now nature only. Press play in the Spotify player.');
+  }
+  function leaveOwn() { if (!mine) return; mine = false; keep(); showOwn(); say(''); }
+  document.getElementById('spuse').addEventListener('click', useOwn);
+  spFrame.addEventListener('click', function (e) { if (e.target.closest('#spload')) { player(); spFrame.querySelector('iframe').focus(); } });
+  document.getElementById('spmix').addEventListener('click', function () { ourMix(); playTrack(track >= 0 ? track : 0); document.getElementById('playp').focus({ preventScroll: true }); });
+  spIn.value = spLink; showOwn();
   document.getElementById('prev').addEventListener('click', function () { go(cur - 1); });
   document.getElementById('next').addEventListener('click', function () { go(cur + 1); });
   var full = document.getElementById('full');

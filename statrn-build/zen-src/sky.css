@@ -1,2 +1,7 @@
 .sky{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100dvh;display:block;object-fit:cover;opacity:0}
 #sky1{z-index:1}
+/* opening the Zen Room from a STAT-RN page: the page fade needs this page to say yes too, here and not only in the site stylesheet */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.hear{margin:-6px 0 0;font-size:15px;color:#C3CFDD;transition:opacity .9s ease,visibility 0s}
+.hear.gone{opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}

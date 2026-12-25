@@ -1,8 +1,28 @@
 .plist{max-width:100%}
 .plhead{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;margin:2px 4px 8px}.plt{display:flex;flex-direction:column;gap:2px}.plhead b{font-size:15px}.plhead span{font-size:13px;color:#A9B7CA}
+/* music buttons: squarer than the round scene buttons, with a symbol, so the two rows never look alike */
 .plctl{display:flex;gap:8px}
-#trks{margin:0 -14px;list-style:none}
-#trks button{width:210px;text-align:left;min-height:56px;padding:6px 14px;border-radius:14px;border:1px solid rgba(234,240,247,.16);background:rgba(234,240,247,.05);color:#EAF0F7;font:inherit;font-size:14px;cursor:pointer}
+.plctl .chip{border-radius:12px;gap:6px;background:rgba(234,240,247,.1)}
+.plctl .ic{font-size:12px;line-height:1;opacity:.85}
+/* the track cards always fit the drawer: three across on computers, two across on phones (no side scrolling, nothing cut off) */
+#trks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:2px 0;list-style:none;overflow:visible;contain:inline-size;touch-action:manipulation;-webkit-mask:none;mask:none}
+#trks>li{min-width:0}
+#trks button{width:100%;height:100%;box-sizing:border-box;text-align:left;min-height:56px;padding:6px 14px;border-radius:14px;border:1px solid rgba(234,240,247,.16);background:rgba(234,240,247,.05);color:#EAF0F7;font:inherit;font-size:14px;cursor:pointer}
 #trks button[aria-pressed="true"]{background:rgba(234,240,247,.2);border-color:rgba(234,240,247,.6)}
 #trks small{display:block;color:#A9B7CA;font-size:12px}
 .plsp{margin:8px 4px 2px;font-size:12.5px;color:#A9B7CA}.plsp a{color:#EAF0F7}
+/* your own music: a Spotify link, kept on this device; the player loads only after a tap */
+.own{display:flex;flex-direction:column;gap:5px;margin:10px 4px 0;padding-top:10px;border-top:1px solid rgba(234,240,247,.12)}
+.ownh{font-size:15px;font-weight:600}.ownl{font-size:13px;color:#C3CFDD;margin-top:-2px}
+.ownrow{display:flex;gap:8px;max-width:640px}
+.own input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:0 12px;border-radius:12px;border:1px solid rgba(234,240,247,.28);background:rgba(11,20,34,.55);color:#EAF0F7;font:inherit;font-size:16px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.own input::placeholder{color:#93A3B8}
+.own input[aria-invalid="true"]{border-color:#F2A7B1}
+.ownmsg{margin:0;font-size:13px;color:#C3CFDD}.ownmsg:empty{display:none}.ownmsg.bad{color:#F7C3CA}
+.spframe iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#0B1422}
+.ownbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.lnk{min-height:44px;padding:0 4px;border:0;background:none;color:#EAF0F7;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.own .plsp{margin:2px 0 0}
+.lnk:focus-visible,.plsp a:focus-visible{outline:3px solid #FFD84D;outline-offset:2px;border-radius:4px}
+@media (max-width:700px){#trks{grid-template-columns:repeat(2,minmax(0,1fr))}#trks button{min-height:52px;padding:6px 10px;font-size:13.5px;line-height:1.25}#trks small{font-size:11.5px}.plhead{margin:0 2px 6px;gap:6px}.plctl{width:100%}.plctl .chip{flex:1;padding:0 6px}.own{margin:8px 2px 0;padding-top:8px}}
+@media (max-height:480px){.own .plsp{display:none}}

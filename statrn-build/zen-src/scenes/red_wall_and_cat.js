@@ -1,5 +1,5 @@
     { name: 'red wall and cat', snd: ['ocean', 'gulls', 'wind'], draw: function (t, dt) {
-      var s = this.s || (this.s = {}), key = W + 'x' + H + 'x' + DPR, i, j, c, x, y, a, h, g;
+      var s = this.s || (this.s = {}), key = W + 'x' + H + 'x' + DPR, i, j, c, x, y, a, h, g, u, p;
       if (s.key !== key) { this.build(s); s.key = key; }
       var T = t * speed, U = s.U;
       /* two sheets of wind-driven swell slide over each other, so the whole sea keeps moving. The finished sea is rebuilt
@@ -74,7 +74,7 @@
       else { a = w - (T * 4 * U) % w; g.globalAlpha = .6 - .2 * Math.sin(T * .37 + .8); g.drawImage(s.swB, a - w, -y - 4 * U, w, s.swh); g.drawImage(s.swB, a, -y - 4 * U, w, s.swh); s.sf = 1 - s.sf; }
       s.sk = (s.sk + 1) % 3;
     }, build: function (s) {
-      var port = W < H, U = Math.min(W, H) / 800 * (port ? 1.5 : 1), i, j, k, x, y, v, r, g, b, o, px, py;
+      var port = W < H, U = Math.min(W, H) / 800 * (port ? 1.5 : 1), i, j, k, x, y, v, r, g, b, o, px, py, a;
       s.U = U;
       var G = new Float32Array(65536); for (i = 0; i < 65536; i++) G[i] = Math.random();
       var vn = function (x, y) { var xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi; xi &= 255; yi &= 255; var x1 = (xi + 1) & 255, y1 = (yi + 1) & 255;

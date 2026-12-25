@@ -35,6 +35,8 @@ sub('press Begin, and scroll to change the scene.','press Begin, and scroll to c
 sub('Move the mouse or press Esc to see the controls.','The controls hide after 10 seconds. Press any key to bring them back.')
 sub('Scroll to drift · Esc for controls','Scroll to drift · Any key for controls')
 sub('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"')
+sub('<h1>Your quiet corner</h1>','<h1>Your quiet corner</h1>\n<p class="hear" id="hear">Tap anywhere to hear it</p>')
+sub('<a href="../">Back to STAT','<a href="../" id="back">Back to STAT')
 
 for x,y in [
  (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";font-weight:500;letter-spacing:1px;color:#F8FAFD;text-shadow:0 1px 3px rgba(11,20,34,.85),0 0 14px rgba(11,20,34,.7),0 0 40px rgba(11,20,34,.6);"),

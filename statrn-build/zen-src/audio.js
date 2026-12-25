@@ -4,6 +4,29 @@
   var AC = window.AudioContext || window.webkitAudioContext, ac = null, master = null, verb = null, layer = null;
   var SOUNDS = [['scene', 'Scene + music'], ['scenenat', 'Nature only'], ['drops', 'Water drops'], ['rain', 'Soft rain'], ['ocean', 'Ocean'], ['pad', 'Calm pad'], ['bowls', 'Singing bowls'], ['focus', 'Focus noise'], ['stream', 'Forest stream'], ['fire', 'Fireplace'], ['wind', 'Gentle wind'], ['chimes', 'Wind chimes'], ['piano', 'Slow piano'], ['birds', 'Dawn birds'], ['none', 'Silence']];
   var sound = 'scene'; try { var sv = localStorage.getItem('statrn-zen-sound'); if (SOUNDS.some(function (x) { return x[0] === sv; })) sound = sv; } catch (e) {}
+  /* the student's own Spotify music: a playlist, album or track link kept on this device. While it is on ("mine"), Zen sound
+     only mixes in quietly and never takes over the phone's audio. */
+  function spotify(v) {
+    v = String(v || '').trim(); var m = v.match(/^spotify:(playlist|album|track):([A-Za-z0-9]{22})$/i), u;
+    if (!m) { if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v; try { u = new URL(v); } catch (e) { return ''; }
+      if (!/^https?:$/.test(u.protocol) || !/^(open|play)\.spotify\.com$/i.test(u.hostname)) return '';
+      m = u.pathname.match(/^\/(?:intl-[a-z-]+\/)?(?:embed\/)?(playlist|album|track)\/([A-Za-z0-9]{22})\/?$/i); }
+    return m ? 'https://open.spotify.com/' + m[1].toLowerCase() + '/' + m[2] : '';
+  }
+  var spLink = '', mine = false; try { spLink = spotify(localStorage.getItem('statrn-zen-spotify')); mine = !!spLink && localStorage.getItem('statrn-zen-own') === '1'; } catch (e) {}
+  /* iPhone silent switch: while Zen sound is on, ask for media playback (Safari 16.4+), or on older iPhones keep a silent looping
+     <audio> playing, which does the same. Called from the tap itself, before the audio clock starts. Back to normal when Zen
+     sound is off, so a student's own music app is not paused, and never used with their own Spotify music. */
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1), hush = null;
+  function hushUrl() { var n = 4000, b = new Uint8Array(44 + n), v = new DataView(b.buffer), w = function (o, t) { for (var i = 0; i < 4; i++) b[o + i] = t.charCodeAt(i); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true); b.fill(128, 44);
+    return URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
+  function session(on) {
+    var a = navigator.audioSession;
+    if (a) { try { a.type = !on ? 'auto' : mine ? 'ambient' : 'playback'; } catch (e) {} }
+    else if (IOS && on && !mine) { if (!hush) { hush = document.createElement('audio'); hush.setAttribute('x-webkit-airplay', 'deny'); hush.disableRemotePlayback = true; hush.loop = true; hush.src = hushUrl(); } var pr = hush.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    if (hush && (!on || mine)) hush.pause();
+  }
   var AHEAD = 4 /* seconds booked ahead; more while the tab is hidden, where browsers slow timers down */, parts = [], pumpT = 0, bufs = {};
   function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
   /* even out a buffer to a known loudness and join its end to its start without a seam */
@@ -182,11 +205,12 @@
     var tr = TRACKS[i]; sound = 'playlist'; soon(function () { var n = build(tr.nature), m = buildInst(tr); n.lv *= .62; m.lv *= .75; swap(together([n, m], 'track' + i)); });
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     document.getElementById('sndbtn').textContent = 'Sound: Playlist';
-    document.getElementById('nowp').textContent = (i + 1) + '. ' + tr.name; document.getElementById('playp').textContent = 'Pause';
+    document.getElementById('nowp').textContent = (i + 1) + '. ' + tr.name; playBtn(true);
     document.querySelectorAll('[data-trk]').forEach(function (b) { var on = +b.getAttribute('data-trk') === i; b.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on) centre(b); });
     live.textContent = 'Now playing: ' + tr.name; clearTimeout(trackTimer); trackTimer = setTimeout(function () { playTrack(track + 1); }, 240000);
   }
-  function stopTrack() { clearTimeout(trackTimer); clearTimeout(pickT); if (sound === 'playlist') swap(null); document.getElementById('playp').textContent = 'Play'; }
+  function stopTrack() { clearTimeout(trackTimer); clearTimeout(pickT); if (sound === 'playlist') swap(null); playBtn(false); }
+  function playBtn(on) { var b = document.getElementById('playp'); b.innerHTML = '<span class="ic" aria-hidden="true">' + (on ? '\u23f8\ufe0e' : '\u25b6\ufe0e') + '</span> ' + (on ? 'Pause' : 'Play'); b.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); }
   var volEl = document.getElementById('vol');
   try { var vv = localStorage.getItem('statrn-zen-vol'); if (vv !== null) volEl.value = vv; } catch (e) {}
   function vol() { return Math.pow(volEl.value / 100, 2) * 0.9; }
@@ -208,16 +232,22 @@
     sound = kind; try { localStorage.setItem('statrn-zen-sound', kind); } catch (e) {}
     var nm = SOUNDS.filter(function (x) { return x[0] === kind; })[0]; document.getElementById('sndbtn').textContent = 'Sound: ' + (nm ? nm[1] : '');
     document.querySelectorAll('[data-snd]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-snd') === kind ? 'true' : 'false'); });
-    if (track >= 0) live.textContent = 'Sound: ' + (nm ? nm[1] : ''); clearTimeout(trackTimer); track = -1; document.getElementById('playp').textContent = 'Play'; document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    if (track >= 0) live.textContent = 'Sound: ' + (nm ? nm[1] : ''); clearTimeout(trackTimer); track = -1; playBtn(false); document.getElementById('nowp').textContent = '6 calm tracks, about 4 minutes each'; document.querySelectorAll('[data-trk]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
     if (!ac) return;
-    soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else swap(kind === 'none' ? null : together([build(kind)], kind)); });
+    soon(function () { if (kind === 'scene' || kind === 'scenenat') sceneSound(); else if (!layer || layer.key !== kind) swap(kind === 'none' ? null : together([build(kind)], kind)); });
   }
-  function startAudio() {
-    if (!AC) return;
-    ac = ac || new AC(); if (ac.state !== 'running') ac.resume();
+  /* Start or wake the sound, from a tap. On the welcome screen it comes in soft: half the volume, faded in over 3 seconds.
+     Begin then brings it up to the chosen volume. */
+  var SOFT = .5, eased = false;
+  function startAudio(kind) {
+    if (!AC) return; kind = kind || sound;
+    session(kind !== 'none');
+    ac = ac || new AC(); var waking = ac.state === 'running' ? null : ac.resume();
     if (!master) { master = ac.createGain(); master.gain.value = 0; master.connect(ac.destination); verb = reverb(); var vg = ac.createGain(); vg.gain.value = .5; verb.connect(vg); vg.connect(master); }
-    master.gain.setTargetAtTime(vol(), ac.currentTime, .8);
-    if (sound !== 'playlist' && !layer) setSound(sound);
+    var g = master.gain, t = ac.currentTime;
+    if (started || !eased) { g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); if (started) g.setTargetAtTime(vol(), t, .8); else g.linearRampToValueAtTime(vol() * SOFT, t + 3); eased = true; }
+    if (kind !== 'playlist' && !layer) setSound(kind);
+    if (kind === 'none' || !waking) heard(); else if (waking.then) waking.then(heard, function () {});
   }
   volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol(), ac.currentTime, .15); });
-  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; b.addEventListener('click', function () { setSound(s[0]); centre(b); }); box.appendChild(b); }); });
+  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });
