@@ -1,5 +1,5 @@
 // node todo.js [pics]   Tests the owner's Zen Room to-do list (silent mode, own Spotify music, music buttons, track cards,
-// view transition error, Back to STAT-RN, sound on arrival, scene fallback). Start srv.js first. With "pics", also saves
+// view transition error, Back to STAT-RN, sound on arrival, scene fallback) and the welcome screen changes. Start srv.js first. With "pics", also saves
 // phone and computer pictures to preview/zen-todo/.
 // Headless Chromium lets audio start without a tap, so the phone rule is simulated: an AudioContext made or resumed
 // outside a tap stays suspended. navigator.audioSession is mocked where a test needs it.
@@ -67,12 +67,15 @@ console.log('\n1. Phone (iPhone 13, touch), navigator.audioSession present (mock
    await p.locator('#pick1 [data-snd]',{hasText:chip}).tap();await p.waitForTimeout(450);
    const k=await E(p,'layer&&layer.key'),st=await E(p,'started');
    ok(!st&&(want==='scene'?k&&!k.endsWith('+'):want==='scene+'?k&&k.endsWith('+'):k===want),'item 7: chip "'+chip+'" previews its sound before Begin',k)}
- await p.locator('#pick1 [data-snd="none"]').tap();await p.waitForTimeout(450);lg=await log(p);
- ok(await E(p,'!layer')&&lg[lg.length-1]==='session:auto:true','item 1: Silence turns Zen sound off and sets audioSession back to "auto"',lg.slice(-1));
- await p.locator('#pick1 [data-snd="scene"]').tap();await p.waitForTimeout(450);lg=await log(p);
- ok(lg.filter(s=>s.startsWith('session:')).pop()==='session:playback:true','item 1: picking a sound again sets "playback" again');
- await beginAndSheet(p,true);
+ await p.tap('#begin');await p.waitForTimeout(4200);
  ok(Math.abs(await E(p,'master.gain.value-vol()'))<.01,'Begin brings the sound up to the chosen volume',await E(p,'[master.gain.value,vol()]'));
+ /* Silence now lives in the drawer's sound list (the welcome screen offers the four main sounds) */
+ await p.tap('#sndbtn');await p.waitForTimeout(500);
+ await p.locator('#pick2 [data-snd="none"]').tap();await p.waitForTimeout(450);lg=await log(p);
+ ok(await E(p,'!layer')&&lg[lg.length-1]==='session:auto:true','item 1: Silence turns Zen sound off and sets audioSession back to "auto"',lg.slice(-1));
+ await p.locator('#pick2 [data-snd="scene"]').tap();await p.waitForTimeout(450);lg=await log(p);
+ ok(lg.filter(s=>s.startsWith('session:')).pop()==='session:playback:true','item 1: picking a sound again sets "playback" again');
+ await p.tap('#plbtn');await p.waitForTimeout(900);
  const btn=await p.evaluate(()=>['prevp','playp','nextp'].map(id=>{const e=document.getElementById(id);return [e.getAttribute('aria-label'),e.textContent.replace(/[\ufe0e]/g,'')]}));
  ok(JSON.stringify(btn)===JSON.stringify([['Previous track','\u23ee Track'],['Play music','\u25b6 Play'],['Next track','Track \u23ed']]),'item 3: music buttons read "\u23ee Track", "\u25b6 Play", "Track \u23ed" with aria labels',btn);
  ok(await p.evaluate(()=>[...document.querySelectorAll('.plctl .ic')].every(s=>s.getAttribute('aria-hidden')==='true')),'item 3: the symbols are hidden from screen readers');
@@ -126,11 +129,12 @@ console.log('\n2. Phone without navigator.audioSession (older iPhone): silent <a
  const pi=lg.findIndex(s=>s.startsWith('play:')),ai=lg.findIndex(s=>s.startsWith('ac:')&&s.endsWith(':true'));
  ok(pi>=0&&lg[pi]==='play:blob::true:loop=true'&&ai>pi,'item 1: first tap starts a silent looping <audio> in the tap, before the AudioContext',lg);
  ok(await E(p,'hush&&!hush.paused&&hush.loop&&ac.state==="running"'),'item 1/7: silent audio playing and Web Audio running');
- await p.locator('#pick1 [data-snd="none"]').tap();await p.waitForTimeout(300);lg=await log(p);
+ await p.tap('#begin');await p.waitForTimeout(4200);await p.tap('#sndbtn');await p.waitForTimeout(500);
+ await p.locator('#pick2 [data-snd="none"]').tap();await p.waitForTimeout(300);lg=await log(p);
  ok(lg[lg.length-1]==='pause'&&await E(p,'hush.paused'),'item 1: Silence pauses the silent audio');
- await p.locator('#pick1 [data-snd="rain"]').tap();await p.waitForTimeout(300);
+ await p.locator('#pick2 [data-snd="rain"]').tap();await p.waitForTimeout(300);
  ok(await E(p,'!hush.paused'),'item 1: a sound chip starts it again');
- await beginAndSheet(p,true);await p.fill('#spurl',LINK);await p.tap('#spuse');await p.waitForTimeout(400);
+ await p.tap('#plbtn');await p.waitForTimeout(900);await p.fill('#spurl',LINK);await p.tap('#spuse');await p.waitForTimeout(400);
  const n=(await log(p)).length;ok(await E(p,'hush.paused'),'item 2: Spotify mode pauses the silent audio trick');
  await p.locator('#trks button').nth(0).tap();await p.waitForTimeout(300);lg=await log(p);
  ok(await E(p,'!mine&&!hush.paused'),'item 2: tapping a STAT-RN track leaves Spotify mode and brings the trick back');
@@ -200,6 +204,42 @@ console.log('\n7. Scenes drawn without a background worker (fallback path), all 
  for(let i=0;i<12;i++){await p.keyboard.press('ArrowDown');const okk=await p.waitForFunction(()=>__e('layers[front].has===keyOf(cur)&&!fading'),null,{timeout:30000}).then(()=>1,()=>0);if(!okk){console.log('  scene did not settle',await E(p,'[cur,front,layers[0].has,layers[1].has,layers[0].asked,layers[1].asked,fading]'),ctx.errs);break}names.push(await E(p,'SCENES[cur].label'))}
  ok(ctx.errs.length===0,'every scene, including "Clocked out at the shore" and "The unit cat on break", draws with no error',ctx.errs);
  await ctx.close()}
+
+console.log('\n8. Welcome screen (owner\'s 5 changes): one line, four sounds, quiet tip, live scene behind, Back at the top left');
+for(const [nm,dev] of [['390x844',{...phone}],['375x667',{...phone,viewport:{width:375,height:667}}],['1280x800',{viewport:{width:1280,height:800}}]]){
+ const touch=nm!=='1280x800',ctx=await mk(b,dev,{});const p=await open(ctx);
+ const w=await p.evaluate(()=>{const v=document.getElementById('veil'),q=s=>document.querySelector(s),R=e=>e.getBoundingClientRect(),lines=e=>Math.round(R(e).height/parseFloat(getComputedStyle(e).lineHeight));
+  const chips=[...document.querySelectorAll('#pick1 .chip')].map(c=>({t:c.textContent,r:R(c).toJSON(),fit:c.scrollWidth<=c.clientWidth,on:c.getAttribute('aria-pressed')}));
+  const tip=q('.phone'),tc=getComputedStyle(tip).color.match(/\d+/g).map(Number),bk=q('#back'),br=R(bk);
+  return {scroll:v.scrollHeight-v.clientHeight,docX:document.documentElement.scrollWidth-innerWidth,iw:innerWidth,ih:innerHeight,lead:q('#howgo').textContent,leadLines:lines(q('#howgo')),chips,
+   tipShown:getComputedStyle(tip).display!=='none',tipLines:lines(tip),tipText:tip.textContent,tc,tipSize:parseFloat(getComputedStyle(tip).fontSize),back:{l:br.left,t:br.top,h:br.height,w:br.width,href:bk.getAttribute('href'),inCard:!!bk.closest('.card')},
+   text:q('#veil').textContent,veilBlur:getComputedStyle(v).backdropFilter,cardBottom:R(q('.card')).bottom}});
+ const want=touch?'Pick a sound, tap Begin, swipe to change the scene.':'Pick a sound, click Begin, scroll to change the scene.';
+ ok(w.lead===want&&w.leadLines===1,nm+': change 1: one short line "'+want+'"',[w.lead,w.leadLines]);
+ ok(!/Keep this open|controls hide|bring them back/.test(w.text),nm+': change 1/5: the old paragraph and the controls sentence are gone');
+ const tops=[...new Set(w.chips.map(c=>Math.round(c.r.top)))],lefts=[...new Set(w.chips.map(c=>Math.round(c.r.left)))];
+ ok(w.chips.length===4&&w.chips.map(c=>c.t).join('|')==='Scene + music|Nature only|Water drops|Soft rain'&&w.chips.every(c=>c.fit&&c.r.height>=44&&c.r.left>=0&&c.r.right<=w.iw)&&w.chips.filter(c=>c.on==='true').length===1,nm+': change 2: all four sounds shown, 44px+, nothing cut off, one pressed',w.chips.map(c=>[c.t,Math.round(c.r.width),Math.round(c.r.height),c.fit]));
+ ok(touch?tops.length===2&&lefts.length===2:tops.length===1,nm+': change 2: '+(touch?'a 2 x 2 grid on phones':'one row on computers'),{tops,lefts});
+ if(touch)ok(w.tipShown&&w.tipLines===1&&w.tipSize<=13&&Math.max(...w.tc)-Math.min(...w.tc)<40&&w.tc[2]>=w.tc[0],nm+': change 3: Do Not Disturb tip small, soft gray, one line',{lines:w.tipLines,size:w.tipSize,color:w.tc,text:w.tipText});
+ else ok(!w.tipShown,nm+': change 3: no phone tip on a computer');
+ ok(w.back.l<=30&&w.back.t<=30&&w.back.h>=44&&w.back.href==='../'&&!w.back.inCard,nm+': change 5: "Back to STAT-RN" is a small link at the top left, 44px tall',w.back);
+ ok(/No ads, no sign-up\./.test(w.text),nm+': change 5: "No ads, no sign-up." kept as a tiny line');
+ ok(w.scroll<=0&&w.docX<=0&&w.cardBottom<=w.ih,nm+': fits with no scrolling',{scroll:w.scroll,docX:w.docX});
+ ok(w.veilBlur==='none',nm+': change 4: the veil no longer blurs the whole scene',w.veilBlur);
+ const sh=()=>p.screenshot({clip:{x:0,y:touch?80:120,width:w.iw,height:touch?90:200}});const s1=await sh();await p.waitForTimeout(2500);const s2=await sh();
+ ok(await E(p,'layers[front].has===keyOf(cur)')&&!s1.equals(s2),nm+': change 4: the live scene is drawn and moving behind the welcome screen');
+ if(!touch){await p.keyboard.press('Tab');const fr=await p.evaluate(()=>{const a=document.activeElement,c=getComputedStyle(a);return [a.id,c.outlineColor,c.outlineStyle]});
+  ok(fr[0]==='back'&&fr[1]==='rgb(255, 216, 77)'&&fr[2]==='solid','focus ring: Tab reaches Back to STAT-RN first, with the #FFD84D ring',fr);
+  await p.keyboard.press('Tab');const fc=await p.evaluate(()=>{const a=document.activeElement,c=getComputedStyle(a);return [a.textContent,c.outlineColor]});ok(fc[0]==='Scene + music'&&fc[1]==='rgb(255, 216, 77)','focus ring on the sound choices',fc)}
+ ok(ctx.errs.length===0,nm+': no console errors',ctx.errs);await ctx.close()}
+{const ctx=await mk(b,phone,{store:{'statrn-zen-sound':'ocean'}});const p=await open(ctx);
+ const c=await p.evaluate(()=>[...document.querySelectorAll('#pick1 .chip')].map(b=>[b.textContent,b.getAttribute('aria-pressed'),Math.round(b.getBoundingClientRect().width)]));
+ ok(c.length===5&&c[4][0]==='Ocean'&&c[4][1]==='true'&&c[4][2]>c[0][2]*1.8,'change 2: a saved sound outside the four (Ocean) is shown pressed, across the grid',c);
+ ok(await p.evaluate(()=>{const v=document.getElementById('veil');return v.scrollHeight<=v.clientHeight}),'... and the welcome screen still fits');
+ await ctx.close()}
+{const ctx=await mk(b,{...phone,reducedMotion:'reduce'},{});const p=await open(ctx);
+ ok(await E(p,'speed===.25&&layers[front].has===keyOf(cur)')&&await p.evaluate(()=>getComputedStyle(document.getElementById('begin')).animationName==='none'),'reduced motion: scene behind the welcome screen runs at quarter speed, Begin does not pulse');
+ ok(ctx.errs.length===0,'no console errors',ctx.errs);await ctx.close()}
 
 if(PICS){console.log('\npictures -> '+OUT);fs.mkdirSync(OUT,{recursive:true});
  for(const [w,h] of [[390,844],[375,667]]){

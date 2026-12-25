@@ -30,13 +30,14 @@ sub('24 slow scenes','12 slow scenes')
 a=o.index('<div class="bar" id="bar"');b=o.index('<p class="sr" aria-live')
 o=o[:a]+open('bar.html').read()+o[b:]
 sub('<canvas id="sky" aria-hidden="true"></canvas>','<canvas class="sky" id="sky0" aria-hidden="true"></canvas>\n<canvas class="sky" id="sky1" aria-hidden="true"></canvas>')
-sub('<div class="pick" role="group" aria-label="Choose a sound" id="pick1">','<div class="pick row" role="group" aria-label="Choose a sound" id="pick1">')
-sub('press Begin, and scroll to change the scene.','press Begin, and scroll to change the scene.')
-sub('Move the mouse or press Esc to see the controls.','The controls hide after 10 seconds. Press any key to bring them back.')
+# welcome screen (owner's 5 changes): one short line, four sound choices, a quiet Do Not Disturb tip, Back to STAT-RN at the top left
+sub('<main class="veil" id="veil">\n<div class="card">','<main class="veil" id="veil">\n<a href="../" id="back" class="back">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a>\n<div class="card">')
+sub('<p class="lead">Keep this open in another tab or on a second screen while you study. Pick a sound, <span id="howgo">press Begin, and scroll to change the scene.</span></p>','<p class="lead" id="howgo">Pick a sound, click Begin, scroll to change the scene.</p>')
+sub('<p class="phone">On a phone? Turn on Do Not Disturb first, so only calm comes through.</p>','<p class="phone">Turn on Do Not Disturb first, so only calm comes through.</p>')
+sub(' <span id="howbar">Move the mouse or press Esc to see the controls.</span> <a href="../">Back to STAT<span class="srn-d">-</span>RN<sup class="srn-tm">™</sup></a></p>','</p>')
 sub('Scroll to drift · Esc for controls','Scroll to drift · Any key for controls')
 sub('content="width=device-width, initial-scale=1"','content="width=device-width, initial-scale=1, viewport-fit=cover"')
 sub('<h1>Your quiet corner</h1>','<h1>Your quiet corner</h1>\n<p class="hear" id="hear">Tap anywhere to hear it</p>')
-sub('<a href="../">Back to STAT','<a href="../" id="back">Back to STAT')
 
 for x,y in [
  (";letter-spacing:4px;text-transform:lowercase;color:rgba(234,240,247,.75);",";font-weight:500;letter-spacing:1px;color:#F8FAFD;text-shadow:0 1px 3px rgba(11,20,34,.85),0 0 14px rgba(11,20,34,.7),0 0 40px rgba(11,20,34,.6);"),
@@ -46,7 +47,7 @@ for x,y in [
  (".card{max-width:560px;",".card{margin:auto;max-width:560px;"),
  ("nature sounds with soft music, a breathing guide and a study timer","nature sounds with soft music and a study timer"),
  ("letter-spacing:1px;color:rgba(234,240,247,.6);z-index:4}","letter-spacing:1px;color:rgba(248,250,253,.9);text-shadow:0 1px 2px rgba(11,20,34,.6),0 0 14px rgba(11,20,34,.55);z-index:4}"),
- ("rgba(11,20,34,.35),rgba(11,20,34,.82))}","rgba(11,20,34,.62),rgba(11,20,34,.84));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}"),
+ ("rgba(11,20,34,.35),rgba(11,20,34,.82))}","rgba(11,20,34,.08),rgba(11,20,34,.34))}"),
  (".small{margin:0;font-size:14px;color:#8FA1B8}",".small{margin:0;font-size:14px;color:#C3CFDD}"),
  ("text-transform:uppercase;color:#9FB0C6}","text-transform:uppercase;color:#C3CFDD}"),
 ]: sub(x,y)
@@ -54,4 +55,5 @@ a=o.index('#sky{position');b=o.index('\n',a);o=o[:a]+open('sky.css').read().stri
 a=o.index('.bar{position:fixed');b=o.index('.clock{position');o=o[:a]+open('bar.css').read()+o[b:]
 a=o.index('.plist{flex-basis');b=o.index('.sr{position');o=o[:a]+open('pl.css').read()+'\n'+o[b:]
 sub('@media (max-width:640px){.bar{border-radius:20px;bottom:12px}.bar input[type=range]{width:80px}}\n',open('phone.css').read())
+sub('</style>',open('welcome.css').read()+'</style>')
 open(S,'w').write(o)

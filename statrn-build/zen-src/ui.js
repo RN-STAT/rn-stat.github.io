@@ -13,8 +13,7 @@
   if (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches) {
     touchy = true;
     hint.textContent = 'Swipe up or down to drift · Tap the arrow for controls';
-    document.getElementById('howgo').textContent = 'tap Begin, and swipe up or down to change the scene.';
-    document.getElementById('howbar').textContent = 'The controls hide after 10 seconds. Tap the arrow to bring them back.';
+    document.getElementById('howgo').textContent = 'Pick a sound, tap Begin, swipe to change the scene.';
   } else document.getElementById('hear').textContent = 'Click anywhere to hear it';
   /* browsers keep a page quiet until it is tapped: the first tap anywhere on the welcome screen starts the sound softly.
      Buttons and links do their own thing (a sound chip plays its sound, Begin begins). */

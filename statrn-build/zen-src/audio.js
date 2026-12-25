@@ -250,4 +250,6 @@
     if (kind === 'none' || !waking) heard(); else if (waking.then) waking.then(heard, function () {});
   }
   volEl.addEventListener('input', function () { try { localStorage.setItem('statrn-zen-vol', volEl.value); } catch (e) {} if (master) master.gain.setTargetAtTime(vol(), ac.currentTime, .15); });
-  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });
+  /* the welcome screen offers the four main sounds (plus the saved one, if it is another); the drawer lists them all */
+  var FIRST = 4, savedAt = SOUNDS.map(function (s) { return s[0]; }).indexOf(sound);
+  ['pick1', 'pick2'].forEach(function (id) { var box = document.getElementById(id); SOUNDS.forEach(function (s, i) { if (id === 'pick1' && i >= FIRST && i !== savedAt) return; var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.setAttribute('data-snd', s[0]); b.setAttribute('aria-pressed', s[0] === sound ? 'true' : 'false'); b.textContent = s[1]; if (id === 'pick1' && i >= FIRST) b.className += ' more'; b.addEventListener('click', function () { startAudio(s[0]); setSound(s[0]); centre(b); }); box.appendChild(b); }); });
