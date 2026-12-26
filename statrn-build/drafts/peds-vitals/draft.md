@@ -66,7 +66,7 @@ If the child looks very sick, don't wait on the order. Call for help first.
 | Pulses | Weak in the hands and feet | Weak centrally too |
 | Blood pressure | **Normal** | **Low** |
 | Behavior | Anxious or irritable | Drowsy, hard to wake |
-| Urine | May be normal | Low |
+| Urine | Watch for a drop | Low |
 
 Sources: [3, 12, 13, 17].
 
