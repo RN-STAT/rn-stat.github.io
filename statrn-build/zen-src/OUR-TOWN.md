@@ -12,4 +12,6 @@ Our own idea for the Zen Room. It replaces the earlier plan of many separate pla
 
 **Rules:** quiet, vast, few objects, painted by us from scratch. No neon, glow, purple nebula or science fiction. No picture, film, game or real place is followed. With reduced motion on, everything nearly stands still.
 
-**Order:** daisy hill (morning), star lake first look (night), the owner's yes, then the light in between.
+**The day:** bus ride home past the lake (sunrise), daisy hill (morning), evening on the hill (after sunset), the lake between the stars (night). The fireplace, 3 a.m. window and northern lights stay for the night too.
+
+**Order:** daisy hill and the bus ride, the star lake first look, the evening hill, the owner's yes, then join them with slow light changes.
