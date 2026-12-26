@@ -95,3 +95,4 @@ Add a line under "Team log" in this file on your own branch, push, and tell the 
 `Job N is done on branch team/…. Tell the main chat: "Team job N is ready."`
 
 ## Team log
+- Dec 25: Job A, the bus ride home, is done on `team/bus-ride` (`statrn-build/zen-src/drafts/bus_ride_home.js`). Jacket repainted, hills taken from the daisy hill, rowing boat far out. One check, one round of fixes: the light now reaches the jacket, softer far shore, smoother mist, no twin trees side by side, plants rooted. Holds still at speed 0, no jump after a 5-minute pause, runs in a worker, all six sizes looked at. Drawing time measured without a graphics chip: phone 14 to 18 ms, 667x375 about 21 ms (over the 17 ms goal), slowest 5% 16 to 28 ms. Please time it on a real phone. The road hum is only described, in the note at the top of the file.
