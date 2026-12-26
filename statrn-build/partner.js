@@ -53,6 +53,11 @@
     '.pq-gh button{min-height:36px;padding:0 10px;border:1px solid #C5CCD6;border-radius:8px;background:#fff;color:#0F1B2D;font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0}',
     '.pq-sec{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:14px;background:#fff;border:1px solid #E1E5EB}',
     '.pq-code{font-family:"Space Grotesk",monospace;font-size:44px;font-weight:700;letter-spacing:8px;text-align:center;color:#0F1B2D}',
+    '.pq .pq-sec>.pq-b,.pq .pq-sec>label.pq-f{flex:0 0 auto}.pq-main{gap:16px}.pq-main>div{display:flex;flex-direction:column;gap:8px}',
+    '.pq-adv{border:1px solid #E1E5EB;border-radius:14px;background:#fff}.pq-adv>summary{cursor:pointer;padding:14px 16px;min-height:44px;box-sizing:border-box;font-size:15px;font-weight:700;color:#0F1B2D}.pq-adv>summary small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#5A6678}',
+    '.pq-adv .pq-sec{border:0;border-top:1px solid #E1E5EB;border-radius:0;background:none}',
+    '.pq-gobar{position:sticky;bottom:0;z-index:2;margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));background:#F6F8FB;border-top:1px solid #E1E5EB}.pq-gobar .pq-b{display:block;width:100%}',
+    '.pq-joinrow{display:flex;gap:10px;align-items:flex-end}.pq-joinrow .pq-f{flex:1 1 0!important;min-width:0}.pq-joinrow .pq-b{flex:0 0 auto;min-height:48px}',
     '.pq-ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}',
     '.pq-ol details{border:1px solid #E1E5EB;border-radius:12px;background:#fff;padding:10px 14px}',
     '.pq-ol summary{cursor:pointer;font-size:15px;line-height:1.45;font-weight:600;color:#0F1B2D}',
@@ -151,7 +156,7 @@
   function matches(text, words) { if (!words.length) return true; text = text.toLowerCase(); return words.every(function (w) { return text.indexOf(w) >= 0; }); }
 
   /* ---------- game types, lifelines, levels, badges ---------- */
-  var moreTypes = false;
+  var moreTypes = false, moreSetup = false;
   var TYPES = [['classic', '🎯', 'Classic', 'Set your own count and timer.'], ['survival', '❤️', 'Survival', '3 lives. How far can you go?'],
     ['lightning', '⚡', 'Lightning', '90 seconds. Answer as many as you can.'], ['daily', '📅', 'Daily challenge', 'Same 10 for everyone today.']];
   var LIGHT_S = 90, LIVES = 3, DAILY_N = 10, BIG = 300, PROF_KEY = 'statrn-pq-profile';
@@ -320,7 +325,6 @@
     if (cfg.challenge === 'lightning' && cfg.play !== 'solo') cfg.play = 'solo';
     var w = frame('Quiz game');
     w.appendChild(el('h2', null, 'Set up your game'));
-    w.appendChild(levelCard(loadProf(), true));
 
     /* Game type */
     var sT = el('div', 'pq-sec'); sT.appendChild(el('h3', null, 'Game type'));
@@ -330,25 +334,24 @@
     [TYPES[0], TYPES[3]].concat(moreOpen ? [TYPES[1], TYPES[2]] : []).forEach(function (o) {
       var b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', cfg.challenge === o[0] ? 'true' : 'false');
       b.appendChild(el('span', null, o[1])); b.appendChild(el('strong', null, o[2])); b.appendChild(el('small', null, o[3]));
-      b.addEventListener('click', function () { cfg.challenge = o[0]; save(); setup(); var f = root.querySelector('[aria-label="Game type"] [aria-pressed=true]'); if (f) f.focus({ preventScroll: true }); });
+      b.addEventListener('click', function () { cfg.challenge = o[0]; save(); setup(); var f = root.querySelector('[aria-label="Game type"] [aria-pressed=true]'); if (f && f.offsetParent) f.focus({ preventScroll: true }); else focusFirst('.pq-x'); });
       cT.appendChild(b);
     });
     sT.appendChild(cT);
     if (!moreOpen) { var mt = btn('More game types: Survival, Lightning', 'pq-line pq-more', function () { moreTypes = true; setup(); var f = root.querySelector('[aria-label="Game type"] button:nth-child(3)'); if (f) f.focus({ preventScroll: true }); }); mt.setAttribute('aria-expanded', 'false'); sT.appendChild(mt); }
     w.appendChild(sT);
-    if (cfg.challenge === 'daily') { dailySetup(w, errMsg); return; }
+    if (cfg.challenge === 'daily') { w.insertBefore(levelCard(loadProf(), true), sT); dailySetup(w, errMsg); return; }
 
     /* Join with a code */
-    var j = el('div', 'pq-sec'); j.appendChild(el('h3', null, 'Have a code from your partner?'));
-    var jr = el('div', 'pq-row'), jl = el('label', 'pq-f', 'Game code'), ji = el('input'); ji.type = 'text'; ji.maxLength = 5; ji.autocomplete = 'off'; ji.setAttribute('autocapitalize', 'characters'); ji.setAttribute('spellcheck', 'false'); ji.placeholder = 'e.g. 3WJYY';
+    var j = el('div', 'pq-sec'); 
+    var jr = el('div', 'pq-joinrow'), jl = el('label', 'pq-f', 'Have a code from your partner?'), ji = el('input'); ji.type = 'text'; ji.maxLength = 5; ji.autocomplete = 'off'; ji.setAttribute('autocapitalize', 'characters'); ji.setAttribute('spellcheck', 'false'); ji.placeholder = 'e.g. 3WJYY';
     jl.appendChild(ji); jr.appendChild(jl);
-    var jb = btn('Join game', 'pq-dark', function () { joinScreen(ji.value); }); jb.style.alignSelf = 'flex-end'; jb.style.flex = '0 0 auto'; jr.appendChild(jb);
+    var jb = btn('Join', 'pq-dark', function () { joinScreen(ji.value); }); jb.setAttribute('aria-label', 'Join game'); jr.appendChild(jb);
     ji.addEventListener('keydown', function (e) { if (e.key === 'Enter') joinScreen(ji.value); });
     j.appendChild(jr); w.appendChild(j);
 
     /* Courses */
-    var s0 = el('div', 'pq-sec'); s0.appendChild(el('h3', null, 'Courses'));
-    s0.appendChild(el('p', 'pq-note', 'Pick one or more. Mix them for a review game.'));
+    var s0 = el('div', 'pq-sec'); s0.appendChild(el('h3', null, 'Courses (pick one or more)'));
     var c0 = el('div', 'pq-chips'); c0.setAttribute('role', 'group'); c0.setAttribute('aria-label', 'Courses');
     COURSES.forEach(function (c) {
       var on = cfg.courses.indexOf(c) >= 0 && cfg.chapters !== 'this';
@@ -419,7 +422,7 @@
     var endless = cfg.challenge === 'survival' || cfg.challenge === 'lightning';
     var s3 = el('div', 'pq-sec'); s3.appendChild(el('h3', null, 'Number of questions'));
     var cap = Math.min(avail, maxFor(cfg.play));
-    var nr0 = el('div', 'pq-row'), nl = el('label', 'pq-f', 'How many? (1 to ' + cap.toLocaleString() + ')'), ni = el('input');
+    var nr0 = el('div', 'pq-row'), nl = el('label', 'pq-f', 'Exact number of questions (1 to ' + cap.toLocaleString() + ')'), ni = el('input');
     ni.type = 'number'; ni.min = 1; ni.max = cap; ni.step = 1; ni.inputMode = 'numeric'; ni.value = cfg.count > 0 ? cfg.count : '';
     ni.placeholder = String(cap);
     ni.addEventListener('input', function () { var v = parseInt(ni.value, 10); cfg.count = v > 0 ? v : 0; save(); note.textContent = countNote(); go.disabled = !wanted(avail); [].forEach.call(c3.querySelectorAll('button'), function (b) { var t = b.textContent; b.setAttribute('aria-pressed', (t.indexOf('All') === 0 ? (cfg.count === 0 || cfg.count >= cap) : +t === cfg.count) ? 'true' : 'false'); }); });
@@ -431,8 +434,8 @@
     var note = el('p', 'pq-note'); note.setAttribute('aria-live', 'polite');
     function countNote() {
       if (!avail) return 'No questions match yet. Pick a course, or try a different topic.';
-      var n = wanted(avail), msg = 'You get ' + n + ' question' + (n === 1 ? '' : 's') + ', drawn at random from ' + avail.toLocaleString() + ' and spread across your chapters. New mix every game.';
-      if (cfg.play === 'two' && (+cfg.count > NET_MAX || (+cfg.count === 0 && avail > NET_MAX))) msg += ' Two-phone games hold up to ' + NET_MAX + '.';
+      var n = wanted(avail), msg = n + ' question' + (n === 1 ? '' : 's') + ', picked at random from ' + avail.toLocaleString() + '. New mix every game.';
+      if (cfg.play === 'two' && (+cfg.count > NET_MAX || (+cfg.count === 0 && avail > NET_MAX))) msg += ' Two-device games hold up to ' + NET_MAX + '.';
       else if (+cfg.count > avail) msg += ' That is all there is for this setup.';
       return msg;
     }
@@ -444,9 +447,9 @@
     w.appendChild(s3);
 
     /* Who plays */
-    var s4 = el('div', 'pq-sec'); s4.appendChild(el('h3', null, 'Play'));
+    var s4 = el('div', 'pq-sec'), s8 = el('div', 'pq-sec'); s4.appendChild(el('h3', null, 'Who is playing?'));
     var c4 = el('div', 'pq-chips'); c4.setAttribute('role', 'group'); c4.setAttribute('aria-label', 'Play');
-    [['solo', 'Just me'], ['one', 'Two players, one phone'], ['two', 'Two devices (scan or code)']].forEach(function (o) {
+    [['solo', 'Just me'], ['one', 'Two on one phone'], ['two', 'Two devices']].forEach(function (o) {
       c4.appendChild(chip(o[1], cfg.play === o[0], function () { cfg.play = o[0]; save(); setup(); focusChip('Play', o[1]); }, cfg.challenge === 'lightning' && o[0] !== 'solo'));
     });
     s4.appendChild(c4);
@@ -454,9 +457,9 @@
     if (cfg.play === 'two') {
       var c6 = el('div', 'pq-chips'); c6.setAttribute('role', 'group'); c6.setAttribute('aria-label', 'Game mode');
       [['turns', 'Take turns'], ['h2h', 'Head to head']].forEach(function (o) { c6.appendChild(chip(o[1], cfg.mode === o[0], function () { cfg.mode = o[0]; save(); setup(); focusChip('Game mode', o[1]); })); });
-      s4.appendChild(el('h3', null, 'Game mode')); s4.appendChild(c6);
+      s8.appendChild(el('h3', null, 'Game mode')); s8.appendChild(c6);
     }
-    s4.appendChild(el('p', 'pq-note',
+    if (cfg.play !== 'solo') s8.appendChild(el('p', 'pq-note',
       cfg.play === 'solo' ? 'Practice on your own. Points, streaks and a review of what you missed.'
       : cfg.play === 'one' ? 'One person reads the question out loud, the other taps the answer, then you swap. Nothing is saved.'
       : cfg.mode === 'h2h' ? 'You both answer the same question at the same time on your own devices. Right answers score, faster right answers score more.'
@@ -468,7 +471,7 @@
         var inp = el('input'); inp.type = 'text'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.value = cfg.names[i] || ''; inp.addEventListener('input', function () { cfg.names[i] = inp.value; save(); });
         lb.appendChild(inp); nr.appendChild(lb);
       });
-      s4.appendChild(nr);
+      s8.appendChild(nr);
     }
     w.appendChild(s4);
 
@@ -488,14 +491,25 @@
     s6.appendChild(el('p', 'pq-note', 'Right answer: 100 points. With a timer, a fast answer earns up to 50 more. Every answer in a row after the first adds 10 more (up to 50).'));
     if (cfg.challenge !== 'lightning') w.appendChild(s6);
 
+    /* The short version first: who, what, how many. Everything else has a sensible default and sits under "More options". */
+    var main = el('div', 'pq-sec pq-main');
+    [s4, s0, s1, s3].forEach(function (x) { x.className = ''; main.appendChild(x); });
+    var adv = el('details', 'pq-adv'), ads = el('summary', null, 'More options'); adv.open = moreSetup;
+    var tn = TYPES.filter(function (x) { return x[0] === cfg.challenge; })[0];
+    ads.appendChild(el('small', null, [tn ? tn[2] : '', styleName(cfg.style), (cfg.topic || '').trim() ? 'Topic: ' + cfg.topic.trim() : '', cfg.challenge === 'lightning' ? '' : cfg.timer ? cfg.timer + ' s timer' : 'No timer', cfg.lifelines ? 'Lifelines on' : 'Lifelines off'].filter(Boolean).join(' \u00b7 ')));
+    adv.appendChild(ads); adv.addEventListener('toggle', function () { moreSetup = adv.open; });
+    var s9 = el('div', 'pq-sec'); if (!endless) s9.appendChild(nr0);
+    [cfg.play !== 'solo' ? s8 : null, sT, s2, s5, endless ? null : s9, sL, cfg.challenge !== 'lightning' ? s6 : null].forEach(function (x) { if (x) adv.appendChild(x); });
+    w.appendChild(main); w.appendChild(j); w.appendChild(adv); w.appendChild(levelCard(loadProf(), true));
+
     if (errMsg) { var em = el('p', 'pq-err', errMsg); em.setAttribute('role', 'alert'); w.insertBefore(em, w.children[2] || null); }
     function howMany() { return endless ? Math.min(avail, maxFor(cfg.play), BIG) : wanted(avail); }
-    var go = btn(cfg.play === 'two' ? 'Create game and get code' : 'Start game', 'pq-red pq-go', function () {
+    var go = btn(cfg.play === 'two' ? 'Get the barcode' : 'Start game', 'pq-red pq-go', function () {
       var n = howMany(); if (!n) return;
       cfg.play === 'two' ? createGame(n) : startLocal(newState(n));
     });
-    go.disabled = !howMany(); w.appendChild(go);
     if (!avail) w.appendChild(el('p', 'pq-note', 'Pick at least one course with questions in this style.'));
+    var gb0 = el('div', 'pq-gobar'); go.disabled = !howMany(); gb0.appendChild(go); w.appendChild(gb0);
   }
   function focusChip(group, startsWith) {
     var g = root.querySelector('[aria-label="' + group + '"]'); if (!g) return;
@@ -974,7 +988,7 @@
     var st = newState(n); st.status = 'lobby'; st.names[1] = '';
     var w = frame('Two devices'); w.appendChild(el('p', null, 'Making your game…'));
     api('POST', '', { state: st }).then(function (r) {
-      if (r.status !== 200 || !r.data.code) { net.err = (r.data && r.data.error) || 'Could not start a two-phone game. Try one phone.'; return setup(); }
+      if (r.status !== 200 || !r.data.code) { net.err = (r.data && r.data.error) || 'Could not start a two-device game. Try one phone.'; return setup(); }
       netGame(r.data.code, 0, r.data); remember(net.code, 0);
       history.replaceState(null, '', location.pathname + location.search + '#play=' + net.code);
       draw0(true); startPoll();
@@ -1040,26 +1054,24 @@
     var link = location.origin + location.pathname + '#play=' + net.code;
     /* The barcode comes first: a partner scans it with the phone camera. The code and the link are the backups. */
     var qbox = el('div', 'pq-qr'); qbox.setAttribute('role', 'img'); qbox.setAttribute('aria-label', 'QR code that opens this game. Scan it with your partner\u2019s phone camera.');
-    qbox.style.cssText = 'width:min(260px,72vw,42vh);min-width:170px;box-sizing:border-box;margin:10px auto 4px;padding:12px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.12);line-height:0';
+    qbox.style.cssText = 'width:min(240px,64vw,34vh);min-width:170px;box-sizing:border-box;margin:0 auto;padding:12px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.12);line-height:0';
     w.appendChild(qbox);
     var qcap = el('p', 'pq-note', 'Your partner points their phone camera at this.'); qcap.style.textAlign = 'center'; w.appendChild(qcap);
-    var or = el('p', null, 'Or type this code'); or.style.textAlign = 'center'; or.style.margin = '14px 0 0'; or.style.fontWeight = '600'; w.appendChild(or);
+    var or = el('p', null, 'Or type this code'); or.style.textAlign = 'center';  or.style.fontWeight = '600'; w.appendChild(or);
     w.appendChild(el('div', 'pq-code', net.code));
     var noQr = function () { qbox.style.display = 'none'; qcap.style.display = 'none'; h.textContent = 'Send this code to your partner'; or.style.display = 'none'; };
     var drawQr = function () { try { var q = window.qrcode(0, 'M'); q.addData(link); q.make(); qbox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace(/fill="black"/g, 'fill="#0F1B2D"'); var sv = qbox.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); sv.setAttribute('aria-hidden', 'true'); } } catch (e) { noQr(); } };
     if (window.qrcode) drawQr(); else { var qs = document.createElement('script'); qs.src = '/js/qr.js?v=a55c11a85f'; qs.onload = drawQr; qs.onerror = function () { noQr(); }; document.head.appendChild(qs); }
-    var msg = el('p', 'pq-note', 'They open any page on the site, tap the game button at the top, and type it in.'); msg.style.textAlign = 'center'; msg.setAttribute('role', 'status'); w.appendChild(msg);
+    var msg = el('p', 'pq-note', 'They tap the game button and type it in.'); msg.style.textAlign = 'center'; msg.setAttribute('role', 'status'); w.appendChild(msg);
     var row = el('div', 'pq-row'); row.style.justifyContent = 'center';
     row.appendChild(btn(navigator.share ? 'Share link' : 'Copy link', 'pq-line', function () {
       if (navigator.share) navigator.share({ title: 'Quiz game on STAT-RN', text: 'Join my STAT-RN quiz game. Code: ' + net.code, url: link }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { msg.textContent = 'Link copied.'; });
     }));
-    w.appendChild(row);
-    w.appendChild(el('p', null, s.label + ' · ' + s.style + ' · ' + s.items.length + ' questions'));
-    w.appendChild(el('p', 'pq-note', (s.ch === 'survival' ? 'Survival, 3 lives each · ' : '') + (s.mode === 'h2h' ? 'Head to head' : 'Take turns') + (s.timer ? ' · ' + s.timer + ' s per question' : ' · No timer') + (s.lifeOn ? ' · Lifelines on' : '')));
+    var inf = el('p', 'pq-note', s.label + ' \u00b7 ' + s.items.length + ' questions \u00b7 ' + (s.ch === 'survival' ? 'Survival, 3 lives each · ' : '') + (s.mode === 'h2h' ? 'Head to head' : 'Take turns') + (s.timer ? ' · ' + s.timer + ' s per question' : ' · No timer') + (s.lifeOn ? ' · Lifelines on' : '')); inf.style.textAlign = 'center';
     var wait = el('p', 'pq-turn', 'Waiting for your partner to join…'); wait.setAttribute('role', 'status'); w.appendChild(wait);
     if (net.err) w.appendChild(el('p', 'pq-err', net.err));
-    w.appendChild(btn('Cancel', 'pq-line', function () { act(opEnd()); setup(); }));
+    row.appendChild(btn('Cancel', 'pq-line', function () { act(opEnd()); setup(); })); w.appendChild(row); w.appendChild(inf);
   }
 
   /* ---------- entry points ---------- */
