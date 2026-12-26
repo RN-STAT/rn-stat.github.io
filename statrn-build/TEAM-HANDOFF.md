@@ -45,6 +45,8 @@ Right now the Zen Room comes first: our own small lakeside town, following a nur
 
 **The sound:** a low, soft road hum. There is no recording of it, so describe the sound you want (pitch, softness, how it follows the movement) in a note at the top of the file. The main chat adds it to the sound code.
 
+**Our own story:** read `statrn-build/zen-src/OUR-TOWN.md`. In this scene, the rowing boat is a small dot on the lake, one lit window goes by in the distance, and a heron lifts off the water once in a long while.
+
 **Caption idea:** "Shift's over, window seat"
 
 **It must**
