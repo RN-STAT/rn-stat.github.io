@@ -93,7 +93,7 @@ class Component extends DCLogic {
         document.addEventListener('pointerover', (e) => { if (at(e)) need(); });
         document.addEventListener('click', (e) => {
           const b = at(e); if (!b) return;
-          if (window.STATRN_FIND || document.getElementById('crs-find-i')) { const i = document.getElementById('crs-find-i'); if (window.STATRN_FIND) window.STATRN_FIND.open(b); else i.focus(); return; }
+          if (window.STATRN_FIND || document.getElementById('crs-find-i')) { const i = document.getElementById('crs-find-i'); if (window.STATRN_FIND) window.STATRN_FIND.open(b); else i.focus({ preventScroll: true }); return; }
           /* phones open the keyboard only for a box that gets the focus in the tap itself: hold the typing until the search is here */
           const old = document.getElementById('srn-find-hold'); if (old) { old.focus(); return; }
           const h = document.createElement('input'); h.id = 'srn-find-hold'; h.setAttribute('aria-label', 'Find a topic');

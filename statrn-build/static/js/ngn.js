@@ -1270,7 +1270,7 @@
   function mount() {
     app = document.getElementById('ngn-app');
     if (!app || app.getAttribute('data-ngn')) return;
-    app.setAttribute('data-ngn', '1');
+    app.setAttribute('data-ngn', '1'); app.__dcOwn = 1; /* the page script leaves the case alone when it draws again */
     if (!document.getElementById('ngn-css')) { var st = el('style'); st.id = 'ngn-css'; st.textContent = CSS; document.head.appendChild(st); }
     if (!route()) home();
   }

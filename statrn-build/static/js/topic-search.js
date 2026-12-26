@@ -285,11 +285,11 @@
     if (!full && !here) { if (failed) noIndex(out); else say('Looking through the topics…'); return; }
     if (!full) {
       var n = titlesOnly(q.toLowerCase()) || titlesOnly(key(q));
-      say((n ? n + (n === 1 ? ' chapter title matches.' : ' chapter titles match.') : loading ? 'Looking through the topics…' : 'No chapter title here matches. Try a shorter word.') + (failed ? ' Topic search did not load, so only chapter titles were checked.' : ''));
+      say((n ? n + (n === 1 ? ' chapter title matches.' : ' chapter titles match.') : loading && !failed ? 'Looking through the topics…' : 'No chapter title here matches. Try a shorter word.') + (failed ? ' Topic search did not load, so only chapter titles were checked.' : ''));
       return;
     }
     titlesOnly(''); Array.prototype.forEach.call(units, function (d) { d.style.display = 'none'; });
-    var r = search(q), list = r.list, max = findAll ? list.length : 8, math = MATH.test(key(q));
+    var r = search(q), list = r.list, max = findAll ? list.length : r.part ? 4 : 8, math = MATH.test(key(q));
     if (!list.length && !math) {
       var no = el('div', 'crs-none'); no.appendChild(el('p', null, 'We could not find “' + q + '” in the chapters. It may go by another name in the notes. Try one main word, such as the body part, the drug or the condition.'));
       var row = el('div', 'crs-none-r'), b = el('button', 'crs-b', here ? 'Show all chapters here' : 'Clear the search'); b.type = 'button'; b.addEventListener('click', clear);
@@ -305,7 +305,7 @@
     }
     if (backTo) { var y = backTo; backTo = 0; window.scrollTo(0, y); }
     if (!list.length) { say('One study tool matches.'); return; }
-    say((r.fixed.length ? 'Showing results for ' + r.fixed.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' or ') + '. ' : '') + (r.part ? 'No chapter has all of those words. These come close: ' : '') +
+    say((r.fixed.length ? 'Showing results for ' + r.fixed.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' or ') + '. ' : '') + (r.part ? 'No chapter has all of those words. Try one main word. These come close: ' : '') +
       list.length + (list.length === 1 ? ' chapter' : ' chapters') + (r.part ? '.' : list.length === 1 ? ' matches.' : ' match, from all courses.') + (list.length > max ? ' The best ' + max + ' are first.' : ''));
   }
   /* the list of topics could not be fetched (no signal, or something blocked it) */
@@ -330,11 +330,11 @@
     if (!findQ && i.value.trim()) findQ = i.value; /* typed before this file arrived */
     if (!findQ && old && old.crsFind) { findQ = old.crsFind; findAll = !!old.crsAll; backTo = panel ? 0 : old.crsY || 0; load(); }
     if (i.value !== findQ) i.value = findQ;
-    if (document.activeElement === i) load();
+    if (document.activeElement === i) { load(); if (!panel) settle(); } /* tapped before this file arrived */
     i.addEventListener('focus', function () {
       load();
       /* on a phone, bring the box up so the results are not under the keyboard */
-      if (!panel && window.matchMedia && matchMedia('(pointer:coarse)').matches && w.getBoundingClientRect().top > window.innerHeight * 0.3) w.scrollIntoView({ block: 'start', behavior: calm() });
+      if (!panel && !opening && touch()) up(calm());
     });
     w.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) { keepFind(); if (panel) follow(e, a); } });
     i.addEventListener('input', function () { findQ = i.value; findAll = false; backTo = 0; dropFind(); load(); applyFind(); if (!findQ.trim()) units(); });
@@ -346,6 +346,24 @@
       else if (e.key === 'ArrowUp' && at > -1) { e.preventDefault(); (at ? l[at - 1] : i).focus(); }
       else if (e.key === 'Escape' && !panel) { if (e.target !== i) i.focus(); else if (i.value) { e.preventDefault(); clear(); } }
     });
+  }
+  function touch() { return !!window.matchMedia && matchMedia('(pointer:coarse)').matches; }
+  /* the part of the screen that the sticky menu covers */
+  function bar() { var h = document.querySelector('.hdr-nav'); for (; h && h !== document.body; h = h.parentElement) if (/sticky|fixed/.test(getComputedStyle(h).position)) return h.offsetHeight; return 0; }
+  /* put the page's own box just under the menu if the menu covers it, it is off the screen, or (on a phone) the keyboard would hide the results.
+   * The phone menu pushes the page down while it is open, so wait until it has closed. */
+  var opening = false, moved = 0;
+  ['touchstart', 'wheel'].forEach(function (n) { window.addEventListener(n, function () { moved++; }, { passive: true }); });
+  /* the menu closing, the keyboard or a late picture can still move the page: look again a few times, unless the student moves it */
+  function settle() { var was = moved; up(); [80, 200, 400, 700].forEach(function (ms) { setTimeout(function () { var i = document.getElementById('crs-find-i'); if (moved === was && i && document.activeElement === i) up(); }, ms); }); }
+  function up(how, n) {
+    var w = document.getElementById('crs-find'), m = document.querySelector('.hdr-menu[aria-expanded="true"]'); if (!w || panel) return;
+    if (m && (n || 0) < 30) { setTimeout(function () { up(how, (n || 0) + 1); }, 20); return; }
+    var r = w.getBoundingClientRect(), i = document.getElementById('crs-find-i'), top = bar() + 12;
+    if (r.top >= top - 4 && (touch() ? r.top <= Math.max(top, window.innerHeight * 0.3) : i.getBoundingClientRect().bottom < window.innerHeight * 0.9)) return;
+    var h = document.documentElement, y = Math.max(0, window.pageYOffset + r.top - top);
+    if (how === 'smooth') { window.scrollTo({ top: y, behavior: 'smooth' }); return; }
+    var was = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; window.scrollTo(0, y); h.style.scrollBehavior = was;
   }
   function calm() { return window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'; }
   function finder() {
@@ -382,8 +400,9 @@
     under.forEach(function (n) { n.inert = false; }); panel.parentNode.removeChild(panel); panel = null;
     var h = document.documentElement; h.style.overflow = ''; h.style.paddingRight = '';
     if (window.visualViewport) { visualViewport.removeEventListener('resize', fit); visualViewport.removeEventListener('scroll', fit); }
-    var o = opener && opener.isConnected && opener.offsetWidth ? opener : document.querySelector('.hdr-menu'); if (!o || !o.offsetWidth) o = document.querySelector('.hdr-find'); /* on a phone the button sits in the menu, which has closed */
-    if (o && o.offsetWidth) o.focus({ preventScroll: true });
+    /* the button that opened it. After Back that is not known, and on a phone it sits in the menu, which has closed */
+    var o = [opener].concat(['.hdr-find-d', '.hdr-menu', '.hdr-find'].map(function (s) { return document.querySelector(s); })).filter(function (x) { return x && x.isConnected && x.offsetWidth; })[0];
+    if (o) o.focus({ preventScroll: true });
   }
   function close() { var step = mine(); hide(); if (step) history.back(); }
   /* a result in the chapter that is already open: go to the section, without loading the page again */
@@ -399,7 +418,7 @@
   }
   function open(from, typed) {
     var i = document.getElementById('crs-find-i'); opener = from || null;
-    if (i && !panel) { if (typed) { i.value = typed; i.dispatchEvent(new Event('input')); } i.scrollIntoView({ block: 'center' }); i.focus({ preventScroll: true }); return; }
+    if (i && !panel) { if (typed) { i.value = typed; i.dispatchEvent(new Event('input')); } opening = true; i.focus({ preventScroll: true }); opening = false; settle(); return; }
     if (panel) return;
     try { history.pushState(Object.assign({}, history.state, { crsPanel: 1, crsFind: '' }), ''); } catch (e) {}
     show(typed);
@@ -409,6 +428,8 @@
   function run() { units(); finder(); }
   function boot() {
     if (!document.getElementById('crs-css')) { var st = el('style'); st.id = 'crs-css'; st.textContent = CSS; document.head.appendChild(st); }
+    /* reloading a page is a fresh start: do not lay the search over the chapter again */
+    try { var nv = performance.getEntriesByType('navigation')[0]; if (mine() && nv && nv.type === 'reload') history.replaceState(Object.assign({}, history.state, { crsPanel: 0, crsFind: '' }), ''); } catch (e) {}
     setTimeout(function () { run(); if (mine() && !document.getElementById('crs-find')) show(); }, 0);
     /* a course page or the home page may be drawn again: put the box, the open groups and the results back */
     if (!document.querySelector('details.crs-unit,#crs-find')) return;

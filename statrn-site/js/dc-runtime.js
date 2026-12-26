@@ -46,6 +46,11 @@
     for (var i = 0; i < UNITS.length; i++) if (UNITS[i][0].test(rest)) { kind = UNITS[i][1]; v *= UNITS[i][2]; break; }
     return [label || kind, v, !label];
   }
+  /* plain numbers written out of order, alike in everything but the number ("18%", "27%", "36%", "9%") */
+  function mixed(opts, s) {
+    var seen = {}, like = function (o) { return String(o).replace(/\d[\d,.]*/g, '#').trim(); };
+    return opts.length > 2 && opts.every(function (o, i) { if (!s[i] || !s[i][2] || like(o) !== like(opts[0]) || seen[s[i][1]]) return false; return (seen[s[i][1]] = 1); });
+  }
   /* 0: no natural order. 1: a scale, keep as written. 2: plain numbers, may also run the other way. */
   function naturalOrder(opts) {
     if (opts.length && opts.every(function (o) { return /^(true|false|yes|no)[.,]?$/i.test(String(o).trim()); })) return 1;
@@ -58,7 +63,7 @@
       if (!use[i][2]) plain = false;
       if (i) { if (use[i][1] > use[i - 1][1]) up++; else if (use[i][1] < use[i - 1][1]) down++; }
     }
-    if (up !== use.length - 1 && down !== use.length - 1) return 0;
+    if (up !== use.length - 1 && down !== use.length - 1) return mixed(opts, s) ? 2 : 0;
     return plain && !tail ? 2 : 1;
   }
   function answerRandom(str) {
@@ -70,6 +75,7 @@
     var ord = opts.map(function (_, i) { return i; }), nat = naturalOrder(opts);
     if (nat === 1) return ord;
     var r = answerRandom(ORDER_SALT + stem + '|' + opts.join('|'));
+    if (nat === 2) { var st = opts.map(stepOf); if (mixed(opts, st) && !st.every(function (x, i) { return !i || x[1] < st[i - 1][1]; })) ord.sort(function (a, b) { return st[a][1] - st[b][1]; }); }
     if (nat === 2) return r() < 0.5 ? ord : ord.reverse();
     var free = ord.filter(function (i) { return !LAST.test(String(opts[i]).trim()); }), last = ord.filter(function (i) { return free.indexOf(i) < 0; });
     for (var i = free.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = free[i]; free[i] = free[j]; free[j] = t; }
@@ -355,6 +361,7 @@
     return o.nodeName === n.nodeName && (o.nodeName !== 'INPUT' || o.type === n.type);
   }
   function patchNode(o, n) {
+    if (o.__dcOwn) return; /* drawn by another script (a Next Gen case): opening the menu must not wipe it */
     if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
     var oa = o.attributes, na = n.attributes, i;
     for (i = oa.length - 1; i >= 0; i--) if (!n.hasAttribute(oa[i].name)) o.removeAttribute(oa[i].name);

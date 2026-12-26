@@ -3,7 +3,7 @@
 const ICON = (n) => '<svg width="' + n + '" height="' + n + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>';
 
 /* Computers: an icon button after Videos. Phones and tablets: the first row of the open menu. Hidden while a timed exam or a case is running. */
-const HEADER_CSS = '<style>.hdr-nav .hdr-find{display:none}.hdr-find-d{display:inline-flex}.hdr-find-d:hover,.hdr-find:hover{border-color:#C8102E!important}@media (min-width: 1101px){.hdr-nav{gap:11px!important}}'
+const HEADER_CSS = '<style>.hdr-nav .hdr-find{display:none}.hdr-find-d{display:inline-flex}.hdr-find-d:hover,.hdr-find:hover{border-color:#C8102E!important}@media (min-width: 1101px){.hdr-nav{gap:11px!important}}@media (min-width: 1101px) and (max-width: 1150px){.hdr-nav{gap:10px!important}.hdr-nav a.hdr-pill,.hdr-nav .hdr-game-d{padding-left:9px!important;padding-right:9px!important}}'
   + '@media (max-width: 1100px){.hdr-nav .hdr-find{display:flex}.hdr-nav .hdr-find-d{display:none}}'
   + 'body:has([data-busy]) .hdr-nav .hdr-find,body:has([data-busy]) .hdr-nav .hdr-find-d{display:none}</style>';
 const HEADER_ROW = '<button type="button" class="hdr-find" data-find="1" style="align-items: center; gap: 10px; width: 100%; min-height: 48px; margin: 4px 0; padding: 0 14px; border: 1.5px solid #8A94A3; border-radius: 10px; background: #FFFFFF; color: #0F1B2D; font: inherit; font-size: 16px; font-weight: 600; text-align: left; cursor: pointer; box-sizing: border-box">' + ICON(20) + 'Find a topic in any course</button>\n';

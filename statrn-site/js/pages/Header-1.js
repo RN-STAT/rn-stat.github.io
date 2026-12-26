@@ -26,7 +26,7 @@ DC.define('Header', class Component extends DCLogic {
     try {
       if (!window.__statrnFind) {
         window.__statrnFind = 1;
-        const SRC = '/js/topic-search.js?v=fd9153c3d2';
+        const SRC = '/js/topic-search.js?v=45646d7a9d';
         const need = (ok, no) => {
           if (window.STATRN_FIND) { if (ok) ok(); return; }
           let s = document.getElementById('srn-find-js');
@@ -38,7 +38,7 @@ DC.define('Header', class Component extends DCLogic {
         document.addEventListener('pointerover', (e) => { if (at(e)) need(); });
         document.addEventListener('click', (e) => {
           const b = at(e); if (!b) return;
-          if (window.STATRN_FIND || document.getElementById('crs-find-i')) { const i = document.getElementById('crs-find-i'); if (window.STATRN_FIND) window.STATRN_FIND.open(b); else i.focus(); return; }
+          if (window.STATRN_FIND || document.getElementById('crs-find-i')) { const i = document.getElementById('crs-find-i'); if (window.STATRN_FIND) window.STATRN_FIND.open(b); else i.focus({ preventScroll: true }); return; }
           /* phones open the keyboard only for a box that gets the focus in the tap itself: hold the typing until the search is here */
           const old = document.getElementById('srn-find-hold'); if (old) { old.focus(); return; }
           const h = document.createElement('input'); h.id = 'srn-find-hold'; h.setAttribute('aria-label', 'Find a topic');
