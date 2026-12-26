@@ -5,7 +5,7 @@ Branch: `claude/eager-bell-es4nqr`, in the main chat. The owner deleted the old 
 
 **Live today: the page of commit `8ce5b78` (md5 `3970ca508729c5e577f0be9e3f0dd5f8`), with five scenes. The six-scene round below (3 a.m. window, automatic breathing break, faster opening, repaired rain and fire recordings, new home clips) is built and tested on this branch but is NOT live. Do not deploy, and do not run `statrn-build/tools/zen-deploy.js` with `go`, unless the owner says "deploy".**
 
-The six scenes, in page order: moonrise meadow, sunset shore, northern lights, 3 a.m. window, golden water, fireplace. They are our own original scenes from student life, drawn in code without reference pictures. Seven older scenes were removed; they are only in the git history.
+The six scenes, in page order: moonrise meadow, sunset shore, northern lights, 3 a.m. window, golden water, fireplace. They are our own original scenes from student life, drawn in code without reference pictures.
 
 ## How the page is built
 

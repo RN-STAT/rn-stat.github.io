@@ -48,7 +48,6 @@ In this order, so that neighbours differ in light, place and instrument:
 | golden water | Golden hour, vitals stable | lapping water, water drops (bowl) |
 | fireplace | Warm blankets, no call lights | fire (piano) |
 
-- Seven older scenes were removed. They are in the git history only: do not bring them back.
 - New scenes are added one at a time, as own original scenes from student life, drawn without reference pictures.
 - A first visit opens on a scene that fits the hour (`first.js`). The 3 a.m. window can open only from 10 pm to 5 am. The last scene is saved by name; a saved scene that no longer exists falls back to one that fits the hour. Update every place that states a scene count.
 
