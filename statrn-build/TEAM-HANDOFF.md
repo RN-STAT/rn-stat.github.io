@@ -45,3 +45,5 @@ Add a line under "Team log" in this file on your own branch, push, and tell the 
 `Job N is done on branch team/…. Tell the main chat: "Team job N is ready."`
 
 ## Team log
+
+- **December 25, Ohio time. Job 2, accessibility check:** done on `team/accessibility`, report in `statrn-build/reports/accessibility.md`. Overall FAIL because of the practice exam. Nothing on the site was changed.
