@@ -10,7 +10,7 @@ Nursing students who leave the Zen Room open for hours while they study, often a
 
 ### Look
 
-- Style: our own original scenes from student life (after a shift, a late night at the desk, a break outdoors), drawn in code without reference pictures. Do not open, trace or copy a photo or a painting. Use soft painterly gradients, layered haze and depth, subtle grain, muted natural colour and realistic proportions.
+- Style: our own original scenes from student life (after a shift, a late night at the desk, a break outdoors), drawn in code. Use soft painterly gradients, layered haze and depth, subtle grain, muted natural colour and realistic proportions.
   - "Make more realistic instead of AI looking."
   - "I don't like the AI looking flat scene."
 - What to avoid: "Don't make the Zen room too AI." That means no neon, glow, glow orbs or bokeh, no scanlines, no saturated purple or green gradients, and no flat vector look.
@@ -48,7 +48,7 @@ In this order, so that neighbours differ in light, place and instrument:
 | golden water | Golden hour, vitals stable | lapping water, water drops (bowl) |
 | fireplace | Warm blankets, no call lights | fire (piano) |
 
-- New scenes are added one at a time, as own original scenes from student life, drawn without reference pictures.
+- New scenes are added one at a time, from student life.
 - A first visit opens on a scene that fits the hour (`first.js`). The 3 a.m. window can open only from 10 pm to 5 am. The last scene is saved by name; a saved scene that no longer exists falls back to one that fits the hour. Update every place that states a scene count.
 
 ### Names
