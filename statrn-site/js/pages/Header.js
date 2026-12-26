@@ -26,7 +26,7 @@ DC.define('Header', class Component extends DCLogic {
     try {
       if (!window.__statrnFind) {
         window.__statrnFind = 1;
-        const SRC = '/js/topic-search.js?v=45646d7a9d';
+        const SRC = '/js/topic-search.js?v=0a3b55057e';
         const need = (ok, no) => {
           if (window.STATRN_FIND) { if (ok) ok(); return; }
           let s = document.getElementById('srn-find-js');
@@ -46,7 +46,7 @@ DC.define('Header', class Component extends DCLogic {
           need(() => { window.STATRN_FIND.open(b, h.value); h.remove(); }, () => {
             h.remove(); const p = document.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = MSG;
             p.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:1100;max-width:440px;margin:0 auto;padding:14px 18px;border-radius:12px;background:#0F1B2D;color:#FFFFFF;font:600 16px/1.4 Inter,system-ui,sans-serif';
-            document.body.appendChild(p); setTimeout(() => p.remove(), 7000); if (b.offsetWidth) b.focus();
+            document.body.appendChild(p); setTimeout(() => p.remove(), 7000); /* the row in the phone menu closes with the menu */ const f = b.classList.contains('hdr-find') ? document.querySelector('.hdr-menu') : b; if (f) f.focus();
           });
         });
         document.addEventListener('focusin', (e) => { if (e.target && e.target.id === 'crs-find-i') need(null, () => { const n = document.getElementById('crs-find-n'); if (n) n.textContent = MSG; }); });

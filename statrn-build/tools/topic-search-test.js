@@ -75,6 +75,11 @@ ph/03 pd/13 p/28 m2/10 pd/05 :: tylenol overdose ; acetaminophen overdose
 ph/16 ob/08 ob/10 a2/18 :: pitocin ; oxytocin
 ob/05 ph/16 a2/19 p/13 pd/08 ob/01 a2/22 :: rhogam
 ph/15 m2/06 pd/25 p/05 :: chemo ; chemo side effects
+tool :: flashcards ; flash cards ; practice questions ; practice test ; nclex questions ; practice exam ; quizzes
+ph/06 m2/04 :: tpa ; clot buster ; clot busting drugs ; alteplase ; tpa stroke ; tpa for stroke
+ph/06 :: heparin antidote ; warfarin antidote ; antidote for warfarin ; protamine ; protamine sulfate ; heparin reversal ; blood thinner antidote
+ph/08 m2/01 p/32 pd/28 :: insulin peak ; insulin onset times ; insulin peak time
+ob/04 ph/16 :: preeclampsia magnesium
 tool :: drug calculations ; dosage calculation ; med math ; iv drip rate ; drip rate ; gtt/min ; ml/hr ; gtts/min ; mL per hour ; drop factor ; gtt per minute
 # diabetes
 m2/01 ph/08 p/32 pd/28 a2/18 :: insulin ; types of insulin ; insulin types ; insulin peak times ; patient teaching for insulin ; nclex tips for insulin ; difference between insulin types
@@ -471,6 +476,9 @@ const ORDER = [
   ['phosphorus ; phosphate', '', 'p/06', 'ph/14'],
   ['iron ; iron level', '', 'pd/24', 'p/27 p/34'],
   ['calcium channel blocker ; calcium channel blockers ; ccb', '', 'ph/04', 'p/06 m1/01 p/41'],
+  ['heparin antidote ; warfarin antidote ; antidote for warfarin ; heparin reversal', 'ph/06', 'ph/06 p/12', ''],
+  ['tpa ; clot buster', 'ph/06', 'ph/06 m2/04', ''],
+  ['tpa stroke ; tpa for stroke', 'm2/04', 'm2/04 ph/06', ''],
   ['infection control ; infection prevention ; preventing infection', 'f/03', '', ''],
   ['foods high in calcium ; foods rich in calcium', 'f/10', 'f/10', 'p/06 m1/01 p/41 p/31 ph/14']
 ];
@@ -492,10 +500,10 @@ function open(site, course) {
   const at = '\n  function setText(', own = path.join(site, 'js', 'topic-search.js'), src = fs.readFileSync(fs.existsSync(own) ? own : path.join(site, 'js', 'ngn-links.js'), 'utf8'); /* before 26 December 2026 the search was in ngn-links.js */
   if (src.split(at).length !== 2) throw new Error('topic search test: cannot find the search code in ' + site);
   const box = { location: { pathname: '/' + course + '/' }, document: {}, window: {} }; vm.createContext(box);
-  vm.runInContext(src.replace(at, '\n  globalThis.T = { ready: ready, search: search, key: key, math: typeof MATH === "undefined" ? /^$^/ : MATH }; return;' + at), box);
+  vm.runInContext(src.replace(at, '\n  globalThis.T = { ready: ready, search: search, key: key, tool: typeof toolFor === "function" ? toolFor : function (q) { return typeof MATH !== "undefined" && MATH.test(key(q)); } }; return;' + at), box);
   const T = box.T; T.ready(JSON.parse(fs.readFileSync(path.join(site, 'js', 'topic-index.json'), 'utf8')));
-  /* same order as the page: the math tool, when it is offered, is the first result */
-  return (q) => (T.math.test(T.key(q)) ? ['tool'] : []).concat(T.search(q).list.map((r) => r.c.url.slice(1, -1)));
+  /* same order as the page: the study tool, when one is offered, is the first result */
+  return (q) => (T.tool(q) ? ['tool'] : []).concat(T.search(q).list.map((r) => r.c.url.slice(1, -1)));
 }
 function check(site) {
   const fail = {}, broken = [];

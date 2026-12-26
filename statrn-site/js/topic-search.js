@@ -12,6 +12,7 @@
     '.crs-r{display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:44px;box-sizing:border-box;color:#0F1B2D;text-decoration:none;line-height:1.4;overflow-wrap:anywhere}.crs-r:hover{background:#F7F8FA}.crs-r:focus-visible{outline:3px solid #C8102E;outline-offset:-3px}' +
     '.crs-r-c{font-size:13px;font-weight:600;color:#5B6676}.crs-r-t{font-size:16px;font-weight:600}.crs-r-w{font-size:14px;color:#3A4657}' +
     '.crs-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid #C5CCD6;border-radius:10px;background:#fff;color:#0F1B2D;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;box-sizing:border-box}.crs-b:hover{border-color:#C8102E}.crs-b:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
+    '.crs-find .crs-find-r .crs-none>p{color:#0F1B2D!important}' + /* the home page colours its first line red */
     '.crs-none{padding:16px;border:1px solid #E1E5EB;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:12px}.crs-none p{margin:0;font-size:16px;line-height:1.5;color:#0F1B2D;overflow-wrap:anywhere}.crs-none-r{display:flex;flex-wrap:wrap;gap:8px}' +
     '.crs-unit-s{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;cursor:pointer;list-style:none;border-radius:8px}.crs-unit-s::-webkit-details-marker{display:none}' +
     '.crs-unit-s::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid #B3192E;border-bottom:2px solid #B3192E;transform:rotate(-45deg);transition:transform .15s}.crs-unit[open]>.crs-unit-s::before{transform:rotate(45deg)}' +
@@ -47,6 +48,7 @@
   var findQ = '', findAll = false, topics = null, loading = false, failed = false, vocab = Object.create(null), sayT = null, backTo = 0;
   /* short form or everyday name -> the words the notes use */
   var SHORT = {
+    tpa: 'alteplase|thrombolytic', tenecteplase: 'thrombolytic|alteplase', 'clot buster': 'thrombolytic|alteplase', 'clot busting': 'thrombolytic|alteplase',
     lab: 'lab value|laboratory', pt: 'physical therapy|prothrombin', donning: 'putting on|ppe', doffing: 'taking off|ppe', 'vital sign': 'vital', 'drug calculation': 'medication safety|dosage', 'dosage calculation': 'medication safety|dosage', 'dose calculation': 'medication safety|dosage', 'medication calculation': 'medication safety|dosage',
     htn: 'hypertension', 'high bp': 'hypertension', bp: 'blood pressure', dka: 'diabetic ketoacidosis', hhs: 'hyperosmolar', dm: 'diabetes', t1dm: 'type 1 diabetes|type 1', t2dm: 'type 2 diabetes|type 2',
     k: 'potassium', na: 'sodium', ca: 'calcium', mg: 'magnesium', phos: 'phosphate|phosphorus', 'low potassium': 'hypokalemia', 'high potassium': 'hyperkalemia', 'low sodium': 'hyponatremia', 'high sodium': 'hypernatremia',
@@ -63,7 +65,7 @@
     abx: 'antibiotic', nsaid: 'nonsteroidal', ppi: 'proton pump inhibitor', ssri: 'selective serotonin', maoi: 'mao inhibitor', ccb: 'calcium channel blocker', 'blood thinner': 'anticoagulant', 'water pill': 'diuretic', lasix: 'furosemide|loop diuretic', coumadin: 'warfarin', tylenol: 'acetaminophen', narcan: 'naloxone', zofran: 'ondansetron|antiemetic', ntg: 'nitroglycerin|nitrate', pca: 'patient controlled analgesia', ppe: 'personal protective equipment', iv: 'iv fluid|intravenous', cpr: 'compression|cardiac arrest', dnr: 'advance directive|end of life', hipaa: 'confidentiality|privacy', preop: 'before surgery', postop: 'after surgery|postoperative', dosage: 'medication safety|dose', 'med math': 'dose|dosage', calculation: 'dose|dosage|med math', 'bed sore': 'pressure injury', bedsore: 'pressure injury', 'pressure ulcer': 'pressure injury', 'low blood sugar': 'hypoglycemia', 'high blood sugar': 'hyperglycemia', 'kidney failure': 'kidney injury|kidney disease|renal failure', 'kidney stone': 'renal calculi|calculi', renal: 'kidney', kidney: 'renal', cardiac: 'heart', heart: 'cardiac', liver: 'hepatic', drug: 'medication', med: 'medication|drug', pregnant: 'pregnancy', baby: 'newborn|infant', 'miscarriage': 'abortion|pregnancy loss', 'high blood pressure': 'hypertension', 'ear infection': 'otitis media', 'pink eye': 'conjunctivitis', suicide: 'suicidal|self harm'
   };
   var CWORD = ['fund basics', 'anatomy physiology ap ap1', 'anatomy physiology ap ap2', 'patho', 'pharm drug medication', 'medsurg med surg ms1', 'medsurg med surg ms2', 'psych psychiatric mh', 'ob maternity pregnancy', 'peds pediatric child kid', 'icu cc'];
-  var SKIP = /^(the|of|and|in|a|an|for|with|to|vs|versus|what|is|are|how|do|does|i|about|on|or|note|notes|nursing|chapter|ch|topic|patient|client|my|me|you|it|if|when|why|which|can|should|from|by|at)$/;
+  var SKIP = /^(the|of|and|in|a|an|for|with|to|vs|versus|what|is|are|how|do|does|i|about|on|or|note|notes|nursing|chapter|ch|topic|patient|client|my|me|you|it|if|when|why|which|can|should|from|by|at|flashcard)$/;
   /* words that say what a student wants to know, not the topic. They only break ties when another word is there */
   var ASK = /^(sign|symptom|manifestation|side|adverse|effect|intervention|teach|teaching|education|cause|priority|pt|nurse|treat|treatment|management|manage|care|complication|risk|factor|definition|assessment|monitor|monitoring|toxicity|overdose)$/;
   /* words that narrow a search but never name the topic: "normal potassium level" is about potassium. They are set aside when another word is there and
@@ -84,6 +86,14 @@
     [/\b(low |high |reduced |restricted |full |clear |mechanical )*(fiber|fibre|residue|fat|protein|salt|cholesterol|calorie|carb|carbohydrate|sugar|liquid|soft|bland|regular|special|advance|advancing)( controlled| restricted| free| rich)? (diet|food)\b|^(high |low |dietary )fib(er|re)$/, [['fundamentals/chapter-10', 1]], 'diet'],
     [/\b(sodium|potassium|phosphorus|phosphate|calcium|diabetic|cardiac|healthy|renal|kidney)( controlled| restricted| rich)? (diet|food)\b/, [['fundamentals/chapter-10', 1]]],
     [/^(drug|medication) toxicity$|^adverse (drug )?(reaction|effect|event)$/, [['pharmacology/chapter-01', 3]]],
+    [/^(clot buster|clot busting|tpa|alteplase|tenecteplase)( (drug|med|medication))?$/, [['pharmacology/chapter-06', 4], ['med-surg-2/chapter-04', 1]]],
+    [/\b(tpa|alteplase|tenecteplase|thrombolytic|clot buster|clot busting)\b.*\bstroke\b|\bstroke\b.*\b(tpa|alteplase|tenecteplase|thrombolytic|clot buster|clot busting)\b/, [['med-surg-2/chapter-04', 1], ['pharmacology/chapter-06', 4]]],
+    [/\bheparin (antidote|reversal)\b|\b(antidote|reversal|reverse|reversing) (for |of |to )?heparin\b|^protamine( sulfate)?$/, [['pharmacology/chapter-06', 0], ['pathophysiology/chapter-12', 0]]],
+    [/\b(warfarin|coumadin) (antidote|reversal)\b|\b(antidote|reversal|reverse|reversing) (for |of |to )?(warfarin|coumadin)\b/, [['pharmacology/chapter-06', 1], ['pathophysiology/chapter-12', 0]]],
+    [/\b(anticoagulant|blood thinner) (antidote|reversal)\b|\b(antidote|reversal|reverse|reversing) (for |of |to )?(anticoagulant|blood thinner)\b/, [['pathophysiology/chapter-12', 0], ['pharmacology/chapter-06', 0]]],
+    [/^(partially |partly |fully )?(un)?compensated( (vs|versus|or|and))?( (partially |partly |fully )?(un)?compensated)?$/, [['med-surg-1/chapter-02', 2]]],
+    [/\b(skeletal|cardiac|smooth)\b.*\b(skeletal|cardiac|smooth)\b.*\bmuscle\b/, [['anatomy-physiology-1/chapter-10', 0]]],
+    [/^epidural (side effect|adverse effect|complication|risk)$|^(side effect|adverse effect|complication|risk) of (an )?epidural$/, [['ob-maternal-newborn/chapter-08', 0]]],
     [/^priority setting$|^setting priority$/, [['fundamentals/chapter-01', 0]]],
     [/^(basic |hospital |nursing )?infection (control|prevention|precaution)( (nursing|measure|practice|precaution|basic|and prevention|and control|and safety|and isolation))?$|^prevent(ing|ion of)? (an )?infection$/, [['fundamentals/chapter-03', 0]]],
     [/^critical care$/, [['critical-care/chapter-01', 0]]],
@@ -96,6 +106,14 @@
   var DRUG = '(?:channel|sparing|iodide|sulfate|sulphate|gluconate|chloride|carbonate|bicarbonate|citrate|binder|polystyrene|nitroprusside|supplement|dextran|sucrose|lowering|antagonist)';
   var MATH = /\b(calculation|calculate|calc|math|drip rate|drop factor|flow rate|gtt|ml hr|ml per (?:hour|hr)|drop per min(?:ute)?)\b/;
 
+  /* searches for a study tool instead of a topic: [words, tab on the Study tools page, name, what it is, 1 = no chapters under it] */
+  var TOOLS = [
+    [MATH, 'math', 'Dosage & med math', 'Practice problems, worked out step by step'],
+    [/\bflash ?card\b/, 'weak', 'Flashcards due and missed questions', 'Every chapter also has its own flashcards'],
+    [/^(?:nclex |nursing |free |timed |mock )*(?:practice (?:question|quiz|quizze|exam|test|nclex)|quiz|quizze|question|exam|exam question|test question|quiz question|mock (?:exam|test)|nclex(?: (?:style|question|practice|exam|test|prep|review))*)$/, 'exam', 'Timed practice exam', 'Mixed questions. Every chapter also has its own quiz', 1]
+  ];
+  function toolFor(q) { var k = key(q); return TOOLS.filter(function (t) { return t[0].test(k); })[0]; }
+
   function stem(w) {
     if (w.length < 4) return w;
     if (/ies$/.test(w) && w.length > 4) return w.slice(0, -3) + 'y';
@@ -106,7 +124,7 @@
   function plain(s) {
     s = String(s).toLowerCase(); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return s.replace(/['’™®]/g, '').replace(/a&p/g, 'ap').replace(/\bi ?(?:&|\/|and) ?o\b/g, 'intake output').replace(/\bi ?: ?e\b/g, 'ventilator').replace(/[^a-z0-9]+/g, ' ')
-      .replace(/\b(pre|post|non|anti|hypo|hyper|intra|peri) (?=[a-z]{4})/g, '$1').replace(/[ao]e(?=[a-z]{2})/g, 'e').trim();
+      .replace(/\b(pre|post|non|anti|hypo|hyper|intra|peri) (?=[a-z]{4})/g, '$1').replace(/\b(peak|onset|duration) times?\b/g, '$1').replace(/\bflash cards?\b/g, 'flashcard').replace(/[ao]e(?=[a-z]{2})/g, 'e').trim();
   }
   function key(s) { return plain(s).split(' ').map(stem).join(' '); }
   var SH = Object.create(null); Object.keys(SHORT).forEach(function (k) { SH[key(k)] = [k].concat(SHORT[k].split('|')).map(key); });
@@ -261,10 +279,10 @@
     a.appendChild(el('span', 'crs-r-w', sec ? 'Topic: ' + (r.what && !same ? r.what + ' (in “' + sec.name + '”)' : sec.name) : r.course ? 'Part of this course' : 'Topic: the whole chapter'));
     li.appendChild(a); return li;
   }
-  function mathRow() {
+  function toolRow(t) {
     var li = el('li'), a = el('a', 'crs-r'); a.href = '/study-tools/';
-    a.appendChild(el('span', 'crs-r-c', 'Study tools')); a.appendChild(el('span', 'crs-r-t', 'Dosage & med math')); a.appendChild(el('span', 'crs-r-w', 'Practice problems, worked out step by step'));
-    a.addEventListener('click', function () { try { localStorage.setItem('statrn-tools-tab', 'math'); } catch (e) {} });
+    a.appendChild(el('span', 'crs-r-c', 'Study tools')); a.appendChild(el('span', 'crs-r-t', t[2])); a.appendChild(el('span', 'crs-r-w', t[3]));
+    a.addEventListener('click', function () { try { localStorage.setItem('statrn-tools-tab', t[1]); } catch (e) {} });
     li.appendChild(a); return li;
   }
   /* Back from a result brings the search back. It is kept with this page's place in the browser history only */
@@ -286,34 +304,39 @@
     if (!full) {
       var n = titlesOnly(q.toLowerCase()) || titlesOnly(key(q));
       say((n ? n + (n === 1 ? ' chapter title matches.' : ' chapter titles match.') : loading && !failed ? 'Looking through the topics…' : 'No chapter title here matches. Try a shorter word.') + (failed ? ' Topic search did not load, so only chapter titles were checked.' : ''));
+      if (failed) put(out, again());
       return;
     }
     titlesOnly(''); Array.prototype.forEach.call(units, function (d) { d.style.display = 'none'; });
-    var r = search(q), list = r.list, max = findAll ? list.length : r.part ? 4 : 8, math = MATH.test(key(q));
-    if (!list.length && !math) {
+    var tool = toolFor(q), r = tool && tool[4] ? { list: [], fixed: [] } : search(q), list = r.list, max = findAll ? list.length : r.part ? 4 : 8;
+    if (!list.length && !tool) {
       var no = el('div', 'crs-none'); no.appendChild(el('p', null, 'We could not find “' + q + '” in the chapters. It may go by another name in the notes. Try one main word, such as the body part, the drug or the condition.'));
       var row = el('div', 'crs-none-r'), b = el('button', 'crs-b', here ? 'Show all chapters here' : 'Clear the search'); b.type = 'button'; b.addEventListener('click', clear);
       var g = el('a', 'crs-b', 'See all courses'), h = el('a', 'crs-b', 'Practice questions'), f = el('a', 'crs-b', 'Tell us what is missing'); g.href = '/study-guides/'; h.href = '/study-tools/'; f.href = '/about/#feedback';
       row.appendChild(b); row.appendChild(g); row.appendChild(h); row.appendChild(f); no.appendChild(row); put(out, no);
       say('No chapters found for ' + q + '. Some ideas are below.'); return;
     }
-    var ul = el('ul', 'crs-res'); ul.setAttribute('aria-label', 'Search results'); if (math) ul.appendChild(mathRow());
+    var ul = el('ul', 'crs-res'); ul.setAttribute('aria-label', 'Search results'); if (tool) ul.appendChild(toolRow(tool));
     list.slice(0, max).forEach(function (x) { ul.appendChild(result(x)); }); put(out, ul);
     if (list.length > max) {
       var more = el('button', 'crs-b', 'Show all ' + list.length + ' chapters'); more.type = 'button';
-      more.addEventListener('click', function () { findAll = true; applyFind(); var a = document.querySelectorAll('.crs-r')[max + (math ? 1 : 0)]; if (a) a.focus(); }); put(out, more);
+      more.addEventListener('click', function () { findAll = true; applyFind(); var a = document.querySelectorAll('.crs-r')[max + (tool ? 1 : 0)]; if (a) a.focus(); }); put(out, more);
     }
     if (backTo) { var y = backTo; backTo = 0; window.scrollTo(0, y); }
     if (!list.length) { say('One study tool matches.'); return; }
-    say((r.fixed.length ? 'Showing results for ' + r.fixed.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' or ') + '. ' : '') + (r.part ? 'No chapter has all of those words. Try one main word. These come close: ' : '') +
-      list.length + (list.length === 1 ? ' chapter' : ' chapters') + (r.part ? '.' : list.length === 1 ? ' matches.' : ' match, from all courses.') + (list.length > max ? ' The best ' + max + ' are first.' : ''));
+    say((r.fixed.length ? 'Showing results for ' + r.fixed.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' or ') + '. ' : '') + (r.part ? 'Closest matches: ' : '') +
+      list.length + (list.length === 1 ? ' chapter' : ' chapters') + (r.part ? '. For more, type one main word.' : list.length === 1 ? ' matches.' : ' match, from all courses.') + (list.length > max ? ' The best ' + max + ' are first.' : ''));
+  }
+  function again() {
+    var b = el('button', 'crs-b', 'Try again'); b.type = 'button';
+    b.addEventListener('click', function () { failed = false; load(); applyFind(); var i = document.getElementById('crs-find-i'); if (i) i.focus(); });
+    return b;
   }
   /* the list of topics could not be fetched (no signal, or something blocked it) */
   function noIndex(out) {
-    var no = el('div', 'crs-none'), row = el('div', 'crs-none-r'), b = el('button', 'crs-b', 'Try again'), g = el('a', 'crs-b', 'See all courses');
+    var no = el('div', 'crs-none'), row = el('div', 'crs-none-r'), g = el('a', 'crs-b', 'See all courses');
     no.appendChild(el('p', null, 'Topic search did not load. Check your connection and try again, or open a course and look through its chapters.'));
-    b.type = 'button'; b.addEventListener('click', function () { failed = false; load(); applyFind(); var i = document.getElementById('crs-find-i'); if (i) i.focus(); });
-    g.href = '/#courses'; row.appendChild(b); row.appendChild(g); no.appendChild(row); put(out, no); say('Topic search did not load. You can try again below.');
+    g.href = '/#courses'; row.appendChild(again()); row.appendChild(g); no.appendChild(row); put(out, no); say('Topic search did not load. You can try again below.');
   }
   function clear() { var i = document.getElementById('crs-find-i'); findQ = ''; findAll = false; dropFind(); if (i) { i.value = ''; i.focus(); } applyFind(); units(); }
   /* one box on a page: on a course page above its chapters, on the home page the one in the page itself, anywhere else the panel below */
@@ -379,6 +402,15 @@
   var panel = null, opener = null, under = [];
   function mine() { try { return !!(history.state && history.state.crsPanel); } catch (e) { return false; } }
   function fit() { var v = window.visualViewport; if (panel && v) { panel.style.height = v.height + 'px'; panel.style.top = v.offsetTop + 'px'; } } /* above the on-screen keyboard */
+  /* on the whole page, because a click on plain text takes the focus out of the panel: Escape closes it, Tab goes round inside it */
+  function keys(e) {
+    if (!panel || e.isComposing) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key !== 'Tab') return;
+    var l = Array.prototype.filter.call(panel.querySelectorAll('input,button,a[href]'), function (n) { return n.offsetWidth; }), a = document.activeElement, end = e.shiftKey ? 0 : l.length - 1;
+    if (panel.contains(a) && a !== l[end]) return;
+    e.preventDefault(); l[e.shiftKey ? l.length - 1 : 0].focus();
+  }
   function show(typed) {
     if (panel) return;
     panel = el('div', 'crs-p'); panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-modal', 'true'); panel.setAttribute('aria-label', 'Find a topic');
@@ -386,7 +418,7 @@
     x.type = 'button'; x.setAttribute('aria-label', 'Close search'); x.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';
     x.addEventListener('click', close); parts(w); card.appendChild(w); card.appendChild(x); panel.appendChild(card);
     panel.addEventListener('mousedown', function (e) { if (e.target === panel) { e.preventDefault(); close(); } });
-    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
+    document.addEventListener('keydown', keys, true);
     under = Array.prototype.filter.call(document.body.children, function (n) { return !n.inert && !/^(SCRIPT|STYLE|TEMPLATE)$/.test(n.tagName); });
     document.body.appendChild(panel);
     var h = document.documentElement, gap = window.innerWidth - h.clientWidth; h.style.overflow = 'hidden'; if (gap > 0) h.style.paddingRight = gap + 'px';
@@ -397,7 +429,7 @@
   }
   function hide() {
     if (!panel) return;
-    under.forEach(function (n) { n.inert = false; }); panel.parentNode.removeChild(panel); panel = null;
+    under.forEach(function (n) { n.inert = false; }); panel.parentNode.removeChild(panel); panel = null; document.removeEventListener('keydown', keys, true);
     var h = document.documentElement; h.style.overflow = ''; h.style.paddingRight = '';
     if (window.visualViewport) { visualViewport.removeEventListener('resize', fit); visualViewport.removeEventListener('scroll', fit); }
     /* the button that opened it. After Back that is not known, and on a phone it sits in the menu, which has closed */
