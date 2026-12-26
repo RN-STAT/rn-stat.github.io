@@ -5,20 +5,32 @@ This repo is public. Never put names, emails, keys, passwords, order details, pa
 
 ## The goal
 Students first. Be a top, trusted place nursing students go for study help, with almost everything free.
-Right now the Zen Room comes first: our own small lakeside town, following a nursing student through one day.
+**The Zen Room is the only priority right now, in both chats.** The idea is in `statrn-build/zen-src/OUR-TOWN.md`: one lake, one whole day.
 
 ## The split
 | Main chat (do not touch) | Team chat (yours, in this order) |
 |---|---|
-| Daisy hill | 1. Bus ride home at sunrise |
-| Matching sound to movement | 2. Accessibility check, report only |
-| Terrace by the sea | 3. Peds vital signs by age, draft only |
-| Little house on the water | |
-| Search on the home page and in the menu | |
+| Daisy hill (morning), finished as a draft | A. Finish the bus ride home (sunrise) |
+| Matching sound to movement | B. Evening on the daisy hill |
+| The lake between the stars (night) | |
 | Joining everything, testing and going live | |
 
+**Changed on December 25, 8:05 PM Ohio time.** Zen Room only. If you started the peds vital signs draft, push what you have to `team/peds-vitals` and pause it. The accessibility report also waits.
+
+## Job A: finish the bus ride home
+Continue on `team/bus-ride`. Repaint the folded jacket. The lake outside is our lake: the same soft hills as `drafts/daisy_hill.js`, with the small rowing boat as a dot far away. One check by `art-director`, one round of fixes, then stop. The full brief is under Job 1 below.
+
+## Job B: evening on the daisy hill
+**Why:** the student's day needs light between morning and the stars.
+
+Branch `team/evening-hill`. Start from `statrn-build/zen-src/drafts/daisy_hill.js` on the latest `claude/eager-bell-es4nqr`. Make `statrn-build/zen-src/drafts/evening_hill.js`: exactly the same place, hills, lake, boat, dock, path and birches, about half an hour after sunset. Do not edit `daisy_hill.js`.
+- Light: a last band of warm apricot low behind the hills, dusty rose, then deepening blue above. Flowers cooler and quieter, white daisies still faintly catching the light. The first three or four stars. One tiny warm window on the far shore, with its reflection.
+- Movement: the same wind code, a little calmer. The lake almost still, getting ready to hold the stars.
+- Keep the speed limits, sizes and "must" list from Job 1 below.
+- Show the owner phone and computer pictures first. One check by `art-director`, one round of fixes, then stop.
+
 ## Rules for the team chat
-- Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/bus-ride`, `team/accessibility`, `team/peds-vitals`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
+- Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/bus-ride`, `team/evening-hill`, `team/accessibility`, `team/peds-vitals`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
 - Change only the files your job names. Do not edit `statrn-site/`, `painter.js`, `audio.js`, `assemble.py` or any existing scene. The main chat joins your work in.
 - Do not deploy, post, send messages, spend money, sign up for anything or use paid tools. $0 only.
 - Save usage. One builder and one checker for each job, at most two rounds. If something still fails after that, stop and show the owner. Do not start another round without a yes.
@@ -28,7 +40,7 @@ Right now the Zen Room comes first: our own small lakeside town, following a nur
 - Nothing students can see may mention how the site is made with tools, name a hospital or school, or say that a nurse reviewed it.
 - Talk to the owner in short, plain, warm words. Use Ohio time.
 
-## Job 1: bus ride home at sunrise
+## Job 1: bus ride home at sunrise (full brief for Job A)
 **Why:** many students and aides go home after a night shift. This scene is the start of the day in our town.
 
 **Deliver** `statrn-build/zen-src/drafts/bus_ride_home.js` on `team/bus-ride`, plus two pictures (phone and computer) and a 15-second clip shown in your chat. Do not commit the clip.
@@ -58,14 +70,14 @@ Right now the Zen Room comes first: our own small lakeside town, following a nur
 
 **Checker:** `art-director`.
 
-## Job 2: accessibility check
+## Job 2 (waits): accessibility check
 **Why:** some students use a screen reader or only a keyboard, or get dizzy from movement.
 
 Use the `accessibility-reviewer` role on the live site: topic search on a course page, one course page quiz, the practice exam and the Zen Room, at 390 and 1280 wide. Only look and click. Never submit forms or place orders.
 
 **Deliver** `statrn-build/reports/accessibility.md` on `team/accessibility`: who is blocked, steps, the exact fix, worst first. Fix nothing.
 
-## Job 3: peds vital signs by age
+## Job 3 (waits): peds vital signs by age
 **Why:** students look this up all the time, and the answer is spread over several pages.
 
 Use `content-writer`, then `content-editor` and `clinical-reviewer`.
