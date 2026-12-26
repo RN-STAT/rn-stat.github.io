@@ -57,6 +57,7 @@
     '.pq-adv{border:1px solid #E1E5EB;border-radius:14px;background:#fff}.pq-adv>summary{cursor:pointer;padding:14px 16px;min-height:44px;box-sizing:border-box;font-size:15px;font-weight:700;color:#0F1B2D}.pq-adv>summary small{display:block;margin-top:2px;font-size:14px;font-weight:400;color:#5A6678}',
     '.pq-adv .pq-sec{border:0;border-top:1px solid #E1E5EB;border-radius:0;background:none}',
     '.pq-gobar{position:sticky;bottom:0;z-index:2;margin:0 -4px;padding:10px 4px calc(10px + env(safe-area-inset-bottom,0px));background:#F6F8FB;border-top:1px solid #E1E5EB}.pq-gobar .pq-b{display:block;width:100%}',
+    '.pq{scroll-padding:12px 0 104px}html.statrn-dark .pq-qr{filter:hue-rotate(180deg) invert(1)}', /* a barcode must stay dark on white, or some cameras cannot read it */
     '.pq-joinrow{display:flex;gap:10px;align-items:flex-end}.pq-joinrow .pq-f{flex:1 1 0!important;min-width:0}.pq-joinrow .pq-b{flex:0 0 auto;min-height:48px}',
     '.pq-ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}',
     '.pq-ol details{border:1px solid #E1E5EB;border-radius:12px;background:#fff;padding:10px 14px}',
@@ -433,7 +434,7 @@
     s3.appendChild(c3);
     var note = el('p', 'pq-note'); note.setAttribute('aria-live', 'polite');
     function countNote() {
-      if (!avail) return 'No questions match yet. Pick a course, or try a different topic.';
+      if (!avail) return 'No questions match yet. Pick a course, or change the topic under More options.';
       var n = wanted(avail), msg = n + ' question' + (n === 1 ? '' : 's') + ', picked at random from ' + avail.toLocaleString() + '. New mix every game.';
       if (cfg.play === 'two' && (+cfg.count > NET_MAX || (+cfg.count === 0 && avail > NET_MAX))) msg += ' Two-device games hold up to ' + NET_MAX + '.';
       else if (+cfg.count > avail) msg += ' That is all there is for this setup.';
@@ -494,9 +495,9 @@
     /* The short version first: who, what, how many. Everything else has a sensible default and sits under "More options". */
     var main = el('div', 'pq-sec pq-main');
     [s4, s0, s1, s3].forEach(function (x) { x.className = ''; main.appendChild(x); });
-    var adv = el('details', 'pq-adv'), ads = el('summary', null, 'More options'); adv.open = moreSetup;
+    var adv = el('details', 'pq-adv'), ads = el('summary', null, 'More options'); adv.open = moreSetup || (!avail && !!(cfg.topic || '').trim());
     var tn = TYPES.filter(function (x) { return x[0] === cfg.challenge; })[0];
-    ads.appendChild(el('small', null, [tn ? tn[2] : '', styleName(cfg.style), (cfg.topic || '').trim() ? 'Topic: ' + cfg.topic.trim() : '', cfg.challenge === 'lightning' ? '' : cfg.timer ? cfg.timer + ' s timer' : 'No timer', cfg.lifelines ? 'Lifelines on' : 'Lifelines off'].filter(Boolean).join(' \u00b7 ')));
+    ads.appendChild(el('small', null, [cfg.play === 'two' ? (cfg.mode === 'h2h' ? 'Head to head' : 'Take turns') : '', tn ? tn[2] : '', styleName(cfg.style), (cfg.topic || '').trim() ? 'Topic: ' + cfg.topic.trim() : '', cfg.challenge === 'lightning' ? '' : cfg.timer ? cfg.timer + ' s timer' : 'No timer', cfg.lifelines ? 'Lifelines on' : 'Lifelines off'].filter(Boolean).join(' \u00b7 ')));
     adv.appendChild(ads); adv.addEventListener('toggle', function () { moreSetup = adv.open; });
     var s9 = el('div', 'pq-sec'); if (!endless) s9.appendChild(nr0);
     [cfg.play !== 'solo' ? s8 : null, sT, s2, s5, endless ? null : s9, sL, cfg.challenge !== 'lightning' ? s6 : null].forEach(function (x) { if (x) adv.appendChild(x); });
@@ -1054,7 +1055,7 @@
     var link = location.origin + location.pathname + '#play=' + net.code;
     /* The barcode comes first: a partner scans it with the phone camera. The code and the link are the backups. */
     var qbox = el('div', 'pq-qr'); qbox.setAttribute('role', 'img'); qbox.setAttribute('aria-label', 'QR code that opens this game. Scan it with your partner\u2019s phone camera.');
-    qbox.style.cssText = 'width:min(240px,64vw,34vh);min-width:170px;box-sizing:border-box;margin:0 auto;padding:12px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.12);line-height:0';
+    qbox.style.cssText = 'width:min(240px,64vw,30vh);min-width:170px;box-sizing:border-box;margin:0 auto;padding:12px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.12);line-height:0';
     w.appendChild(qbox);
     var qcap = el('p', 'pq-note', 'Your partner points their phone camera at this.'); qcap.style.textAlign = 'center'; w.appendChild(qcap);
     var or = el('p', null, 'Or type this code'); or.style.textAlign = 'center';  or.style.fontWeight = '600'; w.appendChild(or);
