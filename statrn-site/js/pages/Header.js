@@ -22,7 +22,38 @@ DC.define('Header', class Component extends DCLogic {
         }, true);
       }
     } catch (e) {}
-    this._navClose = (e) => { try { const a = e.target && e.target.closest ? e.target.closest('a') : null; if (a && a.closest('.hdr-nav') && (this.state || {}).menu) this.setState({ menu: false, open: false }); } catch (err) {} };
+    /* "Find a topic": the search (js/topic-search.js) loads on first use, so pages do not wait for it */
+    try {
+      if (!window.__statrnFind) {
+        window.__statrnFind = 1;
+        const SRC = '/js/topic-search.js?v=fd9153c3d2';
+        const need = (ok, no) => {
+          if (window.STATRN_FIND) { if (ok) ok(); return; }
+          let s = document.getElementById('srn-find-js');
+          if (!s) { s = document.createElement('script'); s.id = 'srn-find-js'; s.src = SRC; s.addEventListener('error', () => s.remove()); document.head.appendChild(s); }
+          if (ok) s.addEventListener('load', ok); if (no) s.addEventListener('error', no);
+        };
+        const at = (e) => (e.target && e.target.closest ? e.target.closest('[data-find]') : null);
+        const MSG = 'Topic search did not load. Check your connection and try again.';
+        document.addEventListener('pointerover', (e) => { if (at(e)) need(); });
+        document.addEventListener('click', (e) => {
+          const b = at(e); if (!b) return;
+          if (window.STATRN_FIND || document.getElementById('crs-find-i')) { const i = document.getElementById('crs-find-i'); if (window.STATRN_FIND) window.STATRN_FIND.open(b); else i.focus(); return; }
+          /* phones open the keyboard only for a box that gets the focus in the tap itself: hold the typing until the search is here */
+          const old = document.getElementById('srn-find-hold'); if (old) { old.focus(); return; }
+          const h = document.createElement('input'); h.id = 'srn-find-hold'; h.setAttribute('aria-label', 'Find a topic');
+          h.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px'; document.body.appendChild(h); h.focus();
+          need(() => { window.STATRN_FIND.open(b, h.value); h.remove(); }, () => {
+            h.remove(); const p = document.createElement('p'); p.setAttribute('role', 'alert'); p.textContent = MSG;
+            p.style.cssText = 'position:fixed;left:16px;right:16px;top:16px;z-index:1100;max-width:440px;margin:0 auto;padding:14px 18px;border-radius:12px;background:#0F1B2D;color:#FFFFFF;font:600 16px/1.4 Inter,system-ui,sans-serif';
+            document.body.appendChild(p); setTimeout(() => p.remove(), 7000); if (b.offsetWidth) b.focus();
+          });
+        });
+        document.addEventListener('focusin', (e) => { if (e.target && e.target.id === 'crs-find-i') need(null, () => { const n = document.getElementById('crs-find-n'); if (n) n.textContent = MSG; }); });
+        const hs = window.history.state; if (hs && (hs.crsPanel || hs.crsFind)) need(); /* back from a result: show the search again */
+      }
+    } catch (e) {}
+    this._navClose = (e) => { try { const a = e.target && e.target.closest ? e.target.closest('a, [data-find]') : null; if (a && a.closest('.hdr-nav') && (this.state || {}).menu) this.setState({ menu: false, open: false }); } catch (err) {} };
     try { document.addEventListener('click', this._navClose); } catch (e) {}
     this._cart = () => { try { const c = JSON.parse(window.localStorage.getItem('statrn-cart') || '[]'); this.setState({ cartN: Array.isArray(c) ? c.length : 0 }); } catch (e) {} };
     this._cart();

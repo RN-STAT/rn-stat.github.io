@@ -4,8 +4,8 @@
  *
  *   node statrn-build/tools/topic-index.js [site folder]     (default: ../../statrn-site)
  *
- * It also writes the index's version (first 10 characters of its md5) into js/ngn-links.js.
- * After that, pages need the new ?v= for ngn-links.js: build.js does it (versionAssets).
+ * It also writes the index's version (first 10 characters of its md5) into js/topic-search.js.
+ * After that, pages need the new ?v= for topic-search.js: build.js does it (versionAssets).
  *
  * Shape: { c: [[slug, name], ...], h: [[course, address, label, title, [[section, [headings], [terms]], ...]], ...] }
  * A section's place in the list is its number on the page (0 = first), so /course/chapter-01/#section-4 opens the fourth. */
@@ -79,8 +79,8 @@ function build(site) {
   if (out.h.length < 180) throw new Error('topic index: only ' + out.h.length + ' chapters found');
   const json = JSON.stringify(out), v = crypto.createHash('md5').update(json).digest('hex').slice(0, 10);
   fs.writeFileSync(path.join(site, 'js', 'topic-index.json'), json);
-  const f = path.join(site, 'js', 'ngn-links.js'), js = fs.readFileSync(f, 'utf8'), now = js.replace(/(topic-index\.json\?v=)(__TOPIC_V__|[0-9a-f]{10})/, '$1' + v);
-  if (!now.includes('topic-index.json?v=' + v)) throw new Error('topic index: ngn-links.js has no place for the version');
+  const f = path.join(site, 'js', 'topic-search.js'), js = fs.readFileSync(f, 'utf8'), now = js.replace(/(topic-index\.json\?v=)(__TOPIC_V__|[0-9a-f]{10})/, '$1' + v);
+  if (!now.includes('topic-index.json?v=' + v)) throw new Error('topic index: topic-search.js has no place for the version');
   if (now !== js) fs.writeFileSync(f, now);
   const kb = (n) => (n / 1024).toFixed(1) + ' KB';
   console.log('topic index:', out.h.length, 'chapters,', secs, 'sections,', heads, 'headings,', terms, 'terms,', kb(Buffer.byteLength(json)), 'raw,', kb(zlib.gzipSync(json, { level: 9 }).length), 'gzip,', kb(zlib.brotliCompressSync(json).length), 'brotli, v=' + v);

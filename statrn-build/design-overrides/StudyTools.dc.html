@@ -138,7 +138,7 @@ html.statrn-dark{filter:invert(1) hue-rotate(180deg);background:#0b0b0b}html.sta
 </div>
 </sc-if>
 <sc-if value="{{examRunning}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; background: #0F1B2D; color: #FFFFFF; position: sticky; top: 96px; z-index: 5">
+<div data-busy="exam" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 12px; background: #0F1B2D; color: #FFFFFF; position: sticky; top: 96px; z-index: 5">
 <span style="font-weight: 600">{{exQLabel}}</span>
 <span role="timer" style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700">{{timeLeft}}</span>
 </div>

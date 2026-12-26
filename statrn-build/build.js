@@ -886,9 +886,10 @@ function mainPolish(t) {
   const cta = '<a href="Course.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 8px; background: #C8102E;';
   return must('Main', t, cta, cta.replace('Course.dc.html', '#courses'));
 }
+const TOPIC_FIND = require('./topic-find.js'); /* "Find a topic" in the menu and on the home page */
 const TEMPLATE_FIX = {
-  Main: (t) => must('Main', mainPolish(mainForms(t)), '>STAT.</span></h1>', '>STAT.</span><sup class="srn-tm" style="font-size:.3em;letter-spacing:0">™</sup></h1>'), /* launchTop off: textbook hidden */
-  Header: (t) => must('Header', ((x, k) => { const n = x.split(k).length - 1; if (n < 1) throw new Error('Header: courses wrapper not found'); return x.split(k).join('<a href="Main.dc.html" style="{{homeStyle}}">Home</a>\n<div class="hdr-courses" style="position: relative">'); })(headerGame(ppWave(holidayLogo(t))),
+  Main: (t) => must('Main', TOPIC_FIND.home(mainPolish(mainForms(t))), '>STAT.</span></h1>', '>STAT.</span><sup class="srn-tm" style="font-size:.3em;letter-spacing:0">™</sup></h1>'), /* launchTop off: textbook hidden */
+  Header: (t) => must('Header', ((x, k) => { const n = x.split(k).length - 1; if (n < 1) throw new Error('Header: courses wrapper not found'); return x.split(k).join('<a href="Main.dc.html" style="{{homeStyle}}">Home</a>\n<div class="hdr-courses" style="position: relative">'); })(TOPIC_FIND.header(headerGame(ppWave(holidayLogo(t)))),
     '<a href="Main.dc.html" style="{{homeStyle}}">Home</a>\n<div style="position: relative">'), 'max-width: 90vw; max-height: 440px; overflow-y: auto;', 'max-width: 90vw; max-height: min(520px, calc(100vh - 96px)); overflow-y: auto;'), /* Courses menu: 11 links fit without a scrollbar */ /* launchBar(t) off: textbook launch postponed */
   About: (t) => must('About', aboutForm(t), 'Free for every nursing student, always. Nursing school costs enough already.', 'Every course, note and quiz is free for every nursing student, always. Nursing school costs enough already. The optional printable PDFs in the shop help keep the site running.'),
   StudyTools: (t) => must('StudyTools', must('StudyTools', t, '>All 9 courses, one place</p>', '>Free practice tools, one place</p>'), 'You get about 1 minute per question, like the real thing.', 'You get about 1 minute per question to practice your pacing.'),
@@ -976,7 +977,8 @@ fs.copyFileSync(path.join(HERE, 'static', 'js', 'zen-screen.js'), path.join(OUT,
   if (list.length < 10) throw new Error('NGN case list looks wrong');
   fs.writeFileSync(path.join(OUT, 'js', 'ngn-links.js'), fs.readFileSync(path.join(HERE, 'static', 'js', 'ngn-links.js'), 'utf8').replace('__NGN_LINKS__', JSON.stringify(list)));
 }
-const NGN_LINKS = '<script defer src="/js/ngn-links.js"></script>\n';
+fs.copyFileSync(path.join(HERE, 'static', 'js', 'topic-search.js'), path.join(OUT, 'js', 'topic-search.js')); /* the search; topic-index.js writes the index's version into it */
+const NGN_LINKS = '<script defer src="/js/ngn-links.js"></script>\n', FIND_JS = '<script defer src="/js/topic-search.js"></script>\n';
 /* Chapter pages: "Last updated" line and a "Report an error" form (Netlify Forms, form "error-report").
    The hidden static form lets Netlify detect the form at deploy time. */
 const UPDATED = { '*': 'December 2026' };
@@ -1099,7 +1101,7 @@ function main() {
   const { cat } = writeCatalog();
 
   writePage(page('Main', '', 'STAT-RN | Slides to answers, STAT. Free nursing study notes',
-    'Free nursing study notes for 11 courses, from A&P and pharmacology to med-surg, peds and mental health, with NCLEX-style quizzes, flashcards and Next Gen case studies. No account needed.', { extraBody: NETLIFY_FORMS, extraHead: ZEN_CSS }));
+    'Free nursing study notes for 11 courses, from A&P and pharmacology to med-surg, peds and mental health, with NCLEX-style quizzes, flashcards and Next Gen case studies. No account needed.', { extraBody: NETLIFY_FORMS, extraHead: ZEN_CSS + TOPIC_FIND.HOME_CSS + '\n' }));
   writePage(page('About', 'about/', 'About STAT-RN | Built by a nursing student, for nursing students',
     'Who makes STAT-RN, why it is free, and how to send feedback or report a mistake in the notes.'));
   if (DONATE) writePage(page('Donate', 'donate/', 'Donate | Keep STAT-RN free',
@@ -1139,7 +1141,8 @@ function main() {
       const tbody = '<tbody>' + c.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('') + '</tbody>';
       const cards = '<div class="cmp-c">' + c.rows.map((r) => `<section class="cmp-row"><h3>${esc(r[0])}</h3><div><b>${esc(c.a)}</b>${esc(r[1])}</div><div><b>${esc(c.b)}</b>${esc(r[2])}</div></section>`).join('') + '</div>';
       const L = 'ABCD';
-      const quizBox = (z, id, h) => `<section class="cmp-q" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(z.q)}</p><ol>${answerOrder(z.q, z.opts).map((i) => `<li>${esc(z.opts[i])}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[answerOrder(z.q, z.opts).indexOf(z.ans)]}. ${esc(z.opts[z.ans])}</strong> ${esc(z.why)}</p></details></section>`;
+      const checks = [c.quiz, c.quiz2].concat(c.more || []).filter(Boolean), orders = answerOrder.set(checks.map((z) => [z.q, z.opts, z.ans])); /* right answers spread evenly over the letters */
+      const quizBox = (z, id, h) => `<section class="cmp-q" aria-labelledby="${id}"><h2 id="${id}">${h}</h2><p style="margin:0;font-size:16.5px;font-weight:600">${esc(z.q)}</p><ol>${orders[checks.indexOf(z)].map((i) => `<li>${esc(z.opts[i])}</li>`).join('')}</ol><details><summary>Show the answer</summary><p><strong>${L[orders[checks.indexOf(z)].indexOf(z.ans)]}. ${esc(z.opts[z.ans])}</strong> ${esc(z.why)}</p></details></section>`;
       const quiz = quizBox(c.quiz, 'cmp-qh', 'Quick check') + (c.quiz2 ? quizBox(c.quiz2, 'cmp-qh2', 'Quick check 2') : '') + (c.more || []).map((z, k) => quizBox(z, 'cmp-qh' + (k + 3), 'Quick check ' + (k + 3))).join('');
       /* FAQ (optional): visible questions plus FAQPage structured data. */
       const faqHtml = c.faq && c.faq.length ? `<section class="cmp-faq" aria-labelledby="cmp-faqh" style="display:flex;flex-direction:column;gap:10px"><h2 id="cmp-faqh">Common questions</h2>${c.faq.map((x) => `<details style="border:1px solid #E1E5EB;border-radius:12px;background:#fff;padding:12px 16px"><summary style="font-weight:600;cursor:pointer;font-size:16.5px">${esc(x.q)}</summary><p style="margin:8px 0 0;font-size:16px;line-height:1.6;color:#3A4657">${esc(x.a)}</p></details>`).join('')}</section>` : '';
@@ -1174,7 +1177,7 @@ function main() {
     const slug = COURSE_SLUG[course];
     const vals = writePage(page('Course', slug + '/', `${course} | Free nursing study notes | STAT-RN`,
       `Free ${course} study notes for nursing students: notebook-style chapter notes, slides, downloads, flashcards and NCLEX-style quizzes with rationales.`,
-      { identity: { 'statrn-course': course }, extraBody: NGN_LINKS }));
+      { identity: { 'statrn-course': course }, extraBody: NGN_LINKS + FIND_JS }));
     const design = CHAPTER_DESIGN[course];
     if (!design) continue;
     // chapter list from the chapter design itself
@@ -1775,6 +1778,8 @@ function versionAssets() {
   if (fs.existsSync(pj)) for (const n of fs.readdirSync(pj)) { if (!n.endsWith('.js')) continue; const f = path.join(pj, n), h = fs.readFileSync(f, 'utf8');
     const o = verDl(h).replace(/(["'])(\/pathopharm\/media\/[^"'?#]+\.(?:mp4|jpg))\1/g, (m, q, url) => { const abs = path.join(OUT, url); if (!fs.existsSync(abs)) return m; media++; return q + url + '?v=' + hashOf(abs) + q; });
     if (o !== h) fs.writeFileSync(f, o); }
+  /* The menu's script names the search file, which already names its index: version it before the pages. */
+  for (const n of fs.readdirSync(pj)) { if (!/^Header(-\d)?\.js$/.test(n)) continue; const f = path.join(pj, n); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace("'/js/topic-search.js'", "'/js/topic-search.js?v=" + hashOf(path.join(OUT, 'js', 'topic-search.js')) + "'")); }
   walk(OUT); console.log('versioned', refs, 'script/style refs,', media, 'video/poster refs and', imgs, 'shop image refs in', pages, 'pages');
 }
 

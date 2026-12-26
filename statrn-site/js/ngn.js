@@ -1180,7 +1180,7 @@
     }
     rt.appendChild(btn(run.set ? 'All items' : 'All cases', '', function () { if (run.done.some(Boolean) && !run.done.every(Boolean) && !confirm('Leave this case? Your answers so far won\'t be saved.')) return; home(); scrollTop(); }));
     head.appendChild(rt);
-    app.appendChild(head);
+    head.setAttribute('data-busy', 'case'); app.appendChild(head); /* the topic search button in the menu steps aside */
     if (run.end) { var up = el('p', 'ngn-fresh', 'Time\'s up. On test day you\'d move on. Finish for practice; your score still counts here.'); up.id = 'ngn-upnote'; up.style.margin = '0'; up.setAttribute('role', 'status'); up.hidden = run.end > Date.now(); app.appendChild(up); }
     var who = el('p', 'ngn-who', run.set ? it.who : c.who); who.style.margin = '0'; app.appendChild(who);
     var wrap = el('div', 'ngn-wrap');

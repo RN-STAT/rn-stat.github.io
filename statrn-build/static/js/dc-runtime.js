@@ -76,6 +76,56 @@
     return free.concat(last);
   };
   global.STATRN_ORDER.kind = naturalOrder;
+  /*
+   * A whole short quiz: STATRN_ORDER.set(questions) gives one order for each question, [stem, options, correct index].
+   * It starts from STATRN_ORDER and moves the right answer only where the quiz needs it, so that the letters are used evenly
+   * (10 questions: each letter 2 or 3 times), the same letter never comes 3 times in a row, and there is no A B C D or A B A B run.
+   * Scales, number lists and "None of these" keep their place. Select-all questions are left alone. The result depends only on
+   * the questions, so it is the same on every visit.
+   */
+  var SET_CACHE = {};
+  function setCost(at) {
+    var c = 0, n = [0, 0, 0, 0], one = at.filter(function (x) { return x > -1; }), lo = Math.floor(one.length / 4), hi = Math.ceil(one.length / 4), i, d;
+    one.forEach(function (x) { n[x] = (n[x] || 0) + 1; });
+    n.forEach(function (x) { c += Math.max(0, x - hi, lo - x) * 4; });
+    for (i = 2; i < at.length; i++) if (at[i] > -1 && at[i] === at[i - 1] && at[i] === at[i - 2]) c += 5;
+    for (i = 3; i < at.length; i++) {
+      if (Math.min(at[i], at[i - 1], at[i - 2], at[i - 3]) < 0) continue;
+      d = at[i] - at[i - 1];
+      if (at[i] === at[i - 2] && at[i - 1] === at[i - 3]) c += 1;
+      if ((d === 1 || d === -1) && at[i - 1] - at[i - 2] === d && at[i - 2] - at[i - 3] === d) c += 1;
+    }
+    return c;
+  }
+  global.STATRN_ORDER.set = function (qs) {
+    var id = qs.map(function (q) { return q[0]; }).join('|');
+    if (SET_CACHE[id]) return SET_CACHE[id];
+    var ords = qs.map(function (q) { return global.STATRN_ORDER(q[0], q[1]); });
+    var at = qs.map(function (q, i) { return Array.isArray(q[2]) ? -1 : ords[i].indexOf(q[2]); });
+    var can = qs.map(function (q, i) { /* the places the right answer may take */
+      if (at[i] < 0) return [];
+      var nat = naturalOrder(q[1]), n = q[1].length;
+      if (nat === 1 || (!nat && LAST.test(String(q[1][q[2]]).trim()))) return [];
+      if (nat === 2) return [at[i], n - 1 - at[i]];
+      return q[1].map(function (_, k) { return k; }).filter(function (k) { return k < 4 && !LAST.test(String(q[1][ords[i][k]]).trim()); });
+    });
+    var best = at.slice(), cost = setCost(at), r = answerRandom(ORDER_SALT + id);
+    for (var t = 0; cost && t < 40; t++) {
+      var now = at.slice(), c = setCost(now);
+      for (var s = 0; c && s < 150; s++) {
+        var i = Math.floor(r() * qs.length), k = can[i][Math.floor(r() * can[i].length)], old = now[i];
+        if (k === undefined || k === old) continue;
+        now[i] = k; var c2 = setCost(now);
+        if (c2 <= c) c = c2; else now[i] = old;
+      }
+      if (c < cost) { cost = c; best = now; }
+    }
+    return (SET_CACHE[id] = ords.map(function (o, i) {
+      if (best[i] === at[i]) return o;
+      if (naturalOrder(qs[i][1]) === 2) return o.slice().reverse();
+      o = o.slice(); var x = o[best[i]]; o[best[i]] = o[at[i]]; o[at[i]] = x; return o;
+    }));
+  };
 
   /* ---------------------------------------------------------------- page routes */
   var CFG = global.DC_PAGE || {};
@@ -321,11 +371,12 @@
     for (var i = 0; i < kids.length; i++) {
       var n = kids[i];
       var o = n.__dcKey && old[n.__dcKey];
+      while (ref && ref.__dcKeep) ref = ref.nextSibling; /* added by another script (the topic search): stays where it is */
       if (o && same(o, n)) { delete old[n.__dcKey]; patchNode(o, n); n = o; }
       if (n === ref) ref = ref.nextSibling;
       else parent.insertBefore(n, ref);
     }
-    while (ref) { var nx = ref.nextSibling; parent.removeChild(ref); ref = nx; }
+    while (ref) { var nx = ref.nextSibling; if (!ref.__dcKeep) parent.removeChild(ref); ref = nx; }
   }
   function finishNew(root) {
     // properties the markup can't carry (muted video, controlled values)

@@ -271,9 +271,10 @@ DC.define('FundChapter', class Component extends DCLogic {
     let right = 0;
     const qs = note ? note.questions : []; try { window.__statrnPartner = { course: course, curNum: cur.num }; } catch (e) {}
     const sel = st.sel || {};
+    const orders = window.STATRN_ORDER.set(qs); // the right answers spread evenly over the letters of this quiz
     const questions = qs.map((q, qi) => {
       const [prompt, opts, correct, rationale] = q;
-      const ord = window.STATRN_ORDER(prompt, opts); // display order; answers keep each choice's own index
+      const ord = orders[qi]; // display order; answers keep each choice's own index
       const multi = Array.isArray(correct);
       const pick = answers[qi];
       const answered = pick !== undefined;

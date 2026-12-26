@@ -301,9 +301,10 @@ class Component extends DCLogic {
     const optBase = 'width: 100%; min-height: 44px; padding: 10px 14px; border-radius: 8px; font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; color: #0F1B2D; ';
     let right = 0;
     const set = BANK[course] || [];
+    const orders = window.STATRN_ORDER.set(set); // the right answers spread evenly over the letters of this quiz
     const questions = set.map((q, qi) => {
       const [prompt, opts, correct, rationale] = q;
-      const ord = window.STATRN_ORDER(prompt, opts); // display order; answers keep each choice's own index
+      const ord = orders[qi]; // display order; answers keep each choice's own index
       const pick = answers[qi];
       const answered = pick !== undefined;
       if (answered && pick === correct) right += 1;

@@ -1,4 +1,4 @@
-/* Checks "Find a chapter" (js/ngn-links.js + js/topic-index.json) against real student searches.
+/* Checks "Find a chapter" (js/topic-search.js + js/topic-index.json) against real student searches.
  *
  *   node statrn-build/tools/topic-search-test.js [--all] [site folder]...     (default: ../../statrn-site)
  *
@@ -6,6 +6,7 @@
  * Acceptable chapters were chosen by reading the notes (the chapter teaches the topic, or answers the question), never
  * from what the search returned. Change them only when the notes change.
  * Give two or more site folders to compare versions: a phrase that passed in an earlier folder and fails in the last one is "worse".
+ * ORDER holds the searches where it matters which chapter comes first; they count as phrases ("order: ...").
  * Exit code 1: under 95% pass, something got worse, or a guard failed.  --all prints every phrase that fails in any folder. */
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm'), { spawn } = require('child_process');
@@ -450,7 +451,29 @@ f/12 cc/11 pd/17 :: palliative care
 ob/10 :: postpartum complications
 mh/02 :: suicide risk
 f/05 mh/02 f/07 :: client rights
+# added 26 December 2026: minerals and lab words, drug names that contain one, infection control
+f/03 :: infection prevention ; preventing infection ; infection control measures ; infection prevention and control
+f/10 :: calcium rich foods ; foods rich in calcium ; diet high in calcium
+p/06 m1/01 f/09 :: calcium ; ca ; low calcium ; high calcium ; serum calcium ; sodium ; magnesium ; phosphorus ; mag
+p/06 ph/14 a1/06 a2/25 :: phosphate
+pd/24 p/13 a2/19 :: iron levels ; low iron
+m2/01 p/32 pd/28 a2/18 cc/05 :: glucose ; high glucose ; serum glucose
+ph/04 p/16 :: calcium channel blocker ; calcium channel blockers ; calcium channel ; ccb ; ccbs
+ph/04 :: potassium sparing diuretics ; potassium sparing
+ob/04 ph/16 ph/14 :: mag sulfate
 `;
+/* the order matters: [searches, chapter that must be the first result ('' = any), chapters that must come before..., ...these]. A chapter of the page's own course may be first */
+const ORDER = [
+  ['calcium ; ca ; calcium level ; calcium levels ; low calcium ; high calcium', '', 'p/06 m1/01 p/41 p/31', 'ph/04 p/16'],
+  ['potassium ; k ; potassium level', '', 'p/06 m1/01', 'ph/04'],
+  ['magnesium ; mg ; magnesium level', '', 'p/06 m1/01', 'ph/16 ph/14'],
+  ['sodium ; na ; sodium level', '', 'm1/01 p/06', 'ph/14'],
+  ['phosphorus ; phosphate', '', 'p/06', 'ph/14'],
+  ['iron ; iron level', '', 'pd/24', 'p/27 p/34'],
+  ['calcium channel blocker ; calcium channel blockers ; ccb', '', 'ph/04', 'p/06 m1/01 p/41'],
+  ['infection control ; infection prevention ; preventing infection', 'f/03', '', ''],
+  ['foods high in calcium ; foods rich in calcium', 'f/10', 'f/10', 'p/06 m1/01 p/41 p/31 ph/14']
+];
 /* searched for by students, but the notes have no section on it: shown as "not in the notes", never counted as a pass */
 const NOT_IN_NOTES = ['levels of prevention', 'hourly rounding', 'nclex', 'ngn', 'pizza', 'side effects', 'care', 'signs', 'nurse', 'assessment', 'teaching', 'nursing care', 'nursing interventions'];
 /* must not break, and must not bring the wrong kind of answer */
@@ -462,9 +485,11 @@ const full = (a) => a === 'tool' ? a : SHORT[a.split('/')[0]] + '/' + (/^\d/.tes
 const list = [];
 CASES.split('\n').forEach((l) => { if (!l || l[0] === '#') return; const [ok, qs] = l.split(' :: '); qs.split(' ; ').forEach((q) => list.push([q, ok.split(' ').map(full)])); });
 
+ORDER.forEach(([qs, top, before, after]) => qs.split(' ; ').forEach((q) => list.push(['order: ' + q, (before + ' ' + top).split(' ').filter(Boolean).map(full), 1])));
+
 /* runs the real search code of a site folder, without a browser */
 function open(site, course) {
-  const at = '\n  function setText(', src = fs.readFileSync(path.join(site, 'js', 'ngn-links.js'), 'utf8');
+  const at = '\n  function setText(', own = path.join(site, 'js', 'topic-search.js'), src = fs.readFileSync(fs.existsSync(own) ? own : path.join(site, 'js', 'ngn-links.js'), 'utf8'); /* before 26 December 2026 the search was in ngn-links.js */
   if (src.split(at).length !== 2) throw new Error('topic search test: cannot find the search code in ' + site);
   const box = { location: { pathname: '/' + course + '/' }, document: {}, window: {} }; vm.createContext(box);
   vm.runInContext(src.replace(at, '\n  globalThis.T = { ready: ready, search: search, key: key, math: typeof MATH === "undefined" ? /^$^/ : MATH }; return;' + at), box);
@@ -476,9 +501,14 @@ function check(site) {
   const fail = {}, broken = [];
   PAGES.forEach((page) => {
     const find = open(site, page);
-    list.forEach(([q, ok]) => { const got = find(q).slice(0, 3); if (!got.some((g) => ok.includes(g))) { (fail[q] = fail[q] || []).push([page, got]); }
+    list.forEach(([q, ok, order]) => { if (order) return; const got = find(q).slice(0, 3); if (!got.some((g) => ok.includes(g))) { (fail[q] = fail[q] || []).push([page, got]); }
       NEVER.forEach(([re, ch]) => { if (re.test(q) && got.includes(full(ch))) broken.push(page + ': "' + q + '" shows ' + full(ch)); }); });
     JUNK.concat(NOT_IN_NOTES).forEach((q) => { try { if (!Array.isArray(find(q))) throw new Error('no list'); } catch (e) { broken.push(page + ': "' + q.slice(0, 40) + '" ' + e.message); } });
+    ORDER.forEach(([qs, top, before, after]) => qs.split(' ; ').forEach((q) => {
+      const got = find(q), at = (c) => { const i = got.indexOf(full(c)); return i < 0 ? 999 : i; }, L = (s) => s.split(' ').filter(Boolean);
+      const bad = (top && got[0] !== full(top)) || L(before).some((b) => at(b) === 999) || L(before).some((b) => L(after).some((a) => at(a) < at(b)));
+      if (bad) (fail['order: ' + q] = fail['order: ' + q] || []).push([page, got.slice(0, 6)]);
+    }));
   });
   return { fail, broken };
 }
