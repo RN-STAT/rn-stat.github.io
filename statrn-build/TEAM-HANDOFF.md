@@ -5,32 +5,12 @@ This repo is public. Never put names, emails, keys, passwords, order details, pa
 
 ## The goal
 Students first. Be a top, trusted place nursing students go for study help, with almost everything free.
-**The Zen Room is the only priority right now, in both chats.** The idea is in `statrn-build/zen-src/OUR-TOWN.md`: one lake, one whole day.
 
-## The split
-| Main chat (do not touch) | Team chat (yours, in this order) |
-|---|---|
-| Daisy hill (morning), finished as a draft | A. Finish the bus ride home (sunrise) |
-| Matching sound to movement | B. Evening on the daisy hill |
-| The lake between the stars (night) | |
-| Joining everything, testing and going live | |
-
-**Changed on December 25, 8:05 PM Ohio time.** Zen Room only. If you started the peds vital signs draft, push what you have to `team/peds-vitals` and pause it. The accessibility report also waits.
-
-## Job A: finish the bus ride home
-Continue on `team/bus-ride`. Repaint the folded jacket. The lake outside is our lake: the same soft hills as `drafts/daisy_hill.js`, with the small rowing boat as a dot far away. One check by `art-director`, one round of fixes, then stop. The full brief is under Job 1 below.
-
-## Job B: evening on the daisy hill
-**Why:** the student's day needs light between morning and the stars.
-
-Branch `team/evening-hill`. Start from `statrn-build/zen-src/drafts/daisy_hill.js` on the latest `claude/eager-bell-es4nqr`. Make `statrn-build/zen-src/drafts/evening_hill.js`: exactly the same place, hills, lake, boat, dock, path and birches, about half an hour after sunset. Do not edit `daisy_hill.js`.
-- Light: a last band of warm apricot low behind the hills, dusty rose, then deepening blue above. Flowers cooler and quieter, white daisies still faintly catching the light. The first three or four stars. One tiny warm window on the far shore, with its reflection.
-- Movement: the same wind code, a little calmer. The lake almost still, getting ready to hold the stars.
-- Keep the speed limits, sizes and "must" list from Job 1 below.
-- Show the owner phone and computer pictures first. One check by `art-director`, one round of fixes, then stop.
+## Stopped: all new Zen Room work
+**December 25, 8:45 PM Ohio time.** The owner stopped all new Zen Room work. Only the six scenes on the live site stay. Do not make, finish or suggest new scenes. Stop the bus ride and the evening hill. Start nothing else until the owner names the next job.
 
 ## Rules for the team chat
-- Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/bus-ride`, `team/evening-hill`, `team/accessibility`, `team/peds-vitals`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
+- Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/accessibility`, `team/peds-vitals`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
 - Change only the files your job names. Do not edit `statrn-site/`, `painter.js`, `audio.js`, `assemble.py` or any existing scene. The main chat joins your work in.
 - Do not deploy, post, send messages, spend money, sign up for anything or use paid tools. $0 only.
 - Save usage. One builder and one checker for each job, at most two rounds. If something still fails after that, stop and show the owner. Do not start another round without a yes.
@@ -39,36 +19,6 @@ Branch `team/evening-hill`. Start from `statrn-build/zen-src/drafts/daisy_hill.j
 - The role files in `.claude/agents/` say how each checker works. Use the ones your job names.
 - Nothing students can see may mention how the site is made with tools, name a hospital or school, or say that a nurse reviewed it.
 - Talk to the owner in short, plain, warm words. Use Ohio time.
-
-## Job 1: bus ride home at sunrise (full brief for Job A)
-**Why:** many students and aides go home after a night shift. This scene is the start of the day in our town.
-
-**Deliver** `statrn-build/zen-src/drafts/bus_ride_home.js` on `team/bus-ride`, plus two pictures (phone and computer) and a 15-second clip shown in your chat. Do not commit the clip.
-
-**Read first:** `statrn-build/zen-src/HANDOFF.md` ("How the page is built"), `scenes/three_am_window.js` (window, glass and indoor light), and `drafts/daisy_hill.js` (hills, lake, clouds and wind in our painted style). A scene is one object with `name`, `label`, `snd` and `draw(t, dt)`.
-
-**The picture**
-- You are in a window seat after a night shift. The bus is quiet and dim. The sun is just coming up.
-- The window fills most of the view. Inside: a plain window frame, a bit of the seat, and a bag strap or a folded jacket. Nothing else.
-- Outside, from far to near: soft sunrise sky, slow clouds, low hills, the lake with a thin mist, scattered roofs, birches, then grass and a few posts near the road.
-- Colors: peach, soft gold and dusty blue outside, deep blue-gray inside. Warm light slides slowly over the frame and the seat.
-
-**The movement:** near things pass faster than far things. The bus sways a little and unevenly. The light changes as trees pass. The view must keep going without an obvious repeat. Slow enough to rest your eyes on.
-
-**The sound:** a low, soft road hum. There is no recording of it, so describe the sound you want (pitch, softness, how it follows the movement) in a note at the top of the file. The main chat adds it to the sound code.
-
-**Caption idea:** "Shift's over, window seat"
-
-**It must**
-- look painted by hand: broken color, soft uneven edges, no repeated shapes, nothing on a steady beat
-- be our own layout. Do not follow any picture, film, game or real place.
-- have no neon, glow, orbs, purple, lens effects, flat clip-art look, words, faces or logos
-- work at 390x844, 667x375, 768x1024, 1024x768, 1280x720 and 1920x1080
-- draw in about 17 ms or less on a phone-sized view, with the slowest 5% under 28 ms
-- stay still at speed 0, move gently at speed 0.25 (reduced motion), and not jump after a 5-minute pause
-- keep everything inside the scene object, because it runs in a worker
-
-**Checker:** `art-director`.
 
 ## Job 2 (waits): accessibility check
 **Why:** some students use a screen reader or only a keyboard, or get dizzy from movement.
