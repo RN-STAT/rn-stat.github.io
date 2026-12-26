@@ -6,11 +6,11 @@ This repo is public. Never put names, emails, keys, passwords, order details, pa
 ## The goal
 Students first. Be a top, trusted place nursing students go for study help, with almost everything free.
 
-## Stopped: all new Zen Room work
-**December 25, 8:45 PM Ohio time.** The owner stopped all new Zen Room work. Only the six scenes on the live site stay. Do not make, finish or suggest new scenes. Stop the bus ride and the evening hill. Start nothing else until the owner names the next job.
+## Zen Room: one chat only
+**December 25, 9:00 PM Ohio time.** The owner is starting fresh on the Zen Room in its own chat, called "Zen Room", on branch `team/zen-fresh`. Drafts only, no deploy. No other chat works on Zen scenes. The six scenes on the live site stay as they are.
 
 ## Rules for the team chat
-- Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/accessibility`, `team/peds-vitals`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
+- Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/accessibility`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
 - Change only the files your job names. Do not edit `statrn-site/`, `painter.js`, `audio.js`, `assemble.py` or any existing scene. The main chat joins your work in.
 - Do not deploy, post, send messages, spend money, sign up for anything or use paid tools. $0 only.
 - Save usage. One builder and one checker for each job, at most two rounds. If something still fails after that, stop and show the owner. Do not start another round without a yes.
@@ -27,7 +27,7 @@ Use the `accessibility-reviewer` role on the live site: topic search on a course
 
 **Deliver** `statrn-build/reports/accessibility.md` on `team/accessibility`: who is blocked, steps, the exact fix, worst first. Fix nothing.
 
-## Job 3 (waits): peds vital signs by age
+## Job 3 (the main chat is doing this now, do not start it): peds vital signs by age
 **Why:** students look this up all the time, and the answer is spread over several pages.
 
 Use `content-writer`, then `content-editor` and `clinical-reviewer`.
