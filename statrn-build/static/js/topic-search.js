@@ -340,7 +340,7 @@
     no.appendChild(el('p', null, 'Topic search did not load. Check your connection and try again, or open a course and look through its chapters.'));
     g.href = '/#courses'; row.appendChild(again()); row.appendChild(g); no.appendChild(row); put(out, no); say('Topic search did not load. You can try again below.');
   }
-  function clear() { var i = document.getElementById('crs-find-i'); findQ = ''; findAll = false; dropFind(); if (i) { i.value = ''; i.focus(); } applyFind(); units(); }
+  function clear() { var i = document.getElementById('crs-find-i'); findQ = ''; findAll = false; dropFind(); if (i) { i.defaultValue = ''; i.value = ''; i.focus(); } applyFind(); units(); }
   /* one box on a page: on a course page above its chapters, on the home page the one in the page itself, anywhere else the panel below */
   function parts(w) {
     var lb = el('label', 'crs-find-l', 'Find a topic in any course'); lb.setAttribute('for', 'crs-find-i');
@@ -362,7 +362,7 @@
       /* on a phone, bring the box up so the results are not under the keyboard */
       if (!panel && !opening && touch()) up(calm());
     });
-    w.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) { keepFind(); if (panel) follow(e, a); } });
+    w.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) { keepFind(); start(); if (panel) follow(e, a); } });
     i.addEventListener('input', function () { kept = false; findQ = i.value; findAll = false; backTo = 0; dropFind(); load(); applyFind(); if (!findQ.trim()) units(); });
     /* Down arrow or Enter goes to the results, the arrows move through them, Escape comes back to the box (in the panel it closes) */
     w.addEventListener('keydown', function (e) {
@@ -379,8 +379,12 @@
   /* put the page's own box just under the menu if the menu covers it, it is off the screen, or (on a phone) the keyboard would hide the results.
    * The phone menu pushes the page down while it is open, so wait until it has closed. */
   var opening = false, moved = 0, kept = false;
-  /* going Back can bring the page back whole, but the browser empties the box: put the word back with its results */
-  window.addEventListener('pageshow', function (e) { if (!e.persisted) return; setTimeout(function () { var i = document.getElementById('crs-find-i'); if (!i || i.value === findQ) return; if (i.value) { findQ = i.value; applyFind(); } else { i.value = findQ; kept = true; } }, 0); });
+  /* Going Back can bring the page back whole, but Safari then resets the box to its starting value, a moment after "pageshow".
+   * So on the way out the word becomes that starting value, and after coming back the box is checked a few times. */
+  function start() { var i = document.getElementById('crs-find-i'); if (i) i.defaultValue = findQ; }
+  function heal() { var i = document.getElementById('crs-find-i'); if (!i || i.value === findQ) return; if (i.value) { findQ = i.value; applyFind(); } else { i.value = findQ; kept = true; } }
+  window.addEventListener('pagehide', start);
+  window.addEventListener('pageshow', function () { if (findQ) kept = true; [0, 50, 200, 600, 1500].forEach(function (ms) { setTimeout(heal, ms); }); });
   ['touchstart', 'wheel'].forEach(function (n) { window.addEventListener(n, function () { moved++; }, { passive: true }); });
   /* the menu closing, the keyboard or a late picture can still move the page: look again a few times, unless the student moves it */
   function settle() { var was = moved; up(); [80, 200, 400, 700].forEach(function (ms) { setTimeout(function () { var i = document.getElementById('crs-find-i'); if (moved === was && i && document.activeElement === i) up(); }, ms); }); }
