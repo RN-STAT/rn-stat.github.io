@@ -15,3 +15,5 @@ Our own idea for the Zen Room. It replaces the earlier plan of many separate pla
 **The day:** bus ride home past the lake (sunrise), daisy hill (morning), evening on the hill (after sunset), the lake between the stars (night). The fireplace, 3 a.m. window and northern lights stay for the night too.
 
 **Order:** daisy hill and the bus ride, the star lake first look, the evening hill, the owner's yes, then join them with slow light changes.
+
+**Mood notes for the night lake (Dec 25):** the owner likes a pale, soft light low on the horizon that deepens to near black overhead; water so still it is a second sky; one warm color against all the blue; great empty space. Take the feeling only. No lone round tree in the middle, no centered mirror layout, no copied moon placement.
