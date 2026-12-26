@@ -17,3 +17,5 @@ Our own idea for the Zen Room. It replaces the earlier plan of many separate pla
 **Order:** daisy hill and the bus ride, the star lake first look, the evening hill, the owner's yes, then join them with slow light changes.
 
 **Mood notes for the night lake (Dec 25):** the owner likes a pale, soft light low on the horizon that deepens to near black overhead; water so still it is a second sky; one warm color against all the blue; great empty space. Take the feeling only. No lone round tree in the middle, no centered mirror layout, no copied moon placement.
+
+**Mood notes for the misty early lake (Dec 25), an idea for when the scenes are joined:** the far water fades into the sky with no line between them; a few white birds cross low over the water, unevenly, now and then, and are heard as they pass. Feeling only. No figure on a slope, no diagonal grass hill, no sea cliff: that picture is someone else's and its close copy was taken down.
