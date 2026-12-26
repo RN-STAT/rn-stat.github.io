@@ -9,7 +9,7 @@
     '.crs-find input{width:100%;min-height:48px;padding:0 14px;border:1.5px solid #8A94A3;border-radius:10px;background:#fff;color:#0F1B2D;font:inherit;font-size:16px;box-sizing:border-box}.crs-find input:focus-visible{outline:3px solid #1F5FA8;outline-offset:2px}' +
     '.crs-find-n{margin:0;min-height:0;font-size:14px;color:#3A4657}' +
     '.crs-find-r{display:flex;flex-direction:column;gap:12px}.crs-res{margin:4px 0 0;padding:0;list-style:none;border:1px solid #E1E5EB;border-radius:10px;background:#fff;overflow:hidden}.crs-res li+li{border-top:1px solid #EEF1F5}' +
-    '.crs-r{display:flex;flex-direction:column;gap:2px;padding:12px 16px;min-height:44px;box-sizing:border-box;color:#0F1B2D;text-decoration:none;line-height:1.4;overflow-wrap:anywhere}.crs-r:hover{background:#F7F8FA}.crs-r:focus-visible{outline:3px solid #C8102E;outline-offset:-3px}' +
+    '.crs-r{display:flex;flex-direction:column;gap:2px;padding:9px 16px;min-height:44px;box-sizing:border-box;color:#0F1B2D;text-decoration:none;line-height:1.35;overflow-wrap:anywhere}.crs-r:hover{background:#F7F8FA}.crs-r:focus-visible{outline:3px solid #C8102E;outline-offset:-3px}' +
     '.crs-r-c{font-size:13px;font-weight:600;color:#5B6676}.crs-r-t{font-size:16px;font-weight:600}.crs-r-w{font-size:14px;color:#3A4657}' +
     '.crs-b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1.5px solid #C5CCD6;border-radius:10px;background:#fff;color:#0F1B2D;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;box-sizing:border-box}.crs-b:hover{border-color:#C8102E}.crs-b:focus-visible{outline:3px solid #C8102E;outline-offset:2px}' +
     '.crs-find .crs-find-r .crs-none>p{color:#0F1B2D!important}' + /* the home page colours its first line red */
@@ -276,7 +276,7 @@
     a.href = r.c.url + (r.k > 0 || (sec && r.v < 400) ? '#section-' + (r.k + 1) : '');
     a.appendChild(el('span', 'crs-r-c', r.c.course + ' · ' + r.c.num)); a.appendChild(el('span', 'crs-r-t', r.c.title));
     var same = sec && r.what && key(sec.name).indexOf(key(r.what)) > -1;
-    a.appendChild(el('span', 'crs-r-w', sec ? 'Topic: ' + (r.what && !same ? r.what + ' (in “' + sec.name + '”)' : sec.name) : r.course ? 'Part of this course' : 'Topic: the whole chapter'));
+    if (sec || r.course) a.appendChild(el('span', 'crs-r-w', sec ? 'Topic: ' + (r.what && !same ? r.what + ' (in “' + sec.name + '”)' : sec.name) : 'Part of this course'));
     li.appendChild(a); return li;
   }
   function toolRow(t) {
@@ -308,7 +308,7 @@
       return;
     }
     titlesOnly(''); Array.prototype.forEach.call(units, function (d) { d.style.display = 'none'; });
-    var tool = toolFor(q), r = tool && tool[4] ? { list: [], fixed: [] } : search(q), list = r.list, max = findAll ? list.length : r.part ? 4 : 8;
+    var tool = toolFor(q), r = tool && tool[4] ? { list: [], fixed: [] } : search(q), list = r.list, max = findAll || list.length === 5 ? list.length : 4; /* four fit a phone screen; the rest are one tap away */
     if (!list.length && !tool) {
       var no = el('div', 'crs-none'); no.appendChild(el('p', null, 'We could not find “' + q + '” in the chapters. It may go by another name in the notes. Try one main word, such as the body part, the drug or the condition.'));
       var row = el('div', 'crs-none-r'), b = el('button', 'crs-b', here ? 'Show all chapters here' : 'Clear the search'); b.type = 'button'; b.addEventListener('click', clear);
@@ -318,10 +318,12 @@
     }
     var ul = el('ul', 'crs-res'); ul.setAttribute('aria-label', 'Search results'); if (tool) ul.appendChild(toolRow(tool));
     list.slice(0, max).forEach(function (x) { ul.appendChild(result(x)); }); put(out, ul);
+    var ends = el('div', 'crs-none-r'), cl = el('button', 'crs-b', 'Clear'); cl.type = 'button'; cl.setAttribute('aria-label', 'Clear the search'); cl.addEventListener('click', clear);
     if (list.length > max) {
       var more = el('button', 'crs-b', 'Show all ' + list.length + ' chapters'); more.type = 'button';
-      more.addEventListener('click', function () { findAll = true; applyFind(); var a = document.querySelectorAll('.crs-r')[max + (tool ? 1 : 0)]; if (a) a.focus(); }); put(out, more);
+      more.addEventListener('click', function () { findAll = true; applyFind(); var a = document.querySelectorAll('.crs-r')[max + (tool ? 1 : 0)]; if (a) a.focus(); }); ends.appendChild(more);
     }
+    ends.appendChild(cl); put(out, ends);
     if (backTo) { var y = backTo; backTo = 0; window.scrollTo(0, y); }
     if (!list.length) { say('One study tool matches.'); return; }
     say((r.fixed.length ? 'Showing results for ' + r.fixed.filter(function (x, i, a) { return a.indexOf(x) === i; }).join(' or ') + '. ' : '') + (r.part ? 'Closest matches: ' : '') +
@@ -351,16 +353,17 @@
   function wire(w) {
     var i = w.querySelector('#crs-find-i'), old = null; try { old = history.state; } catch (e) {}
     if (!findQ && i.value.trim()) findQ = i.value; /* typed before this file arrived */
-    if (!findQ && old && old.crsFind) { findQ = old.crsFind; findAll = !!old.crsAll; backTo = panel ? 0 : old.crsY || 0; load(); }
+    if (!findQ && old && old.crsFind) { findQ = old.crsFind; findAll = !!old.crsAll; backTo = panel ? 0 : old.crsY || 0; kept = true; load(); }
     if (i.value !== findQ) i.value = findQ;
     if (document.activeElement === i) { load(); if (!panel) settle(); } /* tapped before this file arrived */
     i.addEventListener('focus', function () {
       load();
+      if (kept) { kept = false; if (i.value) i.select(); } /* back from a result: typing starts a new search */
       /* on a phone, bring the box up so the results are not under the keyboard */
       if (!panel && !opening && touch()) up(calm());
     });
     w.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) { keepFind(); if (panel) follow(e, a); } });
-    i.addEventListener('input', function () { findQ = i.value; findAll = false; backTo = 0; dropFind(); load(); applyFind(); if (!findQ.trim()) units(); });
+    i.addEventListener('input', function () { kept = false; findQ = i.value; findAll = false; backTo = 0; dropFind(); load(); applyFind(); if (!findQ.trim()) units(); });
     /* Down arrow or Enter goes to the results, the arrows move through them, Escape comes back to the box (in the panel it closes) */
     w.addEventListener('keydown', function (e) {
       var l = Array.prototype.slice.call(w.querySelectorAll('.crs-r')), at = l.indexOf(document.activeElement);
@@ -375,7 +378,9 @@
   function bar() { var h = document.querySelector('.hdr-nav'); for (; h && h !== document.body; h = h.parentElement) if (/sticky|fixed/.test(getComputedStyle(h).position)) return h.offsetHeight; return 0; }
   /* put the page's own box just under the menu if the menu covers it, it is off the screen, or (on a phone) the keyboard would hide the results.
    * The phone menu pushes the page down while it is open, so wait until it has closed. */
-  var opening = false, moved = 0;
+  var opening = false, moved = 0, kept = false;
+  /* going Back can bring the page back whole, but the browser empties the box: put the word back with its results */
+  window.addEventListener('pageshow', function (e) { if (!e.persisted) return; setTimeout(function () { var i = document.getElementById('crs-find-i'); if (!i || i.value === findQ) return; if (i.value) { findQ = i.value; applyFind(); } else { i.value = findQ; kept = true; } }, 0); });
   ['touchstart', 'wheel'].forEach(function (n) { window.addEventListener(n, function () { moved++; }, { passive: true }); });
   /* the menu closing, the keyboard or a late picture can still move the page: look again a few times, unless the student moves it */
   function settle() { var was = moved; up(); [80, 200, 400, 700].forEach(function (ms) { setTimeout(function () { var i = document.getElementById('crs-find-i'); if (moved === was && i && document.activeElement === i) up(); }, ms); }); }

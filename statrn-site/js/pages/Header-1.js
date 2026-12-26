@@ -26,7 +26,7 @@ DC.define('Header', class Component extends DCLogic {
     try {
       if (!window.__statrnFind) {
         window.__statrnFind = 1;
-        const SRC = '/js/topic-search.js?v=0a3b55057e';
+        const SRC = '/js/topic-search.js?v=224b6615cf';
         const need = (ok, no) => {
           if (window.STATRN_FIND) { if (ok) ok(); return; }
           let s = document.getElementById('srn-find-js');
