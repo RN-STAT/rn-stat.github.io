@@ -46,7 +46,7 @@
   }
 
   function section() {
-    var s = el('section', 'bkp'); s.id = 'progress-backup'; s.setAttribute('aria-labelledby', 'bkp-h');
+    var s = el('section', 'bkp'); s.__dcKeep = 1; /* the page redraws every second in a timed exam: without this the card blinks */ s.id = 'progress-backup'; s.setAttribute('aria-labelledby', 'bkp-h');
     var b = el('div', 'bkp-box');
     var h = el('h2', null, 'Back up your progress'); h.id = 'bkp-h'; b.appendChild(h);
     b.appendChild(el('p', null, 'Your scores, missed questions, flashcard schedule and case results are saved on this device only. Clearing your browser data erases them. Export a backup file, then import it here or on another device.'));
