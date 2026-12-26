@@ -5,17 +5,17 @@ This repo is public. Never put names, emails, keys, passwords, order details, pa
 
 ## The goal
 Students first. Be a top, trusted place nursing students go for study help, with almost everything free.
-Right now the Zen Room comes first: our own small lakeside town, following a nursing student through one day.
+The team chat works on study help. The main chat works on search and the Zen Room.
 
 ## The split
 | Main chat (do not touch) | Team chat (yours, in this order) |
 |---|---|
-| Daisy hill | 1. Bus ride home at sunrise |
-| Matching sound to movement | 2. Accessibility check, report only |
-| Terrace by the sea | 3. Peds vital signs by age, draft only |
-| Little house on the water | |
-| Search on the home page and in the menu | |
+| Zen Room: one lake, day to night | 1. Peds vital signs by age, draft only (Job 3 below) |
+| Matching sound to movement | 2. Accessibility check, report only (Job 2 below) |
+| Search on the home page and in the menu | On hold: bus ride home (Job 1 below) |
 | Joining everything, testing and going live | |
+
+**Changed on December 25, 7:58 PM Ohio time:** the study jobs come first. Do not start Job 1 unless the owner asks. If you already started it, push what you have, then move to Job 3.
 
 ## Rules for the team chat
 - Start from the latest `claude/eager-bell-es4nqr`. Make one branch per job: `team/bus-ride`, `team/accessibility`, `team/peds-vitals`. Push only there. Never push to `claude/eager-bell-es4nqr` or `main`, never force-push, and do not open a pull request.
@@ -28,7 +28,7 @@ Right now the Zen Room comes first: our own small lakeside town, following a nur
 - Nothing students can see may mention how the site is made with tools, name a hospital or school, or say that a nurse reviewed it.
 - Talk to the owner in short, plain, warm words. Use Ohio time.
 
-## Job 1: bus ride home at sunrise
+## Job 1 (on hold): bus ride home at sunrise
 **Why:** many students and aides go home after a night shift. This scene is the start of the day in our town.
 
 **Deliver** `statrn-build/zen-src/drafts/bus_ride_home.js` on `team/bus-ride`, plus two pictures (phone and computer) and a 15-second clip shown in your chat. Do not commit the clip.
@@ -44,8 +44,6 @@ Right now the Zen Room comes first: our own small lakeside town, following a nur
 **The movement:** near things pass faster than far things. The bus sways a little and unevenly. The light changes as trees pass. The view must keep going without an obvious repeat. Slow enough to rest your eyes on.
 
 **The sound:** a low, soft road hum. There is no recording of it, so describe the sound you want (pitch, softness, how it follows the movement) in a note at the top of the file. The main chat adds it to the sound code.
-
-**Our own story:** read `statrn-build/zen-src/OUR-TOWN.md`. In this scene, the rowing boat is a small dot on the lake, one lit window goes by in the distance, and a heron lifts off the water once in a long while.
 
 **Caption idea:** "Shift's over, window seat"
 

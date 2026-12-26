@@ -1,25 +1,15 @@
-# Our little lakeside town
+# The lake between the stars
 
-Our own story for the Zen Room. Every new scene follows it. Quiet, big sky, empty space, few objects.
+Our own idea for the Zen Room. It replaces the earlier plan of many separate places.
 
-**The story:** one small town by the water, and one tired student's day. You are never told to study here. The town just keeps you company.
+**One place, one whole day.** The Zen Room is one lake. In the morning you sit on the daisy hill above it. As the day passes, the light changes slowly. After dark you are at the end of the small dock, the water goes perfectly still, and the lake holds the whole sky. Stars above you and below you. You float in the middle.
 
-## The day
-| Time | Place | What it says without words |
-|---|---|---|
-| Sunrise | Bus ride home | You made it through the night |
-| Morning | Daisy hill | Breathe out |
-| Midday | Terrace by the sea | Sit down for a minute |
-| Evening | Little house on the water | Someone left the light on for you |
-| Night | Fireplace, 3 a.m. window, northern lights | You're not the only one awake |
+**What makes it special**
+1. **It follows the student's own clock.** Open it at sunrise and it is sunrise. Open it after a night shift and the birds are waking up.
+2. **The lake breathes with you.** In the breathing break, each slow breath out sends one soft ring across the water, and the stars shimmer and settle.
+3. **Sound and movement are one.** The breeze you see is the breeze you hear. The ripple you see is the lap you hear.
+4. **One light left on.** A tiny warm window across the lake. Somebody else is up too.
 
-## Four ideas that are ours
-1. **The traveling boat.** The same small rowing boat is somewhere in each new place: tied up, drifting, or a dot far away. Nobody points it out.
-2. **The light left on.** One warm window in town is always lit after dark. Seen small from far away, it belongs to the little house on the water.
-3. **Rare quiet moments.** Now and then, minutes apart and never on a timer you could guess, one small thing happens: a heron lands, a fish makes one ring, a lamp comes on across the lake, a petal crosses the picture. One at a time, slow, easy to miss. Never a surprise sound.
-4. **The town breathes.** Wind, water and light share one weather, so a breeze that moves the grass also touches the lake, and you hear the same breeze.
+**Rules:** quiet, vast, few objects, painted by us from scratch. No neon, glow, purple nebula or science fiction. No picture, film, game or real place is followed. With reduced motion on, everything nearly stands still.
 
-## Rules
-- These are small. If an idea makes a picture busy, leave it out.
-- With reduced motion on, rare moments fade in softly or do not happen.
-- Everything is drawn by us, from scratch. No picture, film, game or real place is followed.
+**Order:** daisy hill (morning), star lake first look (night), the owner's yes, then the light in between.
