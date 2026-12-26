@@ -50,9 +50,9 @@ More sources opened, with the supporting line:
 - Children's Health Queensland, observations skill sheet (search extract only): "Carry out your observations from least invasive to most invasive"; count breathing for a full 60 seconds. https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0039/179688/observations-in-infants-and-children.pdf
 
 ## After the check
-**Fixed:** the growth pattern line, temperature order, missing citations, late skin signs, the newborn limit on the CPR line, and references 3, 4, 5, 8, 10, 11 and 12. References 14, 15 and 17 were added after the check and read only as search extracts.
+**Fixed:** the growth pattern line, temperature order, missing citations, late skin signs, the newborn limit on the CPR line, and references 3, 4, 5, 8, 10, 11 and 12. References 14, 15 and 17 were added after the check. Their pages were opened afterward for the lines the draft uses.
 
-**Owner's call: infant heart rate (1 to 12 months).** The draft uses 100–190 awake [PALS-based]. The site says 100–160, and no opened source prints that. Cleveland Clinic: 100–150 (3 to 6 months), 90–130 (6 to 12 months).
+**Settled: infant heart rate (1 to 12 months).** The owner left the choice to the team. Kept because it has a source. The draft uses 100–190 awake [PALS-based]. The site says 100–160, and no opened source prints that. Cleveland Clinic: 100–150 (3 to 6 months), 90–130 (6 to 12 months).
 
 **Live pages that differ from the draft (for the main chat; nothing changed there)**
 | Page | Live | Draft |

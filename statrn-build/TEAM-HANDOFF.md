@@ -84,4 +84,4 @@ Add a line under "Team log" in this file on your own branch, push, and tell the 
 
 ## Team log
 
-- **December 26, Ohio time. Job 3, peds vital signs:** draft and sources on `team/peds-vitals`. One check done, its findings fixed, no second check. Waiting for the owner: infant heart rate, then a read-through. Not on the site.
+- **December 26, Ohio time. Job 3, peds vital signs:** draft and sources on `team/peds-vitals`. One check done, its findings fixed, no second check. Infant heart rate settled (100–190 awake). Waiting for the owner to read it. Not on the site.

@@ -76,7 +76,7 @@ Sources: [3, 12, 13, 17].
 - **Early signs of shock:** call for urgent help, stay with the child, and support airway and breathing. Don't wait for the pressure to drop.
 - **Heart rate under 60 with poor perfusion:** open the airway and give breaths with oxygen. If it stays under 60 with poor perfusion, **start CPR** [12]. This is for infants and children. Resuscitation at birth has its own steps.
 - **Fever of 38°C (100.4°F) or higher under 3 months:** report it right away [6].
-- **A sick child whose fast breathing turns slow:** the child may be tiring, not improving [17]. Check the child and call for help.
+- **A sick child whose fast breathing turns slow:** slow breathing is a late, serious sign [17], so the child may be getting worse, not better. Check the child and call for help.
 
 ## Test traps
 - **"The blood pressure is normal, so the child is stable."** Pressure falls last.
