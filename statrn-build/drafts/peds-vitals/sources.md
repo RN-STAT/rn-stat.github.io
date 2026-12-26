@@ -1,6 +1,6 @@
-# Peds vital signs: working notes (paused, draft not written yet)
+# Peds vital signs: working notes
 
-Nothing here is ready for students. The site search and most source collecting are done; the draft, questions and both checks are not started.
+The draft is written (`draft.md`) and had one combined AI content and clinical check on December 26, 2026. It failed at first; the items listed below were fixed after it. No second check has been run. Not on the site.
 
 ## Numbers the site uses now
 | Item | Where | What it says |
@@ -49,5 +49,20 @@ More sources opened, with the supporting line:
 - Patient.info, dehydration in children (search extract only): "Older child: 1 ml/kg/hour during adolescence". https://patient.info/doctor/paediatrics/dehydration-in-children
 - Children's Health Queensland, observations skill sheet (search extract only): "Carry out your observations from least invasive to most invasive"; count breathing for a full 60 seconds. https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0039/179688/observations-in-infants-and-children.pdf
 
-## Still needed
-The owner's answers on the 6 conflicts. APA 7 references. Then `draft.md`, 6 questions, the content edit and the clinical review.
+## After the check
+**Fixed:** the growth pattern line, temperature order, missing citations, late skin signs, the newborn limit on the CPR line, and references 3, 4, 5, 8, 10, 11 and 12. References 14, 15 and 17 were added after the check and read only as search extracts.
+
+**Owner's call: infant heart rate (1 to 12 months).** The draft uses 100–190 awake [PALS-based]. The site says 100–160, and no opened source prints that. Cleveland Clinic: 100–150 (3 to 6 months), 90–130 (6 to 12 months).
+
+**Live pages that differ from the draft (for the main chat; nothing changed there)**
+| Page | Live | Draft |
+|---|---|---|
+| Peds 7 | CCHD pass: 95% or higher in the hand or foot | AAP 2025 and CDC: both. Not in the draft |
+| Peds 4 | Heart rate: infant 100–160, toddler 90–150, preschool 80–140, school-age 70–120 | 100–190, 98–140, 80–120, 75–118 |
+| Peds 4 | Temperature, then blood pressure | Blood pressure, then rectal temperature |
+| Peds 4 | Apical pulse under 2 years | Under 12 months |
+| Peds 4 | Fever: under 2–3 months | Under 3 months |
+| Peds 20 | Adolescent urine 0.5–1 | At least 0.5 |
+| Peds 26 | Children about 1; low is under 0.5 | 1–2; report under 1 |
+
+**Not covered yet:** ages 16 to 18, pain, temperature route by age, how to check capillary refill, high blood pressure.

@@ -9,7 +9,7 @@
 4. **Ranges differ between references.** Use the ones from your course on exams and the ones from your facility in clinical.
 
 ## Vital signs by age
-Awake and at rest.
+Awake and at rest. Adapted from [1] and [2].
 
 | Age | Heart rate (per minute) | Breaths (per minute) | Systolic BP (mm Hg) | Diastolic BP (mm Hg) | Too low: systolic under |
 |---|---|---|---|---|---|
@@ -18,66 +18,65 @@ Awake and at rest.
 | Toddler (1–2 years) | 98–140 [1] | 22–37 [1] | 86–106 [1] | 42–63 [1] | 70 + (2 × age) [1, 3] |
 | Preschool (3–5 years) | 80–120 [1] | 20–28 [1] | 89–112 [1] | 46–72 [1] | 70 + (2 × age) [1, 3] |
 | School-age (6–9 years) | 75–118 [1] | 18–25 [1] | 97–115 [1] | 57–76 [1] | 70 + (2 × age) [1, 3] |
-| Preteen (10–11 years) | 75–118 [1] | 18–25 [1] | 102–120 [1] | 61–80 [1] | 90 [1] |
+| Preteen (10–12 years; use the next row for heart rate and breaths at 12) | 75–118 [1] | 18–25 [1] | 102–120 [1] | 61–80 [1] | 90 [1] |
 | Adolescent (12–15 years) | 60–100 [1] | 12–20 [1] | 110–131 [1] | 64–83 [1] | 90 [1] |
 
 **How to read it**
-- **Newborns:** some tables list 100–205 when awake [1]. Many classes teach 110–160.
-- **Infants:** many classes teach a lower top number than 190. Learn your course's range.
+- **Newborns and infants:** these heart rates come from two references, so the rows don't line up. The infant source lists 100–205 for awake newborns [1]. Other tables use a lower top number for infants, such as 150 at 3 to 6 months [2]. Learn your course's range.
 - **Asleep:** heart rate is lower. For example, 90–160 under 1 year and 80–120 in toddlers [1].
 - **Fever, crying, pain and fear** raise the heart rate. Recheck when the child is calm.
 
-**The pattern:** as children grow, heart rate and breathing go down and blood pressure goes up.
+**The pattern:** from infancy to the teen years, heart rate and breathing go down and blood pressure goes up.
 
 ### Find the lowest systolic
-For ages 1 to 9: **70 + (2 × age in years)** [1, 3].
+For ages 1 to 9: **70 + (2 × age in years)** [1, 3]. Some classes say 1 to 10. The answer at 10 is 90 either way.
 
 Age 5: 70 + (2 × 5) = **80**. A systolic under 80 is too low.
 
 ## Numbers that don't need an age table
 | Sign | Expected | Tell someone |
 |---|---|---|
-| Oxygen saturation | 95–100% on room air [4] | Under 95%, unless the child's orders set a different goal. Some heart defects do |
-| Temperature | About 37°C (98.6°F) [2]. Newborn, under the arm: 36.5–37.5°C (97.7–99.5°F) [5] | Fever is 38°C (100.4°F) or higher. **Younger than 3 months: report it right away,** even if the baby looks well [6] |
-| Urine, infants and children | About 1–2 mL/kg/hour [7] | Under 1 mL/kg/hour |
-| Urine, adolescents | At least 0.5 mL/kg/hour [8] | Under 0.5 mL/kg/hour |
-
-Some references want at least 2 mL/kg/hour under 1 year [8].
+| Oxygen saturation | 95–100% [4] | Under 95%, unless the child's orders set a different goal |
+| Temperature | About 37°C (98.6°F) [2]. Newborn, under the arm: 36.5–37.5°C (97.7–99.5°F) [5] | Fever is 38°C (100.4°F) or higher. **Younger than 3 months: report it right away [6],** even if the baby looks well [14]. Under 36°C (96.8°F) can also mean infection in a young baby [14] |
+| Urine, infants (under 1 year) | About 1–2 mL/kg/hour [7]. Some references want at least 2 [8] | Under 1 mL/kg/hour [16] |
+| Urine, children | About 1–2 mL/kg/hour [7] | Under 1 mL/kg/hour [8] |
+| Urine, adolescents | At least 0.5 mL/kg/hour [8] | Under 0.5 mL/kg/hour [8] |
 
 **Weigh diapers:** 1 g is about 1 mL of urine. Subtract the dry diaper first [8].
 
 ## What order to take them in
 Go from least to most upsetting [9]. Crying changes the numbers that come after it.
 
-1. **Breathing.** Watch before you touch. Count for a full 60 seconds [9]. Look for extra effort too.
+1. **Breathing.** Watch before you touch. Count for a full 60 seconds [9]. Look for extra effort too: nostrils flaring, skin pulling in around the ribs, or grunting [15].
 2. **Heart rate.** Count for a full 60 seconds. Under 12 months, listen at the apex [9].
 3. **Oxygen saturation.** Let the child see the probe first.
-4. **Blood pressure.** Tell the child it will feel like a tight hug.
-5. **Temperature,** last if the route will upset the child.
+4. **Blood pressure.** It squeezes, so it comes late [9]. Tell the child it will feel like a tight hug.
+5. **Rectal temperature,** if one is ordered. An armpit temperature upsets a child less and can come earlier [9].
 
 If the child looks very sick, don't wait on the order. Call for help first.
 
-**Cuff size:** the bladder should be at least 40% of the arm's circumference in width and 80–100% in length [10]. Too small reads falsely high. Too big reads falsely low [11].
+**Cuff size after the newborn period:** the bladder should be at least 40% of the arm's circumference in width and 80–100% in length [10]. Too small reads falsely high. Too big reads falsely low [11].
 
 ## Early and late signs of trouble
 | | Early: act now | Late: emergency |
 |---|---|---|
 | Heart rate | Fast | Slow |
 | Breathing | Fast | Slow |
-| Skin | Cool hands and feet, capillary refill over 2 seconds | Mottled or gray |
+| Skin | Cool hands and feet, capillary refill over 2 seconds | Cold, pale and mottled |
 | Pulses | Weak in the hands and feet | Weak centrally too |
 | Blood pressure | **Normal** | **Low** |
-| Behavior | Irritable, restless | Drowsy, hard to wake |
+| Behavior | Anxious or irritable | Drowsy, hard to wake |
+| Urine | May be normal | Low |
 
-Sources: [3, 12, 13]. In early septic shock, skin can be warm and flushed with quick refill, so warm skin doesn't rule it out.
+Sources: [3, 12, 13, 17].
 
-**Memory aid:** fast is the warning. Slow is the emergency.
+**Memory aid:** fast means act now. Slow means the heart may be about to stop.
 
 ## When to act first
 - **Early signs of shock:** call for urgent help, stay with the child, and support airway and breathing. Don't wait for the pressure to drop.
-- **Heart rate under 60 with poor perfusion:** open the airway and give breaths with oxygen. If it stays under 60 with poor perfusion, **start CPR** [12].
+- **Heart rate under 60 with poor perfusion:** open the airway and give breaths with oxygen. If it stays under 60 with poor perfusion, **start CPR** [12]. This is for infants and children. Resuscitation at birth has its own steps.
 - **Fever of 38°C (100.4°F) or higher under 3 months:** report it right away [6].
-- **A sick child whose fast breathing turns slow:** the child may be tiring, not improving. Check the child and call for help.
+- **A sick child whose fast breathing turns slow:** the child may be tiring, not improving [17]. Check the child and call for help.
 
 ## Test traps
 - **"The blood pressure is normal, so the child is stable."** Pressure falls last.
@@ -127,7 +126,7 @@ Sources: [3, 12, 13]. In early septic shock, skin can be warm and flushed with q
 - C. Give a lukewarm bath and recheck in 4 hours
 - D. This is a normal temperature for a young baby
 
-**Answer: B.** Any temperature of 38°C (100.4°F) or higher under 3 months needs care right away, even when the baby looks well.
+**Answer: B.** Any temperature of 38°C (100.4°F) or higher under 3 months needs care right away, even when the baby looks well [6, 14].
 - A waits for a sign that may come late.
 - C delays care, and bringing the number down doesn't find the cause.
 - D is wrong. 38°C or higher is a fever at this age.
@@ -143,7 +142,7 @@ Sources: [3, 12, 13]. In early septic shock, skin can be warm and flushed with q
 - B forgets to divide by the 6 hours.
 - D forgets to divide by the 8 kg.
 
-**6. A 2-year-old is getting effective bag-mask breaths with oxygen. Heart rate is 52, and the skin is gray and mottled with weak pulses. What does the nurse do next?**
+**6. A 2-year-old is getting effective bag-mask breaths with oxygen. Heart rate is 52, and the skin is pale and mottled with weak pulses. What does the nurse do next?**
 - A. Give the breaths for 5 more minutes, then recheck
 - B. Start chest compressions along with the breaths
 - C. Wait for an order for IV atropine before acting
@@ -151,20 +150,24 @@ Sources: [3, 12, 13]. In early septic shock, skin can be warm and flushed with q
 
 **Answer: B.** A heart rate under 60 with poor perfusion, even after effective breaths with oxygen, means start CPR.
 - A delays CPR when the breaths haven't fixed the heart rate.
-- C isn't the next step. Low oxygen is a common cause of a slow heart rate in young children, and CPR shouldn't wait for a drug.
+- C isn't the next step. Low oxygen is a common cause of a slow heart rate in young children [3]. Atropine is for vagal causes or heart block [12], and CPR shouldn't wait for a drug.
 - D wastes time. The skin and pulses already show poor perfusion.
 
 ## References
-1. San Francisco Emergency Medical Services Agency. (2025). *Protocol 14.1: Pediatric vital signs*. https://media.api.sf.gov/documents/EMSA-Protocol-14.1-Pediatric-Vital-Signs-Final-10.1.25.pdf (cites the American Heart Association PALS guidelines, 2020)
+1. San Francisco Emergency Medical Services Agency. (2025). *Protocol 14.1: Pediatric vital signs*. https://media.api.sf.gov/documents/EMSA-Protocol-14.1-Pediatric-Vital-Signs-Final-10.1.25.pdf
 2. Cleveland Clinic. (2022, October 13). *Pediatric vital signs and what they tell you*. https://health.clevelandclinic.org/pediatric-vital-signs
-3. Merck Manual Professional Edition. (2024, December). *Cardiopulmonary resuscitation (CPR) in infants and children*. https://www.merckmanuals.com/professional/critical-care-medicine/cardiac-arrest-and-cardiopulmonary-resuscitation-cpr/cardiopulmonary-resuscitation-cpr-in-infants-and-children
-4. OpenStax. (2024). 7.2 How to perform vital signs. In *Fundamentals of nursing*. https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs
-5. OpenStax. (n.d.). 23.2 Physical assessment of the newborn. In *Maternal-newborn nursing*. https://med.libretexts.org/Bookshelves/Nursing/Maternal-Newborn_Nursing_(OpenStax)/23%3A_Newborn_Assessment/23.02%3A_Physical_Assessment_of_the_Newborn
+3. Schlesinger, S. A. (2024, December). Cardiopulmonary resuscitation (CPR) in infants and children. In *Merck Manual Professional Edition*. https://www.merckmanuals.com/professional/critical-care-medicine/cardiac-arrest-and-cardiopulmonary-resuscitation-cpr/cardiopulmonary-resuscitation-cpr-in-infants-and-children
+4. Bowen, C., Draper, L., & Moore, H. (2024). 7.2 How to perform vital signs. In *Fundamentals of nursing*. OpenStax. https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs
+5. Giles, A., Prusinski, R., & Wallace, L. (2024). 23.2 Physical assessment of the newborn. In *Maternal-newborn nursing*. OpenStax. https://med.libretexts.org/Bookshelves/Nursing/Maternal-Newborn_Nursing_(OpenStax)/23%3A_Newborn_Assessment/23.02%3A_Physical_Assessment_of_the_Newborn
 6. American Academy of Pediatrics. (2022, December 2). *Fever: When to call the pediatrician*. HealthyChildren.org. https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx
 7. Child Health BC. (2025). *BC PEWS pediatric vital signs poster*. https://childhealthbc.ca/bc_pews/vital_signs_poster
-8. Geeky Medics. (2026). *Normal urine output*. https://geekymedics.com/normal-urine-output
-9. Children's Health Queensland Hospital and Health Service. (2024). *Obtaining observations in children*. https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0039/179688/observations-in-infants-and-children.pdf
-10. Flynn, J. T., Kaelber, D. C., Baker-Smith, C. M., et al. (2017). Clinical practice guideline for screening and management of high blood pressure in children and adolescents. *Pediatrics, 140*(3), e20171904. https://doi.org/10.1542/peds.2017-1904
-11. French Society of Hypertension expert panel. (2021). *Hypertension in children and adolescents: A position statement*. https://pmc.ncbi.nlm.nih.gov/articles/PMC8292722
-12. American Heart Association & American Academy of Pediatrics. (2025). Part 8: Pediatric advanced life support. *Pediatrics, 157*(1), e2025074351. https://publications.aap.org/pediatrics/article/157/1/e2025074351/205236/Part-8-Pediatric-Advanced-Life-Support-2025
+8. Jefferies, C. (2026, November 26). *Normal urine output*. Geeky Medics. https://geekymedics.com/normal-urine-output
+9. Children's Health Queensland Hospital and Health Service. (2024, April). *Obtaining observations in children*. https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0039/179688/observations-in-infants-and-children.pdf
+10. Flynn, J. T., Kaelber, D. C., Baker-Smith, C. M., Blowey, D., Carroll, A. E., Daniels, S. R., de Ferranti, S. D., Dionne, J. M., Falkner, B., Flinn, S. K., Gidding, S. S., Goodwin, C., Leu, M. G., Powers, M. E., Rea, C., Samuels, J., Simasek, M., Thaker, V. V., Urbina, E. M., & Subcommittee on Screening and Management of High Blood Pressure in Children. (2017). Clinical practice guideline for screening and management of high blood pressure in children and adolescents. *Pediatrics, 140*(3), e20171904. https://doi.org/10.1542/peds.2017-1904
+11. Bouhanick, B., Sosner, P., Brochard, K., Mounier-Véhier, C., Plu-Bureau, G., Hascoet, S., Ranchin, B., Pietrement, C., Martinerie, L., Boivin, J. M., Fauvel, J. P., & Bacchetta, J. (2021). Hypertension in children and adolescents: A position statement from a panel of multidisciplinary experts coordinated by the French Society of Hypertension. *Frontiers in Pediatrics, 9*, 680803. https://doi.org/10.3389/fped.2021.680803
+12. Lasa, J. J., Dhillon, G. S., Duff, J. P., Hayes, J., Kamath-Rayne, B. D., Levy, A., Mahgoub, M., Morgan, R. W., McCormick, T., Roberts, J. S., Ross, C. E., Schexnayder, S. M., Sweberg, T., Valdés, S. O., & Topjian, A. A. (2026). Part 8: Pediatric advanced life support: 2025 American Heart Association and American Academy of Pediatrics guidelines for cardiopulmonary resuscitation and emergency cardiovascular care. *Pediatrics, 157*(1), e2025074351. https://doi.org/10.1542/peds.2025-074351
 13. American National Red Cross. (2025). *Pediatric general shock: PALS 2025 reference card*. https://guidelines.redcross.org/wp-content/uploads/2025/12/PALS-Pediatric-General-Shock.pdf
+14. Canadian Paediatric Society. (n.d.). *Management of well-appearing febrile young infants aged ≤90 days*. https://cps.ca/en/documents/position/management-of-well-appearing-febrile-young-infants-aged-90-days
+15. Seattle Children's. (n.d.). *Signs of respiratory distress in your child* (PE128). https://www.seattlechildrens.org/globalassets/documents/for-patients-and-families/pfe/pe128.pdf
+16. Merck Manual Professional Edition. (n.d.). *Oliguria*. https://www.merckmanuals.com/professional/critical-care-medicine/approach-to-the-critically-ill-patient/oliguria
+17. Child Health BC. (n.d.). *Stabilization essentials in pediatrics: Pre-reading*. https://childhealthbc.ca/media/987

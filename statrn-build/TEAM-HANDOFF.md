@@ -83,3 +83,5 @@ Add a line under "Team log" in this file on your own branch, push, and tell the 
 `Job N is done on branch team/…. Tell the main chat: "Team job N is ready."`
 
 ## Team log
+
+- **December 26, Ohio time. Job 3, peds vital signs:** draft and sources on `team/peds-vitals`. One check done, its findings fixed, no second check. Waiting for the owner: infant heart rate, then a read-through. Not on the site.
