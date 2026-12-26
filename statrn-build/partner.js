@@ -446,7 +446,7 @@
     /* Who plays */
     var s4 = el('div', 'pq-sec'); s4.appendChild(el('h3', null, 'Play'));
     var c4 = el('div', 'pq-chips'); c4.setAttribute('role', 'group'); c4.setAttribute('aria-label', 'Play');
-    [['solo', 'Just me'], ['one', 'Two players, one phone'], ['two', 'Two phones (share a code)']].forEach(function (o) {
+    [['solo', 'Just me'], ['one', 'Two players, one phone'], ['two', 'Two devices (scan or code)']].forEach(function (o) {
       c4.appendChild(chip(o[1], cfg.play === o[0], function () { cfg.play = o[0]; save(); setup(); focusChip('Play', o[1]); }, cfg.challenge === 'lightning' && o[0] !== 'solo'));
     });
     s4.appendChild(c4);
@@ -459,8 +459,8 @@
     s4.appendChild(el('p', 'pq-note',
       cfg.play === 'solo' ? 'Practice on your own. Points, streaks and a review of what you missed.'
       : cfg.play === 'one' ? 'One person reads the question out loud, the other taps the answer, then you swap. Nothing is saved.'
-      : cfg.mode === 'h2h' ? 'You both answer the same question at the same time on your own phones. Right answers score, faster right answers score more.'
-      : 'You take turns answering. The other phone sees the answer key. Names and scores are kept for 24 hours so both phones stay in step, then deleted.'));
+      : cfg.mode === 'h2h' ? 'You both answer the same question at the same time on your own devices. Right answers score, faster right answers score more.'
+      : 'You take turns answering. The other screen shows the answer key. Names and scores are kept for 24 hours so both devices stay in step, then deleted.'));
     if (cfg.play !== 'solo') {
       var nr = el('div', 'pq-row');
       (cfg.play === 'two' ? [0] : [0, 1]).forEach(function (i) {
@@ -639,7 +639,7 @@
     if (!endless) { var pb = el('div', 'pq-bar'), pi = el('i'); pi.style.width = Math.round(100 * s.i / n) + '%'; pb.appendChild(pi); pb.setAttribute('aria-hidden', 'true'); w.appendChild(pb); }
     var ans = answerer(s);
     scores(w, s, h2h ? -1 : ans);
-    if (!it) { w.appendChild(el('p', 'pq-err', 'This question could not be found. Refresh the page on both phones and try again.')); w.appendChild(btn('Skip it', 'pq-dark', function () { doMove(function (x) { if (x.i !== s.i) return false; x.i++; x.result = null; x.picks = [null, null]; if (x.i >= x.items.length) x.status = 'done'; return true; }); })); return; }
+    if (!it) { w.appendChild(el('p', 'pq-err', 'This question could not be found. Refresh the page on both devices and try again.')); w.appendChild(btn('Skip it', 'pq-dark', function () { doMove(function (x) { if (x.i !== s.i) return false; x.i++; x.result = null; x.picks = [null, null]; if (x.i >= x.items.length) x.status = 'done'; return true; }); })); return; }
     var canAnswer = h2h ? !s.picks[me] : (!G.net || me === ans);
     var t0 = startedAt(s);
 
@@ -862,7 +862,7 @@
     row.appendChild(btn('My stats', 'pq-line', statsScreen));
     row.appendChild(btn('Close', 'pq-line', close));
     w.appendChild(row);
-    if (G.net) { w.appendChild(el('p', 'pq-note', 'Rematch deals a fresh set of questions with the same setup on both phones.')); startPoll(); }
+    if (G.net) { w.appendChild(el('p', 'pq-note', 'Rematch deals a fresh set of questions with the same setup on both devices.')); startPoll(); }
     focusFirst('.pq-row .pq-b');
   }
 
@@ -972,7 +972,7 @@
   function netGame(code, me, rec) { net.code = code; net.rec = rec; net.seenRev = 0; G = { net: true, s: null, me: me, sel: [], t0: {}, fired: {}, lockAt: {}, reveal: false, k: '' }; }
   function createGame(n) {
     var st = newState(n); st.status = 'lobby'; st.names[1] = '';
-    var w = frame('Two phones'); w.appendChild(el('p', null, 'Making your game…'));
+    var w = frame('Two devices'); w.appendChild(el('p', null, 'Making your game…'));
     api('POST', '', { state: st }).then(function (r) {
       if (r.status !== 200 || !r.data.code) { net.err = (r.data && r.data.error) || 'Could not start a two-phone game. Try one phone.'; return setup(); }
       netGame(r.data.code, 0, r.data); remember(net.code, 0);
@@ -997,7 +997,7 @@
       w2.appendChild(el('p', 'pq-note', (st.ch === 'survival' ? 'Survival: 3 lives each. ' : '') + (st.mode === 'h2h' ? 'Head to head: you both answer every question.' : 'Take turns: you answer every other question.') + (st.timer ? ' ' + st.timer + ' seconds per question.' : ' No timer.') + (st.lifeOn ? ' Lifelines on.' : '')));
       var lb = el('label', 'pq-f', 'Your first name (optional)'), inp = el('input'); inp.type = 'text'; inp.maxLength = 20; inp.autocomplete = 'off'; inp.value = cfg.names[1] || '';
       lb.appendChild(inp); w2.appendChild(lb);
-      w2.appendChild(el('p', 'pq-note', 'Names and scores are kept for 24 hours so both phones stay in step, then deleted.'));
+      w2.appendChild(el('p', 'pq-note', 'Names and scores are kept for 24 hours so both devices stay in step, then deleted.'));
       w2.appendChild(btn('Join', 'pq-red', function () {
         cfg.names[1] = inp.value; save(); netGame(code, 1, r.data); remember(code, 1);
         act(function (s) { if (s.joined) return false; s.joined = true; s.status = 'play'; s.names[1] = (inp.value || '').trim().slice(0, 20); return true; }, function (ok) {
@@ -1035,24 +1035,26 @@
     }).catch(function () {});
   }
   function lobby(s) {
-    var w = frame('Two phones');
-    w.appendChild(el('h2', null, 'Send this code to your partner'));
-    w.appendChild(el('div', 'pq-code', net.code));
+    var w = frame('Two devices');
+    var h = el('h2', null, 'Scan to join'); h.style.textAlign = 'center'; h.style.margin = '6px 0 0'; w.appendChild(h);
     var link = location.origin + location.pathname + '#play=' + net.code;
-    var row = el('div', 'pq-row');
-    row.appendChild(btn(navigator.share ? 'Share link' : 'Copy link', 'pq-red', function () {
+    /* The barcode comes first: a partner scans it with the phone camera. The code and the link are the backups. */
+    var qbox = el('div', 'pq-qr'); qbox.setAttribute('role', 'img'); qbox.setAttribute('aria-label', 'QR code that opens this game. Scan it with your partner\u2019s phone camera.');
+    qbox.style.cssText = 'width:min(260px,72vw,42vh);min-width:170px;box-sizing:border-box;margin:10px auto 4px;padding:12px;background:#fff;border-radius:14px;border:1px solid rgba(0,0,0,.12);line-height:0';
+    w.appendChild(qbox);
+    var qcap = el('p', 'pq-note', 'Your partner points their phone camera at this.'); qcap.style.textAlign = 'center'; w.appendChild(qcap);
+    var or = el('p', null, 'Or type this code'); or.style.textAlign = 'center'; or.style.margin = '14px 0 0'; or.style.fontWeight = '600'; w.appendChild(or);
+    w.appendChild(el('div', 'pq-code', net.code));
+    var noQr = function () { qbox.style.display = 'none'; qcap.style.display = 'none'; h.textContent = 'Send this code to your partner'; or.style.display = 'none'; };
+    var drawQr = function () { try { var q = window.qrcode(0, 'M'); q.addData(link); q.make(); qbox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace(/fill="black"/g, 'fill="#0F1B2D"'); var sv = qbox.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); sv.setAttribute('aria-hidden', 'true'); } } catch (e) { noQr(); } };
+    if (window.qrcode) drawQr(); else { var qs = document.createElement('script'); qs.src = '/js/qr.js?v=a55c11a85f'; qs.onload = drawQr; qs.onerror = function () { noQr(); }; document.head.appendChild(qs); }
+    var msg = el('p', 'pq-note', 'They open any page on the site, tap the game button at the top, and type it in.'); msg.style.textAlign = 'center'; msg.setAttribute('role', 'status'); w.appendChild(msg);
+    var row = el('div', 'pq-row'); row.style.justifyContent = 'center';
+    row.appendChild(btn(navigator.share ? 'Share link' : 'Copy link', 'pq-line', function () {
       if (navigator.share) navigator.share({ title: 'Quiz game on STAT-RN', text: 'Join my STAT-RN quiz game. Code: ' + net.code, url: link }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(link).then(function () { msg.textContent = 'Link copied.'; });
     }));
     w.appendChild(row);
-    /* A QR code of the join link, so the partner can scan it with their phone camera */
-    var qbox = el('div', 'pq-qr'); qbox.setAttribute('role', 'img'); qbox.setAttribute('aria-label', 'QR code that opens this game. Scan it with your partner\u2019s phone camera.');
-    qbox.style.cssText = 'width:176px;max-width:60%;margin:14px auto 4px;padding:10px;background:#fff;border-radius:12px;border:1px solid rgba(0,0,0,.12);line-height:0';
-    w.appendChild(qbox);
-    var qcap = el('p', 'pq-note', 'Your partner can scan this with their phone camera.'); qcap.style.textAlign = 'center'; w.appendChild(qcap);
-    var drawQr = function () { try { var q = window.qrcode(0, 'M'); q.addData(link); q.make(); qbox.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }).replace(/fill="black"/g, 'fill="#0F1B2D"'); var sv = qbox.querySelector('svg'); if (sv) { sv.setAttribute('width', '100%'); sv.setAttribute('height', '100%'); sv.setAttribute('aria-hidden', 'true'); } } catch (e) { qbox.style.display = 'none'; qcap.style.display = 'none'; } };
-    if (window.qrcode) drawQr(); else { var qs = document.createElement('script'); qs.src = '/js/qr.js?v=a55c11a85f'; qs.onload = drawQr; qs.onerror = function () { qbox.style.display = 'none'; qcap.style.display = 'none'; }; document.head.appendChild(qs); }
-    var msg = el('p', 'pq-note', 'Or they can open any page on the site, tap the game button at the top, and type the code.'); msg.setAttribute('role', 'status'); w.appendChild(msg);
     w.appendChild(el('p', null, s.label + ' · ' + s.style + ' · ' + s.items.length + ' questions'));
     w.appendChild(el('p', 'pq-note', (s.ch === 'survival' ? 'Survival, 3 lives each · ' : '') + (s.mode === 'h2h' ? 'Head to head' : 'Take turns') + (s.timer ? ' · ' + s.timer + ' s per question' : ' · No timer') + (s.lifeOn ? ' · Lifelines on' : '')));
     var wait = el('p', 'pq-turn', 'Waiting for your partner to join…'); wait.setAttribute('role', 'status'); w.appendChild(wait);
