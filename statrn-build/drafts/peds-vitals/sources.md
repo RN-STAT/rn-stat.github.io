@@ -30,5 +30,24 @@ Nothing here is ready for students. The site search and most source collecting a
 - OpenStax Maternal-Newborn Nursing 23.2: heart rate 120–160, breathing 30–60, axillary 36.5–37.5°C, each counted for 1 full minute. https://med.libretexts.org/Bookshelves/Nursing/Maternal-Newborn_Nursing_(OpenStax)/23%3A_Newborn_Assessment/23.02%3A_Physical_Assessment_of_the_Newborn
 - Fleming et al. (2011), Lancet, PMC3789232: published ranges do not agree well with measured data. https://pmc.ncbi.nlm.nih.gov/articles/PMC3789232/
 
+## Added December 26, 2026: conflicts checked, waiting for the owner's calls
+| # | What was found | Suggested |
+|---|---|---|
+| 1 | Newborn heart rate: Cleveland Clinic 110–160 (0 to 3 months) matches peds 7 and OB 11. OpenStax Fundamentals prints 100–160. PALS-based table 100–205 awake | 110–160, with the PALS-based range noted |
+| 2 | No source opened prints the site's 90–150, 80–140 and 70–120. PALS-based: 98–140, 80–120, 75–118. The site's breathing rates for ages 1 and up already match the PALS-based table | PALS-based numbers |
+| 3 | Infant urine output: BC PEWS poster 1–2 for children. Geeky Medics (citing APLS) at least 2 under 1 year. Merck: under 1 is low in neonates | 1–2, and note that some references want at least 2 |
+| 4 | Adolescent urine output: Geeky Medics (citing APLS) at least 0.5. Patient.info prints 1 during adolescence | At least 0.5 |
+| 5 | CCHD: confirmed. AAP 2025 and CDC: 95% or higher in BOTH the right hand and foot, difference 3% or less, one retest. Peds 7 says "hand or foot", which is the old rule | "Both". Peds 7 needs a fix by the main chat |
+| 6 | Fever: AAP says younger than 3 months (12 weeks), 38.0°C (100.4°F) or higher | Under 3 months |
+
+More sources opened, with the supporting line:
+- AAP clinical report (Oster et al., 2025), abstract: "≥95% in both pre- and post-ductal measurements" and "only 1 retest instead of 2". https://doi.org/10.1542/peds.2024-069667
+- CDC, CCHD screening: passed when "≥95% in BOTH the right hand and foot" and "≤3% absolute difference". https://www.cdc.gov/heart-defects/hcp/screening
+- OpenStax Fundamentals of Nursing 7.2, oxygen: "between 95 and 100 percent, regardless of age". Its table prints newborn pulse 100–160. https://openstax.org/books/fundamentals-nursing/pages/7-2-how-to-perform-vital-signs
+- Child Health BC, BC PEWS poster (June 2025): "Urine Output 1.0 - 2.0 mL per kg per hour". https://childhealthbc.ca/bc_pews/vital_signs_poster
+- Geeky Medics, normal urine output (citing APLS): infant at least 2, child at least 1, adolescent at least 0.5 mL/kg/hour. https://geekymedics.com/normal-urine-output
+- Patient.info, dehydration in children (search extract only): "Older child: 1 ml/kg/hour during adolescence". https://patient.info/doctor/paediatrics/dehydration-in-children
+- Children's Health Queensland, observations skill sheet (search extract only): "Carry out your observations from least invasive to most invasive"; count breathing for a full 60 seconds. https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0039/179688/observations-in-infants-and-children.pdf
+
 ## Still needed
-A source for normal oxygen saturation in children, for normal (not only low) urine output, and for the order of vital signs. APA 7 references. Then `draft.md`, 6 questions, the content edit and the clinical review.
+The owner's answers on the 6 conflicts. APA 7 references. Then `draft.md`, 6 questions, the content edit and the clinical review.
